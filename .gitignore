@@ -1,0 +1,8 @@
+# 仅版本化管理原型交付目录
+/*
+!/.gitignore
+!/prototype/
+
+# 系统与编辑器临时文件
+Thumbs.db
+.DS_Store

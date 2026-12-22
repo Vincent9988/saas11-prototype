@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-03 系统设置</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端 · 系统设置：服务目录（A-20）与通知设置（A-21）。服务目录存公共库，本期不配置价格。 -->
+<body data-page="PL-03" data-default-state="tab=services">
+<div id="app-content">
+
+  <div class="page-header">
+    <div>
+      <h1>系统设置</h1>
+      <div class="desc">维护五项服务的说明、资料清单模板、默认工期、默认技术负责人与工作项模板，以及内部通知场景；本期不配置价格。</div>
+    </div>
+    <div class="actions">
+      <button class="btn" data-toast="设置变更记录：最近一次 2026-12-05 由平台管理员 赵启明修改工作项模板"><i data-icon="scroll"></i>变更记录</button>
+      <button class="btn btn-primary" data-toast="设置已保存并即时生效"><i data-icon="check-square"></i>保存设置</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <span class="tab active" data-set-state="tab=services">服务目录</span>
+      <span class="tab" data-set-state="tab=notices">通知设置</span>
+    </div>
+
+    <!-- ================= 服务目录 ================= -->
+    <div data-show="tab=services">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">服务目录决定登记需求时可选的意向服务与项目的工作项模板；<b>本期不做价格配置</b>，报价与结算在线下完成。</div></div>
+      <div class="table-toolbar">
+        <span class="fs-13 text-2">共 5 项服务 · 工作项模板按版本保存，已受理项目沿用受理时的版本</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>服务名称</th>
+              <th>说明</th>
+              <th>交付报告名称</th>
+              <th>资料清单模板</th>
+              <th>默认工期</th>
+              <th>默认技术负责人</th>
+              <th>工作项模板</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">S-01</td>
+              <td><b>① 检测认证</b></td>
+              <td>按国家与行业标准开展整机及部件检测，出具带 CMA / CNAS 标识的检测报告</td>
+              <td>① 检测认证报告</td>
+              <td>附录 A-1（6 项）</td>
+              <td class="nowrap">10 个工作日</td>
+              <td>高翔</td>
+              <td><span class="tag tag-outline">8 项 · V2</span></td>
+              <td><span class="tag tag-green">启用</span></td>
+              <td><span class="link-actions"><a data-open="modal-service">编辑</a></span></td>
+            </tr>
+            <tr>
+              <td class="mono">S-02</td>
+              <td><b>② 可靠性分析</b></td>
+              <td>基于试验与运行数据做可靠性统计，输出可靠度、MTBF 与薄弱环节</td>
+              <td>② 可靠性分析报告</td>
+              <td>附录 A-2（5 项）</td>
+              <td class="nowrap">7 个工作日</td>
+              <td>高翔</td>
+              <td><span class="tag tag-outline">6 项 · V3</span></td>
+              <td><span class="tag tag-green">启用</span></td>
+              <td><span class="link-actions"><a data-open="modal-service">编辑</a></span></td>
+            </tr>
+            <tr>
+              <td class="mono">S-03</td>
+              <td><b>③ UQ 复合风险分析</b></td>
+              <td>结合环境因素与使用不确定性建立代理模型，量化失效概率与安全包线</td>
+              <td>③ UQ 复合风险分析报告</td>
+              <td>附录 A-3（6 项）</td>
+              <td class="nowrap">5 个工作日</td>
+              <td>沈悦</td>
+              <td><span class="tag tag-outline">7 项 · V2</span></td>
+              <td><span class="tag tag-green">启用</span></td>
+              <td><span class="link-actions"><a data-open="modal-service">编辑</a></span></td>
+            </tr>
+            <tr>
+              <td class="mono">S-04</td>
+              <td><b>④ SORA 风险分析</b></td>
+              <td>按 SORA 方法逐航段评估地面与空中风险，输出风险等级与缓解建议</td>
+              <td>④ SORA 风险分析报告</td>
+              <td>附录 A-4（5 项）</td>
+              <td class="nowrap">3 个工作日</td>
+              <td>沈悦</td>
+              <td><span class="tag tag-outline">5 项 · V2</span></td>
+              <td><span class="tag tag-green">启用</span></td>
+              <td><span class="link-actions"><a data-open="modal-service">编辑</a></span></td>
+            </tr>
+            <tr>
+              <td class="mono">S-05</td>
+              <td><b>⑤ 综合风险分析</b></td>
+              <td>①～④ 模块汇总，出具综合风险等级、限制条件与建议</td>
+              <td>⑤ 综合风险分析报告</td>
+              <td>附录 A-5（7 项）</td>
+              <td class="text-3">工期在受理时确认</td>
+              <td>高翔</td>
+              <td><span class="tag tag-outline">12 项 · V4</span></td>
+              <td><span class="tag tag-green">启用</span></td>
+              <td><span class="link-actions"><a data-open="modal-service">编辑</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fs-12 text-3 mt-8">默认工期为受理时的建议值；留空时项目与需求页面显示「工期在受理时确认」。停用服务不影响已受理项目。</div>
+
+      <div class="card outline mt-16">
+        <div class="card-header"><h2>S-05 ⑤ 综合风险分析 · 工作项模板 V4</h2><span class="text-3 fs-12">共 12 项 · 生效 2026-12-05 · 可增删改，按版本保存</span></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>序号</th><th>工作项名称</th><th>所属模块</th><th>是否计数</th><th>单位</th><th>默认计划数量</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">1</td><td>检测项目执行</td><td>① 检测认证</td><td>是</td><td>项</td><td class="col-num">12</td><td><span class="link-actions"><a data-open="modal-item">编辑</a><a class="danger" data-toast="删除后已有项目的该工作项保留（示意）">删除</a></span></td></tr>
+              <tr><td class="mono">2</td><td>测试工况执行</td><td>① 检测认证</td><td>是</td><td>工况</td><td class="col-num">8</td><td><span class="link-actions"><a data-open="modal-item">编辑</a><a class="danger" data-toast="删除后已有项目的该工作项保留（示意）">删除</a></span></td></tr>
+              <tr><td class="mono">3</td><td>失效原因分析</td><td>② 可靠性</td><td>是</td><td>类</td><td class="col-num">5</td><td><span class="link-actions"><a data-open="modal-item">编辑</a><a class="danger" data-toast="删除后已有项目的该工作项保留（示意）">删除</a></span></td></tr>
+              <tr><td class="mono">4</td><td>仿真计算</td><td>③ UQ</td><td>是</td><td>次</td><td class="col-num">30</td><td><span class="link-actions"><a data-open="modal-item">编辑</a><a class="danger" data-toast="删除后已有项目的该工作项保留（示意）">删除</a></span></td></tr>
+              <tr><td class="mono">5</td><td>航段风险计算</td><td>④ SORA</td><td>是</td><td>航段</td><td class="col-num">6</td><td><span class="link-actions"><a data-open="modal-item">编辑</a><a class="danger" data-toast="删除后已有项目的该工作项保留（示意）">删除</a></span></td></tr>
+              <tr><td class="mono">6</td><td>报告编制</td><td>综合</td><td>否</td><td>—</td><td class="text-3">—</td><td><span class="link-actions"><a data-open="modal-item">编辑</a><a class="danger" data-toast="删除后已有项目的该工作项保留（示意）">删除</a></span></td></tr>
+              <tr><td class="mono">7</td><td>报告内部审核</td><td>综合</td><td>否</td><td>—</td><td class="text-3">—</td><td><span class="link-actions"><a data-open="modal-item">编辑</a><a class="danger" data-toast="删除后已有项目的该工作项保留（示意）">删除</a></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex-between mt-16">
+          <span class="fs-12 text-3">修改后保存将生成 V5；已受理项目继续使用受理时的 V4。</span>
+          <button class="btn btn-sm" data-toast="已新增一行工作项（示意）"><i data-icon="plus"></i>新增工作项</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 通知设置 ================= -->
+    <div class="hidden" data-show="tab=notices">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">通知仅发送给内部人员（站内消息 / 短信）；客户不登录平台，客户侧通知由销售线下告知。</div></div>
+      <div class="table-toolbar">
+        <span class="fs-13 text-2">共 13 个通知场景</span>
+        <button class="btn btn-sm" data-toast="已新增通知场景（示意）"><i data-icon="plus"></i>新增场景</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>通知场景</th><th>接收角色</th><th>渠道</th><th>启用状态</th><th>最近修改</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr><td>需求登记</td><td>运营</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-20</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>授权核对结果</td><td>销售</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-28</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>项目待受理</td><td>运营</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-20</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>项目受理</td><td>销售、技术负责人</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-20</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>资料退回</td><td>销售</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-20</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>补充资料待办指派与逾期</td><td>运营、销售</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-28</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>报告待审核</td><td>技术负责人</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>报告退回</td><td>上传人（技术负责人）</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>报告待确认交付</td><td>运营</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>待登记交付</td><td>运营</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>项目临近到期与逾期</td><td>技术负责人、运营</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-05</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>负责销售调整</td><td>原销售、新销售</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-20</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="banner banner-warning mt-16"><i data-icon="alert" class="b-icon"></i><div class="b-body">短信仅发送关键节点与截止时间，正文不含内部技术参数与客户资料；站内消息不可关闭。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 编辑服务 -->
+<div class="mask" id="modal-service">
+  <div class="modal wide">
+    <div class="modal-header"><h2>编辑服务 · S-05 ⑤ 综合风险分析</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-lock"><i data-icon="lock" class="b-icon"></i><div class="b-body"><b>本期不做价格配置。</b>服务目录不包含价格、折扣与计费规则字段，报价与结算在线下完成。</div></div>
+      <div class="form-grid">
+        <div class="field"><label>服务编号</label><input class="input mono" value="S-05" readonly></div>
+        <div class="field"><label><span class="req">*</span>服务名称</label><input class="input" value="⑤ 综合风险分析"></div>
+        <div class="field span-all"><label>服务说明</label><textarea class="textarea">①～④ 模块汇总，出具综合风险等级、限制条件与建议</textarea></div>
+        <div class="field"><label><span class="req">*</span>交付报告名称</label><input class="input" value="⑤ 综合风险分析报告"></div>
+        <div class="field"><label>资料清单模板</label><select class="select"><option>附录 A-5（7 项）</option><option>附录 A-1（6 项）</option><option>附录 A-2（5 项）</option><option>附录 A-3（6 项）</option><option>附录 A-4（5 项）</option></select></div>
+        <div class="field"><label>默认工期</label><input class="input" value=""><div class="help">留空则页面显示「工期在受理时确认」</div></div>
+        <div class="field"><label>默认技术负责人</label><select class="select"><option>高翔</option><option>沈悦</option><option>方琳</option><option>王磊</option></select></div>
+        <div class="field"><label>状态</label><select class="select"><option>启用</option><option>停用</option></select></div>
+      </div>
+      <div class="banner banner-info mt-16"><i data-icon="info" class="b-icon"></i><div class="b-body">修改名称、工期或技术负责人不影响已受理项目；停用后不可再登记该服务的需求。</div></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="服务设置已保存"><i data-icon="check-square"></i>保存服务</button></div>
+  </div>
+</div>
+
+<!-- 编辑工作项 -->
+<div class="mask" id="modal-item">
+  <div class="modal">
+    <div class="modal-header"><h2>编辑工作项</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label><span class="req">*</span>工作项名称</label><input class="input" value="检测项目执行"></div>
+        <div class="field"><label><span class="req">*</span>所属模块</label><select class="select"><option>① 检测认证</option><option>② 可靠性</option><option>③ UQ</option><option>④ SORA</option><option>综合</option></select></div>
+        <div class="field"><label>是否计数</label><select class="select"><option>是</option><option>否</option></select></div>
+        <div class="field"><label>单位</label><input class="input" value="项"></div>
+        <div class="field"><label>默认计划数量</label><input class="input" value="12"><div class="help">项目受理时可调整；工作项完成由技术负责人登记</div></div>
+      </div>
+      <div class="banner banner-info mt-16"><i data-icon="info" class="b-icon"></i><div class="b-body">修改后将生成新的模板版本；进行中的项目继续使用受理时的工作项。</div></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="工作项已保存，模板生成新版本"><i data-icon="check-square"></i>保存</button></div>
+  </div>
+</div>
+
+<!-- 编辑通知场景 -->
+<div class="mask" id="modal-notice">
+  <div class="modal">
+    <div class="modal-header"><h2>编辑通知 · 报告待确认交付</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label>通知场景</label><input class="input" value="报告待确认交付" readonly></div>
+        <div class="field"><label>启用状态</label><select class="select"><option>启用</option><option>停用</option></select></div>
+        <div class="field span-all"><label>接收角色</label><div class="flex gap-16 flex-wrap"><label class="checkbox"><input type="checkbox" checked>运营</label><label class="checkbox"><input type="checkbox" checked>平台管理员</label><label class="checkbox"><input type="checkbox">销售</label><label class="checkbox"><input type="checkbox">技术负责人</label></div><div class="help">可多选；实际接收人按角色落到具体账号，仅内部人员</div></div>
+        <div class="field span-all"><label>渠道</label><div class="flex gap-16"><label class="checkbox"><input type="checkbox" checked>站内消息</label><label class="checkbox"><input type="checkbox">短信</label></div><div class="help">短信仅发送关键节点；站内消息不可关闭</div></div>
+        <div class="field span-all"><label>通知内容示例</label><textarea class="textarea">报告 {{reportNo}} 已审核通过，请确认交付条件。</textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn" data-toast="已发送测试通知（示意）">发送测试</button><button class="btn btn-primary" data-close data-toast="通知设置已保存">保存</button></div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

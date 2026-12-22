@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-24 账号与审计</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端 · 账号与审计（A-22 / A-23）：内部账号、预置角色与只读审计日志。 -->
+<body data-page="PL-24" data-default-state="tab=accounts">
+<div id="app-content">
+
+  <div class="page-header">
+    <div>
+      <h1>账号与审计</h1>
+      <div class="desc">内部账号与预置角色；审计日志按角色显示页签，只读、不可修改，保留期 3 年。</div>
+    </div>
+    <div class="actions">
+      <button class="btn" data-toast="账号清单导出任务已创建"><i data-icon="download"></i>导出账号</button>
+      <button class="btn btn-primary" data-open="modal-new"><i data-icon="user"></i>新建账号</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <span class="tab active" data-set-state="tab=accounts">账号与角色</span>
+      <span class="tab" data-set-state="tab=audit-sys">系统审计日志</span>
+      <span class="tab" data-set-state="tab=audit-ent">企业业务日志</span>
+      <span class="tab" data-set-state="tab=audit-ins">保险业务日志</span>
+    </div>
+
+    <!-- ================= 账号与角色 ================= -->
+    <div data-show="tab=accounts">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">账号由平台管理员创建，须使用白名单域名下的企业邮箱激活；角色可多选，一期仅使用预置角色。</div></div>
+      <div class="filter-bar">
+        <div class="field"><label>关键字</label><input class="input" placeholder="姓名 / 企业邮箱 / 手机号"></div>
+        <div class="field"><label>角色</label><select class="select"><option>全部角色</option><option>平台管理员</option><option>运营</option><option>销售</option><option>技术负责人</option><option>企业审计员</option><option>保险审计员</option></select></div>
+        <div class="field"><label>状态</label><select class="select"><option>全部状态</option><option>正常</option><option>待激活</option><option>已停用</option></select></div>
+        <div class="filter-actions"><button class="btn" data-toast="筛选条件已重置">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
+      </div>
+      <div class="table-toolbar">
+        <span class="fs-13 text-2">共 9 个内部账号</span>
+        <span class="fs-12 text-3">手机号列表脱敏展示</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>姓名</th><th>企业邮箱</th><th>手机号</th><th>角色</th><th>业务线</th><th>状态</th><th>创建时间</th><th>最近登录</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr><td>赵启明</td><td class="mono">zhaoqm@zishen.cn</td><td class="mono">132****9016</td><td><span class="tag plain tag-purple">平台管理员</span></td><td><span class="tag plain tag-blue">平台</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-08 09:55</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
+            <tr><td>林岚</td><td class="mono">linlan@zishen.cn</td><td class="mono">138****2210</td><td><span class="tag plain tag-blue">运营</span></td><td><span class="tag plain tag-blue">平台</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-08 09:42</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
+            <tr><td>周晴</td><td class="mono">zhouqing@zishen.cn</td><td class="mono">136****7712</td><td><span class="tag plain tag-blue">运营</span> <span class="tag plain tag-outline">企业审计员</span></td><td><span class="tag plain tag-blue">平台</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-08 09:10</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
+            <tr><td>陆晨</td><td class="mono">luchen@zishen.cn</td><td class="mono">137****4482</td><td><span class="tag plain tag-orange">销售</span></td><td><span class="tag plain tag-blue">企业</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-08 09:18</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
+            <tr><td>陈可</td><td class="mono">chenke@zishen.cn</td><td class="mono">139****5530</td><td><span class="tag plain tag-orange">销售</span></td><td><span class="tag plain tag-blue">企业</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-08 08:46</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
+            <tr><td>高翔</td><td class="mono">gaoxiang@zishen.cn</td><td class="mono">131****5077</td><td><span class="tag plain tag-green">技术负责人</span></td><td><span class="tag plain tag-blue">企业</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-07 21:30</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
+            <tr><td>沈悦</td><td class="mono">shenyue@zishen.cn</td><td class="mono">136****7732</td><td><span class="tag plain tag-green">技术负责人</span></td><td><span class="tag plain tag-blue">企业</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-07 19:15</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
+            <tr><td>许珂</td><td class="mono">xuke@zishen.cn</td><td class="mono">130****3382</td><td><span class="tag plain tag-cyan">保险审计员</span></td><td><span class="tag plain tag-blue">保险</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-06 16:10</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
+            <tr><td>钱伟</td><td class="mono">qianwei@zishen.cn</td><td class="mono">134****6620</td><td><span class="tag plain tag-orange">销售</span></td><td><span class="tag plain tag-blue">企业</span></td><td><span class="tag tag-gray">已停用</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-10-12 17:20</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-toast="已向该账号发送激活邮件">启用</a></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination"><span>共 9 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+
+      <div class="card outline mt-16">
+        <div class="card-header"><h2>预置角色（6）</h2><span class="text-3 fs-12">一期只使用预置角色，不支持新建自定义角色，预置角色不可删除</span></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>角色</th><th>说明</th><th class="col-num">账号数</th><th>数据范围</th></tr></thead>
+            <tbody>
+              <tr><td><span class="tag plain tag-purple">平台管理员</span></td><td>账号与角色、系统设置、全部数据权限；查看系统审计日志</td><td class="col-num">1</td><td>全部</td></tr>
+              <tr><td><span class="tag plain tag-blue">运营</span></td><td>客户建档、需求核对、项目受理、报告确认交付与交付登记、动态审核</td><td class="col-num">2</td><td>全部客户与项目</td></tr>
+              <tr><td><span class="tag plain tag-orange">销售</span></td><td>本人负责客户的建档与维护、需求登记、项目跟进、报告下载</td><td class="col-num">3</td><td>本人负责客户</td></tr>
+              <tr><td><span class="tag plain tag-green">技术负责人</span></td><td>被指定项目的工作项、进展与动态、报告上传与审核</td><td class="col-num">2</td><td>被指定项目</td></tr>
+              <tr><td><span class="tag plain tag-blue">企业审计员</span></td><td>只读查看企业业务审计日志，可导出</td><td class="col-num">1</td><td>企业业务日志</td></tr>
+              <tr><td><span class="tag plain tag-cyan">保险审计员</span></td><td>只读查看保险业务审计日志，可导出</td><td class="col-num">1</td><td>保险业务日志</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex gap-8 mt-16">
+          <span class="fs-12 text-3">企业邮箱域名白名单：</span>
+          <input class="input mono maxw-320" value="zishen.cn, zishen-lab.cn">
+          <button class="btn btn-sm" data-toast="域名白名单已保存">保存白名单</button>
+        </div>
+        <div class="fs-12 text-3 mt-8">多个域名用英文逗号分隔；不在白名单内的邮箱无法激活账号。</div>
+      </div>
+    </div>
+
+    <!-- ================= 系统审计日志 ================= -->
+    <div class="hidden" data-show="tab=audit-sys">
+      <div class="banner banner-lock"><i data-icon="lock" class="b-icon"></i><div class="b-body"><div class="b-title">系统审计日志 · 平台管理员可见</div>记录账号、角色、服务目录与通知设置等系统操作；日志由系统自动记录，不可修改或删除。</div></div>
+      <div class="filter-bar">
+        <div class="field"><label>时间</label><input class="input" value="2026-12-01 ~ 2026-12-08"></div>
+        <div class="field"><label>操作人</label><select class="select"><option>全部</option><option>赵启明</option><option>林岚</option><option>周晴</option></select></div>
+        <div class="field"><label>操作类型</label><select class="select"><option>全部</option><option>登录</option><option>账号变更</option><option>角色变更</option><option>服务目录修改</option><option>通知设置修改</option><option>数据导出</option></select></div>
+        <div class="filter-actions"><button class="btn" data-toast="筛选条件已重置">重置</button><button class="btn btn-primary" data-toast="已按条件筛选（示例数据）"><i data-icon="search"></i>查询</button></div>
+      </div>
+      <div class="table-toolbar">
+        <span class="text-3 fs-13">共 8 条 · 按时间倒序 · 数据存公共库</span>
+        <button class="btn btn-sm" data-toast="审计日志导出任务已创建，导出行为本身也会被记录"><i data-icon="download"></i>导出</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>时间</th><th>操作人</th><th>操作类型</th><th>操作对象</th><th>IP</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td class="nowrap">2026-12-08 09:58</td><td>赵启明</td><td>服务目录修改</td><td>S-05 工作项模板 V4 → V5</td><td class="mono">10.12.7.2</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-08 09:40</td><td>赵启明</td><td>账号变更</td><td>新增账号 周晴</td><td class="mono">10.12.7.2</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-08 09:12</td><td>赵启明</td><td>角色变更</td><td>周晴：运营 + 企业审计员</td><td class="mono">10.12.7.2</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-07 18:22</td><td>赵启明</td><td>通知设置修改</td><td>报告待确认交付 · 接收角色</td><td class="mono">10.12.7.2</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-07 10:05</td><td>林岚</td><td>数据导出</td><td>企业客户列表（38 条）</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-06 16:48</td><td>赵启明</td><td>登录</td><td>Web 管理端</td><td class="mono">10.12.7.2</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr class="row-warning"><td class="nowrap">2026-12-06 14:03</td><td>钱伟</td><td>登录</td><td>账号已停用</td><td class="mono">10.12.8.44</td><td><span class="tag plain tag-red">失败</span></td></tr>
+            <tr><td class="nowrap">2026-12-05 09:30</td><td>赵启明</td><td>服务目录修改</td><td>S-02 默认技术负责人 高翔</td><td class="mono">10.12.7.2</td><td><span class="tag plain tag-green">成功</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination"><span>共 8 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+    </div>
+
+    <!-- ================= 企业业务日志 ================= -->
+    <div class="hidden" data-show="tab=audit-ent">
+      <div class="banner banner-lock"><i data-icon="lock" class="b-icon"></i><div class="b-body"><div class="b-title">企业业务日志 · 企业审计员可见</div>记录企业客户的建档、需求、项目、报告与交付等业务操作；数据存企业库，只读。</div></div>
+      <div class="filter-bar">
+        <div class="field"><label>时间</label><input class="input" value="2026-12-01 ~ 2026-12-08"></div>
+        <div class="field"><label>操作人</label><select class="select"><option>全部</option><option>林岚</option><option>陆晨</option><option>高翔</option><option>周晴</option></select></div>
+        <div class="field"><label>操作类型</label><select class="select"><option>全部</option><option>客户建档</option><option>需求登记</option><option>项目受理</option><option>资料复核</option><option>报告审核</option><option>确认交付</option><option>交付登记</option></select></div>
+        <div class="filter-actions"><button class="btn" data-toast="筛选条件已重置">重置</button><button class="btn btn-primary" data-toast="已按条件筛选（示例数据）"><i data-icon="search"></i>查询</button></div>
+      </div>
+      <div class="table-toolbar">
+        <span class="text-3 fs-13">共 8 条 · 按时间倒序 · 数据存企业库</span>
+        <button class="btn btn-sm" data-toast="企业业务日志导出任务已创建"><i data-icon="download"></i>导出</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>时间</th><th>操作人</th><th>操作类型</th><th>操作对象</th><th>IP</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td class="nowrap">2026-12-08 10:12</td><td>高翔</td><td>报告审核</td><td>ER-20261206-0011 V1 通过</td><td class="mono">10.12.9.14</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-08 09:50</td><td>林岚</td><td>确认交付</td><td>ER-20261203-0008</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-08 09:26</td><td>林岚</td><td>项目受理</td><td>EP-20261208-0003</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-07 16:40</td><td>高翔</td><td>资料复核</td><td>EP-20261201-0001 资料齐备</td><td class="mono">10.12.9.14</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-07 11:18</td><td>陆晨</td><td>需求登记</td><td>ER-20261207-0015</td><td class="mono">10.12.8.52</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-06 15:02</td><td>陆晨</td><td>客户建档</td><td>无锡云帆科技有限公司</td><td class="mono">10.12.8.52</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr class="row-warning"><td class="nowrap">2026-12-06 10:35</td><td>周晴</td><td>确认交付</td><td>ER-20261202-0005（条件未勾选）</td><td class="mono">10.12.8.36</td><td><span class="tag plain tag-red">失败</span></td></tr>
+            <tr><td class="nowrap">2026-12-05 17:20</td><td>林岚</td><td>交付登记</td><td>ER-20261201-0004 邮件交付</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-green">成功</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination"><span>共 8 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+    </div>
+
+    <!-- ================= 保险业务日志 ================= -->
+    <div class="hidden" data-show="tab=audit-ins">
+      <div class="banner banner-lock"><i data-icon="lock" class="b-icon"></i><div class="b-body"><div class="b-title">保险业务日志 · 保险审计员可见</div>记录保险机构的建档、需求授权核对、项目、报告与交付等操作；数据存保险库，只读。</div></div>
+      <div class="filter-bar">
+        <div class="field"><label>时间</label><input class="input" value="2026-12-01 ~ 2026-12-08"></div>
+        <div class="field"><label>操作人</label><select class="select"><option>全部</option><option>林岚</option><option>陈可</option><option>沈悦</option><option>许珂</option></select></div>
+        <div class="field"><label>操作类型</label><select class="select"><option>全部</option><option>保险机构建档</option><option>需求登记</option><option>授权核对</option><option>项目受理</option><option>报告审核</option><option>确认交付</option><option>授权撤回</option></select></div>
+        <div class="filter-actions"><button class="btn" data-toast="筛选条件已重置">重置</button><button class="btn btn-primary" data-toast="已按条件筛选（示例数据）"><i data-icon="search"></i>查询</button></div>
+      </div>
+      <div class="table-toolbar">
+        <span class="text-3 fs-13">共 7 条 · 按时间倒序 · 数据存保险库</span>
+        <button class="btn btn-sm" data-toast="保险业务日志导出任务已创建"><i data-icon="download"></i>导出</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>时间</th><th>操作人</th><th>操作类型</th><th>操作对象</th><th>IP</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td class="nowrap">2026-12-08 10:05</td><td>林岚</td><td>授权核对</td><td>IR-20261207-0002 四项一致</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-08 09:48</td><td>沈悦</td><td>报告审核</td><td>IR-20261204-0006 V2 通过</td><td class="mono">10.12.9.22</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-07 17:32</td><td>陈可</td><td>需求登记</td><td>IR-20261207-0003</td><td class="mono">10.12.8.55</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-07 15:10</td><td>林岚</td><td>项目受理</td><td>IP-20261207-0001（3 个⑤项目）</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-06 14:26</td><td>陈可</td><td>保险机构建档</td><td>中国太平洋财产保险股份有限公司杭州中心支公司</td><td class="mono">10.12.8.55</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr class="row-warning"><td class="nowrap">2026-12-06 11:08</td><td>林岚</td><td>授权核对</td><td>IR-20261205-0011（复用许可未勾选）</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-red">退回</span></td></tr>
+            <tr><td class="nowrap">2026-12-05 16:44</td><td>林岚</td><td>确认交付</td><td>IP-20261201-0002</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-green">成功</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination"><span>共 7 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 新建账号 -->
+<div class="mask" id="modal-new">
+  <div class="modal">
+    <div class="modal-header"><h2>新建内部账号</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label><span class="req">*</span>姓名</label><input class="input" placeholder="请输入真实姓名"></div>
+        <div class="field"><label><span class="req">*</span>企业邮箱</label><input class="input" placeholder="name@zishen.cn"><div class="help">须为白名单域名下的企业邮箱</div></div>
+        <div class="field"><label><span class="req">*</span>手机号</label><input class="input" placeholder="请输入 11 位手机号"><div class="help">用于短信验证与密码重置，列表中脱敏展示</div></div>
+        <div class="field"><label>状态</label><input class="input" value="待激活" readonly></div>
+        <div class="field span-all"><label><span class="req">*</span>角色（可多选）</label><div class="flex gap-16 flex-wrap"><label class="checkbox"><input type="checkbox">平台管理员</label><label class="checkbox"><input type="checkbox" checked>运营</label><label class="checkbox"><input type="checkbox">销售</label><label class="checkbox"><input type="checkbox">技术负责人</label><label class="checkbox"><input type="checkbox">企业审计员</label><label class="checkbox"><input type="checkbox">保险审计员</label></div><div class="help">一期仅使用预置角色，不支持新建自定义角色</div></div>
+      </div>
+      <div class="banner banner-info mt-16"><i data-icon="message" class="b-icon"></i><div class="b-body">创建后系统向企业邮箱发送激活链接，24 小时有效；首次登录须设置密码并绑定手机。</div></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="账号已创建，激活邮件已发送"><i data-icon="check-square"></i>创建并发送激活邮件</button></div>
+  </div>
+</div>
+
+<!-- 编辑账号 -->
+<div class="mask" id="modal-edit">
+  <div class="modal">
+    <div class="modal-header"><h2>编辑账号 · 林岚</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label><span class="req">*</span>姓名</label><input class="input" value="林岚"></div>
+        <div class="field"><label><span class="req">*</span>企业邮箱</label><input class="input mono" value="linlan@zishen.cn"></div>
+        <div class="field"><label><span class="req">*</span>手机号</label><input class="input mono" value="138****2210"></div>
+        <div class="field"><label>状态</label><select class="select"><option>正常</option><option>已停用</option></select></div>
+        <div class="field span-all"><label><span class="req">*</span>角色（可多选）</label><div class="flex gap-16 flex-wrap"><label class="checkbox"><input type="checkbox">平台管理员</label><label class="checkbox"><input type="checkbox" checked>运营</label><label class="checkbox"><input type="checkbox">销售</label><label class="checkbox"><input type="checkbox">技术负责人</label><label class="checkbox"><input type="checkbox">企业审计员</label><label class="checkbox"><input type="checkbox">保险审计员</label></div></div>
+      </div>
+      <div class="banner banner-info mt-16"><i data-icon="info" class="b-icon"></i><div class="b-body">角色变更即时生效；修改邮箱须重新激活。</div></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="账号已保存"><i data-icon="check-square"></i>保存</button></div>
+  </div>
+</div>
+
+<!-- 停用账号 -->
+<div class="mask" id="modal-disable">
+  <div class="modal">
+    <div class="modal-header"><h2>停用账号</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">停用后立即失效，无法登录；其历史操作记录继续保留在审计日志中。</div></div>
+      <div class="field"><label><span class="req">*</span>停用原因</label><select class="select"><option>离职</option><option>岗位调整</option><option>长期未使用</option><option>安全事件</option><option>其他</option></select></div>
+      <div class="field mt-16"><label>说明</label><textarea class="textarea" placeholder="选填"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-danger-solid" data-close data-toast="账号已停用"><i data-icon="x-circle"></i>确认停用</button></div>
+  </div>
+</div>
+
+<!-- 重置密码 -->
+<div class="mask" id="modal-reset">
+  <div class="modal">
+    <div class="modal-header"><h2>重置密码</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-info"><i data-icon="phone" class="b-icon"></i><div class="b-body">系统向该账号绑定手机发送一次性验证码，验证通过后由本人设置新密码；验证码 5 分钟内有效。</div></div>
+      <div class="field"><label>账号</label><input class="input" value="林岚 · linlan@zishen.cn" readonly></div>
+      <div class="field mt-16"><label>重置方式</label><select class="select"><option>发送短信验证码，由本人设置新密码</option><option>生成一次性重置链接（30 分钟有效）</option></select></div>
+      <div class="field mt-16"><label class="checkbox"><input type="checkbox" checked>强制该账号下次登录时修改密码</label></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="重置指引已发送至绑定手机">发送重置指引</button></div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

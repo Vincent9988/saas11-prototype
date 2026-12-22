@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型导航</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-no-layout>
+<!-- 本页完全由 config.js 驱动，不需要修改 -->
+<section class="portal-hero">
+  <h1 id="p-name"></h1>
+  <p id="p-desc"></p>
+  <div class="meta" id="p-meta"></div>
+</section>
+
+<div class="portal-body">
+  <div class="grid-4" id="end-cards"></div>
+
+  <div id="flow-wrap">
+    <div class="section-title">核心业务流程演示 <small>按顺序点击节点即可走完整条业务链路</small></div>
+    <div id="flows"></div>
+  </div>
+
+  <div id="legend-wrap">
+    <div class="section-title">状态色彩约定</div>
+    <div class="card"><div class="legend" id="legend"></div></div>
+  </div>
+
+  <div class="section-title">页面目录 <small id="page-count"></small></div>
+  <div class="card flush">
+    <div class="table-wrap">
+      <table class="table" id="catalog">
+        <thead><tr><th>编号</th><th>所属端</th><th>页面名称</th><th>说明</th><th>优先级</th><th>文件</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+  if (!window.Proto) return; // app.js 已提示 config.js 的问题
+  var C = Proto.config, P = Proto.PAGES, E = Proto.ENDS, esc = Proto.esc;
+  var firstEnd = Object.keys(E)[0];
+  Proto.applyTheme(document.body, firstEnd);
+  document.title = "原型导航 - " + (C.product.name || "");
+  document.getElementById("p-name").textContent = (C.product.name || "") + " · 产品原型";
+  document.getElementById("p-desc").textContent = C.product.description || "";
+  document.getElementById("p-meta").innerHTML = [
+    ["原型版本", C.product.version], ["需求依据", C.product.basis], ["终端", C.product.canvas], ["更新日期", C.product.date]
+  ].filter(function (x) { return x[1]; }).map(function (x) { return "<span>" + x[0] + "：" + esc(x[1]) + "</span>"; }).join("");
+
+  function color(endKey) { return Proto.themeOf(endKey).primary; }
+
+  // 各端入口
+  var keys = Object.keys(E);
+  var grid = document.getElementById("end-cards");
+  grid.className = keys.length >= 4 ? "grid-4" : keys.length === 3 ? "grid-3" : "grid-2";
+  grid.innerHTML = keys.map(function (k) {
+    var e = E[k];
+    var pages = P.filter(function (p) { return p.end === k && !p.alias; }).slice(0, 8);
+    return '<div class="end-card" style="--end-color:' + color(k) + '"><h2>' + esc(e.name) + '</h2><div class="users">' + esc(e.users || "") + '</div><div class="links">' +
+      pages.map(function (p) { return '<a href="' + Proto.href(p.id) + '">' + esc(p.name) + "</a>"; }).join("") + "</div></div>";
+  }).join("");
+
+  // 流程
+  var flows = C.flows || [];
+  if (!flows.length) document.getElementById("flow-wrap").classList.add("hidden");
+  document.getElementById("flows").innerHTML = flows.map(function (f, i) {
+    return '<div class="flow-card"><div class="f-head"><span class="f-no">' + (i + 1) + "</span><h2>" + esc(f.title) + '</h2></div><div class="flow-steps">' +
+      f.steps.map(function (s, j) {
+        var p = Proto.byId(s[0]) || { end: firstEnd, id: s[0] };
+        var e = E[p.end] || {};
+        return '<div class="flow-step">' + (j ? '<span class="arrow">→</span>' : "") + '<a style="--end-color:' + color(p.end) + '" href="' + Proto.href(s[0], s[2]) + '"><span class="fs-end">' + esc(e.name || "") + " · " + esc(s[0]) + "</span>" + esc(s[1]) + "</a></div>";
+      }).join("") + "</div></div>";
+  }).join("");
+
+  // 图例
+  var legend = C.legend || [];
+  if (!legend.length) document.getElementById("legend-wrap").classList.add("hidden");
+  document.getElementById("legend").innerHTML = legend.map(function (l) { return '<span><i class="c-' + l[0] + '"></i>' + esc(l[1]) + "</span>"; }).join("");
+
+  // 目录
+  document.getElementById("page-count").textContent = "共 " + P.length + " 项";
+  document.querySelector("#catalog tbody").innerHTML = P.map(function (p) {
+    var pTag = p.p === "P0" ? "tag-red" : p.p === "P1" ? "tag-orange" : "tag-gray";
+    var e = E[p.end] || {};
+    return "<tr><td class='mono'>" + esc(p.id) + "</td><td><span class='tag plain' style='color:" + color(p.end) + ";background:" + Proto.themeOf(p.end).bg + "'>" + esc(e.name || p.end) + "</span></td><td><a href='" + Proto.href(p.id) + "'>" + esc(p.name) + "</a></td><td class='text-2 fs-13'>" + esc(p.desc || "") + "</td><td><span class='tag plain " + pTag + "'>" + esc(p.p || "-") + "</span></td><td class='mono text-3'>pages/" + esc(p.file) + "</td></tr>";
+  }).join("");
+})();
+</script>
+</body>
+</html>

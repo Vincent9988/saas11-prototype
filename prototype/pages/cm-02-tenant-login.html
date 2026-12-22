@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CM-02 企业端 / 保险端登录</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 公共页面：企业端 / 保险端登录（USCC + 账号 + 密码 + 短信验证码）。示例数据快照：2026-12-04 10:00 -->
+<body data-page="CM-02" data-default-state="portal=enterprise;login=normal">
+<div id="app-content">
+  <div class="auth-page">
+    <div class="auth-visual">
+      <div class="flex gap-12"><span class="avatar avatar-logo"><img src="../img/logo.svg" alt=""></span><img class="brand-word brand-word-lg brand-word-light" src="../img/logo-text.svg" alt="紫深智测"><span>· 多租户服务平台</span></div>
+
+      <div>
+        <h1>企业下单与保险评估<br>用同一套风险语言交付</h1>
+        <p class="mt-16">企业在线提交项目、补齐资料、查看进度与报告；保险机构按被保机队批量发起评估，统一获取风险指标与⑤报告。</p>
+
+        <div class="grid-3 gap-16 mt-24">
+          <div><div class="fs-20 fw-600">5</div><div class="fs-12 text-3">项检测与风险分析服务</div></div>
+          <div><div class="fs-20 fw-600">18 天</div><div class="fs-12 text-3">平均报告交付周期</div></div>
+          <div><div class="fs-20 fw-600">100%</div><div class="fs-12 text-3">报告支持在线验真</div></div>
+        </div>
+
+        <div class="mt-24 fs-13">
+          <div>· 企业端：⑤综合风险分析下单，资料预检与模块来源判定一次完成</div>
+          <div class="mt-8">· 保险端：多机型评估、补充资料请求闭环、API 指标对接</div>
+          <div class="mt-8">· 被保企业无需登录平台，由保险机构统一提交与跟踪</div>
+        </div>
+      </div>
+
+      <div class="fs-12">© 2026 杭州紫深智测技术有限公司 · 检测与风险分析平台</div>
+    </div>
+
+    <div class="auth-form">
+      <div class="state-switcher">
+        <span class="ss-label">状态：</span>
+        <span class="ss-btn" data-set-state="login=normal">正常</span>
+        <span class="ss-btn" data-set-state="login=codefail">验证码错误</span>
+        <span class="ss-btn" data-set-state="login=uscc">USCC 未注册</span>
+      </div>
+
+      <div class="segmented mb-16">
+        <span class="seg active" data-set-state="portal=enterprise">企业端</span>
+        <span class="seg" data-set-state="portal=insurance">保险端</span>
+      </div>
+
+      <h1 class="mb-8" data-show="portal=enterprise">企业端登录</h1>
+      <h1 class="mb-8" data-show="portal=insurance">保险端登录</h1>
+      <div class="text-3 mb-16 fs-13" data-show="portal=enterprise">使用企业统一社会信用代码与管理员账号登录。</div>
+      <div class="text-3 mb-16 fs-13" data-show="portal=insurance">使用保险机构统一社会信用代码与机构账号登录。</div>
+
+      <div class="banner banner-info" data-show="portal=enterprise">
+        <i data-icon="info" class="b-icon"></i>
+        <div class="b-body">企业端只访问本企业数据，不显示任何保险评估；企业即使是被保企业，也看不到对应评估。</div>
+      </div>
+      <div class="banner banner-info" data-show="portal=insurance">
+        <i data-icon="info" class="b-icon"></i>
+        <div class="b-body">机构账号由保险管理员在“机构设置”中分配，成员账号不具备新建评估权限。</div>
+      </div>
+      <div class="banner banner-error" data-show="login=codefail">
+        <i data-icon="x-circle" class="b-icon"></i>
+        <div class="b-body"><div class="b-title">短信验证码不正确或已过期</div>请点击“获取验证码”重新获取，验证码 5 分钟内有效。</div>
+      </div>
+      <div class="banner banner-error" data-show="login=uscc">
+        <i data-icon="alert" class="b-icon"></i>
+        <div class="b-body"><div class="b-title">该 USCC 未注册或审核未通过</div>请先完成注册并等待平台审核，审核通过后再登录。</div><span class="b-action"><a class="btn btn-sm" href="cm-03-register.html">去注册</a></span>
+      </div>
+
+      <div data-show="portal=enterprise">
+        <div class="field mb-16">
+          <label>统一社会信用代码（USCC）</label>
+          <input class="input mono" value="91330106MA2H8K3X4Q">
+          <div class="err" data-show="login=uscc">该 USCC 未注册，或注册申请仍在审核中。</div>
+        </div>
+        <div class="field mb-16"><label>账号</label><input class="input" value="chenli@yunyi-uas.cn"></div>
+      </div>
+
+      <div data-show="portal=insurance">
+        <div class="field mb-16">
+          <label>统一社会信用代码（USCC）</label>
+          <input class="input mono" value="91330100MA27XK9Q3B">
+          <div class="err" data-show="login=uscc">该 USCC 未注册，或注册申请仍在审核中。</div>
+        </div>
+        <div class="field mb-16"><label>账号</label><input class="input" value="zhoumin@huaxin-picc.cn"></div>
+      </div>
+
+      <div class="field mb-16"><label>密码</label><input class="input" type="password" value="Huaxin@2026"></div>
+
+      <div class="field mb-16">
+        <label>短信验证码</label>
+        <div class="input-group">
+          <input class="input mono" value="8246" maxlength="6">
+          <span class="addon" data-toast="验证码已发送，5 分钟内有效"><span class="link-actions">获取验证码</span></span>
+        </div>
+        <div class="help" data-show="portal=enterprise">发送至企业管理员陈立 138****2046。</div>
+        <div class="help" data-show="portal=insurance">发送至保险管理员周敏 139****6672。</div>
+        <div class="err" data-show="login=codefail">短信验证码不正确或已过期，请重新获取。</div>
+      </div>
+
+      <div data-show="login=normal">
+        <a class="btn btn-primary btn-lg" href="e-01-dashboard.html" data-show="portal=enterprise">登录企业端</a>
+        <a class="btn btn-primary btn-lg" href="i-01-dashboard.html" data-show="portal=insurance">登录保险端</a>
+      </div>
+      <div data-show="login=codefail,uscc">
+        <button class="btn btn-primary btn-lg" data-toast="请先修正登录信息后再试">登录</button>
+      </div>
+
+      <div class="text-3 fs-13 mt-16">还没有账号？<a href="cm-03-register.html">企业 / 保险机构注册</a>　<span data-show="portal=enterprise">收到激活短信？<a href="cm-04-activate.html">账号激活</a></span></div>
+      <div class="text-3 fs-13 mt-8">演示入口：<a href="cm-01-platform-login.html">平台端登录</a> · <span>企业端 / 保险端登录（当前）</span> · <a href="cm-05-verify.html">报告验真</a></div>
+    </div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

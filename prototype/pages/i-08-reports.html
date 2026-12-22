@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IN-08 报告中心</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="IN-08" data-default-state="seg=all">
+<div id="app-content">
+  <div class="page-header">
+    <div>
+      <h1>报告中心</h1>
+      <div class="desc">本机构已签发 3 份⑤综合风险分析报告，其中 1 份待完成、1 份已换版；报告仅供保险核保参考，不得外传。</div>
+    </div>
+    <div class="actions">
+      <button class="btn" data-toast="报告清单导出任务已创建（示意）"><i data-icon="download"></i>导出清单</button>
+    </div>
+  </div>
+
+  <div class="card mb-16">
+    <div class="filter-bar">
+      <div class="field">
+        <label>评估</label>
+        <select class="select">
+          <option>全部评估</option>
+          <option>丰禾农业植保机队风险评估</option>
+          <option>舟山蓝海海洋巡检评估</option>
+          <option>绍兴电力巡检评估</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>被保企业</label>
+        <select class="select">
+          <option>全部被保企业</option>
+          <option>嘉兴丰禾</option>
+          <option>舟山蓝海</option>
+          <option>绍兴电力</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>签发时间</label>
+        <input class="input num" value="2026-11-01 ~ 2026-12-04">
+      </div>
+      <div class="filter-actions">
+        <button class="btn">重置</button>
+        <button class="btn btn-primary" data-toast="筛选已应用（示意）">查询</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-toolbar">
+      <div class="segmented">
+        <span class="seg active" data-set-state="seg=all">全部 3</span>
+        <span class="seg" data-set-state="seg=deliverable">待完成 1</span>
+        <span class="seg" data-set-state="seg=valid">有效 1</span>
+        <span class="seg" data-set-state="seg=revised">已换版 1</span>
+        <span class="seg" data-set-state="seg=void">已作废 0</span>
+      </div>
+      <span class="fs-12 text-3">共 3 份 · 签发时间倒序</span>
+    </div>
+    <div class="table-wrap" data-hide="seg=void">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>报告编号</th>
+            <th>评估名称</th>
+            <th>被保企业</th>
+            <th>机型</th>
+            <th>版本</th>
+            <th>签发日期</th>
+            <th>状态</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-warning" data-show="seg=all,deliverable">
+            <td class="mono">ZS-CR-2026-0001</td>
+            <td>丰禾农业植保机队风险评估</td>
+            <td>嘉兴丰禾</td>
+            <td>FH-25 / FH-16</td>
+            <td>V2</td>
+            <td class="nowrap num">2026-12-04</td>
+            <td><span class="tag tag-orange">待完成</span><div class="sub">已签发 V2，待平台确认完成条件</div></td>
+            <td>
+              <a data-toast="报告待完成，请联系平台确认完成条件（Q4）">预览</a>
+              <a data-toast="报告待完成，确认条件后可下载（Q4）">下载</a>
+            </td>
+          </tr>
+          <tr data-show="seg=all,valid">
+            <td class="mono">ZS-CR-2026-0003</td>
+            <td>舟山蓝海海洋巡检评估</td>
+            <td>舟山蓝海</td>
+            <td>HY-4</td>
+            <td>V1</td>
+            <td class="nowrap num">2026-11-20</td>
+            <td><span class="tag tag-green">有效</span></td>
+            <td>
+              <a data-open="drawer-report">预览</a>
+              <a data-toast="报告 PDF 下载已开始（示意）">下载</a>
+            </td>
+          </tr>
+          <tr data-show="seg=all,revised">
+            <td class="mono">ZS-CR-2026-0002</td>
+            <td>绍兴电力巡检评估</td>
+            <td>绍兴电力</td>
+            <td>DL-8</td>
+            <td>V1</td>
+            <td class="nowrap num">2026-11-18</td>
+            <td><span class="tag tag-gray">已换版</span><div class="sub">数据更新触发换版，V2 签发中</div></td>
+            <td>
+              <a data-toast="已换版报告仅保留查询痕迹（示意）">预览</a>
+              <a data-toast="请下载最新有效版本（示意）">下载</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination" data-hide="seg=void">
+      <span>共 3 条</span>
+      <span class="page active">1</span>
+    </div>
+
+    <div class="empty hidden" data-show="seg=void">
+      <div class="e-icon"><i data-icon="x-circle"></i></div>
+      <div class="e-title">暂无已作废报告</div>
+      <div>已作废报告会在这里保留查询痕迹，但不再提供下载。</div>
+      <a class="btn mt-16" data-set-state="seg=all">查看全部报告</a>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-mask" id="drawer-report">
+  <div class="drawer">
+    <div class="modal-header">
+      <h2>报告预览 · ZS-CR-2026-0003 V1</h2>
+      <span class="modal-close" data-close>×</span>
+    </div>
+    <div class="modal-body">
+      <div class="doc-preview">
+        <div class="doc-page">
+          <div class="watermark"></div>
+          <h1>无人机综合风险分析评估报告</h1>
+          <div class="doc-no">报告编号 ZS-CR-2026-0003 · 版本 V1 · 签发日期 2026-11-20</div>
+          <div class="doc-line w80"></div>
+          <div class="doc-line"></div>
+          <div class="doc-line w60"></div>
+          <div class="doc-line w80"></div>
+          <div class="doc-line w40"></div>
+          <div class="doc-line"></div>
+          <div class="doc-line w60"></div>
+          <div class="doc-line w80"></div>
+          <div class="doc-line w40"></div>
+          <div class="doc-line"></div>
+          <div class="doc-line w60"></div>
+          <div class="mt-16 fs-12 text-3">原型占位：仅展示报告封面与章节结构，完整内容以下载 PDF 为准。</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" data-close>关闭</button>
+      <button class="btn btn-primary" data-close data-toast="报告 PDF 下载已开始（示意）">下载 PDF</button>
+    </div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

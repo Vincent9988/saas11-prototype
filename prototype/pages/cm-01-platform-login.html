@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CM-01 平台端登录</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 公共页面：平台内部人员登录（企业邮箱 + 密码 + 6 位二次验证码）。示例数据快照：2026-12-04 10:00 -->
+<body data-page="CM-01" data-default-state="login=normal">
+<div id="app-content">
+  <div class="auth-page">
+    <div class="auth-visual">
+      <div class="flex gap-12"><span class="avatar avatar-logo"><img src="../img/logo.svg" alt=""></span><img class="brand-word brand-word-lg brand-word-light" src="../img/logo-text.svg" alt="紫深智测"><span>· 无人机检测与风险分析平台</span></div>
+
+      <div>
+        <h1>把无人机风险算清楚<br>把检测结果交付到位</h1>
+        <p class="mt-16">从企业下单、保险评估，到实验室检测、仿真与 UQ 分析、报告签发交付，一条链路完成五项服务的在线履约与数据版本追溯。</p>
+
+        <div class="flex flex-wrap gap-8 mt-24 fs-12">
+          <span class="tag plain tag-cyan">① 检测认证</span>
+          <span class="tag plain tag-cyan">② 可靠性分析</span>
+          <span class="tag plain tag-cyan">③ UQ 复合风险分析</span>
+          <span class="tag plain tag-cyan">④ SORA 风险分析</span>
+          <span class="tag plain tag-cyan">⑤ 综合风险分析</span>
+        </div>
+
+        <div class="grid-3 gap-16 mt-24">
+          <div><div class="fw-600 fs-13">实验室</div><div class="fs-12 text-3">收样、检测、校准与①检测报告</div></div>
+          <div><div class="fw-600 fs-13">仿真测试</div><div class="fs-12 text-3">机型参数、保真度检验与仿真数据</div></div>
+          <div><div class="fw-600 fs-13">UQ 分析</div><div class="fs-12 text-3">②③④⑤可靠度、SORA 与综合风险</div></div>
+        </div>
+
+        <div class="flex gap-24 mt-24">
+          <div><div class="fs-20 fw-600">428</div><div class="fs-12 text-3">累计检测样机（架次）</div></div>
+          <div><div class="fs-20 fw-600">186</div><div class="fs-12 text-3">近 12 个月签发报告（份）</div></div>
+          <div><div class="fs-20 fw-600">62%</div><div class="fs-12 text-3">数据复用命中率</div></div>
+        </div>
+      </div>
+
+      <div class="fs-12">© 2026 杭州紫深智测技术有限公司 · 检测与风险分析平台</div>
+    </div>
+
+    <div class="auth-form">
+      <div class="state-switcher">
+        <span class="ss-label">状态：</span>
+        <span class="ss-btn" data-set-state="login=normal">正常</span>
+        <span class="ss-btn" data-set-state="login=password">密码错误</span>
+        <span class="ss-btn" data-set-state="login=otp">二次验证</span>
+        <span class="ss-btn" data-set-state="login=locked">账号锁定</span>
+      </div>
+
+      <h1 class="mb-8">平台端登录</h1>
+      <div class="text-3 mb-16 fs-13">平台运营、实验室、仿真与 UQ 团队使用企业邮箱登录，登录须通过二次验证。</div>
+
+      <div class="banner banner-error" data-show="login=password">
+        <i data-icon="x-circle" class="b-icon"></i>
+        <div class="b-body"><div class="b-title">邮箱或密码不正确</div>还可尝试 2 次；连续 5 次失败将锁定账号 30 分钟。</div>
+      </div>
+      <div class="banner banner-info" data-show="login=otp">
+        <i data-icon="info" class="b-icon"></i>
+        <div class="b-body"><div class="b-title">已发送 6 位动态验证码</div>验证码已发送至 lin.lan@zishen-test.cn，剩余有效期 4 分 12 秒。</div>
+      </div>
+      <div class="banner banner-error" data-show="login=locked">
+        <i data-icon="lock" class="b-icon"></i>
+        <div class="b-body"><div class="b-title">账号已锁定</div>连续 5 次密码错误，锁定至 2026-12-04 10:30，可联系平台管理员许珂解锁。</div>
+      </div>
+
+      <div class="field mb-16">
+        <label>企业邮箱</label>
+        <input class="input" value="lin.lan@zishen-test.cn" data-show="login=normal,otp,password">
+        <input class="input" value="lin.lan@zishen-test.cn" readonly data-show="login=locked">
+      </div>
+
+      <div class="field mb-16">
+        <label>密码</label>
+        <input class="input" type="password" value="Zishen@2026" data-show="login=normal,otp">
+        <input class="input error" type="password" value="Zishen@2025" data-show="login=password">
+        <input class="input" type="password" value="········" readonly data-show="login=locked">
+      </div>
+
+      <div class="field mb-16" data-show="login=normal,otp,password">
+        <label>二次验证码（6 位）</label>
+        <input class="input mono" value="482913" maxlength="6" data-show="login=normal,password">
+        <input class="input mono" value="" placeholder="请输入邮箱收到的 6 位数字" data-show="login=otp">
+        <div class="help">验证码由企业邮箱接收，5 分钟内有效。</div>
+      </div>
+
+      <div data-show="login=normal"><a class="btn btn-primary btn-lg" href="p-01-dashboard.html">登录</a></div>
+      <div data-show="login=otp"><a class="btn btn-primary btn-lg" href="p-01-dashboard.html">验证并登录</a></div>
+      <div data-show="login=password"><button class="btn btn-primary btn-lg" data-toast="账号或密码不正确，请重新输入">登录</button></div>
+      <div data-show="login=locked"><button class="btn btn-primary btn-lg disabled">登录</button></div>
+
+      <div class="text-3 fs-13 mt-24">演示入口：<span>平台端登录（当前）</span> · <a href="cm-02-tenant-login.html">企业端登录</a> · <a href="cm-02-tenant-login.html?state=portal=insurance">保险端登录</a> · <a href="cm-05-verify.html">报告验真</a> · <a href="cm-03-register.html">注册</a></div>
+    </div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

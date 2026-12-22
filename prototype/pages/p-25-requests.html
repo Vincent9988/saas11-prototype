@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-43 需求列表</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端企业需求列表（A-05）。快照 2026-12-09 -->
+<body data-page="PL-43" data-default-state="tab=requests;seg=all">
+<div id="app-content">
+
+  <div class="page-header">
+    <div>
+      <h1>需求列表</h1>
+      <div class="desc">销售接到的企业需求全部在此登记与追踪；一个需求可按机型配置建多个项目（R-12）。</div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="p-26-request-new.html"><i data-icon="plus"></i>新建需求</a>
+    </div>
+  </div>
+
+  <div class="banner banner-info mb-16">
+    <i data-icon="info" class="b-icon"></i>
+    <div class="b-body">需求意向服务可选①～⑤或「待定」；为「待定」或与最终服务不同时，建项目须填写确定服务的原因（R-10、R-12）。需求登记后长期未建项目的，工作台会提醒。</div>
+  </div>
+
+  <div class="card mb-16">
+    <div class="filter-bar">
+      <div class="field"><label>企业客户</label><select class="select"><option>全部</option><option>浙江云翼</option><option>宁波天巡</option><option>杭州澜天</option><option>苏州星图</option><option>无锡云帆</option></select></div>
+      <div class="field"><label>意向服务</label><select class="select"><option>全部</option><option>① 检测认证</option><option>② 可靠性分析</option><option>③ UQ 复合风险分析</option><option>④ SORA 风险分析</option><option>⑤ 综合风险分析</option><option>待定</option></select></div>
+      <div class="field"><label>来源渠道</label><select class="select"><option>全部</option><option>电话</option><option>微信</option><option>邮件</option><option>面谈</option><option>官网表单</option><option>直接建项目</option></select></div>
+      <div class="field"><label>负责销售</label><select class="select"><option>全部</option><option>林岚</option><option>沈悦</option><option>何晓</option><option>陈立</option></select></div>
+      <div class="field"><label>状态</label><select class="select"><option>全部</option><option>资料收集中</option><option>部分已建项目</option><option>已建项目</option><option>已关闭</option></select></div>
+      <div class="field"><label>登记时间</label><input class="input" value="2026-11-01 ~ 2026-12-09"></div>
+      <div class="field"><label>关键字</label><input class="input" placeholder="需求编号 / 企业 / 机型"></div>
+      <div class="filter-actions"><button class="btn">查询</button><button class="btn">重置</button><button class="btn" data-open="modal-export">导出</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-toolbar">
+      <div class="segmented">
+        <span class="seg active" data-set-state="seg=all">全部 8</span>
+        <span class="seg" data-set-state="seg=converted">已建项目 1</span>
+        <span class="seg" data-set-state="seg=closed">已关闭 1</span>
+      </div>
+      <span class="text-3 fs-13">企业库 · 数据更新 2026-12-08 09:20</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>需求编号</th><th>企业客户</th><th>意向服务</th><th>用途 / 场景</th><th>来源渠道</th><th>负责销售</th><th>登记时间</th><th>下次跟进</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr data-show="seg=all">
+            <td><a class="mono" href="p-51-request-detail.html">ER-20261205-0006</a></td>
+            <td>苏州星图航空科技有限公司</td>
+            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+            <td>城郊物流航线</td>
+            <td>微信</td>
+            <td>沈悦</td>
+            <td class="nowrap">2026-12-05</td>
+            <td class="nowrap">2026-12-09</td>
+            <td><a href="p-51-request-detail.html">查看</a></td>
+          </tr>
+          <tr data-show="seg=all">
+            <td><a class="mono" href="p-51-request-detail.html">ER-20261204-0005</a></td>
+            <td>浙江云翼航空科技有限公司</td>
+            <td><span class="tag plain tag-green">② 可靠性分析</span></td>
+            <td>植保作业机队</td>
+            <td>电话</td>
+            <td>林岚</td>
+            <td class="nowrap">2026-12-04</td>
+            <td class="nowrap">2026-12-10</td>
+            <td><a href="p-51-request-detail.html">查看</a></td>
+          </tr>
+          <tr data-show="seg=all">
+            <td><a class="mono" href="p-51-request-detail.html">ER-20261202-0004</a></td>
+            <td>无锡云帆科技有限公司</td>
+            <td><span class="tag plain tag-blue">① 检测认证</span></td>
+            <td>整机性能检测</td>
+            <td>邮件</td>
+            <td>何晓</td>
+            <td class="nowrap">2026-12-02</td>
+            <td class="nowrap">2026-12-11</td>
+            <td><a href="p-51-request-detail.html">查看</a></td>
+          </tr>
+          <tr data-show="seg=all">
+            <td><a class="mono" href="p-51-request-detail.html">ER-20261201-0006</a></td>
+            <td>杭州澜天智能科技有限公司</td>
+            <td><span class="tag plain tag-green">② 可靠性分析</span></td>
+            <td>植保作业 · 可靠性验证</td>
+            <td>官网表单</td>
+            <td>陈立</td>
+            <td class="nowrap">2026-12-01</td>
+            <td class="nowrap">2026-12-10</td>
+            <td><a href="p-51-request-detail.html">查看</a></td>
+          </tr>
+          <tr data-show="seg=all,converted">
+            <td><a class="mono" href="p-51-request-detail.html">ER-20261126-0003</a></td>
+            <td>宁波天巡无人机有限公司</td>
+            <td><span class="tag plain tag-orange">③ UQ 复合风险分析</span></td>
+            <td>固定航线运行</td>
+            <td>微信</td>
+            <td>沈悦</td>
+            <td class="nowrap">2026-11-26</td>
+            <td class="nowrap">—</td>
+            <td><a href="p-51-request-detail.html">查看</a></td>
+          </tr>
+          <tr data-show="seg=all">
+            <td><a class="mono" href="p-51-request-detail.html">ER-20261129-0006</a></td>
+            <td>苏州星图航空科技有限公司</td>
+            <td><span class="tag plain tag-gray">待定</span></td>
+            <td>客户内部选型中</td>
+            <td>电话</td>
+            <td>沈悦</td>
+            <td class="nowrap">2026-11-29</td>
+            <td class="nowrap text-red">2026-12-06</td>
+            <td><a href="p-51-request-detail.html">查看</a></td>
+          </tr>
+          <tr data-show="seg=all">
+            <td><a class="mono" href="p-51-request-detail.html">ER-20261118-0001</a></td>
+            <td>浙江云翼航空科技有限公司</td>
+            <td><span class="tag plain tag-blue">① 检测认证</span></td>
+            <td>新增机型检测</td>
+            <td>电话</td>
+            <td>林岚</td>
+            <td class="nowrap">2026-11-18</td>
+            <td class="nowrap">2026-12-13</td>
+            <td><a href="p-51-request-detail.html">查看</a></td>
+          </tr>
+          <tr data-show="seg=all,closed">
+            <td><a class="mono" href="p-51-request-detail.html">ER-20261105-0002</a></td>
+            <td>无锡云帆科技有限公司</td>
+            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+            <td>客户取消采购</td>
+            <td>邮件</td>
+            <td>何晓</td>
+            <td class="nowrap">2026-11-05</td>
+            <td class="nowrap">—</td>
+            <td><a href="p-51-request-detail.html">查看</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination"><span>共 8 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+  </div>
+</div>
+
+<div class="mask" id="modal-export">
+  <div class="modal">
+    <div class="modal-header"><h2>导出需求</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body"><div class="field"><label>导出范围</label><select class="select"><option>当前筛选结果</option><option>全部需求</option></select></div><div class="help mt-16">导出写入业务审计日志（R-51）。</div></div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="导出任务已创建">导出 Excel</button></div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

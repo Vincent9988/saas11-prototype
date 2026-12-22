@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-44 新建需求</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端新建企业需求（A-06）：客户信息 → 服务类型 → 服务内容 → 需求说明。快照 2026-12-09 -->
+<body data-page="PL-44">
+<div id="app-content">
+
+  <div class="state-switcher">
+    <span class="ss-label">步骤演示：</span>
+    <span class="ss-btn" data-wizard-goto="entreq:1">① 客户信息</span>
+    <span class="ss-btn" data-wizard-goto="entreq:2">② 服务类型</span>
+    <span class="ss-btn" data-wizard-goto="entreq:3">③ 服务内容</span>
+    <span class="ss-btn" data-wizard-goto="entreq:4">④ 需求说明</span>
+  </div>
+
+  <div class="page-header">
+    <div>
+      <h1>新建需求</h1>
+      <div class="desc">记录销售接到的需求，便于从需求到项目、报告、交付统一追踪（R-10）。</div>
+    </div>
+    <div class="actions"><a class="btn" href="p-25-requests.html">返回需求列表</a></div>
+  </div>
+
+  <div class="banner banner-info mb-16">
+    <i data-icon="info" class="b-icon"></i>
+    <div class="b-body">需求来源渠道必填；一个需求可包含多个机型配置，建项目时按「配置 + 服务」分别建单（R-12）。服务类型为「待定」时，建项目须填写确定服务的原因。</div>
+  </div>
+
+  <div class="steps" data-wizard="entreq">
+    <div class="step" data-wizard-goto="entreq:1"><span class="circle">1</span><span class="s-title">客户信息</span></div>
+    <div class="step" data-wizard-goto="entreq:2"><span class="circle">2</span><span class="s-title">服务类型</span></div>
+    <div class="step" data-wizard-goto="entreq:3"><span class="circle">3</span><span class="s-title">服务内容</span></div>
+    <div class="step" data-wizard-goto="entreq:4"><span class="circle">4</span><span class="s-title">需求说明</span></div>
+  </div>
+
+  <!-- 步骤 1 客户信息 -->
+  <div data-wizard-panel="entreq" data-step="1">
+    <div class="card">
+      <div class="form-section">
+        <div class="form-section-title">客户信息</div>
+        <div class="form-grid cols-2">
+          <div class="field"><label><span class="req">*</span>企业客户</label><select class="select"><option>浙江云翼航空科技有限公司</option><option>宁波天巡无人机有限公司</option><option>苏州星图航空科技有限公司</option><option>无锡云帆科技有限公司</option></select><div class="help">仅可选择本人负责的客户；客户状态须为「正常」。</div></div>
+          <div class="field"><label>负责销售</label><input class="input" value="林岚（本人）" readonly></div>
+          <div class="field"><label><span class="req">*</span>需求来源渠道</label><select class="select"><option>电话</option><option>微信</option><option>邮件</option><option>面谈</option><option>官网表单</option><option>其他</option></select></div>
+          <div class="field"><label>需求日期</label><input class="input" type="date" value="2026-12-08"></div>
+          <div class="field"><label>客户联系人</label><select class="select"><option>陈立 · 运营总监 · 138****2046</option><option>新增联系人…</option></select></div>
+          <div class="field"><label>下次跟进日</label><input class="input" type="date" value="2026-12-10"></div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span class="left">步骤 1 / 4</span>
+        <a class="btn" href="p-25-requests.html">取消</a>
+        <button class="btn btn-primary" data-wizard-next="entreq">下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 2 服务类型 -->
+  <div class="hidden" data-wizard-panel="entreq" data-step="2">
+    <div class="card">
+      <div class="form-section">
+        <div class="form-section-title">服务类型</div>
+        <div class="radio-cards row">
+          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">① 检测认证</span><span class="rc-desc">性能、环境、可靠性检测</span></span></label>
+          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">② 可靠性分析</span><span class="rc-desc">失效模式与可靠度</span></span></label>
+          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">③ UQ 复合风险分析</span><span class="rc-desc">不确定量化与场景系数</span></span></label>
+          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">④ SORA 风险分析</span><span class="rc-desc">地面 / 空中风险与 T 来源</span></span></label>
+          <label class="radio-card selected"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">⑤ 综合风险分析</span><span class="rc-desc">含①～④，常用于保险定价</span></span></label>
+          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">待定</span><span class="rc-desc">建项目时再确定服务</span></span></label>
+        </div>
+        <div class="field mt-16"><label>待定 / 与服务不一致的原因</label><input class="input" placeholder="若选择待定，请说明客户尚在确认的内容"></div>
+      </div>
+      <div class="footer-bar">
+        <span class="left">步骤 2 / 4</span>
+        <button class="btn" data-wizard-prev="entreq">上一步</button>
+        <button class="btn btn-primary" data-wizard-next="entreq">下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 3 服务内容 -->
+  <div class="hidden" data-wizard-panel="entreq" data-step="3">
+    <div class="card">
+      <div class="form-section">
+        <div class="flex-between mb-8">
+          <div class="form-section-title">服务内容</div>
+          <div class="flex gap-8">
+            <button class="btn" data-toast="已增加一个机型配置"><i data-icon="plus"></i>添加机型</button>
+            <button class="btn" data-toast="已增加一个部件"><i data-icon="plus"></i>添加部件</button>
+          </div>
+        </div>
+        <div class="config-list">
+          <div class="config-item">
+            <div class="config-grid">
+              <div class="field"><label>部件</label><input class="input" value="YF-8X"></div>
+              <div class="field"><label>部件数</label><input class="input" value="2"></div>
+              <div class="field"><label>用途 / 运行场景</label><input class="input" value="城郊物流航线"></div>
+              <div class="field"><label>备注</label><input class="input" placeholder="选填"></div>
+            </div>
+          </div>
+          <div class="config-item">
+            <div class="config-grid">
+              <div class="field"><label>机型</label><input class="input" value="FH-25"></div>
+              <div class="field"><label>单机数</label><input class="input" value="1"></div>
+              <div class="field"><label>用途 / 运行场景</label><input class="input" value="植保作业"></div>
+              <div class="field"><label>备注</label><input class="input" placeholder="选填"></div>
+            </div>
+          </div>
+        </div>
+        <div class="help mt-8">合计 2 个机型、3 架单机；建项目时按「配置 + 服务」分别建单。</div>
+      </div>
+      <div class="footer-bar">
+        <span class="left">步骤 3 / 4</span>
+        <button class="btn" data-wizard-prev="entreq">上一步</button>
+        <button class="btn btn-primary" data-wizard-next="entreq">下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 4 需求说明 -->
+  <div class="hidden" data-wizard-panel="entreq" data-step="4">
+    <div class="card">
+      <div class="form-section">
+        <div class="form-section-title">需求说明</div>
+        <div class="field"><label>客户描述</label><textarea class="textarea minh-96">客户计划在城郊物流航线使用 YF-8X，需要综合风险分析用于内部运行许可与保险沟通；同时希望对 FH-25 植保机队做可靠性分析。</textarea></div>
+        <div class="field mt-16"><label>客户提供的资料（选填）</label><div class="upload-zone" data-toast="已选择文件（示意）"><i data-icon="upload"></i> 上传需求说明、机型资料等，单个不超过 50 MB</div></div>
+        <div class="field mt-16"><label>备注</label><input class="input" placeholder="选填"></div>
+      </div>
+      <div class="footer-bar">
+        <span class="left">保存后需求状态为「资料收集中」，可在需求列表继续建项目</span>
+        <button class="btn" data-wizard-prev="entreq">上一步</button>
+        <a class="btn" href="p-25-requests.html" data-toast="需求已登记：ER-20261208-0009">保存需求</a>
+        <a class="btn btn-primary" href="p-27-project-new.html">保存并建项目</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

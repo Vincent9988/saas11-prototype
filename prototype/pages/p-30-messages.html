@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-48 消息中心</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端 · 消息中心（A-28）：站内消息列表、筛选、标记已读与跳转关联页面。 -->
+<body data-page="PL-48" data-default-state="tab=all;read=all">
+<div id="app-content">
+
+  <div class="page-header">
+    <div>
+      <h1>消息中心</h1>
+      <div class="desc">待办、提醒与系统消息；点击消息跳转到关联的需求、项目或报告。站内消息不可关闭。</div>
+    </div>
+    <div class="actions">
+      <button class="btn" data-toast="全部消息已标记为已读"><i data-icon="check-square"></i>全部已读</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <span class="tab active" data-set-state="tab=all">全部消息 <span class="tag plain tag-red">5</span></span>
+      <span class="tab" data-set-state="tab=todo">待办</span>
+      <span class="tab" data-set-state="tab=remind">提醒</span>
+      <span class="tab" data-set-state="tab=system">系统</span>
+    </div>
+
+    <div class="table-toolbar">
+      <div class="segmented">
+        <span class="seg active" data-set-state="read=all">全部</span>
+        <span class="seg" data-set-state="read=unread">未读</span>
+      </div>
+      <div class="flex gap-8">
+        <select class="select w-150"><option>全部业务线</option><option>企业</option><option>保险</option><option>系统</option></select>
+        <button class="btn btn-sm" data-toast="筛选已应用（示意）"><i data-icon="search"></i>筛选</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>消息标题</th><th>类型</th><th>业务线</th><th>关联对象</th><th>时间</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="p-32-post-audit.html"><b>【待审核】YF-8X 综合项目的动态待审核</b></a></td>
+            <td><span class="tag plain tag-red">待办</span></td>
+            <td><span class="tag plain tag-blue">企业</span></td>
+            <td class="mono">EP-20261201-0001</td>
+            <td class="nowrap">2026-12-08 10:12</td>
+            <td><span class="text-3">未读</span></td>
+            <td><span class="link-actions"><a data-toast="已标记为已读"><i data-icon="check-square"></i>已读</a></span></td>
+          </tr>
+          <tr>
+            <td><a href="p-20-reports.html"><b>【待确认交付】ER-20261206-0011 已审核通过</b></a></td>
+            <td><span class="tag plain tag-red">待办</span></td>
+            <td><span class="tag plain tag-blue">企业</span></td>
+            <td class="mono">ER-20261206-0011</td>
+            <td class="nowrap">2026-12-08 09:50</td>
+            <td><span class="text-3">未读</span></td>
+            <td><span class="link-actions"><a data-toast="已标记为已读"><i data-icon="check-square"></i>已读</a></span></td>
+          </tr>
+          <tr>
+            <td><a href="p-08-insurance-projects.html?state=tab=requests"><b>【需求登记】IR-20261207-0002 待核对授权书</b></a></td>
+            <td><span class="tag plain tag-red">待办</span></td>
+            <td><span class="tag plain tag-cyan">保险</span></td>
+            <td class="mono">IR-20261207-0002</td>
+            <td class="nowrap">2026-12-07 17:32</td>
+            <td><span class="text-3">未读</span></td>
+            <td><span class="link-actions"><a data-toast="已标记为已读"><i data-icon="check-square"></i>已读</a></span></td>
+          </tr>
+          <tr>
+            <td><a href="p-05-project-detail.html"><b>【逾期提醒】EP-20261201-0001 计划完成日已过</b></a></td>
+            <td><span class="tag plain tag-orange">提醒</span></td>
+            <td><span class="tag plain tag-blue">企业</span></td>
+            <td class="mono">EP-20261201-0001</td>
+            <td class="nowrap">2026-12-07 09:00</td>
+            <td><span class="text-3">未读</span></td>
+            <td><span class="link-actions"><a data-toast="已标记为已读"><i data-icon="check-square"></i>已读</a></span></td>
+          </tr>
+          <tr>
+            <td><a href="p-04-projects.html"><b>【超过 7 天未更新】EP-20261126-0004 进度停滞</b></a></td>
+            <td><span class="tag plain tag-orange">提醒</span></td>
+            <td><span class="tag plain tag-blue">企业</span></td>
+            <td class="mono">EP-20261126-0004</td>
+            <td class="nowrap">2026-12-06 08:30</td>
+            <td><span class="text-3">未读</span></td>
+            <td><span class="link-actions"><a data-toast="已标记为已读"><i data-icon="check-square"></i>已读</a></span></td>
+          </tr>
+          <tr>
+            <td><a href="p-09-insurance-detail.html"><b>报告退回：IR-20261204-0006 V1 需补充测算说明</b></a></td>
+            <td><span class="tag plain tag-orange">提醒</span></td>
+            <td><span class="tag plain tag-cyan">保险</span></td>
+            <td class="mono">IR-20261204-0006</td>
+            <td class="nowrap">2026-12-05 16:20</td>
+            <td><span class="text-3">已读</span></td>
+            <td><span class="link-actions"><a data-toast="该消息已是已读状态">已读</a></span></td>
+          </tr>
+          <tr>
+            <td><a href="p-03-settings.html?state=tab=notices"><b>系统维护：12 月 10 日 22:00-23:00 平台升级</b></a></td>
+            <td><span class="tag plain tag-gray">系统</span></td>
+            <td><span class="tag plain tag-gray">系统</span></td>
+            <td class="text-3">—</td>
+            <td class="nowrap">2026-12-05 10:00</td>
+            <td><span class="text-3">已读</span></td>
+            <td><span class="link-actions"><a data-toast="该消息已是已读状态">已读</a></span></td>
+          </tr>
+          <tr>
+            <td><a href="p-24-accounts.html"><b>账号安全：新设备登录验证已开启</b></a></td>
+            <td><span class="tag plain tag-gray">系统</span></td>
+            <td><span class="tag plain tag-gray">系统</span></td>
+            <td class="text-3">—</td>
+            <td class="nowrap">2026-12-04 09:00</td>
+            <td><span class="text-3">已读</span></td>
+            <td><span class="link-actions"><a data-toast="该消息已是已读状态">已读</a></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination"><span>共 8 条 · 未读 5 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

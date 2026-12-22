@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-49 个人中心</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端 · 个人中心（A-29）：基本信息、修改密码、二次验证、通知偏好。 -->
+<body data-page="PL-49" data-default-state="tab=base">
+<div id="app-content">
+
+  <div class="page-header">
+    <div>
+      <h1>个人中心</h1>
+      <div class="desc">当前账号：林岚 · 运营。角色由平台管理员分配，不可自行修改；站内消息不可关闭。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <span class="tab active" data-set-state="tab=base">基本信息</span>
+      <span class="tab" data-set-state="tab=pwd">修改密码</span>
+      <span class="tab" data-set-state="tab=mfa">二次验证</span>
+      <span class="tab" data-set-state="tab=notify">通知偏好</span>
+    </div>
+
+    <!-- 基本信息 -->
+    <div data-show="tab=base">
+      <div class="card outline">
+        <div class="card-header"><h2>基本信息</h2><span class="text-3 fs-12">角色只读</span></div>
+        <div class="form-grid cols-2">
+          <div class="field"><label>姓名</label><input class="input" value="林岚"></div>
+          <div class="field"><label>企业邮箱</label><input class="input mono" value="linlan@zishen.cn" readonly><div class="help">企业邮箱不可自行修改，请联系平台管理员</div></div>
+          <div class="field"><label>手机号</label><input class="input mono" value="138****2210"></div>
+          <div class="field"><label>角色</label><input class="input" value="运营" readonly></div>
+        </div>
+        <div class="flex gap-8 mt-16">
+          <button class="btn" data-toast="已恢复为上次保存的信息">取消</button>
+          <button class="btn btn-primary" data-toast="基本信息已保存"><i data-icon="check-square"></i>保存</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 修改密码 -->
+    <div class="hidden" data-show="tab=pwd">
+      <div class="card outline">
+        <div class="card-header"><h2>修改密码</h2><span class="text-3 fs-12">密码至少 10 位，含大小写字母、数字与符号</span></div>
+        <div class="form-grid maxw-520">
+          <div class="field"><label><span class="req">*</span>原密码</label><input class="input" type="password" placeholder="请输入当前密码"></div>
+          <div class="field"><label><span class="req">*</span>新密码</label><input class="input" type="password" placeholder="请输入新密码"><div class="help">不得与原密码相同，且不在最近 3 次使用过的密码中</div></div>
+          <div class="field"><label><span class="req">*</span>确认新密码</label><input class="input" type="password" placeholder="请再次输入新密码"></div>
+        </div>
+        <div class="banner banner-info mt-16"><i data-icon="info" class="b-icon"></i><div class="b-body">修改成功后其他设备的登录状态将失效，需重新登录。</div></div>
+        <div class="flex gap-8 mt-16">
+          <button class="btn btn-primary" data-toast="密码已修改，其他设备需重新登录"><i data-icon="lock"></i>确认修改</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 二次验证 -->
+    <div class="hidden" data-show="tab=mfa">
+      <div class="card outline">
+        <div class="card-header"><h2>二次验证</h2><span class="tag tag-green">已开启</span></div>
+        <div class="desc-list cols-2">
+          <div class="desc-item"><span class="k">验证方式</span><span class="v">短信验证码 + 验证器</span></div>
+          <div class="desc-item"><span class="k">绑定手机</span><span class="v mono">138****2210</span></div>
+          <div class="desc-item"><span class="k">验证器</span><span class="v">已绑定 · 2026-11-20</span></div>
+          <div class="desc-item"><span class="k">最近验证</span><span class="v">2026-12-08 09:42</span></div>
+        </div>
+        <div class="flex gap-8 mt-16">
+          <button class="btn" data-open="modal-change-phone"><i data-icon="phone"></i>更换手机号</button>
+          <button class="btn" data-toast="验证器绑定二维码已生成（示意）"><i data-icon="shield"></i>更换验证器</button>
+        </div>
+        <div class="banner banner-info mt-16"><i data-icon="info" class="b-icon"></i><div class="b-body">平台管理员与审计员账号强制开启二次验证，不可关闭。</div></div>
+      </div>
+    </div>
+
+    <!-- 通知偏好 -->
+    <div class="hidden" data-show="tab=notify">
+      <div class="card outline">
+        <div class="card-header"><h2>通知偏好</h2><span class="text-3 fs-12">站内消息不可关闭</span></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>通知类型</th><th>站内消息</th><th>短信提醒</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>待办与待审核</td><td><span class="tag tag-green">已开启</span></td><td><label class="checkbox"><input type="checkbox" checked>接收</label></td><td>项目待受理、报告待审核、动态待审核等</td></tr>
+              <tr><td>逾期与截止提醒</td><td><span class="tag tag-green">已开启</span></td><td><label class="checkbox"><input type="checkbox" checked>接收</label></td><td>项目临近到期、逾期、补充资料待办逾期</td></tr>
+              <tr><td>客户与需求动态</td><td><span class="tag tag-green">已开启</span></td><td><label class="checkbox"><input type="checkbox">接收</label></td><td>需求登记、授权核对结果、负责销售调整</td></tr>
+              <tr><td>系统与安全</td><td><span class="tag tag-green">已开启</span></td><td><label class="checkbox"><input type="checkbox" checked>接收</label></td><td>登录异常、账号变更、平台维护</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex gap-8 mt-16">
+          <button class="btn btn-primary" data-toast="通知偏好已保存"><i data-icon="check-square"></i>保存偏好</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 更换手机号 -->
+<div class="mask" id="modal-change-phone">
+  <div class="modal">
+    <div class="modal-header"><h2>更换绑定手机号</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label><span class="req">*</span>原手机号</label><input class="input mono" value="138****2210" readonly></div>
+        <div class="field"><label><span class="req">*</span>新手机号</label><input class="input" placeholder="请输入 11 位手机号"></div>
+        <div class="field"><label><span class="req">*</span>验证码</label><div class="flex gap-8"><input class="input" placeholder="6 位验证码"><button class="btn" data-toast="验证码已发送至新手机号">获取验证码</button></div></div>
+      </div>
+      <div class="banner banner-warning mt-16"><i data-icon="alert" class="b-icon"></i><div class="b-body">更换后原手机号立即解绑；如非本人操作，请立即联系平台管理员。</div></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="手机号已更换">确认更换</button></div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

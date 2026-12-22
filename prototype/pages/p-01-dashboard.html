@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-01 工作台</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端工作台：按角色显示待办与统计；待办标注业务线（企业 / 保险）。快照 2026-12-08 09:30 -->
+<body data-page="PL-01" data-default-state="role=ops;biz=all">
+<div id="app-content">
+
+  <div class="state-switcher">
+    <span class="ss-label">角色视角：</span>
+    <span class="ss-btn" data-set-state="role=ops">运营 · 林岚</span>
+    <span class="ss-btn" data-set-state="role=sales">销售 · 沈悦</span>
+    <span class="ss-btn" data-set-state="role=tech">技术负责人 · 高翔</span>
+    <span class="ss-btn" data-set-state="role=admin">平台管理员</span>
+  </div>
+
+  <div class="page-header">
+    <div>
+      <h1>工作台</h1>
+      <div class="desc">2026-12-08 09:30 · 待办与统计由应用分别查询企业库、保险库后合并显示（R-63）。</div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="p-30-messages.html"><i data-icon="bell"></i>消息中心</a>
+      <a class="btn btn-primary" href="p-04-projects.html"><i data-icon="folder"></i>企业项目列表</a>
+    </div>
+  </div>
+
+  <!-- ================= 运营 ================= -->
+  <div data-show="role=ops">
+    <div class="grid-4 mb-16">
+      <a class="stat-card" href="p-04-projects.html">
+        <div class="label">在途项目<span class="stat-icon"><i data-icon="folder"></i></span></div>
+        <div class="big-num">24</div>
+        <div class="foot">① 5 · ② 4 · ③ 6 · ④ 3 · ⑤ 6（企业 16 / 保险 8）</div>
+      </a>
+      <a class="stat-card" href="p-20-reports.html">
+        <div class="label">本月完成项目<span class="stat-icon"><i data-icon="file"></i></span></div>
+        <div class="big-num">12</div>
+        <div class="foot">企业 8 · 保险 4</div>
+      </a>
+      <a class="stat-card warning" href="p-04-projects.html?state=seg=all">
+        <div class="label">逾期项目<span class="stat-icon"><i data-icon="alert"></i></span></div>
+        <div class="big-num">3</div>
+        <div class="foot">企业 2 · 保险 1</div>
+      </a>
+      <a class="stat-card" href="p-32-post-audit.html">
+        <div class="label">待审核动态<span class="stat-icon"><i data-icon="check-square"></i></span></div>
+        <div class="big-num">2</div>
+        <div class="foot">企业 1 · 保险 1</div>
+      </a>
+    </div>
+
+    <div class="grid-side">
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2>我的待办</h2>
+            <div class="segmented">
+              <span class="seg active" data-set-state="biz=all">全部 13</span>
+              <span class="seg" data-set-state="biz=ent">企业 7</span>
+              <span class="seg" data-set-state="biz=ins">保险 6</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>待办事项</th><th>业务线</th><th class="col-num">数量</th><th>最近时限</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr data-show="biz=all,ins">
+                  <td>待核对授权书</td>
+                  <td><span class="tag plain tag-orange">保险</span></td>
+                  <td class="col-num"><a class="mono fw-600" href="p-08-insurance-projects.html?state=tab=requests">1</a></td>
+                  <td class="nowrap">IR-20261207-0003 已 1 个工作日</td>
+                  <td><a href="p-08-insurance-projects.html?state=tab=requests">去处理</a></td>
+                </tr>
+                <tr data-show="biz=all,ent">
+                  <td>待受理项目</td>
+                  <td><span class="tag plain tag-blue">企业</span></td>
+                  <td class="col-num"><a class="mono fw-600" href="p-04-projects.html?state=seg=pending">2</a></td>
+                  <td class="nowrap">EP-20261205-0004 等</td>
+                  <td><a href="p-04-projects.html?state=seg=pending">去受理</a></td>
+                </tr>
+                <tr data-show="biz=all,ins">
+                  <td>待受理项目</td>
+                  <td><span class="tag plain tag-orange">保险</span></td>
+                  <td class="col-num"><a class="mono fw-600" href="p-08-insurance-projects.html?state=tab=orders">1</a></td>
+                  <td class="nowrap">IP-20261206-0008</td>
+                  <td><a href="p-08-insurance-projects.html?state=tab=orders">去受理</a></td>
+                </tr>
+                <tr data-show="biz=all,ent">
+                  <td>待复核资料</td>
+                  <td><span class="tag plain tag-blue">企业</span></td>
+                  <td class="col-num"><a class="mono fw-600" href="p-05-project-detail.html?state=tab=materials">3</a></td>
+                  <td class="nowrap">最早提交 2026-12-06</td>
+                  <td><a href="p-05-project-detail.html?state=tab=materials">去复核</a></td>
+                </tr>
+                <tr class="row-warning" data-show="biz=all,ins">
+                  <td>补充资料待办逾期</td>
+                  <td><span class="tag plain tag-orange">保险</span></td>
+                  <td class="col-num"><a class="mono fw-600 text-red" href="p-09-insurance-detail.html?state=tab=materials">1</a></td>
+                  <td class="nowrap">SUP-2026-0021 逾期 2 天</td>
+                  <td><a href="p-09-insurance-detail.html?state=tab=materials">去跟进</a></td>
+                </tr>
+                <tr data-show="biz=all,ent,ins">
+                  <td>待审核动态</td>
+                  <td><span class="tag plain tag-blue">企业</span> <span class="tag plain tag-orange">保险</span></td>
+                  <td class="col-num"><a class="mono fw-600" href="p-32-post-audit.html">2</a></td>
+                  <td class="nowrap">最早提交 2026-12-07 17:20</td>
+                  <td><a href="p-32-post-audit.html">去审核</a></td>
+                </tr>
+                <tr data-show="biz=all,ent,ins">
+                  <td>待确认交付</td>
+                  <td><span class="tag plain tag-blue">企业</span> <span class="tag plain tag-orange">保险</span></td>
+                  <td class="col-num"><a class="mono fw-600" href="p-20-reports.html?state=tab=ent;seg=confirm">2</a></td>
+                  <td class="nowrap">报告已审核通过</td>
+                  <td><a href="p-20-reports.html?state=tab=ent;seg=confirm">去确认</a></td>
+                </tr>
+                <tr data-show="biz=all,ent">
+                  <td>待登记交付记录</td>
+                  <td><span class="tag plain tag-blue">企业</span></td>
+                  <td class="col-num"><a class="mono fw-600" href="p-20-reports.html?state=tab=ent;seg=delivered">2</a></td>
+                  <td class="nowrap">已确认交付条件</td>
+                  <td><a href="p-20-reports.html?state=tab=ent;seg=delivered">去登记</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-3 fs-12 pad-10-18">待办按截止时间排序；点击可直接跳转到对应页面与分区。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>在途项目</h2><a href="p-04-projects.html">查看全部 24 个</a></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>项目号</th><th>服务</th><th>客户</th><th>机型 / 配置</th><th>状态</th><th>技术负责人</th><th>计划完成日</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><a class="mono" href="p-05-project-detail.html?state=tab=overview">EP-20261201-0001</a></td>
+                  <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+                  <td>浙江云翼<div class="sub">企业</div></td>
+                  <td class="mono">YF-8X / C3</td>
+                  <td><span class="tag tag-blue">进行中</span></td>
+                  <td>高翔</td>
+                  <td class="nowrap">2026-12-25</td>
+                  <td><a href="p-05-project-detail.html?state=tab=overview">查看</a></td>
+                </tr>
+                <tr>
+                  <td><a class="mono" href="p-09-insurance-detail.html?state=tab=overview">IP-20261201-0002</a></td>
+                  <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+                  <td>嘉兴丰禾<div class="sub">保险 · 太平科技</div></td>
+                  <td class="mono">FH-25 / C2</td>
+                  <td><span class="tag tag-purple">报告审核中</span></td>
+                  <td>郑楠</td>
+                  <td class="nowrap">2026-12-15</td>
+                  <td><a href="p-09-insurance-detail.html?state=tab=reports">查看</a></td>
+                </tr>
+                <tr class="row-warning">
+                  <td><a class="mono" href="p-05-project-detail.html?state=tab=overview">EP-20261105-0010</a></td>
+                  <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+                  <td>无锡云帆<div class="sub">企业</div></td>
+                  <td class="mono">WF-30 / C1</td>
+                  <td><span class="tag tag-orange">待确认交付</span></td>
+                  <td>高翔</td>
+                  <td class="nowrap"><span class="text-red">2026-12-02</span><div class="sub text-red">逾期 6 天</div></td>
+                  <td><a href="p-20-reports.html?state=tab=ent;seg=confirm">去确认</a></td>
+                </tr>
+                <tr>
+                  <td><a class="mono" href="p-05-project-detail.html?state=tab=overview">EP-20261203-0008</a></td>
+                  <td><span class="tag plain tag-green">② 可靠性分析</span></td>
+                  <td>宁波天巡<div class="sub">企业</div></td>
+                  <td class="mono">TX-25 / C2</td>
+                  <td><span class="tag tag-blue">资料复核与补充中</span></td>
+                  <td>高翔</td>
+                  <td class="nowrap">2027-01-06</td>
+                  <td><a href="p-05-project-detail.html?state=tab=materials">查看</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header"><h2>预警</h2><span class="text-3 fs-12">按紧急程度</span></div>
+          <ul class="timeline">
+            <li class="red">
+              <div class="t-title">补充资料待办逾期 2 天</div>
+              <div class="t-time">SUP-2026-0021 · 嘉兴丰禾 · 保险</div>
+              <div class="t-body"><a href="p-09-insurance-detail.html?state=tab=materials">查看待办并跟进销售</a></div>
+            </li>
+            <li class="orange">
+              <div class="t-title">3 个项目临近或超过计划完成日</div>
+              <div class="t-time">企业 2 · 保险 1</div>
+              <div class="t-body"><a href="p-04-projects.html?state=seg=all">查看逾期项目</a></div>
+            </li>
+            <li class="orange">
+              <div class="t-title">授权书待核对已 1 个工作日</div>
+              <div class="t-time">IR-20261207-0003 · 太平科技保险</div>
+              <div class="t-body"><a href="p-08-insurance-projects.html?state=tab=requests">去核对</a></div>
+            </li>
+            <li class="gray">
+              <div class="t-title">需求登记后 7 天未建项目</div>
+              <div class="t-time">ER-20261129-0006 · 苏州星图</div>
+              <div class="t-body"><a href="p-25-requests.html">查看需求列表</a></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>最近动态</h2><span class="text-3 fs-12">近 3 小时</span></div>
+          <ul class="timeline">
+            <li class="green">
+              <div class="t-title">EP-20261201-0001 工作项完成 6 项</div>
+              <div class="t-time">2026-12-08 09:10 · 高翔更新</div>
+              <div class="t-body">UQ 分析 · 批量仿真 18 / 32 组工况</div>
+            </li>
+            <li class="orange">
+              <div class="t-title">报告 ZS-IP-2026-0007 审核通过</div>
+              <div class="t-time">2026-12-07 18:20 · 郑楠</div>
+              <div class="t-body">进入待确认交付，等待运营确认款项</div>
+            </li>
+            <li>
+              <div class="t-title">IP-20261201-0002 收到样机</div>
+              <div class="t-time">2026-12-07 16:05 · 林岚登记</div>
+            </li>
+            <li class="gray">
+              <div class="t-title">销售沈悦调整负责客户</div>
+              <div class="t-time">2026-12-07 11:30</div>
+              <div class="t-body">苏州星图 · 负责销售由林岚调整为沈悦</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 销售 ================= -->
+  <div data-show="role=sales">
+    <div class="grid-4 mb-16">
+      <a class="stat-card" href="p-02-customers.html">
+        <div class="label">本人负责客户<span class="stat-icon"><i data-icon="building"></i></span></div>
+        <div class="big-num">8</div>
+        <div class="foot">企业 6 · 保险 2</div>
+      </a>
+      <a class="stat-card" href="p-25-requests.html">
+        <div class="label">在途需求<span class="stat-icon"><i data-icon="list"></i></span></div>
+        <div class="big-num">5</div>
+        <div class="foot">资料收集中 3 · 部分已建项目 2</div>
+      </a>
+      <a class="stat-card" href="p-04-projects.html">
+        <div class="label">在途项目<span class="stat-icon"><i data-icon="folder"></i></span></div>
+        <div class="big-num">11</div>
+        <div class="foot">待受理 2 · 履约 7 · 待交付 2</div>
+      </a>
+      <a class="stat-card warning" href="p-08-insurance-projects.html?state=tab=requests">
+        <div class="label">授权退回<span class="stat-icon"><i data-icon="alert"></i></span></div>
+        <div class="big-num">1</div>
+        <div class="foot">需取得新授权书后重新上传</div>
+      </a>
+    </div>
+
+    <div class="grid-side">
+      <div>
+        <div class="card">
+          <div class="card-header"><h2>需求跟进</h2><a href="p-25-requests.html">全部需求</a></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>需求编号</th><th>客户</th><th>业务线</th><th>意向服务</th><th>状态</th><th>下次跟进日</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr class="row-warning">
+                  <td><a class="mono" href="p-08-insurance-projects.html?state=tab=requests">IR-20261207-0003</a></td>
+                  <td>太平科技保险<div class="sub">嘉兴丰禾</div></td>
+                  <td><span class="tag plain tag-orange">保险</span></td>
+                  <td>⑤ 综合风险分析</td>
+                  <td><span class="tag tag-red">授权退回</span></td>
+                  <td class="nowrap text-red">2026-12-08</td>
+                  <td><a href="p-08-insurance-projects.html?state=tab=requests">重新上传</a></td>
+                </tr>
+                <tr>
+                  <td><a class="mono" href="p-25-requests.html">ER-20261205-0006</a></td>
+                  <td>苏州星图</td>
+                  <td><span class="tag plain tag-blue">企业</span></td>
+                  <td>⑤ 综合风险分析</td>
+                  <td><span class="tag tag-blue">资料收集中</span><div class="sub">0 / 1 已建项目</div></td>
+                  <td class="nowrap">2026-12-09</td>
+                  <td><a href="p-27-project-new.html">建项目</a></td>
+                </tr>
+                <tr>
+                  <td><a class="mono" href="p-25-requests.html">ER-20261204-0005</a></td>
+                  <td>浙江云翼</td>
+                  <td><span class="tag plain tag-blue">企业</span></td>
+                  <td>② 可靠性分析</td>
+                  <td><span class="tag tag-orange">部分已建项目</span><div class="sub">1 / 2 已建项目</div></td>
+                  <td class="nowrap">2026-12-10</td>
+                  <td><a href="p-27-project-new.html">继续建项目</a></td>
+                </tr>
+                <tr>
+                  <td><a class="mono" href="p-08-insurance-projects.html?state=tab=requests">IR-20261202-0001</a></td>
+                  <td>太平科技保险<div class="sub">宁波天巡</div></td>
+                  <td><span class="tag plain tag-orange">保险</span></td>
+                  <td>⑤ 综合风险分析</td>
+                  <td><span class="tag tag-blue">资料收集中</span></td>
+                  <td class="nowrap">2026-12-11</td>
+                  <td><a href="p-29-insurance-new.html">新建项目</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>本人负责项目进度</h2><a href="p-04-projects.html">查看全部</a></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>项目号</th><th>客户</th><th>状态</th><th>资料复核</th><th>计划完成日</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><a class="mono" href="p-05-project-detail.html">EP-20261201-0001</a></td>
+                  <td>浙江云翼</td>
+                  <td><span class="tag tag-blue">进行中</span></td>
+                  <td><span class="tag plain tag-green">通过 5 / 5</span></td>
+                  <td class="nowrap">2026-12-25</td>
+                  <td><a href="p-05-project-detail.html">查看</a></td>
+                </tr>
+                <tr>
+                  <td><a class="mono" href="p-09-insurance-detail.html">IP-20261201-0002</a></td>
+                  <td>嘉兴丰禾<div class="sub">保险</div></td>
+                  <td><span class="tag tag-purple">报告审核中</span></td>
+                  <td><span class="tag plain tag-green">通过 4 / 4</span></td>
+                  <td class="nowrap">2026-12-15</td>
+                  <td><a href="p-09-insurance-detail.html?state=tab=reports">查看</a></td>
+                </tr>
+                <tr class="row-warning">
+                  <td><a class="mono" href="p-05-project-detail.html?state=tab=materials">EP-20261203-0008</a></td>
+                  <td>宁波天巡</td>
+                  <td><span class="tag tag-blue">资料复核与补充中</span></td>
+                  <td><span class="tag tag-red">退回 1 项</span></td>
+                  <td class="nowrap">2027-01-06</td>
+                  <td><a href="p-05-project-detail.html?state=tab=materials">补资料</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header"><h2>我的待处理</h2></div>
+          <ul class="timeline">
+            <li class="red">
+              <div class="flex-between"><a class="fw-600" href="p-05-project-detail.html?state=tab=materials">资料被退回</a><span class="tag tag-red">待重新上传</span></div>
+              <div class="text-2 fs-12">配置清单（C3 变更说明）· EP-20261203-0008</div>
+              <div class="text-3 fs-12">退回原因：未说明 C3 与 C2 的桨叶、电池变更</div>
+            </li>
+            <li class="orange">
+              <div class="flex-between"><a class="fw-600" href="p-05-project-detail.html?state=tab=materials">补充资料待办</a><span class="tag tag-orange">截止 12-10</span></div>
+              <div class="text-2 fs-12">T 来源说明 · EP-20261201-0001</div>
+            </li>
+            <li>
+              <div class="flex-between"><a class="fw-600" href="p-09-insurance-detail.html?state=tab=contacts">联系记录待登记</a><span class="tag tag-blue">保险</span></div>
+              <div class="text-2 fs-12">宁波天巡 · 下次跟进 2026-12-11</div>
+            </li>
+            <li class="gray">
+              <div class="flex-between"><a class="fw-600" href="p-02-customers.html?state=tab=cust-ins">客户负责销售调整</a><span class="tag tag-gray">知会</span></div>
+              <div class="text-2 fs-12">湖州经纬由林岚调整为沈悦</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>快捷入口</h2></div>
+          <div class="flex gap-8 flex-wrap">
+            <a class="btn" href="p-02-customers.html?state=tab=cust-ent-new"><i data-icon="plus"></i>新建企业客户</a>
+            <a class="btn" href="p-26-request-new.html"><i data-icon="edit"></i>新建需求</a>
+            <a class="btn" href="p-27-project-new.html"><i data-icon="folder"></i>直接建项目</a>
+            <a class="btn" href="p-28-insurance-request-new.html"><i data-icon="shield"></i>新建需求</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 技术负责人 ================= -->
+  <div data-show="role=tech">
+    <div class="grid-4 mb-16">
+      <a class="stat-card" href="p-20-reports.html?state=seg=pending">
+        <div class="label">待上传报告<span class="stat-icon"><i data-icon="upload"></i></span></div>
+        <div class="big-num">3</div>
+        <div class="foot">被指定的已受理项目</div>
+      </a>
+      <a class="stat-card" href="p-20-reports.html?state=seg=pending">
+        <div class="label">待审核报告<span class="stat-icon"><i data-icon="check-square"></i></span></div>
+        <div class="big-num">2</div>
+        <div class="foot">不得审核本人上传的</div>
+      </a>
+      <a class="stat-card" href="p-20-reports.html?state=seg=returned">
+        <div class="label">本月上传 / 审核<span class="stat-icon"><i data-icon="file"></i></span></div>
+        <div class="big-num">9 / 7</div>
+        <div class="foot">退回 1 份待重新上传</div>
+      </a>
+      <a class="stat-card warning" href="p-05-project-detail.html?state=tab=progress">
+        <div class="label">超 7 天未更新进展<span class="stat-icon"><i data-icon="alert"></i></span></div>
+        <div class="big-num">2</div>
+        <div class="foot">需更新工作项或发布动态</div>
+      </a>
+    </div>
+
+    <div class="grid-side">
+      <div class="card">
+        <div class="card-header"><h2>报告与动态待办</h2><span class="text-3 fs-12">按截止时间</span></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>事项</th><th>项目 / 报告</th><th>业务线</th><th>状态</th><th>时限</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>上传报告</td>
+                <td><a class="mono" href="p-05-project-detail.html">EP-20261128-0003</a><div class="sub">TX-25 / C2 · ② 可靠性</div></td>
+                <td><span class="tag plain tag-blue">企业</span></td>
+                <td><span class="tag tag-orange">资料齐备</span></td>
+                <td class="nowrap">2026-12-12</td>
+                <td><a href="p-20-reports.html?state=seg=pending">去上传</a></td>
+              </tr>
+              <tr>
+                <td>上传报告</td>
+                <td><a class="mono" href="p-09-insurance-detail.html">IP-20261130-0004</a><div class="sub">FW-30 / C1 · ⑤ 综合风险</div></td>
+                <td><span class="tag plain tag-orange">保险</span></td>
+                <td><span class="tag tag-orange">单机序列号待补齐</span></td>
+                <td class="nowrap">2026-12-16</td>
+                <td><a href="p-20-reports.html?state=seg=pending">去处理</a></td>
+              </tr>
+              <tr>
+                <td>审核报告</td>
+                <td><a class="mono" href="p-20-reports.html">ZS-EP-2026-0011 V1</a><div class="sub">EP-20261202-0006 · ① 检测认证</div></td>
+                <td><span class="tag plain tag-blue">企业</span></td>
+                <td><span class="tag tag-orange">待审核</span></td>
+                <td class="nowrap">2026-12-09</td>
+                <td><a href="p-20-reports.html?state=seg=pending">去审核</a></td>
+              </tr>
+              <tr>
+                <td>审核报告</td>
+                <td><a class="mono" href="p-20-reports.html">ZS-IP-2026-0009 V1</a><div class="sub">IP-20261201-0002 · ⑤ 综合风险</div></td>
+                <td><span class="tag plain tag-orange">保险</span></td>
+                <td><span class="tag tag-orange">待审核</span></td>
+                <td class="nowrap">2026-12-10</td>
+                <td><a href="p-20-reports.html?state=seg=pending">去审核</a></td>
+              </tr>
+              <tr class="row-warning">
+                <td>动态被退回</td>
+                <td><a href="p-32-post-audit.html">动态 #PT-20261208-031 · 现场照片</a></td>
+                <td><span class="tag plain tag-blue">企业</span></td>
+                <td><span class="tag tag-red">已退回</span><div class="sub">含计算结果，需修改</div></td>
+                <td class="nowrap">2026-12-09</td>
+                <td><a href="p-32-post-audit.html">查看原因</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header"><h2>超过 7 天未更新进展</h2></div>
+          <ul class="timeline">
+            <li class="orange">
+              <div class="t-title">EP-20261201-0001 · ⑤ 综合风险分析</div>
+              <div class="t-time">最后更新 2026-11-30 · 工作项 12 / 32</div>
+              <div class="t-body"><a href="p-05-project-detail.html?state=tab=progress">更新工作项</a></div>
+            </li>
+            <li class="orange">
+              <div class="t-title">IP-20261201-0002 · ⑤ 综合风险分析</div>
+              <div class="t-time">最后更新 2026-11-29 · 等待收样</div>
+              <div class="t-body"><a href="p-09-insurance-detail.html?state=tab=progress">更新或发布动态</a></div>
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>客户可见边界提醒</h2></div>
+          <div class="banner banner-info">
+            <i data-icon="info" class="b-icon"></i>
+            <div class="b-body">工作项、动态与工作量只描述「做了什么、做了多少」，不得包含原始数据、计算结果、指标数值、分包信息与内部人员姓名（R-74）。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 平台管理员 ================= -->
+  <div data-show="role=admin">
+    <div class="grid-4 mb-16">
+      <a class="stat-card" href="p-24-accounts.html">
+        <div class="label">账号数<span class="stat-icon"><i data-icon="users"></i></span></div>
+        <div class="big-num">42</div>
+        <div class="foot">运营 8 · 销售 18 · 技术 12 · 管理 4</div>
+      </a>
+      <a class="stat-card" href="p-24-accounts.html">
+        <div class="label">活跃账号<span class="stat-icon"><i data-icon="user"></i></span></div>
+        <div class="big-num">37</div>
+        <div class="foot">近 30 天登录</div>
+      </a>
+      <a class="stat-card warning" href="p-24-accounts.html?state=tab=audit-sys">
+        <div class="label">异常登录<span class="stat-icon"><i data-icon="alert"></i></span></div>
+        <div class="big-num">2</div>
+        <div class="foot">异地登录 2 次</div>
+      </a>
+      <a class="stat-card" href="p-24-accounts.html?state=tab=accounts">
+        <div class="label">待处理停用<span class="stat-icon"><i data-icon="lock"></i></span></div>
+        <div class="big-num">1</div>
+        <div class="foot">离职账号待停用</div>
+      </a>
+    </div>
+
+    <div class="grid-side">
+      <div class="card">
+        <div class="card-header"><h2>账号与系统提醒</h2><a href="p-24-accounts.html">账号与角色</a></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>事项</th><th>对象</th><th>时间</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>异地登录</td>
+                <td>销售 · 沈悦<div class="sub">IP 112.10.***.22 · 杭州 → 成都</div></td>
+                <td class="nowrap">2026-12-08 08:12</td>
+                <td><a href="p-24-accounts.html?state=tab=audit-sys">查看日志</a></td>
+              </tr>
+              <tr>
+                <td>异地登录</td>
+                <td>技术负责人 · 郑楠<div class="sub">IP 183.6.***.9 · 上海 → 北京</div></td>
+                <td class="nowrap">2026-12-07 22:40</td>
+                <td><a href="p-24-accounts.html?state=tab=audit-sys">查看日志</a></td>
+              </tr>
+              <tr class="row-warning">
+                <td>离职账号待停用</td>
+                <td>销售 · 王珂<div class="sub">最后登录 2026-11-30</div></td>
+                <td class="nowrap">2026-12-06</td>
+                <td><a href="p-24-accounts.html?state=tab=accounts">去停用</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="banner banner-info mx-16-18">
+          <i data-icon="info" class="b-icon"></i>
+          <div class="b-body">平台管理员只管理账号、角色与系统配置，不查看客户、项目与报告数据；业务审计日志由企业 / 保险审计员分别查看（R-52）。</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header"><h2>系统审计日志</h2><a href="p-24-accounts.html?state=tab=audit-sys">查看全部</a></div>
+          <ul class="timeline">
+            <li class="green">
+              <div class="t-title">角色变更</div>
+              <div class="t-time">2026-12-08 09:02 · 平台管理员</div>
+              <div class="t-body">赵启明新增「保险审计员」角色</div>
+            </li>
+            <li>
+              <div class="t-title">账号创建</div>
+              <div class="t-time">2026-12-07 16:30 · 平台管理员</div>
+              <div class="t-body">新建销售账号 · 何晓（企业邮箱已验证）</div>
+            </li>
+            <li class="gray">
+              <div class="t-title">登录</div>
+              <div class="t-time">2026-12-07 08:55 · 林岚</div>
+              <div class="t-body">企业邮箱 + 二次验证通过</div>
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>快捷入口</h2></div>
+          <div class="flex gap-8 flex-wrap">
+            <a class="btn" href="p-24-accounts.html?state=tab=accounts"><i data-icon="users"></i>账号与角色</a>
+            <a class="btn" href="p-24-accounts.html?state=tab=audit-sys"><i data-icon="scroll"></i>系统审计日志</a>
+            <a class="btn" href="p-03-settings.html?state=tab=notices"><i data-icon="bell"></i>通知设置</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

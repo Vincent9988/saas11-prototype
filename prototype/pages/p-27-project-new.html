@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-45 新建项目</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端新建企业项目（A-08）：基本信息 → 单机 → 资料清单 → 提交。快照 2026-12-08 -->
+<body data-page="PL-45" data-default-state="svc=5">
+<div id="app-content">
+
+  <div class="state-switcher">
+    <span class="ss-label">步骤演示：</span>
+    <span class="ss-btn" data-wizard-goto="newproj:1">① 基本信息</span>
+    <span class="ss-btn" data-wizard-goto="newproj:2">② 单机</span>
+    <span class="ss-btn" data-wizard-goto="newproj:3">③ 资料清单</span>
+    <span class="ss-btn" data-wizard-goto="newproj:4">④ 提交</span>
+  </div>
+
+  <div class="page-header">
+    <div>
+      <h1>新建项目</h1>
+      <div class="desc">一张服务单 = 一项服务 + 一个机型配置 + 一份报告；提交后为「待受理」，运营线下确认价格与合同后受理（R-12、R-14）。</div>
+    </div>
+    <div class="actions"><a class="btn" href="p-04-projects.html">返回项目列表</a></div>
+  </div>
+
+  <div class="steps" data-wizard="newproj">
+    <div class="step" data-wizard-goto="newproj:1"><span class="circle">1</span><span class="s-title">基本信息</span></div>
+    <div class="step" data-wizard-goto="newproj:2"><span class="circle">2</span><span class="s-title">单机清单</span></div>
+    <div class="step" data-wizard-goto="newproj:3"><span class="circle">3</span><span class="s-title">资料清单</span></div>
+    <div class="step" data-wizard-goto="newproj:4"><span class="circle">4</span><span class="s-title">提交</span></div>
+  </div>
+
+  <!-- 步骤 1 -->
+  <div data-wizard-panel="newproj" data-step="1">
+    <div class="card">
+      <div class="form-section">
+        <div class="form-section-title">需求关联</div>
+        <div class="form-grid cols-2">
+          <div class="field"><label>关联需求</label><select class="select"><option>ER-20261204-0005 · 浙江云翼 · ② 可靠性分析</option><option>不关联需求（直接建项目）</option></select><div class="help">直接建项目时，系统自动补一条来源为「直接建项目」的需求记录（R-11）。</div></div>
+          <div class="field"><label>企业客户</label><input class="input" value="浙江云翼航空科技有限公司" readonly></div>
+          <div class="field"><label><span class="req">*</span>服务类型</label><select class="select"><option>② 可靠性分析</option><option>① 检测认证</option><option>③ UQ 复合风险分析</option><option>④ SORA 风险分析</option><option>⑤ 综合风险分析</option></select></div>
+          <div class="field"><label>需求意向与最终服务不一致的原因</label><input class="input" placeholder="需求意向为②，与本项目一致，可不填"></div>
+          <div class="field"><label><span class="req">*</span>项目名称</label><input class="input" value="YF-8X 可靠性分析"></div>
+          <div class="field"><label><span class="req">*</span>机型 / 配置</label><select class="select"><option>YF-8X / C3</option><option>YF-8X / C2</option><option>FH-25 / C2</option></select><div class="help mt-8"><a data-toast="已打开新增机型：型号、厂商、空机重量、最大起飞重量、构型（示意）">+ 新增机型</a>（新增后写入企业机型库）</div></div>
+          <div class="field"><label>用途 / 运行场景</label><input class="input" value="城郊物流航线"></div>
+          <div class="field"><label>计划完成日</label><input class="input" type="date" value="2027-01-15"></div>
+          <div class="field"><label>负责销售</label><input class="input" value="林岚" readonly></div>
+          <div class="field"><label>技术负责人</label><select class="select"><option>高翔</option><option>郑楠</option></select><div class="help">由运营在受理时指定，或按服务类型默认（3.2）。</div></div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span class="left">步骤 1 / 4</span>
+        <a class="btn" href="p-04-projects.html">取消</a>
+        <button class="btn btn-primary" data-wizard-next="newproj">下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 2 -->
+  <div class="hidden" data-wizard-panel="newproj" data-step="2">
+    <div class="card">
+      <div class="banner banner-info mb-16"><i data-icon="info" class="b-icon"></i><div class="b-body">同一配置的多架单机共用一张服务单、一份报告。建项目时可先填数量，序列号在报告上传前补齐；保险项目在报告审核前必须补齐（R-13）。</div></div>
+      <div class="form-section">
+        <div class="form-section-title">单机清单</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>序号</th><th>机身序列号</th><th>出厂日期</th><th class="col-num">累计飞行小时</th><th>维护状态</th><th>备注</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td class="col-num">1</td><td><input class="input mono" placeholder="SN-"></td><td><input class="input" type="date"></td><td class="col-num"><input class="input w-100" placeholder="0"></td><td><select class="select"><option>正常</option><option>待维护</option><option>已维护</option></select></td><td><input class="input" placeholder="选填"></td><td><a class="text-3" data-toast="已移除该单机（示意）">移除</a></td></tr>
+              <tr><td class="col-num">2</td><td><input class="input mono" placeholder="SN-"></td><td><input class="input" type="date"></td><td class="col-num"><input class="input w-100" placeholder="0"></td><td><select class="select"><option>正常</option><option>待维护</option><option>已维护</option></select></td><td><input class="input" placeholder="选填"></td><td><a class="text-3" data-toast="已移除该单机（示意）">移除</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn mt-16" data-toast="已增加一行单机"><i data-icon="plus"></i>添加单机</button>
+        <div class="help mt-8">序列号可稍后补录；报告上传前系统校验收齐。</div>
+      </div>
+      <div class="footer-bar">
+        <span class="left">步骤 2 / 4</span>
+        <button class="btn" data-wizard-prev="newproj">上一步</button>
+        <button class="btn btn-primary" data-wizard-next="newproj">下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 3 -->
+  <div class="hidden" data-wizard-panel="newproj" data-step="3">
+    <div class="card">
+      <div class="form-section">
+        <div class="form-section-title">资料清单（按服务类型带出）</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>资料项</th><th>是否必需</th><th>来源</th><th>收集状态</th><th>收集日期</th><th>附件</th></tr></thead>
+            <tbody>
+              <tr><td>机型技术参数</td><td><span class="tag plain tag-red">必需</span></td><td><select class="select"><option>客户提供</option><option>平台已有</option></select></td><td><span class="tag tag-green">已收集</span></td><td class="nowrap">2026-12-06</td><td><a data-toast="附件预览（示意）">技术参数.pdf</a></td></tr>
+              <tr><td>设计文件与图纸</td><td><span class="tag plain tag-red">必需</span></td><td><select class="select"><option>客户提供</option><option>平台已有</option></select></td><td><span class="tag tag-orange">待收集</span></td><td>—</td><td>—</td></tr>
+              <tr><td>维护记录</td><td><span class="tag plain tag-red">必需</span></td><td><select class="select"><option>客户提供</option><option>平台已有</option></select></td><td><span class="tag tag-orange">待收集</span></td><td>—</td><td>—</td></tr>
+              <tr><td>历史故障与维修记录</td><td><span class="tag plain tag-gray">选填</span></td><td><select class="select"><option>客户提供</option><option>平台已有</option></select></td><td><span class="tag tag-gray">未开始</span></td><td>—</td><td>—</td></tr>
+              <tr><td>运行剖面 / 任务场景</td><td><span class="tag plain tag-red">必需</span></td><td><select class="select"><option>客户提供</option><option>平台已有</option></select></td><td><span class="tag tag-green">已收集</span></td><td class="nowrap">2026-12-06</td><td><a data-toast="附件预览（示意）">运行说明.docx</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="help mt-8">项目按服务类型带出资料清单（附录 A）；销售逐项登记收集情况，运营在项目中复核（R-15、R-30）。</div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">模块来源说明（⑤ 综合风险分析必填）</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>模块</th><th>来源</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>① 检测认证</td><td><select class="select"><option>客户资料</option><option>平台已有成果</option><option>平台补做</option></select></td><td><input class="input" placeholder="如：引用 2026-08 整机检测报告"></td></tr>
+              <tr><td>② 可靠性分析</td><td><select class="select"><option>平台已有成果</option><option>客户资料</option><option>平台补做</option></select></td><td><input class="input" placeholder="如：复用同配置可靠性成果"></td></tr>
+              <tr><td>③ UQ 复合风险</td><td><select class="select"><option>平台补做</option><option>客户资料</option><option>平台已有成果</option></select></td><td><input class="input" placeholder="如：按本项目运行场景补做"></td></tr>
+              <tr><td>④ SORA 风险</td><td><select class="select"><option>平台补做</option><option>客户资料</option><option>平台已有成果</option></select></td><td><input class="input" placeholder="如：固定航线，按 SAIL 评估"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">送样与其他</div>
+        <div class="flex gap-24 mb-16">
+          <label class="radio"><input type="checkbox"> 需要客户送样（受理后由运营登记收样）</label>
+          <label class="radio"><input type="checkbox" checked> 使用企业客户已有成果（显示为「已有成果核验」）</label>
+        </div>
+        <div class="field"><label>备注</label><textarea class="textarea" placeholder="选填"></textarea></div>
+      </div>
+
+      <div class="footer-bar">
+        <span class="left">步骤 3 / 4</span>
+        <button class="btn" data-wizard-prev="newproj">上一步</button>
+        <button class="btn btn-primary" data-wizard-next="newproj">下一步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 4 -->
+  <div class="hidden" data-wizard-panel="newproj" data-step="4">
+    <div class="card">
+      <div class="form-section">
+        <div class="form-section-title">提交确认</div>
+        <div class="desc-list cols-3">
+          <div class="desc-item"><span class="k">企业客户</span><span class="v">浙江云翼航空科技有限公司</span></div>
+          <div class="desc-item"><span class="k">服务类型</span><span class="v">② 可靠性分析</span></div>
+          <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono">YF-8X / C3</span></div>
+          <div class="desc-item"><span class="k">单机数量</span><span class="v">2 架（序列号待补）</span></div>
+          <div class="desc-item"><span class="k">负责销售</span><span class="v">林岚</span></div>
+          <div class="desc-item"><span class="k">技术负责人</span><span class="v">高翔</span></div>
+          <div class="desc-item"><span class="k">资料清单</span><span class="v">5 项 · 已收集 2 项</span></div>
+          <div class="desc-item"><span class="k">计划完成日</span><span class="v">2027-01-15</span></div>
+          <div class="desc-item"><span class="k">关联需求</span><span class="v">ER-20261204-0005</span></div>
+          <div class="desc-item"><span class="k">交付报告名称</span><span class="v">可靠性分析报告</span></div>
+          <div class="desc-item"><span class="k">默认工期</span><span class="v">20 个工作日</span></div>
+        </div>
+      </div>
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">提交后状态为「待受理」；受理时运营在线下确认价格与合同，系统不记录金额（R-14）。资料未齐可先提交，后续在项目详情中补录。</div></div>
+      <div class="footer-bar">
+        <span class="left">步骤 4 / 4</span>
+        <button class="btn" data-wizard-prev="newproj">上一步</button>
+        <a class="btn" href="p-04-projects.html" data-toast="项目草稿已保存">保存草稿</a>
+        <a class="btn btn-primary" href="p-04-projects.html" data-toast="项目已提交，状态：待受理">提交项目</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

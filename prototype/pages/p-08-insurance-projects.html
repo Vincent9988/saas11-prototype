@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-08 保险项目</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端保险项目（A-10 需求列表 / A-13 项目列表）。快照 2026-12-09 -->
+<body data-page="PL-08" data-default-state="tab=requests;rseg=all">
+<div id="app-content">
+
+  <div class="page-header">
+    <div>
+      <h1>保险项目</h1>
+      <div class="desc">保险机构只能购买⑤ 综合风险分析；保险需求、保险项目与报告存于保险库（编号前缀 IR- / IP-）。</div>
+    </div>
+    <div class="actions">
+      <button class="btn" data-open="modal-export"><i data-icon="download"></i>导出</button>
+      <a class="btn" href="p-28-insurance-request-new.html"><i data-icon="plus"></i>新建需求</a>
+      <a class="btn btn-primary" href="p-29-insurance-new.html"><i data-icon="plus"></i>新建项目</a>
+    </div>
+  </div>
+
+  <div class="banner banner-warning mb-16">
+    <i data-icon="alert" class="b-icon"></i>
+    <div class="b-body"><b>保险库（服务器 B）：</b>与企业库不做关联。被保企业不是平台客户，不建客户档案、不向其交付报告；联系被保企业前必须完成授权书核对（R-22、R-25、R-60）。</div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <span class="tab active" data-set-state="tab=requests">需求列表 6</span>
+      <span class="tab" data-set-state="tab=orders">⑤ 项目列表 8</span>
+    </div>
+
+    <!-- 需求列表 -->
+    <div data-show="tab=requests">
+      <div class="filter-bar mb-16">
+        <div class="field"><label>保险机构</label><select class="select"><option>全部</option><option>太平科技保险</option><option>平安产险浙江</option><option>人保财险浙江</option><option>国寿财险杭州</option></select></div>
+        <div class="field"><label>被保企业</label><input class="input" placeholder="名称 / USCC"></div>
+        <div class="field"><label>授权书状态</label><select class="select"><option>全部</option><option>待核对</option><option>已核对</option><option>核对退回</option><option>已撤回</option></select></div>
+        <div class="field"><label>负责销售</label><select class="select"><option>全部</option><option>林岚</option><option>沈悦</option></select></div>
+        <div class="field"><label>状态</label><select class="select"><option>全部</option><option>待核对授权</option><option>授权退回</option><option>资料收集中</option><option>部分已建项目</option><option>已建项目</option><option>已关闭</option></select></div>
+        <div class="field"><label>关键字</label><input class="input" placeholder="需求编号 / 被保企业 / 机型"></div>
+        <div class="filter-actions"><button class="btn">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
+      </div>
+
+      <div class="table-toolbar">
+        <div class="segmented">
+          <span class="seg active" data-set-state="rseg=all">全部 6</span>
+          <span class="seg" data-set-state="rseg=auth">待核对授权 1</span>
+          <span class="seg" data-set-state="rseg=collecting">资料收集中 2</span>
+          <span class="seg" data-set-state="rseg=created">已建项目 2</span>
+          <span class="seg" data-set-state="rseg=returned">核对退回 1</span>
+        </div>
+        <span class="text-3 fs-13">保险库 · 最近更新 2026-12-08 09:10</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>需求编号</th><th>保险机构</th><th>被保企业</th><th>需求说明</th><th>来源</th><th>负责销售</th><th>授权书</th><th>状态</th><th>登记时间</th><th>下次跟进</th><th class="col-num">已建项目</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr class="row-warning" data-show="rseg=all,auth">
+              <td><a class="mono" data-toast="需求详情（示意）">IR-20261207-0003</a></td>
+              <td>太平科技保险</td>
+              <td>湖州经纬物流有限公司<div class="sub mono">91330502MA2B1X****</div></td>
+              <td>TX-25 / C2 · 3 架 · 城际物流</td>
+              <td>电话</td>
+              <td>林岚</td>
+              <td><span class="tag tag-orange">待核对</span><div class="sub">有效期至 2027-03-31</div></td>
+              <td><span class="tag tag-orange">待核对授权</span><div class="sub">已 1 个工作日</div></td>
+              <td class="nowrap">2026-12-07 15:40</td>
+              <td class="nowrap">2026-12-09</td>
+              <td class="col-num">—</td>
+              <td><span class="link-actions"><a data-open="modal-auth">核对授权</a><a data-open="modal-return-auth">退回</a></span></td>
+            </tr>
+            <tr data-show="rseg=all,returned">
+              <td><a class="mono" data-toast="需求详情（示意）">IR-20261206-0002</a></td>
+              <td>平安产险浙江</td>
+              <td>湖州经纬物流有限公司<div class="sub mono">91330502MA2B1X****</div></td>
+              <td>TX-25 / C2 · 3 架 · 城际物流</td>
+              <td>邮件</td>
+              <td>沈悦</td>
+              <td><span class="tag tag-red">核对退回</span><div class="sub">缺签章</div></td>
+              <td><span class="tag tag-red">授权退回</span></td>
+              <td class="nowrap">2026-12-06 11:20</td>
+              <td class="nowrap">2026-12-08</td>
+              <td class="col-num">—</td>
+              <td><span class="link-actions"><a data-toast="重新上传授权书（示意）">重新上传</a><a data-toast="退回原因：授权书缺被保企业签章">原因</a></span></td>
+            </tr>
+            <tr data-show="rseg=all,collecting">
+              <td><a class="mono" data-toast="需求详情（示意）">IR-20261202-0001</a></td>
+              <td>太平科技保险</td>
+              <td>宁波天巡无人机有限公司<div class="sub mono">91330212MA2C9Y****</div></td>
+              <td>FH-25 / C2 · 2 架 · 巡检</td>
+              <td>面谈</td>
+              <td>林岚</td>
+              <td><span class="tag tag-green">已核对</span><div class="sub">联系 允许 · 复用 允许</div></td>
+              <td><span class="tag tag-blue">资料收集中</span></td>
+              <td class="nowrap">2026-12-02 10:05</td>
+              <td class="nowrap">2026-12-11</td>
+              <td class="col-num"><a href="p-29-insurance-new.html">新建项目</a></td>
+              <td><span class="link-actions"><a data-open="modal-contact">联系记录</a><a href="p-29-insurance-new.html">新建项目</a><a data-open="modal-revoke">登记授权撤回</a></span></td>
+            </tr>
+            <tr data-show="rseg=all,created">
+              <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0001</a></td>
+              <td>太平科技保险</td>
+              <td>嘉兴丰禾农业服务有限公司<div class="sub mono">91330402MA2C****</div></td>
+              <td>FW-30 / C1 · 3 架 · 植保作业</td>
+              <td>电话</td>
+              <td>林岚</td>
+              <td><span class="tag tag-green">已核对</span><div class="sub">联系 允许 · 复用 允许</div></td>
+              <td><span class="tag tag-green">已建项目</span></td>
+              <td class="nowrap">2026-11-25 15:30</td>
+              <td class="nowrap">—</td>
+              <td class="col-num"><a href="p-52-insurance-request-detail.html">1</a></td>
+              <td><span class="link-actions"><a href="p-52-insurance-request-detail.html">查看需求</a><a data-open="modal-revoke">登记授权撤回</a></span></td>
+            </tr>
+            <tr data-show="rseg=all,created">
+              <td><a class="mono" data-toast="需求详情（示意）">IR-20261118-0001</a></td>
+              <td>国寿财险杭州</td>
+              <td>金华云途通航有限公司<div class="sub mono">91330702MA2E4W****</div></td>
+              <td>LT-4 / C1 · 1 架 · 固定航线</td>
+              <td>电话</td>
+              <td>沈悦</td>
+              <td><span class="tag tag-green">已核对</span><div class="sub">联系 允许 · 复用 允许</div></td>
+              <td><span class="tag tag-green">已建项目</span></td>
+              <td class="nowrap">2026-11-18 09:30</td>
+              <td class="nowrap">—</td>
+              <td class="col-num"><a data-toast="示例仅提供 IR-20261125-0004 的需求详情">1</a></td>
+              <td><span class="link-actions"><a data-toast="示例仅提供 IR-20261125-0004 的需求详情">查看需求</a></span></td>
+            </tr>
+            <tr data-show="rseg=all,collecting">
+              <td><a class="mono" data-toast="需求详情（示意）">IR-20261112-0002</a></td>
+              <td>平安产险浙江</td>
+              <td>台州翔宇无人机有限公司<div class="sub mono">91331002MA2C5Y****</div></td>
+              <td>WF-30 / C1 · 1 架 · 吊运</td>
+              <td>邮件</td>
+              <td>沈悦</td>
+              <td><span class="tag tag-green">已核对</span><div class="sub">联系 允许 · 复用 允许</div></td>
+              <td><span class="tag tag-blue">资料收集中</span><div class="sub">缺 2 项资料</div></td>
+              <td class="nowrap">2026-11-12 16:50</td>
+              <td class="nowrap">2026-12-09</td>
+              <td class="col-num">—</td>
+              <td><span class="link-actions"><a data-open="modal-contact">联系记录</a><a href="p-29-insurance-new.html">新建项目</a><a data-open="modal-revoke">登记授权撤回</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination"><span>共 6 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+    </div>
+
+    <!-- 项目列表 -->
+    <div data-show="tab=orders">
+      <div class="banner banner-info mb-16">
+        <i data-icon="info" class="b-icon"></i>
+        <div class="b-body">保险项目名称不加「⑤」：每个机型配置一个项目、一份报告，服务固定为综合风险分析（A-13）。单机序列号在报告审核前必须补齐（R-13）。</div>
+      </div>
+
+      <div class="filter-bar mb-16">
+        <div class="field"><label>保险机构</label><select class="select"><option>全部</option><option>太平科技保险</option><option>平安产险浙江</option><option>人保财险浙江</option><option>国寿财险杭州</option></select></div>
+        <div class="field"><label>被保企业</label><input class="input" placeholder="名称 / USCC"></div>
+        <div class="field"><label>状态</label><select class="select"><option>全部</option><option>待受理</option><option>资料复核与补充中</option><option>进行中</option><option>报告审核中</option><option>待确认交付</option><option>已完成</option></select></div>
+        <div class="field"><label>技术负责人</label><select class="select"><option>全部</option><option>高翔</option><option>郑楠</option></select></div>
+        <div class="field"><label>负责销售</label><select class="select"><option>全部</option><option>林岚</option><option>沈悦</option></select></div>
+        <div class="field"><label>是否逾期</label><select class="select"><option>全部</option><option>已逾期</option><option>未逾期</option></select></div>
+        <div class="field"><label>建立时间</label><input class="input" value="2026-11-01 ~ 2026-12-08"></div>
+        <div class="field"><label>报告状态</label><select class="select"><option>全部</option><option>未上传</option><option>待审核</option><option>已退回</option><option>待确认交付</option><option>已交付</option></select></div>
+        <div class="field"><label>关键字</label><input class="input" placeholder="项目号 / 需求编号 / 被保企业 / 机型"></div>
+        <div class="filter-actions"><button class="btn">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
+      </div>
+
+      <div class="flex-between mb-8">
+        <div class="segmented">
+          <span class="seg active">列表视图</span>
+          <span class="seg" data-toast="已切换为按需求分组视图（示意）">按需求分组</span>
+        </div>
+        <span class="text-3 fs-12">一个需求可对应多个项目</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>项目编号</th><th>项目名称</th><th>保险机构</th><th>被保企业</th><th>机型 / 配置</th><th class="col-num">单机数</th><th>来源需求</th><th>负责销售</th><th>技术负责人</th><th>状态</th><th>建立时间</th><th>计划完成日</th><th>逾期</th><th>报告状态</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a class="mono" href="p-09-insurance-detail.html">IP-20261201-0002</a></td>
+              <td><a href="p-09-insurance-detail.html">嘉兴丰禾 FW-30 机队项目</a></td>
+              <td>太平科技保险</td>
+              <td>嘉兴丰禾农业服务有限公司</td>
+              <td class="mono">FW-30 / C1</td>
+              <td class="col-num">2</td>
+              <td><span class="mono fs-12">IR-20261125-0001</span></td>
+              <td>林岚</td>
+              <td>郑楠</td>
+              <td><span class="tag tag-purple">报告审核中</span></td>
+              <td class="nowrap">2026-12-01</td>
+              <td class="nowrap">2026-12-15</td>
+              <td>—</td>
+              <td><span class="tag tag-orange">待审核</span></td>
+              <td><a href="p-09-insurance-detail.html">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0002 的详情">IP-20261201-0003</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0002 的详情">嘉兴丰禾 FW-30 机队项目</a></td>
+              <td>太平科技保险</td>
+              <td>嘉兴丰禾农业服务有限公司</td>
+              <td class="mono">FW-30 / C1（第 2 架）</td>
+              <td class="col-num">1</td>
+              <td><span class="mono fs-12">IR-20261125-0001</span></td>
+              <td>林岚</td>
+              <td>郑楠</td>
+              <td><span class="tag tag-blue">进行中</span></td>
+              <td class="nowrap">2026-12-01</td>
+              <td class="nowrap">2026-12-18</td>
+              <td>—</td>
+              <td><span class="tag tag-gray">未上传</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0002 的详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0002 的详情">IP-20261202-0008</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0002 的详情">宁波天巡 FH-25 机队项目</a></td>
+              <td>太平科技保险</td>
+              <td>宁波天巡无人机有限公司</td>
+              <td class="mono">FH-25 / C2</td>
+              <td class="col-num">2</td>
+              <td><span class="mono fs-12">IR-20261202-0001</span></td>
+              <td>林岚</td>
+              <td>—</td>
+              <td><span class="tag tag-orange">待受理</span></td>
+              <td class="nowrap">2026-12-02</td>
+              <td class="nowrap">2027-01-06</td>
+              <td>—</td>
+              <td><span class="tag tag-gray">未上传</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0002 的详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0002 的详情">IP-20261125-0006</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0002 的详情">绍兴越飞 YF-8X 项目</a></td>
+              <td>人保财险浙江</td>
+              <td>绍兴越飞农业科技有限公司</td>
+              <td class="mono">YF-8X / C2</td>
+              <td class="col-num">2</td>
+              <td><span class="mono fs-12">IR-20261118-0001</span></td>
+              <td>林岚</td>
+              <td>高翔</td>
+              <td><span class="tag tag-blue">资料复核与补充中</span></td>
+              <td class="nowrap">2026-11-25</td>
+              <td class="nowrap">2026-12-28</td>
+              <td>—</td>
+              <td><span class="tag tag-gray">未上传</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0002 的详情">查看</a></td>
+            </tr>
+            <tr class="row-warning">
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0002 的详情">IP-20261105-0007</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0002 的详情">杭州启航 TX-25 项目</a></td>
+              <td>平安产险浙江</td>
+              <td>杭州启航航空服务有限公司</td>
+              <td class="mono">TX-25 / C2</td>
+              <td class="col-num">1</td>
+              <td><span class="mono fs-12">IR-20261102-0002</span></td>
+              <td>沈悦</td>
+              <td>高翔</td>
+              <td><span class="tag tag-orange">待确认交付</span></td>
+              <td class="nowrap">2026-11-05</td>
+              <td class="nowrap"><span class="text-red">2026-12-02</span></td>
+              <td><span class="tag tag-red">逾期 6 天</span></td>
+              <td><span class="tag tag-orange">待确认交付</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0002 的详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0002 的详情">IP-20261118-0004</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0002 的详情">金华云途 LT-4 项目</a></td>
+              <td>国寿财险杭州</td>
+              <td>金华云途通航有限公司</td>
+              <td class="mono">LT-4 / C1</td>
+              <td class="col-num">1</td>
+              <td><span class="mono fs-12">IR-20261112-0002</span></td>
+              <td>沈悦</td>
+              <td>郑楠</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td class="nowrap">2026-11-18</td>
+              <td class="nowrap">2026-12-05</td>
+              <td>—</td>
+              <td><span class="tag tag-green">已交付</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0002 的详情">查看</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination"><span>共 8 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">2</span><span class="page">›</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 核对授权书 -->
+<div class="mask" id="modal-auth">
+  <div class="modal wide">
+    <div class="modal-header"><h2>核对授权书 · IR-20261207-0003</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">核对通过前，销售不能接单、不能联系被保企业（R-22）。请在 1 个工作日内完成。</div></div>
+      <div class="desc-list cols-2 mb-16">
+        <div class="desc-item"><span class="k">保险机构</span><span class="v">太平科技保险股份有限公司</span></div>
+        <div class="desc-item"><span class="k">被保企业</span><span class="v">嘉兴丰禾农业服务有限公司</span></div>
+        <div class="desc-item"><span class="k">授权书文件</span><span class="v"><a data-toast="授权书预览（示意）">被保企业授权书_2026.pdf</a></span></div>
+        <div class="desc-item"><span class="k">有效期</span><span class="v">2026-12-01 ~ 2027-03-31</span></div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">核对项（四项与签章）</div>
+        <div class="flex gap-12 flex-col-start">
+          <label class="checkbox"><input type="checkbox" checked> 授权范围载明被保企业与用于本项目</label>
+          <label class="checkbox"><input type="checkbox" checked> 有效期明确且在有效期内</label>
+          <label class="checkbox"><input type="checkbox" checked> 是否同意平台联系被保企业收集资料与协调送样：同意</label>
+          <label class="checkbox"><input type="checkbox" checked> 是否同意复用被保企业在平台上的成果：允许</label>
+          <label class="checkbox"><input type="checkbox" checked> 被保企业签章完整</label>
+        </div>
+      </div>
+      <div class="field mt-16"><label>核对备注</label><textarea class="textarea" placeholder="选填"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn" data-close data-toast="授权已退回销售，需重新取得授权书">退回</button><button class="btn btn-primary" data-close data-toast="授权核对通过，可联系被保企业">核对通过</button></div>
+  </div>
+</div>
+
+<!-- 退回授权 -->
+<div class="mask" id="modal-return-auth">
+  <div class="modal">
+    <div class="modal-header"><h2>退回授权书</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="field"><label>退回原因</label><textarea class="textarea" placeholder="必填，例如：缺被保企业签章 / 授权范围不明确"></textarea></div>
+      <div class="help mt-8">退回后由销售向保险机构取得新授权书后重新上传（R-22）。</div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="授权书已退回，已通知负责销售">确认退回</button></div>
+  </div>
+</div>
+
+<!-- 联系记录 -->
+<div class="mask" id="modal-contact">
+  <div class="modal wide">
+    <div class="modal-header"><h2>被保企业联系记录</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="table-wrap mb-16">
+        <table class="table">
+          <thead><tr><th>时间</th><th>方式</th><th>联系人</th><th>内容</th><th>下次跟进</th><th>登记人</th></tr></thead>
+          <tbody>
+            <tr><td class="nowrap">2026-12-04 10:20</td><td>电话</td><td>周航</td><td>说明项目用途，约定资料提供时间</td><td class="nowrap">2026-12-11</td><td>林岚</td></tr>
+            <tr><td class="nowrap">2026-12-03 15:40</td><td>微信</td><td>周航</td><td>发送资料清单</td><td class="nowrap">2026-12-04</td><td>林岚</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="btn" data-toast="新增联系记录（示意）"><i data-icon="plus"></i>登记联系记录</button>
+      <div class="help mt-8">每次联系须登记时间、方式、联系人、内容与下次跟进日（R-23）。</div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>关闭</button></div>
+  </div>
+</div>
+
+<!-- 受理 -->
+<div class="mask" id="modal-accept-ins">
+  <div class="modal">
+    <div class="modal-header"><h2>受理保险项目</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">受理前确认价格与合同；受理后生成工作项并指定技术负责人（R-14、R-70）。</div></div>
+      <div class="form-grid cols-2 mt-16">
+        <div class="field"><label>技术负责人</label><select class="select"><option>郑楠</option><option>高翔</option></select></div>
+        <div class="field"><label>计划完成日</label><input class="input" type="date" value="2027-01-06"></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="保险项目已受理">确认受理</button></div>
+  </div>
+</div>
+
+<!-- 导出 -->
+<div class="mask" id="modal-export">
+  <div class="modal">
+    <div class="modal-header"><h2>导出保险业务数据</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body"><div class="field"><label>导出内容</label><select class="select"><option>需求列表</option><option>项目列表</option></select></div><div class="help mt-16">导出写入保险库业务审计日志（R-51）。</div></div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="导出任务已创建">导出 Excel</button></div>
+  </div>
+</div>
+
+<!-- 登记授权撤回 -->
+<div class="mask" id="modal-revoke">
+  <div class="modal">
+    <div class="modal-header"><h2>登记授权撤回</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">登记撤回后停止联系被保企业；未建项目的需求自动关闭；已签发报告不受影响（R-60）。</div></div>
+      <div class="form-grid cols-2 mt-16">
+        <div class="field"><label><span class="req">*</span>撤回通知文件</label><div class="upload-zone" data-toast="已选择撤回通知（示意）"><i data-icon="upload"></i> 上传 PDF / 图片</div></div>
+        <div class="field"><label><span class="req">*</span>撤回日期</label><input class="input" type="date" value="2026-12-09"></div>
+        <div class="field span-all"><label>说明</label><textarea class="textarea" placeholder="选填"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-danger" data-close data-toast="授权撤回已登记，未建项目的需求已关闭">确认登记</button></div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

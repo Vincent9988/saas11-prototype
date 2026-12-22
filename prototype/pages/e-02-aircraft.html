@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EN-02 机型管理</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 企业端机型管理：维护机型、配置版本、单机清单与资料附件；平台内部实测参数不显示（原 BR-75）。 -->
+<body data-page="EN-02">
+<div id="app-content">
+
+  <div class="page-header">
+    <div>
+      <h1>机型管理</h1>
+      <div class="desc">维护本企业机型与配置版本、单机清单和资料附件。新建项目时可直接选择已建档的机型与配置。</div>
+    </div>
+    <div class="actions"><button class="btn btn-primary" data-open="modal-aircraft"><i data-icon="plus"></i>新增机型</button></div>
+  </div>
+
+  <div class="grid-4 mb-16">
+    <div class="stat-card"><div class="label">机型<span class="stat-icon"><i data-icon="cpu"></i></span></div><div class="big-num">4</div><div class="foot">本企业已建档</div></div>
+    <div class="stat-card"><div class="label">配置版本<span class="stat-icon"><i data-icon="chart"></i></span></div><div class="big-num">6</div><div class="foot">含 2 个历史版本</div></div>
+    <div class="stat-card"><div class="label">单机<span class="stat-icon"><i data-icon="cpu"></i></span></div><div class="big-num">12</div><div class="foot">含序列号与飞行小时</div></div>
+    <div class="stat-card"><div class="label">资料附件<span class="stat-icon"><i data-icon="file"></i></span></div><div class="big-num">18</div><div class="foot">技术参数、配置清单等</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h2>机型列表</h2><span class="text-3 fs-12">平台内部实测参数不显示；报告与项目仅引用本页维护的机型信息</span></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>机型</th><th>当前配置版本</th><th class="col-num">单机数</th><th class="col-num">资料附件</th><th>最近更新</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a class="mono" data-open="drawer-yf8x">YF-8X</a><div class="sub">多旋翼 / 四旋翼 X 形</div></td>
+            <td><span class="tag tag-blue">C3</span><div class="sub">2026-11-20 生效</div></td>
+            <td class="col-num">3</td>
+            <td class="col-num">4</td>
+            <td class="nowrap">2026-12-02 17:20</td>
+            <td><span class="link-actions"><a data-open="drawer-yf8x">查看</a><a data-open="modal-unit">新增单机</a><a data-open="modal-config">配置变更</a></span></td>
+          </tr>
+          <tr>
+            <td><a class="mono" data-open="drawer-fh25">FH-25</a><div class="sub">复合翼</div></td>
+            <td><span class="tag tag-blue">C2</span><div class="sub">2026-10-08 生效</div></td>
+            <td class="col-num">1</td>
+            <td class="col-num">3</td>
+            <td class="nowrap">2026-11-28 10:05</td>
+            <td><span class="link-actions"><a data-open="drawer-fh25">查看</a><a data-open="modal-unit">新增单机</a><a data-open="modal-config">配置变更</a></span></td>
+          </tr>
+          <tr>
+            <td><a class="mono" data-toast="示例仅提供 YF-8X 的机型详情">LT-4</a><div class="sub">多旋翼 / 六旋翼</div></td>
+            <td><span class="tag tag-blue">B1</span><div class="sub">2026-08-16 生效</div></td>
+            <td class="col-num">2</td>
+            <td class="col-num">2</td>
+            <td class="nowrap">2026-11-12 09:40</td>
+            <td><span class="link-actions"><a data-toast="示例仅提供 YF-8X 的机型详情">查看</a><a data-open="modal-unit">新增单机</a><a data-open="modal-config">配置变更</a></span></td>
+          </tr>
+          <tr>
+            <td><a class="mono" data-toast="示例仅提供 YF-8X 的机型详情">XT-12</a><div class="sub">固定翼</div></td>
+            <td><span class="tag tag-blue">C1</span><div class="sub">2026-07-02 生效</div></td>
+            <td class="col-num">6</td>
+            <td class="col-num">5</td>
+            <td class="nowrap">2026-10-30 16:20</td>
+            <td><span class="link-actions"><a data-toast="示例仅提供 YF-8X 的机型详情">查看</a><a data-open="modal-unit">新增单机</a><a data-open="modal-config">配置变更</a></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination"><span>共 4 个机型</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+  </div>
+</div>
+
+<!-- 机型详情 · YF-8X -->
+<div class="drawer-mask" id="drawer-yf8x">
+  <div class="drawer">
+    <div class="modal-header"><h2>机型详情 · YF-8X</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="flex gap-8 mb-16">
+        <span class="tag tag-blue">小型</span>
+        <span class="tag tag-outline">多旋翼 / 四旋翼 X 形</span>
+        <span class="tag tag-outline">当前配置 C3</span>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">基础信息</div>
+        <div class="desc-list cols-2">
+          <div class="desc-item"><span class="k">机型编号</span><span class="v mono">YF-8X-0001</span></div>
+          <div class="desc-item"><span class="k">型号</span><span class="v">YF-8X</span></div>
+          <div class="desc-item"><span class="k">厂商</span><span class="v">浙江云翼航空科技有限公司</span></div>
+          <div class="desc-item"><span class="k">当前配置版本</span><span class="v">C3（2026-11-20 生效）</span></div>
+          <div class="desc-item"><span class="k">更新时间</span><span class="v">2026-12-02 17:20</span></div>
+          <div class="desc-item"><span class="k">资料附件</span><span class="v">4 份</span></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">配置版本</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>版本</th><th>生效日期</th><th>变更说明</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>C3</td><td class="nowrap">2026-11-20</td><td>更换桨叶、电池，最大起飞重量调整</td><td><span class="tag tag-green">当前</span></td></tr>
+              <tr><td>C2</td><td class="nowrap">2026-05-12</td><td>初始量产配置</td><td><span class="tag tag-gray">历史</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">单机清单</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>序列号</th><th>出厂日期</th><th class="col-num">累计飞行小时</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">YF8X-2026-0031</td><td>2026-03-18</td><td class="col-num">620 h</td><td><a data-open="modal-unit">编辑</a></td></tr>
+              <tr><td class="mono">YF8X-2026-0032</td><td>2026-04-02</td><td class="col-num">540 h</td><td><a data-open="modal-unit">编辑</a></td></tr>
+              <tr><td class="mono">YF8X-2026-0033</td><td>2026-04-02</td><td class="col-num">512 h</td><td><a data-open="modal-unit">编辑</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn mt-16" data-open="modal-unit"><i data-icon="plus"></i>新增单机</button>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">资料附件</div>
+        <ul class="file-list">
+          <li><span class="f-icon">PDF</span><div>技术参数表_YF-8X_C3.pdf<div class="f-meta">2026-11-20 · 陈立</div></div><span class="f-actions"><a data-toast="附件预览（示意）">查看</a></span></li>
+          <li><span class="f-icon xls">XLS</span><div>配置清单_C3.xlsx<div class="f-meta">2026-11-20 · 陈立</div></div><span class="f-actions"><a data-toast="附件预览（示意）">查看</a></span></li>
+          <li><span class="f-icon">PDF</span><div>出厂检验报告.pdf<div class="f-meta">2026-03-18 · 陈立</div></div><span class="f-actions"><a data-toast="附件预览（示意）">查看</a></span></li>
+          <li><span class="f-icon">PDF</span><div>使用说明书.pdf<div class="f-meta">2026-03-18 · 陈立</div></div><span class="f-actions"><a data-toast="附件预览（示意）">查看</a></span></li>
+        </ul>
+      </div>
+
+      <div class="banner banner-lock mt-16">
+        <i data-icon="lock" class="b-icon"></i>
+        <div class="b-body">平台内部实测参数、仿真数据不在此展示；企业端仅维护机型、配置版本、单机清单与资料附件。</div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>关闭</button><button class="btn btn-primary" data-open="modal-config">配置变更</button></div>
+  </div>
+</div>
+
+<!-- 机型详情 · FH-25 -->
+<div class="drawer-mask" id="drawer-fh25">
+  <div class="drawer">
+    <div class="modal-header"><h2>机型详情 · FH-25</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="flex gap-8 mb-16"><span class="tag tag-blue">中型</span><span class="tag tag-outline">复合翼</span><span class="tag tag-outline">当前配置 C2</span></div>
+      <div class="form-section">
+        <div class="form-section-title">基础信息</div>
+        <div class="desc-list cols-2">
+          <div class="desc-item"><span class="k">机型编号</span><span class="v mono">FH-25-0001</span></div>
+          <div class="desc-item"><span class="k">型号</span><span class="v">FH-25</span></div>
+          <div class="desc-item"><span class="k">厂商</span><span class="v">浙江云翼航空科技有限公司</span></div>
+          <div class="desc-item"><span class="k">当前配置版本</span><span class="v">C2（2026-10-08 生效）</span></div>
+          <div class="desc-item"><span class="k">更新时间</span><span class="v">2026-11-28 10:05</span></div>
+          <div class="desc-item"><span class="k">资料附件</span><span class="v">3 份</span></div>
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">单机清单</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>序列号</th><th>出厂日期</th><th class="col-num">累计飞行小时</th></tr></thead>
+            <tbody><tr><td class="mono">FH25-2026-0018</td><td>2026-06-11</td><td class="col-num">310 h</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">资料附件</div>
+        <ul class="file-list">
+          <li><span class="f-icon">PDF</span><div>技术参数表_FH-25_C2.pdf<div class="f-meta">2026-10-08 · 陈立</div></div><span class="f-actions"><a data-toast="附件预览（示意）">查看</a></span></li>
+          <li><span class="f-icon xls">XLS</span><div>配置清单_C2.xlsx<div class="f-meta">2026-10-08 · 陈立</div></div><span class="f-actions"><a data-toast="附件预览（示意）">查看</a></span></li>
+          <li><span class="f-icon">PDF</span><div>运行场景说明.pdf<div class="f-meta">2026-11-28 · 陈立</div></div><span class="f-actions"><a data-toast="附件预览（示意）">查看</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>关闭</button><button class="btn btn-primary" data-open="modal-unit">新增单机</button></div>
+  </div>
+</div>
+
+<!-- 新增机型 -->
+<div class="mask" id="modal-aircraft">
+  <div class="modal">
+    <div class="modal-header"><h2>新增机型</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label>机型型号</label><input class="input" placeholder="如：YF-8X"></div>
+        <div class="field"><label>机型等级</label><select class="select"><option>小型</option><option>中型</option><option>大型</option></select></div>
+        <div class="field"><label>构型</label><input class="input" placeholder="如：多旋翼 / 四旋翼 X 形"></div>
+        <div class="field"><label>配置版本名称</label><input class="input" placeholder="如：C3"></div>
+        <div class="field span-all"><label>变更说明</label><textarea class="textarea" placeholder="本版本相对上一版本的变化"></textarea></div>
+        <div class="field span-all"><label>资料附件</label><div class="upload-zone"><i data-icon="upload"></i> 上传技术参数表、配置清单等</div></div>
+      </div>
+      <div class="banner banner-info mt-16">
+        <i data-icon="info" class="b-icon"></i>
+        <div class="b-body">新增机型后可在“新增单机”中维护序列号、出厂日期与累计飞行小时。</div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="机型已新增">保存</button></div>
+  </div>
+</div>
+
+<!-- 新增单机 -->
+<div class="mask" id="modal-unit">
+  <div class="modal">
+    <div class="modal-header"><h2>新增 / 编辑单机</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label>机型</label><select class="select"><option>YF-8X / C3</option><option>FH-25 / C2</option><option>LT-4 / B1</option><option>XT-12 / C1</option></select></div>
+        <div class="field"><label>序列号</label><input class="input" placeholder="如：YF8X-2026-0034"></div>
+        <div class="field"><label>出厂日期</label><input class="input" placeholder="YYYY-MM-DD"></div>
+        <div class="field"><label>累计飞行小时</label><input class="input" placeholder="如：120"></div>
+      </div>
+      <div class="banner banner-info mt-16">
+        <i data-icon="info" class="b-icon"></i>
+        <div class="b-body">单机清单用于新建项目时选择单机、送样核对与报告标注。</div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="单机已保存">保存</button></div>
+  </div>
+</div>
+
+<!-- 配置变更 -->
+<div class="mask" id="modal-config">
+  <div class="modal">
+    <div class="modal-header"><h2>配置变更</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label>机型</label><input class="input" value="YF-8X" readonly></div>
+        <div class="field"><label>当前配置版本</label><input class="input" value="C3" readonly></div>
+        <div class="field"><label>新配置版本</label><input class="input" placeholder="如：C4"></div>
+        <div class="field"><label>生效日期</label><input class="input" placeholder="YYYY-MM-DD"></div>
+        <div class="field span-all"><label>变更说明</label><textarea class="textarea" placeholder="说明本次变更的部件与参数；保存后生成新版本，历史版本保留"></textarea></div>
+      </div>
+      <div class="banner banner-warning mt-16">
+        <i data-icon="alert" class="b-icon"></i>
+        <div class="b-body">修改配置会生成新版本，已提交的项目仍引用原版本；如需按新配置评估，请在新建项目时选择新版本。</div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="新配置版本已生成">保存并生成新版本</button></div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

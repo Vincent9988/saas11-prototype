@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IN-07 机构设置</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="IN-07" data-default-state="tab=profile">
+<div id="app-content">
+  <div class="page-header">
+    <div>
+      <h1>机构设置</h1>
+      <div class="desc">维护保险机构资料与子账号；机构资料由平台审核后生效，当前为只读。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <span class="tab active" data-set-state="tab=profile">机构资料</span>
+      <span class="tab" data-set-state="tab=members">子账号管理</span>
+    </div>
+
+    <div data-show="tab=profile">
+      <div class="banner banner-lock"><i data-icon="lock" class="b-icon"></i><div class="b-body">机构资料由平台审核后生效，当前为只读；如需变更，请联系平台运营并提交盖章材料。</div></div>
+      <div class="card outline">
+        <div class="card-header">
+          <h2>机构资料</h2>
+          <span class="tag tag-green">审核状态：正常</span>
+        </div>
+        <div class="desc-list cols-3">
+          <div class="desc-item"><span class="k">机构名称</span><span class="v">太平科技保险股份有限公司</span></div>
+          <div class="desc-item"><span class="k">统一社会信用代码</span><span class="v mono">91330100MA27XK9Q3B</span></div>
+          <div class="desc-item"><span class="k">经营许可</span><span class="v">保险业务经营许可证 · 编号 000***（有效）</span></div>
+          <div class="desc-item"><span class="k">联系人</span><span class="v">周敏</span></div>
+          <div class="desc-item"><span class="k">手机号</span><span class="v num">139****6672</span></div>
+          <div class="desc-item"><span class="k">注册时间</span><span class="v num">2026-01-08</span></div>
+          <div class="desc-item"><span class="k">最近更新</span><span class="v num">2026-11-18 10:20</span></div>
+          <div class="desc-item"><span class="k">机构编号</span><span class="v mono">ORG-HX-ZJ-0007</span></div>
+        </div>
+      </div>
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">机构名称、统一社会信用代码与经营许可变更需平台运营复核；联系人信息可由管理员在子账号中维护。</div></div>
+    </div>
+
+    <div class="hidden" data-show="tab=members">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">保险成员可查看评估与资料状态，不能新建评估，也不能修改机构资料；资料由平台销售直接向被保企业收集。</div></div>
+      <div class="card outline">
+        <div class="card-header">
+          <h2>子账号</h2>
+          <button class="btn btn-sm btn-primary" data-open="modal-member"><i data-icon="plus"></i>新增成员</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>姓名</th>
+                <th>角色</th>
+                <th>可见评估范围</th>
+                <th>状态</th>
+                <th>最近登录</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>周敏<div class="sub">139****6672</div></td>
+                <td>管理员</td>
+                <td>本机构全部评估</td>
+                <td><span class="tag tag-green">正常</span></td>
+                <td class="nowrap num">2026-12-04 09:38</td>
+                <td class="text-3">本人</td>
+              </tr>
+              <tr>
+                <td>何斌<div class="sub">136****9051</div></td>
+                <td>成员</td>
+                <td>本机构全部评估</td>
+                <td><span class="tag tag-green">正常</span></td>
+                <td class="nowrap num">2026-12-03 17:20</td>
+                <td><a data-toast="调整可见评估范围（示意）">调整范围</a> <a class="text-red" data-toast="停用成员需管理员二次确认（示意）">停用</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card outline mt-16">
+        <div class="card-header"><h2>角色权限说明</h2></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>角色</th>
+                <th class="text-center">查看评估</th>
+                <th class="text-center">录入资料</th>
+                <th class="text-center">查看资料</th>
+                <th class="text-center">新建评估</th>
+                <th class="text-center">机构设置</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>管理员</td>
+                <td class="text-center text-green">✓</td>
+                <td class="text-center text-green">✓</td>
+                <td class="text-center text-green">✓</td>
+                <td class="text-center text-green">✓</td>
+                <td class="text-center text-green">✓</td>
+              </tr>
+              <tr>
+                <td>成员</td>
+                <td class="text-center text-green">✓</td>
+                <td class="text-center text-green">✓</td>
+                <td class="text-center text-green">✓</td>
+                <td class="text-center text-3">—</td>
+                <td class="text-center text-3">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="modal-member">
+  <div class="modal">
+    <div class="modal-header"><h2>新增成员</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">成员加入后可查看与响应评估，但不能新建评估；邀请短信将发送至成员手机号。</div></div>
+      <div class="form-grid">
+        <div class="field">
+          <label><span class="req">*</span>姓名</label>
+          <input class="input" placeholder="请输入成员姓名">
+        </div>
+        <div class="field">
+          <label><span class="req">*</span>手机号</label>
+          <input class="input" placeholder="请输入手机号">
+        </div>
+        <div class="field">
+          <label><span class="req">*</span>角色</label>
+          <select class="select">
+            <option selected>成员</option>
+            <option>管理员</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>可见评估范围</label>
+          <select class="select">
+            <option>本机构全部评估</option>
+            <option>仅被指派的评估</option>
+          </select>
+        </div>
+      </div>
+      <div class="banner banner-warning mt-16"><i data-icon="alert" class="b-icon"></i><div class="b-body">成员不能新建评估；如需新建，请由管理员操作或提升为管理员角色。</div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" data-close>取消</button>
+      <button class="btn btn-primary" data-close data-toast="成员邀请已发送（示意）">发送邀请</button>
+    </div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

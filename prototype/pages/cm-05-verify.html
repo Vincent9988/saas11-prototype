@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CM-05 报告验真</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 公共页面：报告验真，输入报告编号与校验码查询报告基本信息与有效状态。示例数据快照：2026-12-04 10:00 -->
+<body data-page="CM-05" data-default-state="verify=intro">
+<div id="app-content" class="public-page">
+  <div class="public-header">
+    <div class="flex gap-8"><img src="../img/logo.svg" alt="" class="brand-mark"><img src="../img/logo-text.svg" alt="紫深智测" class="brand-word"><span class="text-3">报告验真</span></div>
+    <div class="flex-1"></div>
+    <div class="flex gap-12 fs-12">
+      <a href="cm-01-platform-login.html">平台端登录</a>
+      <a href="cm-02-tenant-login.html">企业 / 保险登录</a>
+      <a href="cm-03-register.html">注册</a>
+    </div>
+  </div>
+
+  <div class="public-body">
+    <div class="state-switcher">
+      <span class="ss-label">原型状态：</span>
+      <span class="ss-btn" data-set-state="verify=intro">待查询</span>
+      <span class="ss-btn" data-set-state="verify=valid">有效</span>
+      <span class="ss-btn" data-set-state="verify=revised">已换版</span>
+      <span class="ss-btn" data-set-state="verify=missing">查无此报告</span>
+    </div>
+
+    <div class="page-header">
+      <div>
+        <h1>报告验真</h1>
+        <div class="desc">输入报告编号与校验码，核验报告真伪、版本与签发信息；验真结果仅用于确认报告有效性。</div>
+      </div>
+    </div>
+
+    <div class="card mb-16">
+      <div class="form-grid">
+        <div class="field">
+          <label>报告编号</label>
+          <input class="input mono" value="ZS-CR-2026-0001" placeholder="如 ZS-CR-2026-0001">
+        </div>
+        <div class="field">
+          <label>校验码</label>
+          <input class="input mono" value="8YQ4-6T2M" placeholder="8 位校验码，形如 8YQ4-6T2M">
+        </div>
+      </div>
+      <div class="flex-between mt-16">
+        <span class="text-3 fs-12">校验码位于报告封面右下角；编号与校验码一一对应。<span class="note" data-note="Q5 待确认：报告验真页是否展示二维码扫描结果。原型暂用文字校验码 + 结果卡演示，不做扫码。">Q5</span></span>
+        <button class="btn btn-primary" data-set-state="verify=valid"><i data-icon="search"></i>查询报告</button>
+      </div>
+    </div>
+
+    <div class="card" data-show="verify=intro">
+      <div class="empty">
+        <div class="e-icon"><i data-icon="scan"></i></div>
+        <div class="e-title">输入信息后查询</div>
+        <div>报告真伪、版本状态与签发信息会显示在这里。</div>
+      </div>
+    </div>
+
+    <div class="card" data-show="verify=valid">
+      <div class="card-header">
+        <h2>查询结果</h2>
+        <span class="tag tag-green">报告有效</span>
+      </div>
+      <div class="desc-list cols-2">
+        <div class="desc-item span-all"><span class="k">报告名称</span><span class="v">⑤ 综合风险分析报告（YF-8X 多旋翼无人机）</span></div>
+        <div class="desc-item"><span class="k">报告编号</span><span class="v mono">ZS-CR-2026-0001</span></div>
+        <div class="desc-item"><span class="k">版本</span><span class="v"><span class="tag tag-outline">V2</span> 当前有效版本</span></div>
+        <div class="desc-item"><span class="k">委托方</span><span class="v">浙江云翼航空科技有限公司</span></div>
+        <div class="desc-item"><span class="k">机型 / 配置</span><span class="v">YF-8X / C3</span></div>
+        <div class="desc-item"><span class="k">签发日期</span><span class="v">2026-12-04</span></div>
+        <div class="desc-item"><span class="k">签发机构</span><span class="v">杭州紫深智测技术有限公司</span></div>
+      </div>
+      <div class="banner banner-success mt-16">
+        <i data-icon="check-circle" class="b-icon"></i>
+        <div class="b-body"><div class="b-title">防伪声明</div>本报告由杭州紫深智测技术有限公司签发，报告编号与校验码唯一对应。打印件与电子件不一致时，以平台登记的本版本电子报告为准。</div>
+      </div>
+    </div>
+
+    <div class="card" data-show="verify=revised">
+      <div class="card-header">
+        <h2>查询结果</h2>
+        <span class="tag tag-gray">已换版</span>
+      </div>
+      <div class="banner banner-warning">
+        <i data-icon="refresh" class="b-icon"></i>
+        <div class="b-body"><div class="b-title">该报告已换版，请以最新版本为准</div>V1 已由 V2 替代。数据更新后重新签发，原版本不再作为有效交付依据。</div>
+      </div>
+      <div class="version-chain mb-16">
+        <span class="version-node old">V1 · 已被替代</span>
+        <i data-icon="arrow-right"></i>
+        <span class="version-node current">V2 · 当前有效</span>
+      </div>
+      <div class="desc-list cols-2">
+        <div class="desc-item span-all"><span class="k">报告名称</span><span class="v">⑤ 综合风险分析报告（YF-8X 多旋翼无人机）</span></div>
+        <div class="desc-item"><span class="k">报告编号</span><span class="v mono">ZS-CR-2026-0001</span></div>
+        <div class="desc-item"><span class="k">最新版本</span><span class="v"><span class="tag tag-outline">V2</span> 2026-12-04 签发</span></div>
+        <div class="desc-item"><span class="k">历史版本</span><span class="v">V1 · 2026-12-01 签发，已换版</span></div>
+        <div class="desc-item"><span class="k">委托方</span><span class="v">浙江云翼航空科技有限公司</span></div>
+        <div class="desc-item"><span class="k">机型 / 配置</span><span class="v">YF-8X / C3</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-show="verify=missing">
+      <div class="empty">
+        <div class="e-icon"><i data-icon="x-circle"></i></div>
+        <div class="e-title">查无此报告</div>
+        <div>未查询到与所填编号、校验码匹配的有效报告，请核对以下信息后重试：</div>
+        <div class="mt-16 fs-12 text-2">
+          <div>· 报告编号与校验码是否与封面完全一致（区分数字 0 与字母 O）</div>
+          <div class="mt-8">· 报告是否为本平台签发，且已完成签发与交付</div>
+          <div class="mt-8">· 如报告已作废或更换编号，请联系委托方确认最新版本</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-3 fs-12 text-center mt-16">验真服务仅提供报告基本信息，不展示报告正文与技术数据。如需核对内容，请联系平台运营。</div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

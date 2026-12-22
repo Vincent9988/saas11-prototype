@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-11 机型管理</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端 · 机型管理（A-16）：企业页签读企业库，保险页签读保险库，两页签数据互不混合。 -->
+<body data-page="PL-11" data-default-state="tab=ent">
+<div id="app-content">
+
+  <div class="page-header">
+    <div>
+      <h1>机型管理</h1>
+      <div class="desc">企业页签读取企业库、保险页签读取保险库，数据互不混合；机型、配置版本与单机档案在项目受理时建立，版本只增不改。</div>
+    </div>
+    <div class="actions">
+      <button class="btn" data-toast="已按当前页签与筛选条件导出机型清单（示意）"><i data-icon="download"></i>导出</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <span class="tab active" data-set-state="tab=ent">企业机型</span>
+      <span class="tab" data-set-state="tab=ins">保险机型</span>
+    </div>
+
+    <!-- ================= 企业机型 ================= -->
+    <div data-show="tab=ent">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">等级按空机重量与最大起飞重量自动判定，可人工修正并留痕；配置版本变更后历史版本保留，新版本从生效时间开始引用。</div></div>
+      <div class="filter-bar">
+        <div class="field"><label>关键字</label><input class="input" placeholder="机型编号 / 型号 / 厂商"></div>
+        <div class="field"><label>所属企业</label><select class="select"><option>全部企业</option><option>浙江云翼航空科技有限公司</option><option>宁波天巡无人机有限公司</option><option>杭州澜天智能科技有限公司</option><option>苏州星图航空科技有限公司</option><option>无锡云帆科技有限公司</option></select></div>
+        <div class="field"><label>等级</label><select class="select"><option>全部等级</option><option>微型</option><option>轻型</option><option>小型</option><option>中型</option><option>大型</option></select></div>
+        <div class="field"><label>构型</label><select class="select"><option>全部构型</option><option>固定翼</option><option>多旋翼</option><option>直升机</option><option>eVTOL</option><option>扑翼</option></select></div>
+        <div></div><div></div><div></div>
+        <div class="filter-actions"><button class="btn" data-toast="筛选条件已重置">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
+      </div>
+
+      <div class="table-toolbar">
+        <span class="fs-13 text-2">共 6 个机型 · 数据来自企业库</span>
+        <span class="fs-12 text-3">更新于 2026-12-08 10:00</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>机型编号</th>
+              <th>型号</th>
+              <th>厂商</th>
+              <th>所属（企业客户）</th>
+              <th>等级</th>
+              <th>构型</th>
+              <th class="col-num">配置数</th>
+              <th class="col-num">单机数</th>
+              <th class="col-num">关联项目数</th>
+              <th>更新时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a class="mono" data-open="drawer-yf8x">AC-20261201-0001</a></td>
+              <td>YF-8X</td>
+              <td>浙江云翼航空科技有限公司</td>
+              <td>浙江云翼航空科技有限公司</td>
+              <td><span class="tag plain tag-blue">小型</span></td>
+              <td>多旋翼 / 四旋翼 X 形</td>
+              <td class="col-num">3</td>
+              <td class="col-num">5</td>
+              <td class="col-num">6</td>
+              <td class="nowrap">2026-12-05 17:20</td>
+              <td><a data-open="drawer-yf8x">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 AC-20261201-0001 的机型详情">AC-20261128-0006</a></td>
+              <td>TX-25</td>
+              <td>宁波天巡无人机有限公司</td>
+              <td>宁波天巡无人机有限公司</td>
+              <td><span class="tag plain tag-blue">小型</span></td>
+              <td>多旋翼 / 四旋翼</td>
+              <td class="col-num">2</td>
+              <td class="col-num">3</td>
+              <td class="col-num">4</td>
+              <td class="nowrap">2026-12-04 09:30</td>
+              <td><a data-toast="示例仅提供 AC-20261201-0001 的机型详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 AC-20261201-0001 的机型详情">AC-20261120-0003</a></td>
+              <td>LT-4</td>
+              <td>杭州澜天智能科技有限公司</td>
+              <td>杭州澜天智能科技有限公司</td>
+              <td><span class="tag plain tag-purple">中型</span></td>
+              <td>复合翼 / 垂直起降</td>
+              <td class="col-num">1</td>
+              <td class="col-num">2</td>
+              <td class="col-num">3</td>
+              <td class="nowrap">2026-12-02 14:10</td>
+              <td><a data-toast="示例仅提供 AC-20261201-0001 的机型详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 AC-20261201-0001 的机型详情">AC-20261118-0009</a></td>
+              <td>XT-12</td>
+              <td>苏州星图航空科技有限公司</td>
+              <td>苏州星图航空科技有限公司</td>
+              <td><span class="tag plain tag-blue">小型</span></td>
+              <td>多旋翼 / 六旋翼</td>
+              <td class="col-num">2</td>
+              <td class="col-num">4</td>
+              <td class="col-num">2</td>
+              <td class="nowrap">2026-11-28 11:25</td>
+              <td><a data-toast="示例仅提供 AC-20261201-0001 的机型详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 AC-20261201-0001 的机型详情">AC-20261112-0002</a></td>
+              <td>WF-30</td>
+              <td>无锡云帆科技有限公司</td>
+              <td>无锡云帆科技有限公司</td>
+              <td><span class="tag plain tag-purple">中型</span></td>
+              <td>固定翼</td>
+              <td class="col-num">2</td>
+              <td class="col-num">2</td>
+              <td class="col-num">1</td>
+              <td class="nowrap">2026-11-20 16:45</td>
+              <td><a data-toast="示例仅提供 AC-20261201-0001 的机型详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 AC-20261201-0001 的机型详情">AC-20261110-0011</a></td>
+              <td>NY-06</td>
+              <td>浙江云翼航空科技有限公司</td>
+              <td>浙江云翼航空科技有限公司</td>
+              <td><span class="tag plain tag-cyan">轻型</span></td>
+              <td>多旋翼 / 四旋翼</td>
+              <td class="col-num">1</td>
+              <td class="col-num">2</td>
+              <td class="col-num">1</td>
+              <td class="nowrap">2026-11-16 10:05</td>
+              <td><a data-toast="示例仅提供 AC-20261201-0001 的机型详情">查看</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination"><span>共 6 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+    </div>
+
+    <!-- ================= 保险机型 ================= -->
+    <div class="hidden" data-show="tab=ins">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">保险页签的机型由保险项目建立，所属为「保险需求及被保企业」；同一型号在不同保险机构下分别建档，不复用企业库数据。</div></div>
+      <div class="filter-bar">
+        <div class="field"><label>关键字</label><input class="input" placeholder="机型编号 / 型号 / 厂商"></div>
+        <div class="field"><label>保险机构</label><select class="select"><option>全部保险机构</option><option>中国人民财产保险股份有限公司浙江省分公司</option><option>中国平安财产保险股份有限公司宁波分公司</option><option>中国太平洋财产保险股份有限公司杭州中心支公司</option></select></div>
+        <div class="field"><label>等级</label><select class="select"><option>全部等级</option><option>微型</option><option>轻型</option><option>小型</option><option>中型</option><option>大型</option></select></div>
+        <div class="field"><label>构型</label><select class="select"><option>全部构型</option><option>固定翼</option><option>多旋翼</option><option>直升机</option><option>eVTOL</option><option>扑翼</option></select></div>
+        <div></div><div></div><div></div>
+        <div class="filter-actions"><button class="btn" data-toast="筛选条件已重置">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
+      </div>
+
+      <div class="table-toolbar">
+        <span class="fs-13 text-2">共 5 个机型 · 数据来自保险库</span>
+        <span class="fs-12 text-3">更新于 2026-12-08 10:00</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>机型编号</th>
+              <th>型号</th>
+              <th>厂商</th>
+              <th>所属（保险需求及被保企业）</th>
+              <th>等级</th>
+              <th>构型</th>
+              <th class="col-num">配置数</th>
+              <th class="col-num">单机数</th>
+              <th class="col-num">关联项目数</th>
+              <th>更新时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a class="mono" data-toast="保险机型详情结构与企业页签一致（示意）">AC-20261202-0101</a></td>
+              <td>FH-25</td>
+              <td>嘉兴丰禾农业服务有限公司</td>
+              <td><a data-toast="打开需求详情 IR-20261202-0003（示意）">IR-20261202-0003</a> · 宁波天巡无人机</td>
+              <td><span class="tag plain tag-blue">小型</span></td>
+              <td>多旋翼 / 四旋翼</td>
+              <td class="col-num">2</td>
+              <td class="col-num">6</td>
+              <td class="col-num">2</td>
+              <td class="nowrap">2026-12-06 15:40</td>
+              <td><a data-toast="保险机型详情结构与企业页签一致（示意）">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="保险机型详情结构与企业页签一致（示意）">AC-20261202-0102</a></td>
+              <td>FH-16</td>
+              <td>嘉兴丰禾农业服务有限公司</td>
+              <td><a data-toast="打开需求详情 IR-20261202-0003（示意）">IR-20261202-0003</a> · 宁波天巡无人机</td>
+              <td><span class="tag plain tag-cyan">轻型</span></td>
+              <td>多旋翼 / 四旋翼</td>
+              <td class="col-num">1</td>
+              <td class="col-num">4</td>
+              <td class="col-num">1</td>
+              <td class="nowrap">2026-12-06 15:40</td>
+              <td><a data-toast="保险机型详情结构与企业页签一致（示意）">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="保险机型详情结构与企业页签一致（示意）">AC-20261130-0088</a></td>
+              <td>YF-8X</td>
+              <td>浙江云翼航空科技有限公司</td>
+              <td><a data-toast="打开需求详情 IR-20261130-0008（示意）">IR-20261130-0008</a> · 绍兴越飞农业</td>
+              <td><span class="tag plain tag-blue">小型</span></td>
+              <td>多旋翼 / 四旋翼 X 形</td>
+              <td class="col-num">1</td>
+              <td class="col-num">2</td>
+              <td class="col-num">1</td>
+              <td class="nowrap">2026-12-04 11:20</td>
+              <td><a data-toast="保险机型详情结构与企业页签一致（示意）">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="保险机型详情结构与企业页签一致（示意）">AC-20261126-0065</a></td>
+              <td>XT-12</td>
+              <td>苏州星图航空科技有限公司</td>
+              <td><a data-toast="打开需求详情 IR-20261126-0012（示意）">IR-20261126-0012</a> · 湖州经纬物流</td>
+              <td><span class="tag plain tag-blue">小型</span></td>
+              <td>多旋翼 / 六旋翼</td>
+              <td class="col-num">1</td>
+              <td class="col-num">3</td>
+              <td class="col-num">1</td>
+              <td class="nowrap">2026-12-01 09:15</td>
+              <td><a data-toast="保险机型详情结构与企业页签一致（示意）">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="保险机型详情结构与企业页签一致（示意）">AC-20261120-0041</a></td>
+              <td>LT-4</td>
+              <td>杭州澜天智能科技有限公司</td>
+              <td><a data-toast="打开需求详情 IR-20261120-0015（示意）">IR-20261120-0015</a> · 台州翔宇</td>
+              <td><span class="tag plain tag-purple">中型</span></td>
+              <td>复合翼 / 垂直起降</td>
+              <td class="col-num">1</td>
+              <td class="col-num">1</td>
+              <td class="col-num">1</td>
+              <td class="nowrap">2026-11-25 16:30</td>
+              <td><a data-toast="保险机型详情结构与企业页签一致（示意）">查看</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination"><span>共 5 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 机型详情抽屉：YF-8X -->
+<div class="drawer-mask" id="drawer-yf8x">
+  <div class="drawer">
+    <div class="modal-header"><h2>机型详情 · YF-8X</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="flex gap-8 mb-16 flex-wrap">
+        <span class="tag tag-blue">小型（自动判定）</span>
+        <span class="tag tag-outline">多旋翼 / 四旋翼 X 形</span>
+        <span class="tag tag-outline">当前配置 C3</span>
+        <span class="tag tag-green">5 台单机在用</span>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">基础信息</div>
+        <div class="desc-list cols-2">
+          <div class="desc-item"><span class="k">机型编号</span><span class="v mono">AC-20261201-0001</span></div>
+          <div class="desc-item"><span class="k">型号</span><span class="v">YF-8X</span></div>
+          <div class="desc-item"><span class="k">厂商</span><span class="v">浙江云翼航空科技有限公司</span></div>
+          <div class="desc-item"><span class="k">所属（企业客户）</span><span class="v">浙江云翼航空科技有限公司</span></div>
+          <div class="desc-item"><span class="k">空机重量</span><span class="v">6.8 kg</span></div>
+          <div class="desc-item"><span class="k">最大起飞重量</span><span class="v">24.5 kg</span></div>
+          <div class="desc-item"><span class="k">等级</span><span class="v">小型（空机 ≤15 kg 且最大起飞 ≤25 kg）</span></div>
+          <div class="desc-item"><span class="k">构型</span><span class="v">多旋翼 / 四旋翼 X 形</span></div>
+        </div>
+        <div class="fs-12 text-3 mt-8">等级由重量自动判定；最近一次人工修正 2026-12-05 由运营 林岚 修正构型二级描述，已留痕。</div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">配置（版本只增不改）</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>版本</th><th>技术参数</th><th>配置清单</th><th>工况范围</th><th>生效时间</th><th>变更说明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="tag tag-outline">C3（当前）</span></td>
+                <td>最大起飞 24.5 kg；抗风 10.7 m/s</td>
+                <td>加强机臂、8318 KV120 电机、弹射伞</td>
+                <td>0～45 ℃；海拔 ≤4,000 m</td>
+                <td class="nowrap">2026-12-01</td>
+                <td>结构与动力升级，新增整机伞</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-outline">C2</span></td>
+                <td>最大起飞 22.0 kg；抗风 9.0 m/s</td>
+                <td>标准机臂、8318 KV100 电机</td>
+                <td>0～40 ℃；海拔 ≤3,500 m</td>
+                <td class="nowrap">2026-09-18</td>
+                <td>初始量产配置</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">单机</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>序列号</th><th>出厂日期</th><th class="col-num">累计飞行小时</th><th>维护记录</th><th>状态</th><th>所属配置</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">YF8X-2026-0101</td><td class="nowrap">2026-03-12</td><td class="col-num">182.5</td><td>2026-11-20 年度维护</td><td><span class="tag tag-green">在用</span></td><td>C3</td></tr>
+              <tr><td class="mono">YF8X-2026-0102</td><td class="nowrap">2026-03-12</td><td class="col-num">176.0</td><td>2026-11-20 年度维护</td><td><span class="tag tag-green">在用</span></td><td>C3</td></tr>
+              <tr><td class="mono">YF8X-2026-0103</td><td class="nowrap">2026-05-08</td><td class="col-num">94.2</td><td>—</td><td><span class="tag tag-green">在用</span></td><td>C3</td></tr>
+              <tr><td class="mono">YF8X-2025-0092</td><td class="nowrap">2025-10-21</td><td class="col-num">312.8</td><td>2026-10-02 电机更换</td><td><span class="tag tag-green">在用</span></td><td>C2 → C3</td></tr>
+              <tr><td class="mono">YF8X-2025-0078</td><td class="nowrap">2025-08-03</td><td class="col-num">428.6</td><td>待大修</td><td><span class="tag tag-gray">停用</span></td><td>C2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">附件</div>
+        <div class="flex gap-8 flex-wrap">
+          <a class="tag tag-outline" data-toast="预览说明书（示意）">YF-8X 用户说明书.pdf</a>
+          <a class="tag tag-outline" data-toast="预览规格书（示意）">YF-8X 规格书 V3.pdf</a>
+          <a class="tag tag-outline" data-toast="预览结构图（示意）">四旋翼结构总图.dwg</a>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">关联项目</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>项目号</th><th>项目名称</th><th>配置</th><th class="col-num">单机数</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">EP-20261201-0001</td><td>YF-8X 综合风险分析</td><td>C3</td><td class="col-num">3</td><td><span class="tag tag-blue">进行中</span></td></tr>
+              <tr><td class="mono">EP-20261126-0004</td><td>YF-8X SORA 风险分析</td><td>C3</td><td class="col-num">2</td><td><span class="tag tag-purple">报告审核中</span></td></tr>
+              <tr><td class="mono">EP-20261120-0007</td><td>YF-8X 检测认证</td><td>C2</td><td class="col-num">2</td><td><span class="tag tag-green">已完成</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" data-close>关闭</button>
+      <button class="btn" data-toast="打开配置版本对比（示意）"><i data-icon="branch"></i>对比版本</button>
+      <button class="btn btn-primary" data-toast="编辑机型与配置（示意）"><i data-icon="edit"></i>编辑</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

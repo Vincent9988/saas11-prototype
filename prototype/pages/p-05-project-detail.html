@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-05 项目详情</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端企业项目详情（A-09）：基本信息、单机、资料与补充、进展、报告与日志。快照 2026-12-08 -->
+<body data-page="PL-05" data-default-state="tab=overview;status=doing">
+<div id="app-content">
+
+  <div class="state-switcher">
+    <span class="ss-label">状态演示：</span>
+    <span class="ss-btn" data-set-state="status=pending">待受理</span>
+    <span class="ss-btn" data-set-state="status=accepted">已受理</span>
+    <span class="ss-btn" data-set-state="status=materials">资料复核与补充中</span>
+    <span class="ss-btn" data-set-state="status=doing">进行中</span>
+    <span class="ss-btn" data-set-state="status=review">报告审核中</span>
+    <span class="ss-btn" data-set-state="status=confirm">待确认交付</span>
+    <span class="ss-btn" data-set-state="status=done">已完成</span>
+    <span class="ss-btn" data-set-state="status=paused">已暂停</span>
+  </div>
+
+  <div class="page-header">
+    <div>
+      <h1>EP-20261201-0001 · YF-8X 综合风险分析</h1>
+      <div class="desc">
+        <span class="tag plain tag-purple">⑤ 综合风险分析</span>
+        <span class="tag tag-orange" data-show="status=pending">待受理</span>
+        <span class="tag tag-blue" data-show="status=accepted">已受理</span>
+        <span class="tag tag-blue" data-show="status=materials">资料复核与补充中</span>
+        <span class="tag tag-blue" data-show="status=doing">进行中</span>
+        <span class="tag tag-purple" data-show="status=review">报告审核中</span>
+        <span class="tag tag-orange" data-show="status=confirm">待确认交付</span>
+        <span class="tag tag-green" data-show="status=done">已完成</span>
+        <span class="tag tag-gray" data-show="status=paused">已暂停</span>
+        <span class="text-3">企业库 · 浙江云翼航空科技有限公司</span>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="p-04-projects.html">返回列表</a>
+      <button class="btn btn-primary" data-open="modal-accept" data-show="status=pending"><i data-icon="check-circle"></i>受理项目</button>
+      <button class="btn" data-open="modal-pause" data-show="status=accepted,materials,doing"><i data-icon="alert"></i>暂停项目</button>
+      <a class="btn" data-show="status=accepted,materials,doing,review" href="p-20-reports.html?state=tab=ent"><i data-icon="upload"></i>报告中心</a>
+      <a class="btn btn-primary" data-show="status=confirm" href="p-20-reports.html?state=tab=ent;seg=confirm"><i data-icon="check-square"></i>去确认交付</a>
+    </div>
+  </div>
+
+  <div class="summary-card mb-16">
+    <div class="s-head">
+      <span class="mono fw-600">EP-20261201-0001</span>
+      <span class="tag plain tag-blue">企业项目</span>
+      <span class="text-3">提交 2026-12-01 09:20 · 受理 2026-12-02 10:05</span>
+    </div>
+    <div class="desc-list cols-4">
+      <div class="desc-item"><span class="k">企业客户</span><span class="v">浙江云翼航空科技有限公司</span></div>
+      <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono">YF-8X / C3</span></div>
+      <div class="desc-item"><span class="k">单机数</span><span class="v">2 架</span></div>
+      <div class="desc-item"><span class="k">用途 / 场景</span><span class="v">城郊物流航线</span></div>
+      <div class="desc-item"><span class="k">负责销售</span><span class="v">林岚</span></div>
+      <div class="desc-item"><span class="k">技术负责人</span><span class="v">高翔</span></div>
+      <div class="desc-item"><span class="k">计划完成日</span><span class="v">2026-12-25</span></div>
+      <div class="desc-item"><span class="k">资料齐备度</span><span class="v"><span class="tag plain tag-green">5 / 5</span></span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <span class="tab active" data-set-state="tab=overview">概览</span>
+      <span class="tab" data-set-state="tab=materials">资料与补充</span>
+      <span class="tab" data-set-state="tab=progress">进展</span>
+      <span class="tab" data-set-state="tab=reports">报告与日志</span>
+    </div>
+
+    <!-- 概览 -->
+    <div data-show="tab=overview">
+      <div class="form-section">
+        <div class="form-section-title">基本信息</div>
+        <div class="desc-list cols-3">
+          <div class="desc-item"><span class="k">项目名称</span><span class="v">YF-8X 综合风险分析</span></div>
+          <div class="desc-item"><span class="k">关联需求</span><span class="v"><a href="p-25-requests.html">ER-20261201-0002</a></span></div>
+          <div class="desc-item"><span class="k">服务类型</span><span class="v">⑤ 综合风险分析（含①～④）</span></div>
+          <div class="desc-item"><span class="k">提交方式</span><span class="v">销售建项目</span></div>
+          <div class="desc-item"><span class="k">确定服务原因</span><span class="v">需求意向为⑤，与最终服务一致</span></div>
+          <div class="desc-item"><span class="k">使用已有成果</span><span class="v">是（显示为「已有成果核验」）</span></div>
+          <div class="desc-item span-all"><span class="k">备注</span><span class="v">客户希望 12 月底前取得报告，用于内部运行许可沟通。</span></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">单机清单（2 架）</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>序号</th><th>机身序列号</th><th>出厂日期</th><th class="col-num">累计飞行小时</th><th>维护状态</th><th>备注</th></tr></thead>
+            <tbody>
+              <tr><td class="col-num">1</td><td class="mono">YF8X-C3-2025-0417</td><td class="nowrap">2025-04-17</td><td class="col-num">326.5</td><td><span class="tag plain tag-green">正常</span></td><td>已完成 200 h 定检</td></tr>
+              <tr><td class="col-num">2</td><td class="mono">YF8X-C3-2025-0522</td><td class="nowrap">2025-05-22</td><td class="col-num">214.0</td><td><span class="tag plain tag-green">正常</span></td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="help mt-8">序列号已补齐；报告上传前系统校验单机清单完整性（R-13）。</div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">状态操作</div>
+        <div class="flex gap-8 flex-wrap">
+          <button class="btn btn-primary" data-open="modal-accept" data-show="status=pending">受理</button>
+          <button class="btn" data-open="modal-pause" data-show="status=accepted,materials,doing">暂停</button>
+          <button class="btn" data-toast="项目已恢复为进行中" data-show="status=paused">恢复</button>
+          <button class="btn" data-open="modal-cancel" data-show="status=pending,accepted,materials,doing,paused">取消项目</button>
+          <span class="text-3 fs-12">取消后项目结束；已签发报告不受影响。</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 资料与补充 -->
+    <div data-show="tab=materials">
+      <div class="form-section">
+        <div class="form-section-title">资料清单与复核</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>资料项</th><th>必需</th><th>来源</th><th>收集日期</th><th>复核状态</th><th>退回原因</th><th>附件</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td>机型技术参数</td><td><span class="tag plain tag-red">必需</span></td><td>客户提供</td><td class="nowrap">2026-12-01</td><td><span class="tag tag-green">复核通过</span></td><td>—</td><td><a data-toast="附件预览（示意）">技术参数.pdf</a></td><td><a class="text-3" data-toast="已撤回复核（示意）">撤回</a></td></tr>
+              <tr><td>设计文件与图纸</td><td><span class="tag plain tag-red">必需</span></td><td>客户提供</td><td class="nowrap">2026-12-01</td><td><span class="tag tag-green">复核通过</span></td><td>—</td><td><a data-toast="附件预览（示意）">结构图.zip</a></td><td><a class="text-3" data-toast="已撤回复核（示意）">撤回</a></td></tr>
+              <tr><td>维护记录</td><td><span class="tag plain tag-red">必需</span></td><td>客户提供</td><td class="nowrap">2026-12-02</td><td><span class="tag tag-green">复核通过</span></td><td>—</td><td><a data-toast="附件预览（示意）">维护记录.xlsx</a></td><td><a class="text-3" data-toast="已撤回复核（示意）">撤回</a></td></tr>
+              <tr><td>运行剖面 / 任务场景</td><td><span class="tag plain tag-red">必需</span></td><td>客户提供</td><td class="nowrap">2026-12-02</td><td><span class="tag tag-green">复核通过</span></td><td>—</td><td><a data-toast="附件预览（示意）">运行说明.docx</a></td><td><a class="text-3" data-toast="已撤回复核（示意）">撤回</a></td></tr>
+              <tr><td>T 来源说明</td><td><span class="tag plain tag-red">必需</span></td><td>平台已有</td><td class="nowrap">2026-12-03</td><td><span class="tag tag-orange">待复核</span></td><td>—</td><td><a data-toast="附件预览（示意）">T来源说明.pdf</a></td><td><a data-toast="资料已复核通过">通过</a> <a data-open="modal-reject">退回</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="help mt-8">资料经运营复核后标记「通过」；不通过时退回销售并写明原因（R-31）。</div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">模块来源说明（⑤ 必填）</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>模块</th><th>来源</th><th>说明</th><th>更新人 / 时间</th></tr></thead>
+            <tbody>
+              <tr><td>① 检测认证</td><td><span class="tag plain tag-green">平台已有成果</span></td><td>引用 2026-08 同配置整机检测报告（已有成果核验）</td><td>林岚 · 2026-12-01</td></tr>
+              <tr><td>② 可靠性分析</td><td><span class="tag plain tag-green">平台已有成果</span></td><td>复用 C3 配置可靠性成果，按 200 h 定检记录核验</td><td>林岚 · 2026-12-01</td></tr>
+              <tr><td>③ UQ 复合风险</td><td><span class="tag plain tag-blue">平台补做</span></td><td>按城郊物流航线环境分布重新计算</td><td>林岚 · 2026-12-01</td></tr>
+              <tr><td>④ SORA 风险</td><td><span class="tag plain tag-blue">平台补做</span></td><td>按固定航线 SAIL 评估</td><td>林岚 · 2026-12-01</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">补充资料待办</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>待办编号</th><th>资料项</th><th>指派销售</th><th>截止日</th><th>提醒 / 逾期</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">SUP-2026-0018</td><td>T 来源说明（签字版）</td><td>林岚</td><td class="nowrap">2026-12-10</td><td>截止前 2 天提醒</td><td><span class="tag tag-blue">进行中</span></td><td><a data-toast="已延期（示意）">延期</a> <a class="text-3" data-toast="待办已关闭（示意）">关闭</a></td></tr>
+              <tr><td class="mono">SUP-2026-0015</td><td>设计文件补充页</td><td>林岚</td><td class="nowrap">2026-12-04</td><td><span class="text-red">已关闭 · 资料到位</span></td><td><span class="tag tag-gray">已关闭</span></td><td><a class="text-3" data-toast="查看关闭记录（示意）">记录</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn mt-16" data-open="modal-supplement"><i data-icon="plus"></i>发起补充资料待办</button>
+        <div class="help mt-8">默认截止 7 天；截止前 2 天提醒，逾期后每 3 天提醒销售与运营，可延期、关闭，不自动取消（R-32）。</div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">送样登记</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>样品编号</th><th>类型</th><th class="col-num">数量</th><th>收样日期</th><th>收样人</th><th>外观状态</th><th>备注</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">SAM-2026-0042</td><td>整机</td><td class="col-num">2</td><td class="nowrap">2026-12-03</td><td>林岚</td><td><span class="tag plain tag-green">完好</span></td><td>含备用桨叶 2 套</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn mt-16" data-open="modal-sample"><i data-icon="plus"></i>登记收样</button>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">联系记录</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>时间</th><th>方式</th><th>联系人</th><th>内容</th><th>下次跟进</th><th>登记人</th></tr></thead>
+            <tbody>
+              <tr><td class="nowrap">2026-12-03 15:20</td><td>电话</td><td>陈立</td><td>确认收样安排与运行场景</td><td class="nowrap">2026-12-10</td><td>林岚</td></tr>
+              <tr><td class="nowrap">2026-12-01 10:00</td><td>微信</td><td>陈立</td><td>确认需求与报告用途</td><td class="nowrap">—</td><td>林岚</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn mt-16" data-open="modal-contact"><i data-icon="plus"></i>登记联系记录</button>
+      </div>
+    </div>
+
+    <!-- 进展 -->
+    <div data-show="tab=progress">
+      <div class="form-section">
+        <div class="form-section-title">工作项（客户可见）</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>工作项</th><th>所属模块</th><th>计数</th><th class="col-num">已完成 / 计划</th><th>状态</th><th>开始</th><th>完成</th><th>更新人</th><th>更新时间</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td>整机检测执行</td><td>① 检测认证</td><td>检测项目</td><td class="col-num">18 / 18</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-02</td><td class="nowrap">2026-12-05</td><td>高翔</td><td class="nowrap">2026-12-05 17:30</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>可靠性建模与计算</td><td>② 可靠性分析</td><td>失效模式</td><td class="col-num">5 / 5</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-05</td><td class="nowrap">2026-12-06</td><td>高翔</td><td class="nowrap">2026-12-06 11:20</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>UQ 批量仿真</td><td>③ UQ 复合风险</td><td>工况</td><td class="col-num">18 / 32</td><td><span class="tag tag-blue">进行中</span></td><td class="nowrap">2026-12-07</td><td>—</td><td>高翔</td><td class="nowrap">2026-12-08 09:10</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>SORA 三链分析</td><td>④ SORA 风险</td><td>航段</td><td class="col-num">0 / 6</td><td><span class="tag tag-gray">未开始</span></td><td>—</td><td>—</td><td>高翔</td><td class="nowrap">2026-12-06 18:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex gap-8 mt-16">
+          <button class="btn" data-toast="已增加工作项（示意）" data-show="status=accepted,materials,doing"><i data-icon="plus"></i>增加工作项</button>
+          <button class="btn" data-toast="已提交删除原因（示意）" data-show="status=accepted,materials,doing">删除工作项</button>
+          <span class="text-3 fs-12">增删工作项须填写原因（R-70）。</span>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">工作动态（客户可见）</div>
+        <div class="flex gap-16 flex-wrap mb-16">
+          <div class="card w-card-3">
+            <div class="flex-between mb-8"><span class="tag tag-green">客户可见</span><span class="text-3 fs-12">2026-12-08 09:10</span></div>
+            <div class="text-2">UQ 批量仿真已完成 18 / 32 组工况，预计本周完成全部计算。</div>
+            <div class="text-3 fs-12 mt-8">UQ 分析团队 · 已审核</div>
+          </div>
+          <div class="card w-card-3">
+            <div class="flex-between mb-8"><span class="tag tag-orange">待审核</span><span class="text-3 fs-12">2026-12-07 17:20</span></div>
+            <div class="text-2">检测实验室完成整机检测 18 项，现场照片如下（最多 9 张）。</div>
+            <div class="text-3 fs-12 mt-8">检测实验室 · 提交审核</div>
+          </div>
+          <div class="card w-card-3">
+            <div class="flex-between mb-8"><span class="tag tag-green">客户可见</span><span class="text-3 fs-12">2026-12-04 16:00</span></div>
+            <div class="text-2">已收到客户样机 2 架，完成外观检查，开始检测。</div>
+            <div class="text-3 fs-12 mt-8">检测实验室 · 自动动态</div>
+          </div>
+        </div>
+        <div class="flex gap-8">
+          <button class="btn btn-primary" data-open="modal-post"><i data-icon="plus"></i>发布工作动态</button>
+          <button class="btn" data-toast="已切换到客户视角预览（示意）"><i data-icon="user"></i>客户视角预览</button>
+        </div>
+        <div class="banner banner-warning mt-16"><i data-icon="alert" class="b-icon"></i><div class="b-body">动态只描述「做了什么、做了多少」，不得包含原始数据、计算结果、指标数值、分包信息与内部人员姓名；手动发布须经运营审核（R-72、R-74）。</div></div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">7D 客户视角预览（只读）</div>
+        <div class="banner banner-info mb-16"><i data-icon="info" class="b-icon"></i><div class="b-body">以下为客户即将看到的进度总览、工作项、动态与工作量，仅展示已审核为「客户可见」的内容；二期客户端上线后即为客户所见。</div></div>
+        <div class="desc-list cols-4">
+          <div class="desc-item"><span class="k">进度总览</span><span class="v">12 / 32 项 · 38%</span></div>
+          <div class="desc-item"><span class="k">工作项</span><span class="v">UQ 仿真 18 / 32 组</span></div>
+          <div class="desc-item"><span class="k">动态</span><span class="v">2 条客户可见</span></div>
+          <div class="desc-item"><span class="k">工作量</span><span class="v">检测 18 项 · 工况 32 组</span></div>
+          <div class="desc-item span-all"><span class="k">最新动态</span><span class="v">UQ 批量仿真已完成 18 / 32 组工况，预计本周完成全部计算。（2026-12-08 09:10）</span></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">工作量统计（客户可见）</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>统计项</th><th class="col-num">数值</th><th>说明</th><th>更新时间</th></tr></thead>
+            <tbody>
+              <tr><td>检测项目数</td><td class="col-num">18 项</td><td>整机性能与环境检测</td><td class="nowrap">2026-12-05</td></tr>
+              <tr><td>测试工况数</td><td class="col-num">32 组</td><td>UQ 批量仿真工况</td><td class="nowrap">2026-12-08</td></tr>
+              <tr><td>仿真计算次数</td><td class="col-num">1,280 次</td><td>含批量样本计算</td><td class="nowrap">2026-12-08</td></tr>
+              <tr><td>分析失效原因数</td><td class="col-num">5 项</td><td>可靠性分析</td><td class="nowrap">2026-12-06</td></tr>
+              <tr><td>参与团队数</td><td class="col-num">3 个</td><td>检测实验室、UQ 分析团队、仿真团队</td><td class="nowrap">2026-12-08</td></tr>
+              <tr><td>实际用时</td><td class="col-num">6 天</td><td>自受理起</td><td class="nowrap">2026-12-08</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn mt-16" data-toast="工作量已更新（示意）" data-show="status=accepted,materials,doing,review"><i data-icon="edit"></i>更新工作量</button>
+      </div>
+    </div>
+
+    <!-- 报告与日志 -->
+    <div data-show="tab=reports">
+      <div class="form-section">
+        <div class="form-section-title">报告</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>报告编号</th><th>版本</th><th>上传人</th><th>审核人</th><th>状态</th><th>交付方式</th><th>交付时间</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">ZS-EP-2026-0018</td><td>V1</td><td>高翔</td><td>郑楠</td><td><span class="tag tag-purple">报告审核中</span></td><td>—</td><td>—</td><td><a href="p-20-reports.html?state=tab=ent;seg=pending">查看</a></td></tr>
+              <tr><td class="mono">ZS-EP-2026-0011</td><td>V1</td><td>高翔</td><td>郑楠</td><td><span class="tag tag-gray">已换版</span><div class="sub">由 V2 替代</div></td><td>—</td><td>—</td><td><a data-toast="查看旧版本（示意）">查看</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex gap-8 mt-16">
+          <a class="btn btn-primary" href="p-20-reports.html?state=tab=ent;seg=pending" data-show="status=accepted,materials,doing,review"><i data-icon="upload"></i>上传报告</a>
+          <span class="text-3 fs-12">上传人为技术负责人；保险项目须另填关键指标（R-40、R-41）。</span>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">操作日志</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td class="nowrap">2026-12-08 09:10</td><td>高翔</td><td>更新工作项</td><td>UQ 批量仿真 18 / 32 工况</td></tr>
+              <tr><td class="nowrap">2026-12-07 17:20</td><td>高翔</td><td>发布动态</td><td>检测实验室现场照片，提交审核</td></tr>
+              <tr><td class="nowrap">2026-12-05 17:30</td><td>高翔</td><td>更新工作项</td><td>整机检测 18 / 18 完成</td></tr>
+              <tr><td class="nowrap">2026-12-03 10:05</td><td>林岚</td><td>登记收样</td><td>SAM-2026-0042 · 整机 2 架</td></tr>
+              <tr><td class="nowrap">2026-12-02 10:05</td><td>林岚</td><td>受理项目</td><td>生成工作项，指定技术负责人高翔</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 受理 -->
+<div class="mask" id="modal-accept">
+  <div class="modal">
+    <div class="modal-header"><h2>受理项目</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">受理前请在线下确认价格与合同，系统不记录金额（R-14）。受理后按服务类型生成工作项。</div></div>
+      <div class="form-grid cols-2 mt-16">
+        <div class="field"><label>技术负责人</label><select class="select"><option>高翔</option><option>郑楠</option></select></div>
+        <div class="field"><label>计划完成日</label><input class="input" type="date" value="2026-12-25"></div>
+        <div class="field span-all"><label>受理备注</label><textarea class="textarea" placeholder="选填"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="项目已受理，工作项已生成">确认受理</button></div>
+  </div>
+</div>
+
+<!-- 暂停 -->
+<div class="mask" id="modal-pause">
+  <div class="modal">
+    <div class="modal-header"><h2>暂停项目</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="field"><label>暂停原因</label><textarea class="textarea" placeholder="必填，例如等待客户送样"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="项目已暂停，原因已记录">确认暂停</button></div>
+  </div>
+</div>
+
+<!-- 取消 -->
+<div class="mask" id="modal-cancel">
+  <div class="modal">
+    <div class="modal-header"><h2>取消项目</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">取消后项目结束，已签发报告不受影响；原因须留痕（R-50）。</div></div>
+      <div class="field mt-16"><label>取消原因</label><textarea class="textarea" placeholder="必填"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="项目已取消，原因已留痕">确认取消</button></div>
+  </div>
+</div>
+
+<!-- 退回资料 -->
+<div class="mask" id="modal-reject">
+  <div class="modal">
+    <div class="modal-header"><h2>退回资料</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="field"><label>退回原因</label><textarea class="textarea" placeholder="必填，销售据此重新收集"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="资料已退回销售，原因已通知">确认退回</button></div>
+  </div>
+</div>
+
+<!-- 补充待办 -->
+<div class="mask" id="modal-supplement">
+  <div class="modal">
+    <div class="modal-header"><h2>发起内部补充资料待办</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid cols-2">
+        <div class="field span-all"><label>资料项</label><input class="input" placeholder="如：T 来源说明（签字版）"></div>
+        <div class="field"><label>指派销售</label><select class="select"><option>林岚</option></select></div>
+        <div class="field"><label>截止日</label><input class="input" type="date" value="2026-12-15"></div>
+        <div class="field span-all"><label>说明</label><textarea class="textarea" placeholder="选填"></textarea></div>
+      </div>
+      <div class="help mt-8">默认截止 7 天；逾期后每 3 天提醒销售与运营（R-32）。</div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="补充资料待办已创建并通知销售">创建待办</button></div>
+  </div>
+</div>
+
+<!-- 收样 -->
+<div class="mask" id="modal-sample">
+  <div class="modal">
+    <div class="modal-header"><h2>登记收样</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid cols-2">
+        <div class="field"><label>样品编号</label><input class="input mono" value="SAM-2026-0043"></div>
+        <div class="field"><label>类型</label><select class="select"><option>整机</option><option>部件</option></select></div>
+        <div class="field"><label>数量</label><input class="input" value="1"></div>
+        <div class="field"><label>收样日期</label><input class="input" type="date" value="2026-12-08"></div>
+        <div class="field"><label>收样人</label><input class="input" value="林岚"></div>
+        <div class="field"><label>外观状态</label><select class="select"><option>完好</option><option>轻微磕碰</option><option>异常</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="收样已登记">保存</button></div>
+  </div>
+</div>
+
+<!-- 联系记录 -->
+<div class="mask" id="modal-contact">
+  <div class="modal">
+    <div class="modal-header"><h2>登记联系记录</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid cols-2">
+        <div class="field"><label>时间</label><input class="input" type="datetime-local" value="2026-12-08T10:00"></div>
+        <div class="field"><label>方式</label><select class="select"><option>电话</option><option>微信</option><option>邮件</option><option>面谈</option></select></div>
+        <div class="field"><label>联系人</label><input class="input" value="陈立"></div>
+        <div class="field"><label>下次跟进日</label><input class="input" type="date" value="2026-12-12"></div>
+        <div class="field span-all"><label>联系内容</label><textarea class="textarea" placeholder="必填"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="联系记录已登记">保存</button></div>
+  </div>
+</div>
+
+<!-- 发布动态 -->
+<div class="mask" id="modal-post">
+  <div class="modal">
+    <div class="modal-header"><h2>发布工作动态</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">只描述「做了什么、做了多少」；不得包含原始数据、计算结果、指标数值、分包信息与内部人员姓名（R-74）。发布后须经运营审核。</div></div>
+      <div class="field mt-16"><label>动态内容</label><textarea class="textarea minh-90" placeholder="例如：完成 UQ 批量仿真 18 / 32 组工况"></textarea></div>
+      <div class="field mt-16"><label>照片（最多 9 张）</label><div class="upload-zone" data-toast="已选择照片（示意）"><i data-icon="upload"></i> 上传现场照片</div></div>
+      <div class="field mt-16"><label>团队名称</label><select class="select"><option>检测实验室</option><option>UQ 分析团队</option><option>仿真团队</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="动态已提交运营审核">提交审核</button></div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EN-04 新建项目</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 企业端新建项目（S-10）：三步填写意向服务、项目与机型、需求与附件。 -->
+<body data-page="EN-04" data-default-state="sent=0">
+<div id="app-content">
+
+  <div class="state-switcher">
+    <span class="ss-label">步骤：</span>
+    <span class="ss-btn" data-wizard-goto="simple:1">① 意向服务</span>
+    <span class="ss-btn" data-wizard-goto="simple:2">② 项目与机型</span>
+    <span class="ss-btn" data-wizard-goto="simple:3">③ 需求与附件</span>
+  </div>
+
+  <div class="page-header">
+    <div>
+      <h1>新建项目</h1>
+      <div class="desc">提交后平台销售将与您联系，项目进展会显示在项目详情中；平台按机型建立的项目以“子项”呈现。</div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="e-08-projects.html">返回项目列表</a>
+    </div>
+  </div>
+
+  <!-- ================= 提交成功 ================= -->
+  <div data-show="sent=1">
+    <div class="summary-card">
+      <div class="s-head">
+        <h1>提交成功</h1>
+        <span class="tag tag-orange">平台对接中</span>
+        <span class="tag plain tag-blue mono">XM-20261204-0012</span>
+      </div>
+      <div class="banner banner-success">
+        <i data-icon="check-circle" class="b-icon"></i>
+        <div class="b-body">
+          <div class="b-title">平台销售将与您联系</div>
+          <span>平台已收到您的项目，负责销售将确认服务范围后按机型建立子项；进展会显示在项目详情中。</span>
+        </div>
+      </div>
+      <div class="desc-list cols-4">
+        <div class="desc-item"><span class="k">项目编号</span><span class="v mono">XM-20261204-0012</span></div>
+        <div class="desc-item"><span class="k">项目名称</span><span class="v">YF-8X 综合风险分析</span></div>
+        <div class="desc-item"><span class="k">意向服务</span><span class="v">⑤ 综合风险分析</span></div>
+        <div class="desc-item"><span class="k">提交时间</span><span class="v">2026-12-04 10:20</span></div>
+        <div class="desc-item"><span class="k">机型数</span><span class="v">2</span></div>
+        <div class="desc-item"><span class="k">子项数</span><span class="v">0</span></div>
+        <div class="desc-item"><span class="k">提交方式</span><span class="v">客户提交</span></div>
+        <div class="desc-item"><span class="k">负责销售</span><span class="v">林岚</span></div>
+      </div>
+      <div class="flex gap-12 mt-16">
+        <a class="btn btn-primary" href="e-09-project-detail.html">查看项目详情</a>
+        <button class="btn" data-set-state="sent=0" data-wizard-goto="simple:1">再建一个项目</button>
+        <a class="btn" href="e-08-projects.html">返回项目列表</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 新建项目（三步向导） ================= -->
+  <div data-show="sent=0">
+
+    <div class="steps" data-wizard="simple">
+      <div class="step" data-wizard-goto="simple:1"><span class="circle">1</span><span class="s-title">意向服务</span></div>
+      <div class="step" data-wizard-goto="simple:2"><span class="circle">2</span><span class="s-title">项目与机型</span></div>
+      <div class="step" data-wizard-goto="simple:3"><span class="circle">3</span><span class="s-title">需求与附件</span></div>
+    </div>
+
+    <!-- 第 1 步：意向服务 -->
+    <div data-wizard-panel="simple" data-step="1">
+      <div class="card">
+        <div class="banner banner-info">
+          <i data-icon="info" class="b-icon"></i>
+          <div class="b-body">不确定服务时选择「不确定，请销售推荐」即可；提交后由负责销售与您确认服务范围。</div>
+        </div>
+        <div class="card-header"><h2>意向服务</h2><span class="text-3 fs-12">不确定时由销售推荐</span></div>
+        <div class="radio-cards cols-2">
+          <label class="radio-card" data-tip="按 GB/T 等国家与行业标准开展整机及部件检测（飞行性能、抗风、电池与动力系统等），由具备资质的实验室出具带 CMA / CNAS 标识的检测报告，可用于产品备案、招投标与客户验收。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">① 检测认证</span><span class="rc-desc">按国家标准检测，出具带 CMA / CNAS 章的检测报告。</span></span></label>
+          <label class="radio-card" data-tip="基于多工况试验与运行数据做统计评估，输出整机可靠度、平均无故障时间（MTBF）、主要故障模式与薄弱环节，并给出改进建议，适合量产定型与售后质量评估。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">② 可靠性分析</span><span class="rc-desc">评估无人机在各种工况下有多可靠。</span></span></label>
+          <label class="radio-card" data-tip="在检测与可靠性结果基础上，结合温度、湿度、气压、风等环境因素与使用不确定性建立代理模型，量化失效概率、可靠度与安全包线，反映真实运营条件下的综合风险。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">③ UQ 复合风险分析</span><span class="rc-desc">评估在实际环境下出事的概率。</span></span></label>
+          <label class="radio-card" data-tip="按 SORA 方法逐航段评估对地面与空中人员的风险，计算地面与空中风险等级及安全目标，输出风险等级判定和缓解措施建议，适合航线申请与运行许可。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">④ SORA 风险分析</span><span class="rc-desc">按航线评估对地面人员的风险等级。</span></span></label>
+          <label class="radio-card" data-tip="检测认证、可靠性分析、UQ 复合风险与 SORA 风险四项全做，形成一份综合风险报告，结论可直接用于投保、适航沟通与客户尽调，是保险端常用的服务组合。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">⑤ 综合风险分析</span><span class="rc-desc">以上四项全做，出一份综合报告，常用于投保。</span></span></label>
+          <label class="radio-card selected" data-tip="尚未确定服务范围或资料不齐时选此项：先提交基本信息，负责销售会与您电话确认使用场景、机型与交付要求，再推荐合适的服务组合，不影响本次提交。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">不确定，请销售推荐</span><span class="rc-desc">先提交基本信息，由负责销售与您确认服务范围。</span></span></label>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span class="left">服务不确定时由销售推荐，不影响提交</span>
+        <a class="btn" href="e-08-projects.html">取消</a>
+        <button class="btn btn-primary" data-wizard-next="simple">下一步</button>
+      </div>
+    </div>
+
+    <!-- 第 2 步：项目与机型 -->
+    <div class="hidden" data-wizard-panel="simple" data-step="2">
+      <div class="card">
+        <div class="form-section">
+          <div class="form-section-title">项目信息</div>
+          <div class="form-grid">
+            <div class="field"><label>用途</label><input class="input" placeholder="如：物流配送、巡检、植保" value="物流配送运行风险评估"></div>
+            <div class="field"><label>联系人</label><input class="input" value="陈立"></div>
+            <div class="field"><label>手机号</label><input class="input" value="138****2046"></div>
+            <div class="field"><label>邮箱</label><input class="input" placeholder="选填，用于接收通知"></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">机型（可多行）</div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>机型名称 / 型号</th><th>配置</th><th class="col-num">单机数</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td><input class="input" value="YF-8X"></td><td><input class="input" value="配置 C3"></td><td class="col-num"><input class="input" value="2"></td><td><a data-toast="已移除该行（示意）">移除</a></td></tr>
+                <tr><td><input class="input" value="FH-25"></td><td><input class="input" value="配置 C2"></td><td class="col-num"><input class="input" value="1"></td><td><a data-toast="已移除该行（示意）">移除</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="btn mt-16" data-toast="已增加一行机型"><i data-icon="plus"></i>添加机型</button>
+          <div class="text-3 fs-12 mt-8">机型与配置将同步到机型管理；暂未建档的机型由平台在对接时补全。</div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span class="left">联系人手机号用于销售与您对接</span>
+        <button class="btn" data-wizard-prev="simple">上一步</button>
+        <button class="btn btn-primary" data-wizard-next="simple">下一步</button>
+      </div>
+    </div>
+
+    <!-- 第 3 步：需求与附件 -->
+    <div class="hidden" data-wizard-panel="simple" data-step="3">
+      <div class="card">
+        <div class="form-section">
+          <div class="form-section-title">需求说明</div>
+          <textarea class="textarea" placeholder="请说明使用场景、运行环境、期望交付时间等">用于城郊固定航线物流配送，需评估检测、可靠性、UQ 与 SORA 综合风险，并出具可用于投保的综合报告。</textarea>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">附件</div>
+          <div class="upload-zone" data-toast="已选择文件（示意）"><i data-icon="upload"></i> 点击或拖拽上传技术参数表、配置清单、运行数据等，单个不超过 50 MB</div>
+          <div class="text-3 fs-12 mt-8">新建项目不需要授权书；补充资料请求将在项目详情中按需发起。</div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span class="left">提交人：陈立 · 2026-12-04 · 提交后状态为「平台对接中」</span>
+        <button class="btn" data-wizard-prev="simple">上一步</button>
+        <button class="btn" data-toast="草稿已保存，可在项目列表继续填写">保存草稿</button>
+        <button class="btn btn-primary" data-set-state="sent=1">提交</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

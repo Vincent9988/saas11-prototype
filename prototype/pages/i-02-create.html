@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IN-02 新建评估</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="IN-02">
+<div id="app-content">
+  <div class="state-switcher">
+    <span class="ss-label">流程状态演示：</span>
+    <span class="ss-btn active" data-wizard-goto="ins:1">① 被保企业</span>
+    <span class="ss-btn" data-wizard-goto="ins:2">② 被保机型</span>
+    <span class="ss-btn" data-wizard-goto="ins:3">③ 授权承诺</span>
+    <span class="ss-btn" data-wizard-goto="ins:4">④ 提交成功</span>
+  </div>
+  <div class="page-header">
+    <div>
+      <h1>新建评估</h1>
+      <div class="desc">服务固定为⑤综合风险分析；一台机型拆分为一张服务单，提交后进入资料收集，由平台销售联系被保企业补齐资料。</div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="i-03-assessments.html">返回评估列表</a>
+    </div>
+  </div>
+
+  <div class="steps" data-wizard="ins">
+    <div class="step" data-wizard-goto="ins:1"><span class="circle">1</span><span class="s-title">被保企业</span></div>
+    <div class="step" data-wizard-goto="ins:2"><span class="circle">2</span><span class="s-title">被保机型</span></div>
+    <div class="step" data-wizard-goto="ins:3"><span class="circle">3</span><span class="s-title">授权承诺</span></div>
+  </div>
+
+  <div data-wizard-panel="ins" data-step="1">
+    <div class="card">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">被保企业不进入平台，由保险机构代为录入资料并取得授权；企业名称与统一社会信用代码需与营业执照一致。</div></div>
+      <div class="form-section">
+        <div class="form-section-title">被保企业信息</div>
+        <div class="form-grid">
+          <div class="field">
+            <label><span class="req">*</span>企业名称</label>
+            <input class="input" value="嘉兴丰禾农业服务有限公司">
+          </div>
+          <div class="field">
+            <label><span class="req">*</span>统一社会信用代码</label>
+            <input class="input mono" value="91330402MA2CX9L21R">
+          </div>
+          <div class="field">
+            <label><span class="req">*</span>联系人</label>
+            <input class="input" value="徐建国">
+          </div>
+          <div class="field">
+            <label><span class="req">*</span>手机号</label>
+            <input class="input" value="139****5518">
+            <div class="help">用于平台线下联系，被保企业不会获得平台账号</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span class="left">服务已固定为⑤综合风险分析</span>
+      <a class="btn" href="i-03-assessments.html">取消</a>
+      <button class="btn btn-primary" data-wizard-next="ins">下一步</button>
+    </div>
+  </div>
+
+  <div class="hidden" data-wizard-panel="ins" data-step="2">
+    <div class="card">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">可添加多台机型；平台按“一机型一服务单”拆分，本单 2 台机型将拆分为 2 张服务单。</div></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>机型</th>
+              <th>厂商</th>
+              <th class="col-num">数量（台）</th>
+              <th>备注</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input class="input" value="FH-25"></td>
+              <td><input class="input" value="浙江丰飞航空科技有限公司"></td>
+              <td><input class="input num" value="6"></td>
+              <td><input class="input wide" value="植保版 · 双电池 · 20 L 药箱"></td>
+              <td><a class="text-red" data-toast="删除机型（示意）">删除</a></td>
+            </tr>
+            <tr>
+              <td><input class="input" value="FH-16"></td>
+              <td><input class="input" value="浙江丰飞航空科技有限公司"></td>
+              <td><input class="input num" value="4"></td>
+              <td><input class="input wide" value="巡检版 · 单电池 · 云台相机"></td>
+              <td><a class="text-red" data-toast="删除机型（示意）">删除</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="btn mt-16" data-toast="已添加一行机型（示意）"><i data-icon="plus"></i>添加机型</button>
+    </div>
+    <div class="footer-bar">
+      <span class="left">已录入 2 台机型，合计 10 台</span>
+      <button class="btn" data-wizard-prev="ins">上一步</button>
+      <button class="btn btn-primary" data-wizard-next="ins">下一步</button>
+    </div>
+  </div>
+
+  <div class="hidden" data-wizard-panel="ins" data-step="3">
+    <div class="card">
+      <div class="form-section">
+        <div class="form-section-title">授权与承诺</div>
+        <label class="checkbox"><input type="checkbox" checked><span>被保企业已授权平台处理其无人机数据，并同意将评估结果用于保险核保</span></label>
+        <div class="field mt-16">
+          <label><span class="req">*</span>授权书</label>
+          <div class="upload-zone" data-toast="上传被保企业盖章授权书（示意）"><i data-icon="upload"></i><div class="mt-8">上传被保企业盖章的授权书（PDF，≤10 MB）</div></div>
+          <div class="help">检测到 FH-25 存在平台可复用成果（RU-2026-0031），授权书为必填附件。</div>
+        </div>
+      </div>
+      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body"><div class="b-title">授权附件为必填</div>本单命中平台已有检测与仿真成果，缺少授权书将无法进入履约；请上传盖章授权书后再提交。</div></div>
+      <div class="banner banner-lock"><i data-icon="lock" class="b-icon"></i><div class="b-body">授权书仅用于确认数据处理与保险使用范围，平台不会向被保企业开放账号或原始技术数据。</div></div>
+    </div>
+    <div class="footer-bar">
+      <span class="left">提交人：周敏 · 2026-12-04 · 提交后状态为“资料收集中”</span>
+      <button class="btn" data-wizard-prev="ins">上一步</button>
+      <button class="btn btn-primary" data-wizard-goto="ins:4">提交评估</button>
+    </div>
+  </div>
+
+  <div class="hidden" data-wizard-panel="ins" data-step="4">
+    <div class="card">
+      <div class="result-page">
+        <div class="r-icon">✓</div>
+        <h1>评估已提交</h1>
+        <div class="text-2">评估号 <b class="mono">RA-20261204-0002</b> · 当前状态 <span class="tag tag-blue">资料收集中</span></div>
+        <div class="text-2 mt-8">平台销售将按本机构提供的企业信息联系被保企业，补齐资料后进入履约；进度可在评估列表查看。</div>
+        <div class="text-center mt-24">
+          <a class="btn btn-primary mr-8" href="i-03-assessments.html">查看评估列表</a>
+          <a class="btn" href="i-01-dashboard.html">返回工作台</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
