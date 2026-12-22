@@ -6,7 +6,7 @@
 <title>PL-46 新建需求</title>
 <link rel="stylesheet" href="../css/styles.css">
 </head>
-<!-- 平台端新建保险需求（A-11）：保险机构与来源 → 被保企业与需求 → 授权书与提交。快照 2026-12-09 -->
+<!-- 平台端新建保险需求（A-11）：保险机构与来源 → 被保企业与需求 → 资料与提交。快照 2026-12-08 -->
 <body data-page="PL-46">
 <div id="app-content">
 
@@ -14,26 +14,21 @@
     <span class="ss-label">步骤演示：</span>
     <span class="ss-btn" data-wizard-goto="insreq:1">① 保险机构与来源</span>
     <span class="ss-btn" data-wizard-goto="insreq:2">② 被保企业与需求</span>
-    <span class="ss-btn" data-wizard-goto="insreq:3">③ 授权书与提交</span>
+    <span class="ss-btn" data-wizard-goto="insreq:3">③ 资料与提交</span>
   </div>
 
   <div class="page-header">
     <div>
       <h1>新建需求</h1>
-      <div class="desc">保险机构固定购买⑤ 综合风险分析；登记时必须上传被保企业授权书，状态为「待核对授权」。</div>
+      <div class="desc">保险机构固定购买⑤ 综合风险分析；登记后状态为「待处理」。</div>
     </div>
     <div class="actions"><a class="btn" href="p-08-insurance-projects.html?state=tab=requests">返回需求列表</a></div>
-  </div>
-
-  <div class="banner banner-warning mb-16">
-    <i data-icon="alert" class="b-icon"></i>
-    <div class="b-body"><b>授权前置：</b>授权书须载明授权范围、有效期、是否同意平台联系被保企业收集资料与协调送样、是否同意复用被保企业成果；核对通过前销售不能接单、不能联系被保企业（R-21、R-22）。</div>
   </div>
 
   <div class="steps" data-wizard="insreq">
     <div class="step" data-wizard-goto="insreq:1"><span class="circle">1</span><span class="s-title">保险机构与来源</span></div>
     <div class="step" data-wizard-goto="insreq:2"><span class="circle">2</span><span class="s-title">被保企业与需求</span></div>
-    <div class="step" data-wizard-goto="insreq:3"><span class="circle">3</span><span class="s-title">授权书与提交</span></div>
+    <div class="step" data-wizard-goto="insreq:3"><span class="circle">3</span><span class="s-title">资料与提交</span></div>
   </div>
 
   <!-- 步骤 1 保险机构与来源 -->
@@ -43,7 +38,7 @@
         <div class="form-section-title">保险机构与来源</div>
         <div class="form-grid cols-2">
           <div class="field"><label><span class="req">*</span>保险机构</label><select class="select"><option>太平科技保险股份有限公司</option><option>平安财产保险浙江分公司</option><option>人保财产保险浙江分公司</option><option>国寿财险杭州中心支公司</option></select><div class="help">仅可选择本人负责的保险机构；状态须为「正常」。</div></div>
-          <div class="field"><label>负责销售</label><input class="input" value="林岚（本人）" readonly></div>
+          <div class="field"><label>负责销售</label><input class="input" value="陈可（本人）" readonly></div>
           <div class="field"><label><span class="req">*</span>需求来源渠道</label><select class="select"><option>电话</option><option>微信</option><option>邮件</option><option>面谈</option><option>其他</option></select></div>
           <div class="field"><label>需求日期</label><input class="input" type="date" value="2026-12-08"></div>
           <div class="field"><label>保险机构联系人</label><select class="select"><option>周敏 · 核保经理 · 138****6672</option><option>新增联系人…</option></select></div>
@@ -64,7 +59,7 @@
       <div class="form-section">
         <div class="form-section-title">被保企业</div>
         <div class="form-grid cols-2">
-          <div class="field"><label><span class="req">*</span>被保企业名称</label><input class="input" placeholder="与授权书、营业执照一致"></div>
+          <div class="field"><label><span class="req">*</span>被保企业名称</label><input class="input" placeholder="与营业执照一致"></div>
           <div class="field"><label><span class="req">*</span>统一社会信用代码（USCC）</label><input class="input mono" placeholder="18 位"></div>
           <div class="field"><label>被保企业联系人</label><input class="input" placeholder="姓名"></div>
           <div class="field"><label>联系电话</label><input class="input" placeholder="手机号"></div>
@@ -81,43 +76,19 @@
     </div>
   </div>
 
-  <!-- 步骤 3 授权书与提交 -->
+  <!-- 步骤 3 资料与提交 -->
   <div class="hidden" data-wizard-panel="insreq" data-step="3">
     <div class="card">
       <div class="form-section">
-        <div class="form-section-title">被保企业授权书</div>
-        <div class="upload-zone mb-16" data-toast="已选择授权书（示意）"><i data-icon="upload"></i> 上传被保企业授权书扫描件（PDF / 图片，支持多页），单个不超过 20 MB</div>
-        <div class="form-grid cols-2">
-          <div class="field"><label><span class="req">*</span>有效期</label><input class="input" value="2026-12-01 ~ 2027-03-31"></div>
-          <div class="field"><label><span class="req">*</span>授权范围</label><input class="input" value="嘉兴丰禾农业服务有限公司 · 用于本项目"></div>
-          <div class="field"><label><span class="req">*</span>同意平台联系被保企业</label>
-            <div class="flex gap-16 h-32c">
-              <label class="radio"><input type="radio" name="contact-auth" checked> 同意</label>
-              <label class="radio"><input type="radio" name="contact-auth"> 不同意</label>
-            </div>
-            <div class="help">不同意时，由销售向保险机构索取资料，不得直接联系被保企业。</div>
-          </div>
-          <div class="field"><label><span class="req">*</span>同意复用被保企业成果</label>
-            <div class="flex gap-16 h-32c">
-              <label class="radio"><input type="radio" name="reuse-auth" checked> 允许</label>
-              <label class="radio"><input type="radio" name="reuse-auth"> 不允许</label>
-            </div>
-            <div class="help">复用只显示为「已有成果核验」，不说明来源（R-04、R-74）。</div>
-          </div>
-          <div class="field span-all"><label class="checkbox"><input type="checkbox" checked> 已核对授权书含被保企业签章</label></div>
-        </div>
-      </div>
-
-      <div class="form-section">
-        <div class="form-section-title">保险机构提供的资料（选填）</div>
+        <div class="form-section-title">资料与说明</div>
         <div class="upload-zone" data-toast="已选择文件（示意）"><i data-icon="upload"></i> 上传保单信息、机型资料等，单个不超过 50 MB</div>
       </div>
 
       <div class="footer-bar">
-        <span class="left">保存后状态为「待核对授权」，系统通知运营核对</span>
+        <span class="left">保存后状态为「待处理」，系统通知运营跟进</span>
         <button class="btn" data-wizard-prev="insreq">上一步</button>
-        <a class="btn" href="p-08-insurance-projects.html?state=tab=requests" data-toast="需求已登记：IR-20261208-0004">保存需求</a>
-        <a class="btn btn-primary" href="p-29-insurance-new.html">保存并新建项目</a>
+        <a class="btn" href="p-08-insurance-projects.html?state=tab=requests" data-go="p-08-insurance-projects.html?state=tab=requests" data-toast="需求已登记：IR-20261208-0013，状态：待处理">保存需求</a>
+        <button class="btn btn-primary" data-toast="请先保存需求，随后可新建项目">保存并新建项目</button>
       </div>
     </div>
   </div>

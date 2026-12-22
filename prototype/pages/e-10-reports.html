@@ -6,148 +6,105 @@
 <title>EN-10 报告中心</title>
 <link rel="stylesheet" href="../css/styles.css">
 </head>
-<!-- 企业端报告中心：只显示已完成并对企业可见的报告。示例快照：2026-12-04 10:00 -->
+<!-- 企业端报告中心：只显示对企业开放的报告（待登记交付、已交付、已换版）。示例快照：2026-12-08 10:00 -->
 <body data-page="EN-10" data-default-state="seg=all">
 <div id="app-content">
 
   <div class="page-header">
     <div>
       <h1>报告中心</h1>
-      <div class="desc">只显示已完成的报告。可在线预览、下载 PDF，或导出 Excel / JSON；下载链接签名限时 24 小时。</div>
+      <div class="desc">只显示对企业开放的报告。可在线预览、下载 PDF，或导出 Excel / JSON；下载链接 24 小时内可用。</div>
     </div>
     <div class="actions"><a class="btn" href="e-08-projects.html"><i data-icon="folder"></i>返回项目列表</a></div>
   </div>
 
   <div class="card mb-16">
     <div class="filter-bar">
-      <div class="field"><label>关键字</label><input class="input" placeholder="报告编号 / 所属项目 / 机型"></div>
-      <div class="field"><label>报告类型</label><select class="select"><option>全部</option><option>① 检测报告</option><option>② 可靠性分析报告</option><option>③ UQ 复合风险分析报告</option><option>④ SORA 风险分析报告</option><option>⑤ 综合风险分析报告</option></select></div>
-      <div class="field"><label>状态</label><select class="select"><option>全部</option><option>有效</option><option>已换版</option></select></div>
-      <div class="field"><label>完成日期</label><input class="input" value="2026-11-01 ~ 2026-12-04"></div>
-      <div class="filter-actions"><button class="btn">重置</button><button class="btn btn-primary"><i data-icon="search"></i>查询</button></div>
+      <div class="field"><label>关键字</label><input class="input" id="flt-kw" placeholder="报告编号 / 所属项目 / 机型"></div>
+      <div class="field"><label>报告类型</label><select class="select" id="flt-type"><option>全部</option><option>① 检测认证报告</option><option>② 可靠性分析报告</option><option>③ UQ 复合风险分析报告</option><option>④ SORA 风险分析报告</option><option>⑤ 综合风险分析报告</option></select></div>
+      <div class="field"><label>状态</label><select class="select" id="flt-st"><option>全部</option><option>待登记交付</option><option>已交付</option><option>已换版</option><option>已作废</option></select></div>
+      <div class="field"><label>签发日期</label><input class="input" id="flt-date" value="2026-11-01 ~ 2026-12-08"></div>
+      <div class="filter-actions"><button class="btn" id="flt-reset">重置</button><button class="btn btn-primary" id="flt-go"><i data-icon="search"></i>查询</button></div>
     </div>
   </div>
 
   <div class="card">
     <div class="table-toolbar">
       <div class="segmented">
-        <span class="seg active" data-set-state="seg=all">全部 6</span>
-        <span class="seg" data-set-state="seg=valid">有效 4</span>
-        <span class="seg" data-set-state="seg=old">已换版 2</span>
+        <span class="seg active" data-set-state="seg=all">全部 2</span>
+        <span class="seg" data-set-state="seg=valid">已交付 1</span>
+        <span class="seg" data-set-state="seg=old">已换版 1</span>
       </div>
       <span class="text-3 fs-13">报告换版后旧版仍可查看</span>
     </div>
 
     <div class="table-wrap">
       <table class="table">
-        <thead><tr><th>报告编号</th><th>类型</th><th>所属项目</th><th>子项</th><th>机型</th><th>版本</th><th>完成日期</th><th>状态</th><th>操作</th></tr></thead>
+        <thead><tr><th>报告编号</th><th>类型</th><th>所属项目</th><th>子项</th><th>机型</th><th>版本</th><th>签发日期</th><th>状态</th><th>操作</th></tr></thead>
         <tbody>
           <tr data-show="seg=all,valid">
-            <td><a class="mono" data-open="modal-report">ZS-DC-2026-0012</a></td>
-            <td><span class="tag plain tag-blue">① 检测报告</span></td>
-            <td><a href="e-09-project-detail.html">XM-20261201-0001</a><div class="sub">YF-8X 综合风险分析</div></td>
-            <td class="mono">SO-1-20261205-0001</td>
-            <td>YF-8X<div class="sub">配置 C3</div></td>
-            <td>V1</td>
-            <td class="nowrap">2026-12-03</td>
-            <td><span class="tag tag-green">有效</span></td>
-            <td><span class="link-actions"><a data-open="modal-report">预览</a><a data-toast="报告 PDF 已开始下载（链接 24 小时内有效）">下载 PDF</a><a data-open="modal-export">导出 Excel</a><a data-open="modal-export">导出 JSON</a></span></td>
-          </tr>
-
-          <tr data-show="seg=all,valid">
-            <td><a class="mono" data-open="modal-report">ZS-ZH-2026-0003</a></td>
+            <td><a class="mono" data-open="modal-report" data-rno="ZS-EP-2026-0008" data-rver="V2" data-rdate="2026-11-28" data-rst="已交付" data-rsub="SO-20261026-0001">ZS-EP-2026-0008</a></td>
             <td><span class="tag plain tag-blue">⑤ 综合风险分析报告</span></td>
-            <td><a data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261118-0008</a><div class="sub">XT-12 综合风险分析</div></td>
-            <td class="mono">SO-5-20261120-0006</td>
-            <td>XT-12<div class="sub">配置 C1</div></td>
+            <td><a href="e-09-project-detail.html?p=ER-20261022-0001">ER-20261022-0001</a><div class="sub">NY-06 综合风险分析</div></td>
+            <td class="mono">SO-20261026-0001</td>
+            <td>NY-06<div class="sub">配置 C1</div></td>
             <td>V2</td>
             <td class="nowrap">2026-11-28</td>
-            <td><span class="tag tag-green">有效</span></td>
-            <td><span class="link-actions"><a data-open="modal-report">预览</a><a data-toast="报告 PDF 已开始下载（链接 24 小时内有效）">下载 PDF</a><a data-open="modal-export">导出 Excel</a><a data-open="modal-export">导出 JSON</a></span></td>
+            <td><span class="tag tag-green">已交付</span></td>
+            <td><span class="link-actions"><a data-open="modal-report" data-rno="ZS-EP-2026-0008" data-rver="V2" data-rdate="2026-11-28" data-rst="已交付" data-rsub="SO-20261026-0001">预览</a><a data-toast="报告 PDF 已开始下载（链接 24 小时内可用）">下载 PDF</a><a data-open="modal-export" data-rno="ZS-EP-2026-0008 V2">导出 Excel</a><a data-open="modal-export" data-rno="ZS-EP-2026-0008 V2">导出 JSON</a></span></td>
           </tr>
-
           <tr data-show="seg=all,old">
-            <td><a class="mono" data-open="modal-report">ZS-ZH-2026-0003</a></td>
+            <td><a class="mono" data-open="modal-report" data-rno="ZS-EP-2026-0008" data-rver="V1" data-rdate="2026-11-20" data-rst="已换版" data-rsub="SO-20261026-0001">ZS-EP-2026-0008</a></td>
             <td><span class="tag plain tag-gray">⑤ 综合风险分析报告</span></td>
-            <td><a data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261118-0008</a><div class="sub">XT-12 综合风险分析</div></td>
-            <td class="mono">SO-5-20261120-0006</td>
-            <td>XT-12<div class="sub">配置 C1</div></td>
+            <td><a href="e-09-project-detail.html?p=ER-20261022-0001">ER-20261022-0001</a><div class="sub">NY-06 综合风险分析</div></td>
+            <td class="mono">SO-20261026-0001</td>
+            <td>NY-06<div class="sub">配置 C1</div></td>
             <td>V1</td>
-            <td class="nowrap">2026-11-15</td>
+            <td class="nowrap">2026-11-20</td>
             <td><span class="tag tag-gray">已换版</span></td>
-            <td><span class="link-actions"><a data-open="modal-report">预览旧版</a><a data-toast="已换版报告仍可下载（链接 24 小时内有效）">下载 PDF</a></span></td>
-          </tr>
-
-          <tr data-show="seg=all,valid">
-            <td><a class="mono" data-open="modal-report">ZS-KK-2026-0007</a></td>
-            <td><span class="tag plain tag-blue">② 可靠性分析报告</span></td>
-            <td><a data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261112-0004</a><div class="sub">FH-25 可靠性分析</div></td>
-            <td class="mono">SO-2-20261114-0007</td>
-            <td>FH-25<div class="sub">配置 C2</div></td>
-            <td>V1</td>
-            <td class="nowrap">2026-11-22</td>
-            <td><span class="tag tag-green">有效</span></td>
-            <td><span class="link-actions"><a data-open="modal-report">预览</a><a data-toast="报告 PDF 已开始下载（链接 24 小时内有效）">下载 PDF</a><a data-open="modal-export">导出 Excel</a><a data-open="modal-export">导出 JSON</a></span></td>
-          </tr>
-
-          <tr data-show="seg=all,valid">
-            <td><a class="mono" data-open="modal-report">ZS-SO-2026-0011</a></td>
-            <td><span class="tag plain tag-blue">④ SORA 风险分析报告</span></td>
-            <td><a data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261028-0002</a><div class="sub">LT-4 SORA 风险分析</div></td>
-            <td class="mono">SO-4-20261030-0011</td>
-            <td>LT-4<div class="sub">配置 B1</div></td>
-            <td>V1</td>
-            <td class="nowrap">2026-11-15</td>
-            <td><span class="tag tag-green">有效</span></td>
-            <td><span class="link-actions"><a data-open="modal-report">预览</a><a data-toast="报告 PDF 已开始下载（链接 24 小时内有效）">下载 PDF</a><a data-open="modal-export">导出 Excel</a><a data-open="modal-export">导出 JSON</a></span></td>
-          </tr>
-
-          <tr data-show="seg=all,old">
-            <td><a class="mono" data-open="modal-report">ZS-KK-2025-0088</a></td>
-            <td><span class="tag plain tag-gray">② 可靠性分析报告</span></td>
-            <td><a data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20251016-0011</a><div class="sub">YF-8X 可靠性分析（历史）</div></td>
-            <td class="mono">SO-2-20251018-0088</td>
-            <td>YF-8X<div class="sub">配置 C2</div></td>
-            <td>V1</td>
-            <td class="nowrap">2025-11-20</td>
-            <td><span class="tag tag-gray">已换版</span></td>
-            <td><span class="link-actions"><a data-open="modal-report">预览旧版</a><a data-toast="已换版报告仍可下载（链接 24 小时内有效）">下载 PDF</a></span></td>
+            <td><span class="link-actions"><a data-open="modal-report" data-rno="ZS-EP-2026-0008" data-rver="V1" data-rdate="2026-11-20" data-rst="已换版" data-rsub="SO-20261026-0001">预览旧版</a><a data-toast="已换版报告仍可下载（链接 24 小时内可用）">下载 PDF</a></span></td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div class="pagination"><span>共 6 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+    <div class="empty hidden" id="list-empty">
+      <div class="e-icon"><i data-icon="file"></i></div>
+      <div class="e-title">没有符合条件的报告</div>
+      <div>当前分段或筛选条件下暂无报告，请调整后重试。</div>
+    </div>
+
+    <div class="pagination"><span id="list-total">共 2 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
     <div class="text-3 fs-12 mt-8">报告编号与版本一一对应；同一报告换版后，旧版标记“已换版”并保留查看入口。</div>
   </div>
 </div>
 
-<!-- 报告预览 -->
+<!-- 报告预览（内容由所点报告行填充） -->
 <div class="mask" id="modal-report">
   <div class="modal wide">
-    <div class="modal-header"><h2>报告预览</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2 id="rp-title">报告预览</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="doc-preview">
         <div class="doc-page">
           <div class="watermark"></div>
-          <h1>检测报告</h1>
-          <div class="doc-no">报告编号：ZS-DC-2026-0012 · 版本 V1 · 完成日期 2026-12-03</div>
+          <h1>综合风险分析报告</h1>
+          <div class="doc-no" id="rp-no">报告编号：—</div>
           <div class="desc-list cols-2">
             <div class="desc-item"><span class="k">委托单位</span><span class="v">浙江云翼航空科技有限公司</span></div>
-            <div class="desc-item"><span class="k">受检机型</span><span class="v">YF-8X / 配置 C3</span></div>
-            <div class="desc-item"><span class="k">项目 / 子项</span><span class="v">XM-20261201-0001 / SO-1-20261205-0001</span></div>
-            <div class="desc-item"><span class="k">检测类别</span><span class="v">整机性能、动力系统</span></div>
+            <div class="desc-item"><span class="k">评估机型</span><span class="v">NY-06 / 配置 C1</span></div>
+            <div class="desc-item"><span class="k">项目 / 子项</span><span class="v" id="rp-sub">—</span></div>
+            <div class="desc-item"><span class="k">报告类型</span><span class="v">⑤ 综合风险分析报告</span></div>
           </div>
           <div class="doc-line"></div>
           <div class="doc-line w80"></div>
           <div class="doc-line w60"></div>
           <h3 class="mt-24">结论摘要</h3>
-          <p class="text-2">受检 YF-8X（配置 C3）在悬停、最大速度、爬升率与抗风项目上的实测结果均满足 GB/T 38909-2020 对应要求；样品判定有效。</p>
+          <p class="text-2">本报告综合检测、可靠性、UQ 复合风险与 SORA 分析结果给出整体风险结论；具体指标、前提条件与缓解措施见报告正文。</p>
           <p class="text-3 fs-12 mt-16">本报告仅对来样负责，未经平台书面同意不得部分复制或用于宣传。</p>
         </div>
       </div>
     </div>
-    <div class="modal-footer"><button class="btn" data-close>关闭</button><button class="btn btn-primary" data-toast="报告 PDF 已开始下载（链接 24 小时内有效）">下载 PDF</button></div>
+    <div class="modal-footer"><button class="btn" data-close>关闭</button><button class="btn btn-primary" data-toast="报告 PDF 已开始下载（链接 24 小时内可用）">下载 PDF</button></div>
   </div>
 </div>
 
@@ -156,22 +113,54 @@
   <div class="modal">
     <div class="modal-header"><h2>导出结构化数据</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
-      <div class="flex gap-12 items-start"><span class="confirm-icon"><i data-icon="download"></i></span><div>导出报告编号、版本、完成时间与结论摘要。<div class="text-3 mt-8">文件将包含导出时间与“数据效力以报告为准”声明；不含平台内部过程数据。</div></div></div>
+      <div class="flex gap-12 items-start"><span class="confirm-icon"><i data-icon="download"></i></span><div>导出报告编号、版本、签发时间与结论摘要。<div class="text-3 mt-8">文件将包含导出时间与“数据效力以报告为准”声明；不含平台内部过程数据。</div></div></div>
       <div class="form-grid mt-16">
         <div class="field"><label>导出格式</label><select class="select"><option>Excel（.xlsx）</option><option>JSON（.json）</option></select></div>
         <div class="field"><label>导出范围</label><select class="select"><option>当前报告</option><option>当前筛选结果</option></select></div>
-        <div class="field span-all"><label>报告编号</label><input class="input" value="ZS-DC-2026-0012" readonly></div>
+        <div class="field span-all"><label>报告编号</label><input class="input mono" id="ex-no" value="ZS-EP-2026-0008 V2" readonly></div>
       </div>
       <div class="banner banner-lock mt-16">
         <i data-icon="lock" class="b-icon"></i>
         <div class="b-body">导出数据仅用于企业内部风险评估；对外使用请以签发的 PDF 报告为准。</div>
       </div>
     </div>
-    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="导出任务已创建，请稍后在下载中心查看">确认导出</button></div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="导出完成后将自动下载（示意）">确认导出</button></div>
   </div>
 </div>
 
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+/* 预览 / 导出弹窗按所点行填充；筛选与分段联动，无结果显示空状态 */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function rows() { return Array.prototype.slice.call(document.querySelectorAll(".table tbody tr")); }
+  function refresh() {
+    var kw = $("flt-kw").value.trim().toLowerCase(), ty = $("flt-type").value, st = $("flt-st").value, n = 0;
+    rows().forEach(function (r) {
+      var ok = (!kw || r.textContent.toLowerCase().indexOf(kw) > -1) && (ty === "全部" || r.children[1].textContent.indexOf(ty.replace(/报告$/, "")) > -1) && (st === "全部" || r.children[7].textContent.trim() === st);
+      r.style.display = ok ? "" : "none";
+      if (ok && !r.classList.contains("hidden")) n++;
+    });
+    $("list-empty").classList.toggle("hidden", n > 0);
+    $("list-total").textContent = "共 " + n + " 条";
+  }
+  document.addEventListener("click", function (e) {
+    var t;
+    if ((t = e.target.closest('[data-open="modal-report"]')) && t.getAttribute("data-rno")) {
+      $("rp-title").textContent = "报告预览 · " + t.getAttribute("data-rno") + " " + t.getAttribute("data-rver");
+      $("rp-no").textContent = "报告编号：" + t.getAttribute("data-rno") + " · 版本 " + t.getAttribute("data-rver") + " · 签发日期 " + t.getAttribute("data-rdate") + " · " + t.getAttribute("data-rst");
+      $("rp-sub").textContent = "ER-20261022-0001 / " + t.getAttribute("data-rsub");
+    }
+    if ((t = e.target.closest('[data-open="modal-export"]')) && t.getAttribute("data-rno")) $("ex-no").value = t.getAttribute("data-rno");
+    if (e.target.closest("#flt-go")) refresh();
+    else if (e.target.closest("#flt-reset")) {
+      $("flt-kw").value = ""; $("flt-type").selectedIndex = 0; $("flt-st").selectedIndex = 0; $("flt-date").value = "2026-11-01 ~ 2026-12-08";
+      Proto.setState("seg", "all"); refresh();
+    } else if (e.target.closest(".segmented .seg")) setTimeout(refresh, 0);
+  });
+  document.addEventListener("DOMContentLoaded", function () { setTimeout(refresh, 0); });
+})();
+</script>
 </body>
 </html>

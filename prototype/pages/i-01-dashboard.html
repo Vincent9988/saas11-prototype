@@ -11,7 +11,7 @@
   <div class="page-header">
     <div>
       <h1>周敏，上午好</h1>
-      <div class="desc">今天是 2026-12-04 星期五 · 2 个评估正在资料收集中，API 授权将在 27 天后到期。</div>
+      <div class="desc">今天是 2026-12-08 星期二 · 1 个评估正在资料收集中，2 项补充资料待响应，API 授权将在 23 天后到期。</div>
     </div>
     <div class="actions">
       <a class="btn btn-primary" href="i-02-create.html"><i data-icon="plus"></i>新建评估</a>
@@ -21,23 +21,41 @@
   <div class="grid-4 mb-16">
     <a class="stat-card" href="i-03-assessments.html">
       <div class="label">评估总数<span class="stat-icon"><i data-icon="folder"></i></span></div>
-      <div class="big-num">6</div>
-      <div class="foot">在管 6 项，历史归档 4 项</div>
+      <div class="big-num">7</div>
+      <div class="foot">在管 5 项，历史归档 2 项</div>
+    </a>
+    <a class="stat-card" href="i-03-assessments.html?state=seg=accept">
+      <div class="label">资料收集中<span class="stat-icon"><i data-icon="inbox"></i></span></div>
+      <div class="big-num">1</div>
+      <div class="foot">宁波天巡巡检风险评估</div>
     </a>
     <a class="stat-card" href="i-03-assessments.html?state=seg=doing">
       <div class="label">进行中<span class="stat-icon"><i data-icon="refresh"></i></span></div>
-      <div class="big-num">4</div>
-      <div class="foot">履约、复核、审核、待完成各 1 项</div>
+      <div class="big-num">2</div>
+      <div class="foot">履约中 1 项，报告审核中 1 项</div>
     </a>
-    <a class="stat-card warning" href="i-03-assessments.html?state=seg=doing">
+    <a class="stat-card" href="i-03-assessments.html?state=seg=confirm">
       <div class="label">待完成<span class="stat-icon"><i data-icon="clock"></i></span></div>
-      <div class="big-num">3 台</div>
-      <div class="foot">报告已完成，待运营确认交付条件</div>
+      <div class="big-num">0</div>
+      <div class="foot">暂无等待平台确认交付条件的评估</div>
     </a>
+  </div>
+
+  <div class="grid-3 mb-16">
     <a class="stat-card" href="i-03-assessments.html?state=seg=delivered">
       <div class="label">本月已完成<span class="stat-icon"><i data-icon="check-circle"></i></span></div>
-      <div class="big-num">5</div>
-      <div class="foot">涉及 2 份已签发报告</div>
+      <div class="big-num">0</div>
+      <div class="foot">本月暂无完成的评估，最近完成于 2026-11-19</div>
+    </a>
+    <a class="stat-card" href="i-08-reports.html">
+      <div class="label">已签发报告<span class="stat-icon"><i data-icon="file"></i></span></div>
+      <div class="big-num">2 份</div>
+      <div class="foot">ZS-IP-2026-0002、ZS-IP-2026-0003</div>
+    </a>
+    <a class="stat-card warning" href="i-04-assessment-detail.html?state=tab=requests">
+      <div class="label">待补充资料 / 重新送样<span class="stat-icon"><i data-icon="alert"></i></span></div>
+      <div class="big-num">2 项</div>
+      <div class="foot">待响应 2 项（1 项已逾期 2 天），需重新送样 0 项</div>
     </a>
   </div>
 
@@ -61,39 +79,39 @@
             </thead>
             <tbody>
               <tr>
-                <td><a href="i-04-assessment-detail.html">丰禾农业植保机队风险评估</a><div class="sub mono">RA-20261201-0001</div></td>
-                <td>嘉兴丰禾</td>
-                <td><span class="tag tag-blue">资料收集中</span></td>
-                <td class="nowrap">2026-12-28</td>
-                <td class="text-3">—</td>
+                <td><a href="i-04-assessment-detail.html?state=status=auth">湖州经纬城际物流风险评估</a><div class="sub mono">RA-20261207-0007</div></td>
+                <td>湖州经纬</td>
+                <td><span class="tag tag-orange">待处理</span></td>
+                <td class="nowrap text-3">—</td>
+                <td class="text-3">未出具</td>
               </tr>
               <tr>
-                <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">绍兴电力巡检风险评估</a><div class="sub mono">RA-20261128-0003</div></td>
+                <td><a href="i-04-assessment-detail.html?state=status=collect">宁波天巡巡检风险评估</a><div class="sub mono">RA-20261202-0006</div></td>
+                <td>宁波天巡</td>
+                <td><span class="tag tag-blue">资料收集中</span></td>
+                <td class="nowrap">2027-01-06</td>
+                <td class="text-3">未出具</td>
+              </tr>
+              <tr>
+                <td><a href="i-04-assessment-detail.html">嘉兴丰禾植保作业风险评估</a><div class="sub mono">RA-20261125-0005</div></td>
+                <td>嘉兴丰禾</td>
+                <td><span class="tag tag-blue">履约中</span></td>
+                <td class="nowrap">2026-12-18</td>
+                <td><span class="tag tag-orange">待签发</span></td>
+              </tr>
+              <tr>
+                <td><a data-toast="该评估暂无详情演示，请查看「嘉兴丰禾植保作业风险评估」">台州农联植保作业风险评估</a><div class="sub mono">RA-20261125-0004</div></td>
+                <td>台州农联</td>
+                <td><span class="tag tag-gray">已暂停</span></td>
+                <td class="nowrap">2026-12-24</td>
+                <td class="text-3">未出具</td>
+              </tr>
+              <tr>
+                <td><a data-toast="该评估暂无详情演示，请查看「嘉兴丰禾植保作业风险评估」">绍兴电力电力巡检风险评估</a><div class="sub mono">RA-20261030-0003</div></td>
                 <td>绍兴电力</td>
                 <td><span class="tag tag-purple">报告审核中</span></td>
                 <td class="nowrap">2026-12-15</td>
                 <td><span class="tag tag-orange">待签发</span></td>
-              </tr>
-              <tr>
-                <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">嵊泗海岛巡检评估</a><div class="sub mono">RA-20261125-0009</div></td>
-                <td>嵊泗海投</td>
-                <td><span class="tag tag-orange">待完成</span></td>
-                <td class="nowrap">2026-12-05</td>
-                <td><span class="tag tag-green">已签发</span></td>
-              </tr>
-              <tr>
-                <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">台州农联植保机队评估</a><div class="sub mono">RA-20261204-0002</div></td>
-                <td>台州农联</td>
-                <td><span class="tag tag-blue">资料收集中</span></td>
-                <td class="nowrap">2027-01-10</td>
-                <td class="text-3">—</td>
-              </tr>
-              <tr>
-                <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">宁波天巡物流机队风险评估</a><div class="sub mono">RA-20261202-0005</div></td>
-                <td>宁波天巡</td>
-                <td><span class="tag tag-blue">资料复核与补充中</span></td>
-                <td class="nowrap">2027-01-06</td>
-                <td class="text-3">—</td>
               </tr>
             </tbody>
           </table>
@@ -111,8 +129,8 @@
           <span class="mono">AP-2026-0003</span>
           <span class="tag tag-orange">即将到期</span>
         </div>
-        <div class="fs-12 text-2">Client ID：<span class="mono">zs_live_hx_9f2c</span></div>
-        <div class="fs-12 text-2 mt-8">有效期至 <b>2026-12-31</b>，剩余 27 天</div>
+        <div class="fs-12 text-2">Client ID：<span class="mono">zs_live_tp_9f2c</span></div>
+        <div class="fs-12 text-2 mt-8">有效期至 <b>2026-12-31</b>，剩余 23 天</div>
         <div class="banner banner-warning mt-16">到期后接口调用将中断，请提前申请续期。</div>
         <a class="btn btn-sm" href="i-06-api.html?state=tab=grants">查看我的授权</a>
       </div>

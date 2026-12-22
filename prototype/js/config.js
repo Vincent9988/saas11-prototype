@@ -5,7 +5,7 @@
    ========================================================= */
 window.PROTO_CONFIG = {
 
-  recordPattern: "(EP-20261201-0001)",
+  recordPattern: "(EP-20261201-0007)",
 
   product: {
     name: "无人机检测与风险分析多租户 SaaS 平台",
@@ -13,7 +13,7 @@ window.PROTO_CONFIG = {
     logoIcon: "shield",
     en: "UAS RISK ANALYSIS PLATFORM",
     version: "v1.1",
-    date: "2026-12-08",
+    date: "2026-12-16",
     basis: "《平台端一期需求文档 V1.6》",
     canvas: "PC Web 1440px · 三端浏览器演示",
     description: "一期只建设平台端：销售建档与登记需求、运营受理与复核、技术负责人上传与审核报告、线下交付登记；企业业务与保险业务分库管理。企业端、保险端按二期文档演示。"
@@ -22,7 +22,7 @@ window.PROTO_CONFIG = {
   ends: {
     admin: {
       name: "平台端", theme: "purple", layout: "admin", tenant: "杭州紫深智测技术有限公司",
-      user: "林岚", role: "运营", users: "运营、销售、技术负责人、平台管理员、企业审计员、保险审计员", home: "PL-01",
+      user: "林岚", role: "销售", users: "销售、技术负责人、超管", home: "PL-01",
       searchPlaceholder: "搜索项目号 / 报告编号 / 客户", noticeCount: 5
     },
     enterprise: {
@@ -48,21 +48,22 @@ window.PROTO_CONFIG = {
     { id: "CM-05", end: "public", name: "报告验真", file: "cm-05-verify.html", p: "P1", desc: "输入报告编号与校验码，查询报告基本信息和有效状态" },
 
     { id: "PL-01", end: "admin", name: "工作台", file: "p-01-dashboard.html", p: "P0", desc: "按角色显示待办、统计与预警；待办标注企业 / 保险业务线" },
-    { id: "PL-02", end: "admin", name: "客户管理", file: "p-02-customers.html", p: "P0", menu: "PL-02", desc: "企业客户与保险机构两套档案：列表、新建、详情、负责销售调整与停用" },
-    { id: "PL-43", end: "admin", name: "需求列表", file: "p-25-requests.html", p: "P0", desc: "企业需求列表：状态、已建项目数、下次跟进日与登记入口" },
-    { id: "PL-44", end: "admin", name: "新建需求", file: "p-26-request-new.html", p: "P0", parent: "PL-43", desc: "选择企业客户，填写意向服务（含待定）、多机型、用途与来源渠道" },
-    { id: "PL-51", end: "admin", name: "需求详情", file: "p-51-request-detail.html", p: "P0", parent: "PL-43", desc: "企业需求信息、关联项目、联系记录、进展汇总与操作日志" },
-    { id: "PL-45", end: "admin", name: "新建项目", file: "p-27-project-new.html", p: "P0", parent: "PL-04", desc: "基本信息 → 单机 → 资料清单 → 提交；提交后为待受理" },
-    { id: "PL-04", end: "admin", name: "企业项目列表", file: "p-04-projects.html", p: "P0", desc: "按服务、状态、企业、负责销售、是否逾期筛选企业项目" },
-    { id: "PL-05", end: "admin", name: "项目详情", file: "p-05-project-detail.html", p: "P0", parent: "PL-04", desc: "基本信息、单机、资料复核、补充待办、送样、联系记录、工作项、动态、工作量、报告与日志" },
-    { id: "PL-46", end: "admin", name: "新建需求", file: "p-28-insurance-request-new.html", p: "P0", parent: "PL-08", desc: "保险机构、被保企业、需求说明、运行信息与授权书上传" },
-    { id: "PL-08", end: "admin", name: "保险项目", file: "p-08-insurance-projects.html", p: "P0", desc: "保险需求列表与⑤项目列表；授权核对入口" },
-    { id: "PL-47", end: "admin", name: "新建项目", file: "p-29-insurance-new.html", p: "P0", parent: "PL-08", desc: "被保企业与运行信息 → 多机型配置 → 资料与授权 → 提交，服务固定⑤" },
-    { id: "PL-09", end: "admin", name: "项目详情", file: "p-09-insurance-detail.html", p: "P0", parent: "PL-08", desc: "项目概况、单机清单、授权书、联系记录、资料、进展、报告与操作日志" },
-    { id: "PL-52", end: "admin", name: "需求详情", file: "p-52-insurance-request-detail.html", p: "P0", parent: "PL-08", desc: "保险需求信息、授权书、关联项目、资料、联系记录、进展汇总与操作日志" },
+    { id: "PL-02", end: "admin", name: "客户", file: "p-02-customers.html", p: "P0", menu: "PL-02", desc: "企业客户与保险机构档案：列表、新建、详情、负责销售调整与停用；业务线通过页签筛选" },
+    { id: "PL-43", end: "admin", name: "需求列表", file: "p-25-requests.html", p: "P0", desc: "企业需求与保险需求统一列表：业务线页签、状态、已建项目数、下次跟进日与登记入口" },
+    { id: "PL-44", end: "admin", name: "企业·新建需求", file: "p-26-request-new.html", p: "P0", parent: "PL-43", desc: "选择企业客户，填写意向服务（含待定）、多机型、用途与来源渠道" },
+    { id: "PL-51", end: "admin", name: "企业·需求详情", file: "p-51-request-detail.html", p: "P0", parent: "PL-43", desc: "企业需求信息、关联项目、联系记录、进展汇总与操作日志" },
+    { id: "PL-45", end: "admin", name: "企业·新建项目", file: "p-27-project-new.html", p: "P0", parent: "PL-04", desc: "基本信息 → 单机 → 资料清单 → 提交；提交后为待受理" },
+    { id: "PL-04", end: "admin", name: "项目列表", file: "p-04-projects.html", p: "P0", desc: "企业项目与保险项目统一列表：业务线页签、服务、状态、客户、负责销售、是否逾期筛选" },
+    { id: "PL-05", end: "admin", name: "企业·项目详情", file: "p-05-project-detail.html", p: "P0", parent: "PL-04", desc: "基本信息、单机、资料复核、补充待办、送样、联系记录、工作项、动态、工作量、报告与日志" },
+    { id: "PL-46", end: "admin", name: "保险·新建需求", file: "p-28-insurance-request-new.html", p: "P0", parent: "PL-08", desc: "保险机构、被保企业、需求说明与运行信息" },
+    { id: "PL-08", end: "admin", name: "保险·项目列表", file: "p-08-insurance-projects.html", p: "P0", desc: "保险需求列表与⑤项目列表；需求受理与建项目入口" },
+    { id: "PL-47", end: "admin", name: "保险·新建项目", file: "p-29-insurance-new.html", p: "P0", parent: "PL-08", desc: "被保企业与运行信息 → 多机型配置 → 资料与授权 → 提交，服务固定⑤" },
+    { id: "PL-09", end: "admin", name: "保险·项目详情", file: "p-09-insurance-detail.html", p: "P0", parent: "PL-08", desc: "项目概况、单机清单、联系记录、资料、进展、报告与操作日志" },
+    { id: "PL-52", end: "admin", name: "保险·需求详情", file: "p-52-insurance-request-detail.html", p: "P0", parent: "PL-08", desc: "保险需求信息、关联项目、资料、联系记录、进展汇总与操作日志" },
     { id: "PL-11", end: "admin", name: "机型管理", file: "p-11-aircraft.html", p: "P0", desc: "企业 / 保险两个页签；机型、配置版本、单机与关联项目" },
     { id: "PL-20", end: "admin", name: "报告中心", file: "p-20-reports.html", p: "P0", desc: "企业 / 保险两个页签；上传、审核、确认交付、交付登记与换版" },
     { id: "PL-03", end: "admin", name: "系统设置", file: "p-03-settings.html", p: "P1", desc: "服务目录（含工作项模板）、通知设置" },
+    { id: "PL-62", end: "admin", name: "订阅", file: "p-33-subscription.html", p: "P1", desc: "套餐与配额、到期与续费提醒（建议新增，用于承载 SaaS 商业层）" },
     { id: "PL-24", end: "admin", name: "账号与审计", file: "p-24-accounts.html", p: "P1", desc: "内部账号与预置角色；系统审计日志与两条业务线审计日志" },
     { id: "PL-50", end: "admin", name: "动态审核", file: "p-32-post-audit.html", p: "P0", desc: "运营审核待发布的工作动态；通过、退回、免审设置" },
     { id: "PL-48", end: "admin", name: "消息中心", file: "p-30-messages.html", p: "P1", desc: "待办、提醒与系统消息；按类型、业务线、已读状态筛选" },
@@ -70,16 +71,17 @@ window.PROTO_CONFIG = {
 
     { id: "EN-01", end: "enterprise", name: "工作台", file: "e-01-dashboard.html", p: "P0", desc: "平台对接中、进行中、待补资料、待确认、本月已完成报告与待办" },
     { id: "EN-02", end: "enterprise", name: "机型管理", file: "e-02-aircraft.html", p: "P0", desc: "机型、配置版本、单机清单与资料附件" },
-    { id: "EN-04", end: "enterprise", name: "新建项目", file: "e-04-create.html", p: "P0", desc: "三步填写意向服务、项目与机型、需求与附件；提交后由负责销售对接" },
-    { id: "EN-08", end: "enterprise", name: "项目列表", file: "e-08-projects.html", p: "P0", desc: "项目编号、名称、意向服务、机型数、子项数、状态与提交方式" },
-    { id: "EN-09", end: "enterprise", name: "项目详情", file: "e-09-project-detail.html", p: "P0", desc: "概况、子项进度、补充资料请求与本项目报告" },
+    { id: "EN-04", end: "enterprise", name: "新建需求", file: "e-04-create.html", p: "P0", desc: "三步填写意向服务、需求与机型、需求说明与附件；提交后由负责销售对接" },
+    { id: "EN-08", end: "enterprise", name: "需求列表", file: "e-08-projects.html", p: "P0", desc: "需求编号、名称、意向服务、机型数、项目数、状态与提交方式" },
+    { id: "EN-09", end: "enterprise", name: "需求详情", file: "e-09-project-detail.html", p: "P0", desc: "概况、子项（项目）进度、补充资料请求与本需求报告" },
     { id: "EN-10", end: "enterprise", name: "报告中心", file: "e-10-reports.html", p: "P0", desc: "仅显示已完成报告；预览、下载 PDF、导出 Excel / JSON" },
     { id: "EN-14", end: "enterprise", name: "企业设置", file: "e-14-settings.html", p: "P1", desc: "企业资料（含复用许可）、子账号与权限" },
+    { id: "EN-15", end: "enterprise", name: "项目列表", file: "e-15-projects.html", p: "P0", desc: "平台按机型建立的子项（SO / EP）统一列表，按状态与机型筛选" },
 
     { id: "IN-01", end: "insurance", name: "工作台", file: "i-01-dashboard.html", p: "P0", desc: "评估统计、待补充资料、重新送样、API 到期提醒" },
     { id: "IN-02", end: "insurance", name: "新建评估", file: "i-02-create.html", p: "P0", desc: "三步向导：被保企业 → 机型 → 授权承诺 → 提交" },
     { id: "IN-03", end: "insurance", name: "评估列表", file: "i-03-assessments.html", p: "P0", desc: "评估进度、齐备度、报告状态" },
-    { id: "IN-04", end: "insurance", name: "评估详情 · 进度", file: "i-04-assessment-detail.html", p: "P0", desc: "进度总览＋进度 / 工作动态 / 工作量 / 新建信息 / 联系记录 / 评估资料 / 补充资料请求 / 结果与报告" },
+    { id: "IN-04", end: "insurance", name: "评估详情 · 进度", file: "i-04-assessment-detail.html", p: "P0", parent: "IN-03", desc: "进度总览＋进度 / 工作动态 / 工作量 / 新建信息 / 联系记录 / 评估资料 / 补充资料请求 / 结果与报告" },
     { id: "IN-05", end: "insurance", name: "评估详情 · 结果与报告", file: "i-04-assessment-detail.html?state=tab=result", p: "P0", alias: true, desc: "指标卡、报告版本与下载、声明" },
     { id: "IN-09", end: "insurance", name: "评估详情 · 评估资料", file: "i-04-assessment-detail.html?state=tab=materials", p: "P0", alias: true, desc: "已录入资料、复核状态与退回原因；补充资料与异议" },
     { id: "IN-06", end: "insurance", name: "API 管理", file: "i-06-api.html", p: "P0", desc: "授权申请、我的授权、调用记录、接口文档" },
@@ -90,48 +92,25 @@ window.PROTO_CONFIG = {
   menus: {
     admin: [
       { page: "PL-01", icon: "dashboard", label: "工作台" },
-      { group: "客户管理" },
-      { page: "PL-02", icon: "building", label: "企业客户 · 客户列表", query: "state=tab=cust-ent" },
-      { page: "PL-02", icon: "plus", label: "企业客户 · 新建客户", query: "state=tab=cust-ent-new", sub: true },
-      { page: "PL-02", icon: "file", label: "企业客户 · 客户详情", query: "state=tab=cust-ent-detail", sub: true },
-      { page: "PL-02", icon: "shield", label: "保险机构 · 客户列表", query: "state=tab=cust-ins" },
-      { page: "PL-02", icon: "plus", label: "保险机构 · 新建客户", query: "state=tab=cust-ins-new", sub: true },
-      { page: "PL-02", icon: "file", label: "保险机构 · 客户详情", query: "state=tab=cust-ins-detail", sub: true },
-      { group: "项目管理" },
-      { page: "PL-44", icon: "plus", label: "企业项目 · 新建需求" },
-      { page: "PL-43", icon: "list", label: "企业项目 · 需求列表", query: "state=tab=requests" },
-      { page: "PL-51", icon: "file", label: "企业项目 · 需求详情", sub: true },
-      { page: "PL-45", icon: "plus", label: "企业项目 · 新建项目", sub: true },
-      { page: "PL-04", icon: "folder", label: "企业项目 · 项目列表", badge: 3 },
-      { page: "PL-05", icon: "file", label: "企业项目 · 项目详情", sub: true },
-      { page: "PL-46", icon: "plus", label: "保险项目 · 新建需求" },
-      { page: "PL-08", icon: "scroll", label: "保险项目 · 需求列表", query: "state=tab=requests" },
-      { page: "PL-52", icon: "file", label: "保险项目 · 需求详情", sub: true },
-      { page: "PL-47", icon: "plus", label: "保险项目 · 新建项目", sub: true },
-      { page: "PL-08", icon: "folder", label: "保险项目 · 项目列表", query: "state=tab=orders" },
-      { page: "PL-09", icon: "file", label: "保险项目 · 项目详情", sub: true },
-      { group: "数据资产" },
-      { page: "PL-11", icon: "cpu", label: "机型管理" },
-      { group: "报告中心" },
+      { group: "项目中心" },
+      { page: "PL-43", icon: "list", label: "需求管理", query: "state=biz=ent;tab=requests" },
+      { page: "PL-04", icon: "folder", label: "项目管理", query: "state=biz=ent" },
       { page: "PL-20", icon: "file", label: "报告管理", badge: 3 },
-      { page: "PL-50", icon: "check-square", label: "动态审核", badge: 2 },
+      { group: "数据资产" },
+      { page: "PL-11", icon: "cpu", label: "机型管理", query: "state=tab=ent" },
+      { group: "系统中心" },
+      { page: "PL-02", icon: "building", label: "租户管理", query: "state=tab=cust-ent" },
       { group: "系统设置" },
       { page: "PL-03", icon: "settings", label: "服务目录", query: "state=tab=services" },
       { page: "PL-03", icon: "bell", label: "通知设置", query: "state=tab=notices" },
       { page: "PL-24", icon: "users", label: "账号与角色", query: "state=tab=accounts" },
-      { page: "PL-24", icon: "scroll", label: "审计日志", query: "state=tab=audit-sys" },
-      { group: "个人" },
-      { page: "PL-48", icon: "bell", label: "消息中心", badge: 5 },
-      { page: "PL-49", icon: "user", label: "个人中心" }
+      { page: "PL-24", icon: "scroll", label: "审计日志", query: "state=tab=audit-sys" }
     ],
     enterprise: [
       { page: "EN-01", icon: "dashboard", label: "工作台" },
-      { group: "项目管理" },
-      { page: "EN-04", icon: "plus", label: "新建项目" },
-      { page: "EN-08", icon: "folder", label: "项目列表", badge: 2 },
-      { page: "EN-09", icon: "file", label: "项目详情" },
-      { group: "报告与机型" },
-      { page: "EN-02", icon: "cpu", label: "机型管理" },
+      { page: "EN-08", icon: "list", label: "需求列表", badge: 2 },
+      { page: "EN-15", icon: "folder", label: "项目列表" },
+      { page: "EN-02", icon: "cpu", label: "机型列表" },
       { page: "EN-10", icon: "file", label: "报告中心" },
       { group: "企业设置" },
       { page: "EN-14", icon: "building", label: "企业资料", query: "state=tab=profile" },
@@ -139,56 +118,28 @@ window.PROTO_CONFIG = {
     ],
     insurance: [
       { page: "IN-01", icon: "dashboard", label: "工作台" },
-      { group: "风险评估" },
-      { page: "IN-02", icon: "plus", label: "新建评估" },
-      { page: "IN-03", icon: "folder", label: "评估列表", badge: 2 },
-      { page: "IN-04", icon: "file", label: "评估详情" },
-      { group: "报告与接口" },
+      { page: "IN-03", icon: "list", label: "评估列表", badge: 2 },
       { page: "IN-08", icon: "file", label: "报告中心" },
       { page: "IN-06", icon: "code", label: "API 管理" },
-      { group: "设置" },
+      { group: "机构设置" },
       { page: "IN-07", icon: "building", label: "机构资料", query: "state=tab=profile" },
       { page: "IN-07", icon: "users", label: "子账号管理", query: "state=tab=members" }
     ]
   },
 
-  /* 平台端侧栏菜单树：由本文件末尾的增强脚本渲染，严格对齐需求文档第 10 章。
-     客户管理 / 项目管理 的二级菜单（企业客户、保险机构、企业项目、保险项目）可展开收起；
-     动态审核、消息中心、个人中心 不在侧栏，分别由工作台与顶栏进入。 */
+  /* 平台端侧栏菜单树：由本文件末尾的增强脚本渲染。
+     按统一对象模型收敛为：工作台 / 项目中心（需求、项目、报告）/ 数据资产 / 系统中心（客户）/ 系统设置；
+     新建与详情不再挂在菜单上，由列表页按钮与行内入口进入。 */
   platformMenuTree: [
     { type: "page", page: "PL-01", icon: "dashboard", label: "工作台" },
-    { type: "group", label: "客户管理" },
-    { type: "folder", label: "企业客户", icon: "building", children: [
-      { page: "PL-02", query: "state=tab=cust-ent-new", label: "新建客户" },
-      { page: "PL-02", query: "state=tab=cust-ent", label: "客户列表" },
-      { page: "PL-02", query: "state=tab=cust-ent-detail", label: "客户详情" }
-    ]},
-    { type: "folder", label: "保险机构", icon: "shield", children: [
-      { page: "PL-02", query: "state=tab=cust-ins-new", label: "新建客户" },
-      { page: "PL-02", query: "state=tab=cust-ins", label: "客户列表" },
-      { page: "PL-02", query: "state=tab=cust-ins-detail", label: "客户详情" }
-    ]},
-    { type: "group", label: "项目管理" },
-    { type: "folder", label: "企业项目", icon: "folder", children: [
-      { page: "PL-44", label: "新建需求" },
-      { page: "PL-43", query: "state=tab=requests", label: "需求列表" },
-      { page: "PL-51", label: "需求详情" },
-      { page: "PL-45", label: "新建项目" },
-      { page: "PL-04", label: "项目列表", badge: 3 },
-      { page: "PL-05", label: "项目详情" }
-    ]},
-    { type: "folder", label: "保险项目", icon: "scroll", children: [
-      { page: "PL-46", label: "新建需求" },
-      { page: "PL-08", query: "state=tab=requests", label: "需求列表" },
-      { page: "PL-52", label: "需求详情" },
-      { page: "PL-47", label: "新建项目" },
-      { page: "PL-08", query: "state=tab=orders", label: "项目列表" },
-      { page: "PL-09", label: "项目详情" }
-    ]},
-    { type: "group", label: "数据资产" },
-    { type: "page", page: "PL-11", icon: "cpu", label: "机型管理" },
-    { type: "group", label: "报告中心" },
+    { type: "group", label: "项目中心" },
+    { type: "page", page: "PL-43", icon: "list", label: "需求管理", query: "state=biz=ent;tab=requests" },
+    { type: "page", page: "PL-04", icon: "folder", label: "项目管理", query: "state=biz=ent" },
     { type: "page", page: "PL-20", icon: "file", label: "报告管理", badge: 3 },
+    { type: "group", label: "数据资产" },
+    { type: "page", page: "PL-11", icon: "cpu", label: "机型管理", query: "state=tab=ent" },
+    { type: "group", label: "系统中心" },
+    { type: "page", page: "PL-02", icon: "building", label: "租户管理", query: "state=tab=cust-ent" },
     { type: "folder", label: "系统设置", icon: "settings", children: [
       { page: "PL-03", query: "state=tab=services", label: "服务目录" },
       { page: "PL-03", query: "state=tab=notices", label: "通知设置" },
@@ -199,24 +150,24 @@ window.PROTO_CONFIG = {
 
   flows: [
     { title: "企业项目：从需求到交付（一期主流程）", steps: [
-      ["PL-02", "销售 / 运营建企业客户"],
+      ["PL-02", "销售建企业客户"],
       ["PL-44", "登记企业需求"],
       ["PL-45", "按机型配置建项目"],
-      ["PL-05", "运营受理、资料复核"],
+      ["PL-05", "技术负责人受理、资料复核"],
       ["PL-20", "上传报告并审核"],
       ["PL-20", "确认交付、登记交付"]
     ]},
-    { title: "保险项目：授权核对后建⑤项目", steps: [
+    { title: "保险项目：需求受理后建⑤项目", steps: [
       ["PL-02", "建保险机构档案"],
-      ["PL-46", "新建保险需求并上传授权书"],
-      ["PL-08", "运营核对授权书", "state=tab=requests"],
+      ["PL-46", "新建保险需求"],
+      ["PL-08", "销售受理保险需求", "state=tab=requests"],
       ["PL-52", "需求详情：查看需求与关联项目"],
       ["PL-47", "按配置生成⑤项目"],
       ["PL-09", "项目详情跟踪进展"],
       ["PL-20", "报告与交付"]
     ]},
     { title: "直接建项目（自动补需求记录）", steps: [
-      ["PL-45", "销售 / 运营直接建项目"],
+      ["PL-45", "销售直接建项目"],
       ["PL-05", "项目详情补录资料与单机"],
       ["PL-20", "报告中心上传与审核"]
     ]},
@@ -224,13 +175,13 @@ window.PROTO_CONFIG = {
       ["PL-05", "项目详情进入报告"],
       ["PL-20", "技术负责人上传 PDF 与工作量"],
       ["PL-20", "另一名技术负责人审核"],
-      ["PL-20", "运营确认交付条件"],
+      ["PL-20", "超管确认交付条件"],
       ["PL-20", "线下交付并登记回执"]
     ]},
     { title: "项目进展记录（客户可见内容）", steps: [
       ["PL-05", "技术负责人更新工作项与工作量"],
       ["PL-05", "发布工作动态"],
-      ["PL-50", "运营审核动态"],
+      ["PL-50", "超管审核动态"],
       ["PL-05", "客户视角预览"]
     ]}
   ],
@@ -240,14 +191,14 @@ window.PROTO_CONFIG = {
     ["blue", "已受理 / 履约中 / 资料复核"],
     ["purple", "报告审核中 / 待确认交付"],
     ["green", "已完成 / 已交付 / 客户可见"],
-    ["red", "已退回 / 逾期 / 授权退回"],
+    ["red", "已退回 / 逾期 / 已关闭"],
     ["gray", "草稿 / 已暂停 / 已关闭 / 已换版"]
   ]
 };
 
 /* =========================================================
    平台端菜单增强（不修改 app.js）
-   - 用 menus.adminTree 重建侧栏：二级菜单可展开 / 收起
+   - 用 platformMenuTree 重建侧栏：二级菜单可展开 / 收起
    - 动态审核从侧栏移除（仅工作台进入）
    - 消息中心、个人中心、退出移入顶栏
    ========================================================= */

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EN-15 项目列表</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 企业端项目列表：平台按机型建立的项目（SO / EP）统一展示。示例快照：2026-12-08 10:00 -->
+<body data-page="EN-15" data-default-state="seg=all">
+<div id="app-content">
+
+  <div class="page-header">
+    <div>
+      <h1>项目列表</h1>
+      <div class="desc">查看平台按机型建立的全部项目（子项）及其进度；点击项目可回到所属需求查看详情与报告。</div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="e-04-create.html"><i data-icon="plus"></i>新建需求</a>
+    </div>
+  </div>
+
+  <div class="banner banner-info mb-16">
+    <i data-icon="info" class="b-icon"></i>
+    <div class="b-body">项目由平台按机型配置建立，一个项目对应一项服务、一个机型配置、一份报告；同一需求可对应多个项目。</div>
+  </div>
+
+  <div class="card mb-16">
+    <div class="filter-bar">
+      <div class="field"><label>关键字</label><input class="input" placeholder="项目编号 / 项目名称 / 机型"></div>
+      <div class="field"><label>服务类型</label><select class="select"><option>全部</option><option>① 检测认证</option><option>② 可靠性分析</option><option>③ UQ 复合风险分析</option><option>④ SORA 风险分析</option><option>⑤ 综合风险分析</option></select></div>
+      <div class="field"><label>状态</label><select class="select"><option>全部</option><option>已受理</option><option>资料复核与补充中</option><option>进行中</option><option>已完成</option><option>已暂停</option></select></div>
+      <div class="filter-actions"><button class="btn">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-toolbar">
+      <div class="segmented">
+        <span class="seg active" data-set-state="seg=all">全部 4</span>
+        <span class="seg" data-set-state="seg=doing">进行中 2</span>
+        <span class="seg" data-set-state="seg=done">已完成 1</span>
+        <span class="seg" data-set-state="seg=paused">已暂停 1</span>
+      </div>
+      <span class="text-3 fs-13">最近更新 2026-12-08 09:40</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>项目编号</th><th>项目名称</th><th>所属需求</th><th>机型 / 配置</th><th>服务类型</th><th>状态</th><th class="col-num">工作项进度</th><th>计划完成日</th><th>最近更新</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr data-show="seg=all,done">
+            <td><a class="mono" href="e-09-project-detail.html?p=ER-20261022-0001&amp;tab=subs">SO-20261026-0001</a></td>
+            <td><a href="e-09-project-detail.html?p=ER-20261022-0001&amp;tab=subs">NY-06 综合风险分析</a></td>
+            <td><a class="mono fs-12" href="e-09-project-detail.html?p=ER-20261022-0001">ER-20261022-0001</a></td>
+            <td class="mono">NY-06 / C1</td>
+            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+            <td><span class="tag tag-green">已完成</span><div class="sub">报告已交付</div></td>
+            <td class="col-num"><span class="tag plain tag-green">5 / 5</span></td>
+            <td class="nowrap">2026-11-30</td>
+            <td class="nowrap">2026-11-30</td>
+            <td><a href="e-09-project-detail.html?p=ER-20261022-0001&amp;tab=subs">查看</a></td>
+          </tr>
+          <tr data-show="seg=all,paused">
+            <td><a class="mono" href="e-09-project-detail.html?p=ER-20261108-0002&amp;tab=subs">SO-20261112-0002</a></td>
+            <td><a href="e-09-project-detail.html?p=ER-20261108-0002&amp;tab=subs">YF-8X 可靠性分析</a></td>
+            <td><a class="mono fs-12" href="e-09-project-detail.html?p=ER-20261108-0002">ER-20261108-0002</a></td>
+            <td class="mono">YF-8X / C2</td>
+            <td><span class="tag plain tag-blue">② 可靠性分析</span></td>
+            <td><span class="tag tag-gray">已暂停</span><div class="sub">等待客户送样</div></td>
+            <td class="col-num"><span class="tag plain tag-orange">3 / 6</span></td>
+            <td class="nowrap">2026-12-30</td>
+            <td class="nowrap">2026-12-02 15:10</td>
+            <td><a href="e-09-project-detail.html?p=ER-20261108-0002&amp;tab=subs">查看</a></td>
+          </tr>
+          <tr data-show="seg=all,doing">
+            <td><a class="mono" href="e-09-project-detail.html?p=ER-20261128-0009&amp;tab=subs">SO-20261201-0007</a></td>
+            <td><a href="e-09-project-detail.html?p=ER-20261128-0009&amp;tab=subs">YF-8X 综合风险分析</a></td>
+            <td><a class="mono fs-12" href="e-09-project-detail.html?p=ER-20261128-0009">ER-20261128-0009</a></td>
+            <td class="mono">YF-8X / C3 × 2</td>
+            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+            <td><span class="tag tag-blue">进行中</span></td>
+            <td class="col-num"><span class="tag plain tag-orange">5 / 12</span></td>
+            <td class="nowrap">2026-12-25</td>
+            <td class="nowrap">2026-12-08 09:40</td>
+            <td><a href="e-09-project-detail.html?p=ER-20261128-0009&amp;tab=subs">查看</a></td>
+          </tr>
+          <tr data-show="seg=all,doing">
+            <td><a class="mono" href="e-09-project-detail.html?p=ER-20261118-0006&amp;tab=subs">SO-20261202-0008</a></td>
+            <td><a href="e-09-project-detail.html?p=ER-20261118-0006&amp;tab=subs">YF-8X 检测认证</a></td>
+            <td><a class="mono fs-12" href="e-09-project-detail.html?p=ER-20261118-0006">ER-20261118-0006</a></td>
+            <td class="mono">YF-8X / C3</td>
+            <td><span class="tag plain tag-green">① 检测认证</span></td>
+            <td><span class="tag tag-blue">已受理</span></td>
+            <td class="col-num"><span class="tag plain tag-orange">0 / 8</span></td>
+            <td class="nowrap">2026-12-28</td>
+            <td class="nowrap">2026-12-05 10:20</td>
+            <td><a href="e-09-project-detail.html?p=ER-20261118-0006&amp;tab=subs">查看</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination"><span>共 4 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+  </div>
+
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

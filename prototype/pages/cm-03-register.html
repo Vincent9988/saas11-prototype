@@ -6,7 +6,7 @@
 <title>CM-03 注册</title>
 <link rel="stylesheet" href="../css/styles.css">
 </head>
-<!-- 公共页面：企业 / 保险机构注册，提交后进入待审核。示例数据快照：2026-12-04 10:00 -->
+<!-- 公共页面：企业 / 保险机构注册，提交后进入待审核，审核通过后统一通过激活短信设置密码。示例数据快照：2026-12-08 10:00 -->
 <body data-page="CM-03" data-default-state="portal=enterprise;reg=form;inv=normal">
 <div id="app-content" class="public-page">
   <div class="public-header">
@@ -48,12 +48,12 @@
 
         <div class="banner banner-info" data-show="inv=invited">
           <i data-icon="info" class="b-icon"></i>
-          <div class="b-body"><div class="b-title">邀请注册 · 邀请人：林岚（销售）</div>负责销售默认为邀请人，运营审核时可修改；注册内容与自行注册一致。</div>
+          <div class="b-body"><div class="b-title">邀请注册 · 邀请人：陆晨（销售）</div>负责销售默认为邀请人，运营审核时可修改；注册内容与自行注册一致。</div>
         </div>
 
         <div class="banner banner-warning" data-show="portal=enterprise">
           <i data-icon="alert" class="b-icon"></i>
-          <div class="b-body"><div class="b-title">已在平台建档的企业请勿重复注册</div>系统会校验 USCC；如已存在档案，请提示“该企业已在平台建档，请联系负责销售开通账号”。</div>
+          <div class="b-body"><div class="b-title">已在平台建档的企业请勿重复注册</div>同一统一社会信用代码只能注册一个租户；已建档的企业请联系负责销售开通账号。</div>
         </div>
         <div class="banner banner-warning" data-show="portal=insurance">
           <i data-icon="alert" class="b-icon"></i>
@@ -63,61 +63,51 @@
         <div class="form-grid">
           <div class="field span-all">
             <label><span class="req">*</span>机构名称</label>
-            <input class="input" placeholder="请填写营业执照或经营许可证上的完整名称">
+            <input class="input" id="reg-name" placeholder="请填写营业执照或经营许可证上的完整名称">
             <div class="help" data-show="portal=enterprise">须与营业执照登记名称一致。</div>
             <div class="help" data-show="portal=insurance">须与《经营保险业务许可证》登记名称一致。</div>
           </div>
 
           <div class="field">
             <label><span class="req">*</span>统一社会信用代码（USCC）</label>
-            <input class="input mono" placeholder="18 位统一社会信用代码">
+            <input class="input mono" id="reg-uscc" maxlength="18" placeholder="18 位统一社会信用代码">
             <div class="help">提交后由平台核验，同一 USCC 只能注册一个租户。</div>
           </div>
 
           <div class="field">
             <label><span class="req">*</span>联系人</label>
-            <input class="input" placeholder="请输入联系人姓名">
+            <input class="input" id="reg-contact" placeholder="请输入联系人姓名">
           </div>
 
           <div class="field span-all">
             <label><span class="req">*</span>营业执照 / 经营许可</label>
-            <div class="upload-zone" data-show="portal=enterprise"><i data-icon="upload"></i> 上传营业执照扫描件或照片（PDF / JPG，≤10 MB）</div>
-            <div class="upload-zone" data-show="portal=insurance"><i data-icon="upload"></i> 上传《经营保险业务许可证》扫描件（PDF / JPG，≤10 MB）</div>
+            <div class="upload-zone" data-pick data-show="portal=enterprise"><i data-icon="upload"></i> 上传营业执照扫描件或照片（PDF / JPG，≤10 MB）</div>
+            <div class="upload-zone" data-pick data-show="portal=insurance"><i data-icon="upload"></i> 上传《经营保险业务许可证》扫描件（PDF / JPG，≤10 MB）</div>
           </div>
 
           <div class="field">
             <label><span class="req">*</span>手机号</label>
-            <input class="input" placeholder="用于接收审核结果与登录验证码">
+            <input class="input" id="reg-phone" maxlength="11" placeholder="11 位手机号，用于接收审核结果与激活短信">
           </div>
 
           <div class="field">
             <label><span class="req">*</span>邮箱</label>
-            <input class="input" placeholder="用于接收平台通知">
-          </div>
-
-          <div class="field" data-show="portal=insurance">
-            <label><span class="req">*</span>密码</label>
-            <input class="input" type="password" placeholder="8～20 位，含大小写字母与数字">
-          </div>
-
-          <div class="field" data-show="portal=insurance">
-            <label><span class="req">*</span>确认密码</label>
-            <input class="input" type="password" placeholder="请再次输入密码">
-          </div>
-
-          <div class="field span-all" data-show="portal=enterprise">
-            <div class="help">企业账号密码在审核通过后通过激活短信设置；管理员激活后再创建子账号。</div>
+            <input class="input" id="reg-mail" placeholder="用于接收平台通知">
           </div>
 
           <div class="field span-all">
-            <label class="checkbox"><input type="checkbox">我已阅读并同意《平台服务协议》与《数据保密协议》，承诺提交资料真实有效</label>
+            <div class="help">企业与保险机构均不在注册时设置密码：审核通过后，平台向联系人手机号发送激活短信，通过激活链接设置密码；管理员激活后再创建子账号。</div>
+          </div>
+
+          <div class="field span-all">
+            <label class="checkbox"><input type="checkbox" id="reg-agree">我已阅读并同意《平台服务协议》与《数据保密协议》，承诺提交资料真实有效</label>
           </div>
         </div>
 
         <div class="footer-bar">
           <span class="left">提交后 1 个工作日内完成审核，结果按手机号与邮箱通知。</span>
           <a class="btn" href="cm-02-tenant-login.html">返回登录</a>
-          <button class="btn btn-primary" data-set-state="reg=success" data-toast="注册申请已提交，等待平台审核">提交注册</button>
+          <button class="btn btn-primary" id="reg-submit">提交注册</button>
         </div>
       </div>
     </div>
@@ -131,13 +121,14 @@
           <div class="desc-list cols-2 mt-24 text-2">
             <div class="desc-item"><span class="k">申请编号</span><span class="v mono">REG-2026-0128</span></div>
             <div class="desc-item"><span class="k">注册类型</span><span class="v"><span data-show="portal=enterprise">企业客户</span><span data-show="portal=insurance">保险机构</span></span></div>
-            <div class="desc-item"><span class="k">统一社会信用代码</span><span class="v mono"><span data-show="portal=enterprise">91330106MA2H8K3X4Q</span><span data-show="portal=insurance">91330100MA27XK9Q3B</span></span></div>
+            <div class="desc-item"><span class="k">统一社会信用代码</span><span class="v mono"><span data-show="portal=enterprise">91330106MA2B7X3K7Q</span><span data-show="portal=insurance">91330100MA27XK9Q3B</span></span></div>
             <div class="desc-item"><span class="k">当前状态</span><span class="v"><span class="tag tag-orange">待审核</span></span></div>
           </div>
-          <div class="banner banner-info mt-24"><i data-icon="info" class="b-icon"></i><div class="b-body"><span data-show="portal=enterprise">审核通过后将向联系人手机号发送激活短信，点击链接设置密码后即可登录；未通过时会短信通知原因。</span><span data-show="portal=insurance">审核通过前无法登录。如需补充材料，平台会通过注册手机号联系联系人。</span></div></div>
+          <div class="banner banner-info mt-24"><i data-icon="info" class="b-icon"></i><div class="b-body">审核通过后将向联系人手机号发送激活短信，点击链接设置密码后即可登录；未通过时会短信通知原因，如需补充材料，平台会通过注册手机号联系联系人。</div></div>
           <div class="flex gap-8 mt-24 justify-center">
             <a class="btn btn-primary" href="cm-02-tenant-login.html">返回登录</a>
             <a class="btn" data-show="portal=enterprise" href="cm-04-activate.html">查看账号激活</a>
+            <a class="btn" data-show="portal=insurance" href="cm-04-activate.html?state=portal=insurance">查看账号激活</a>
             <a class="btn" href="cm-05-verify.html">报告验真</a>
           </div>
         </div>
@@ -147,5 +138,29 @@
 </div>
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+/* 提交前校验：必填项、USCC 18 位、手机号 11 位、邮箱格式、已上传证照、勾选协议 */
+(function () {
+  function v(id) { return (document.getElementById(id).value || "").trim(); }
+  document.addEventListener("click", function (e) {
+    var z = e.target.closest("[data-pick]");
+    if (z && !z.classList.contains("hidden")) { z.setAttribute("data-picked", "1"); z.textContent = "✓ 已选择文件：营业执照.pdf（示意）"; z.style.color = "var(--primary)"; }
+    if (!e.target.closest("#reg-submit")) return;
+    var ins = document.body.getAttribute("data-st-portal") === "insurance";
+    var picked = Array.prototype.some.call(document.querySelectorAll("[data-pick]"), function (el) { return !el.classList.contains("hidden") && el.getAttribute("data-picked"); });
+    var err = !v("reg-name") ? "请填写机构名称"
+      : !/^[0-9A-Z]{18}$/.test(v("reg-uscc").toUpperCase()) ? "统一社会信用代码应为 18 位数字或大写字母"
+      : !v("reg-contact") ? "请填写联系人姓名"
+      : !picked ? (ins ? "请上传《经营保险业务许可证》" : "请上传营业执照")
+      : !/^1\d{10}$/.test(v("reg-phone")) ? "请填写 11 位手机号"
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("reg-mail")) ? "请填写正确的邮箱"
+      : !document.getElementById("reg-agree").checked ? "请先勾选并同意《平台服务协议》与《数据保密协议》" : "";
+    if (err) { Proto.toast(err); return; }
+    Proto.setState("reg", "success");
+    Proto.toast("注册申请已提交，等待平台审核");
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
 </body>
 </html>

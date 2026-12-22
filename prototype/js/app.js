@@ -340,9 +340,17 @@
   function curStep(w) { return Number(document.body.getAttribute("data-step-" + w) || 1); }
   /* 页内切换 tab 时，让侧栏二级菜单的高亮跟着走 */
   function syncMenuTab(tab) {
-    document.querySelectorAll('.menu a[href*="state=tab="]').forEach(function (a) {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.menu a[href*="state=tab="]')).filter(function (a) {
+      return a.pathname === location.pathname;
+    });
+    if (!links.length) return;
+    var hasMatch = links.some(function (a) {
       var m = /state=tab=([^&]+)/.exec(a.getAttribute("href") || "");
-      if (m) a.classList.toggle("active", m[1] === tab);
+      return m && m[1] === tab;
+    });
+    links.forEach(function (a) {
+      var m = /state=tab=([^&]+)/.exec(a.getAttribute("href") || "");
+      if (m) a.classList.toggle("active", hasMatch ? m[1] === tab : true);
     });
   }
 
@@ -353,7 +361,9 @@
       /* 端入口：同页切换，不整页刷新 */
       if ((t = e.target.closest("[data-end-switch]"))) {
         e.preventDefault();
-        if (t.getAttribute("data-end-switch") !== currentEnd()) switchEnd(t.getAttribute("data-end-switch"));
+        var targetEnd = t.getAttribute("data-end-switch");
+        if (targetEnd !== currentEnd()) switchEnd(targetEnd);
+        else if (ENDS[targetEnd] && ENDS[targetEnd].home) location.href = href(ENDS[targetEnd].home); /* 点击当前所在端：回到该端首页 */
         return;
       }
       if ((t = e.target.closest("[data-open]"))) { e.preventDefault(); openLayer(t.getAttribute("data-open")); }

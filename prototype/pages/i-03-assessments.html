@@ -11,7 +11,7 @@
   <div class="page-header">
     <div>
       <h1>评估列表</h1>
-      <div class="desc">查看本机构全部评估的进度与齐备度；评估详情仅对主评估 RA-20261201-0001 提供完整演示。</div>
+      <div class="desc">查看本机构全部评估的进度与齐备度；点击「查看」进入评估详情。</div>
     </div>
     <div class="actions">
       <a class="btn btn-primary" href="i-02-create.html"><i data-icon="plus"></i>新建评估</a>
@@ -24,6 +24,7 @@
         <label>当前进度</label>
         <select class="select">
           <option>全部进度</option>
+          <option>待处理</option>
           <option>资料收集中</option>
           <option>资料复核与补充中</option>
           <option>履约中</option>
@@ -44,27 +45,25 @@
       </div>
       <div class="field">
         <label>提交时间</label>
-        <input class="input num" value="2026-11-01 ~ 2026-12-04">
+        <input class="input num" value="2026-10-01 ~ 2026-12-08">
       </div>
       <div class="filter-actions">
-        <button class="btn">重置</button>
-        <button class="btn btn-primary" data-toast="筛选已应用（示意）">查询</button>
+        <button class="btn" id="btn-reset">重置</button>
+        <button class="btn btn-primary" id="btn-query">查询</button>
       </div>
     </div>
   </div>
 
-  <div class="card" data-hide="seg=overdue">
+  <div class="card">
     <div class="table-toolbar">
       <div class="segmented">
-        <span class="seg active" data-set-state="seg=all">全部 10</span>
-        <span class="seg" data-set-state="seg=accept">资料收集中 3</span>
-        <span class="seg" data-set-state="seg=doing">进行中 3</span>
-        <span class="seg" data-set-state="seg=delivered">已完成 2</span>
-        <span class="seg" data-set-state="seg=paused">已暂停 1</span>
-        <span class="seg" data-set-state="seg=cancelled">已取消 1</span>
-        <span class="seg" data-set-state="seg=overdue">逾期 0</span>
+        <span class="seg active" data-set-state="seg=all">全部 7</span>
+        <span class="seg" data-set-state="seg=pending">待处理 2</span>
+        <span class="seg" data-set-state="seg=doing">进行中 2</span>
+        <span class="seg" data-set-state="seg=delivered">已完成 1</span>
+        <span class="seg" data-set-state="seg=closed">已关闭 2</span>
       </div>
-      <span class="fs-12 text-3">共 10 条 · 快照 2026-12-04 10:00</span>
+      <span class="fs-12 text-3"><span id="list-count">共 7 条</span> · 快照 2026-12-08 10:00</span>
     </div>
     <div class="table-wrap">
       <table class="table">
@@ -72,132 +71,84 @@
           <tr>
             <th>评估名称</th>
             <th>被保企业</th>
-            <th class="text-center">机型数</th>
-            <th>当前进度</th>
-            <th>齐备度</th>
-            <th>计划交付日</th>
+            <th>机型 / 配置</th>
+            <th class="text-center">数量</th>
+            <th>提交时间</th>
             <th>报告状态</th>
             <th>操作</th>
           </tr>
         </thead>
         <tbody>
-          <tr data-show="seg=all,accept">
-            <td><a href="i-04-assessment-detail.html">丰禾农业植保机队风险评估</a><div class="sub mono">RA-20261201-0001</div></td>
-            <td>嘉兴丰禾</td>
-            <td class="text-center num">2</td>
-            <td><span class="tag tag-blue">资料收集中</span></td>
-            <td><div class="load-list"><div class="load-bar"><i class="p-70"></i></div></div><span class="fs-12 text-3 num">68%</span></td>
-            
-            <td class="nowrap">2026-12-28</td>
-            <td class="text-3">—</td>
+          <tr data-show="seg=all,pending" data-ra data-status="待处理" data-submit="2026-12-07" data-overdue="0">
+            <td><a href="i-04-assessment-detail.html?state=status=auth">湖州经纬城际物流风险评估</a><div class="sub mono">RA-20261207-0007</div></td>
+            <td>湖州经纬物流有限公司</td>
+            <td>TX-25 / C2</td>
+            <td class="text-center num">3</td>
+            <td class="nowrap">2026-12-07</td>
+            <td class="text-3">未出具</td>
+            <td><a href="i-04-assessment-detail.html?state=status=auth">查看</a></td>
+          </tr>
+          <tr data-show="seg=all,pending" data-ra data-status="资料收集中" data-submit="2026-12-02" data-overdue="0">
+            <td><a href="i-04-assessment-detail.html?state=status=collect">宁波天巡巡检风险评估</a><div class="sub mono">RA-20261202-0006</div></td>
+            <td>宁波天巡无人机有限公司</td>
+            <td>FH-25 / C2；FH-16 / C1</td>
+            <td class="text-center num">3</td>
+            <td class="nowrap">2026-12-02</td>
+            <td class="text-3">未出具</td>
+            <td><a href="i-04-assessment-detail.html?state=status=collect">查看</a></td>
+          </tr>
+          <tr data-show="seg=all,doing" data-ra data-status="履约中" data-submit="2026-11-25" data-overdue="0">
+            <td><a href="i-04-assessment-detail.html">嘉兴丰禾植保作业风险评估</a><div class="sub mono">RA-20261125-0005</div></td>
+            <td>嘉兴丰禾农业服务有限公司</td>
+            <td>FW-30 / C1；FW-30 / C2</td>
+            <td class="text-center num">3</td>
+            <td class="nowrap">2026-11-25</td>
+            <td><span class="tag tag-orange">待签发</span></td>
             <td><a href="i-04-assessment-detail.html">查看</a></td>
           </tr>
-          <tr data-show="seg=all,doing">
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">宁波天巡物流机队风险评估</a><div class="sub mono">RA-20261202-0005</div></td>
-            <td>宁波天巡</td>
+          <tr data-show="seg=all,closed" data-ra data-status="已暂停" data-submit="2026-11-25" data-overdue="0">
+            <td><a data-toast="该评估暂无详情演示，请查看「嘉兴丰禾植保作业风险评估」">台州农联植保作业风险评估</a><div class="sub mono">RA-20261125-0004</div></td>
+            <td>台州农联植保服务有限公司</td>
+            <td>ZN-9 / C1</td>
             <td class="text-center num">1</td>
-            <td><span class="tag tag-blue">资料复核与补充中</span></td>
-            <td><div class="load-list"><div class="load-bar"><i class="p-50"></i></div></div><span class="fs-12 text-3 num">52%</span></td>
-            
-            <td class="nowrap">2027-01-06</td>
-            <td class="text-3">—</td>
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">查看</a></td>
+            <td class="nowrap">2026-11-25</td>
+            <td class="text-3">未出具</td>
+            <td><a data-toast="该评估暂无详情演示，请查看「嘉兴丰禾植保作业风险评估」">查看</a></td>
           </tr>
-          <tr data-show="seg=all,doing">
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">绍兴电力巡检风险评估</a><div class="sub mono">RA-20261128-0003</div></td>
-            <td>绍兴电力</td>
+          <tr data-show="seg=all,doing" data-ra data-status="报告审核中" data-submit="2026-10-30" data-overdue="0">
+            <td><a data-toast="该评估暂无详情演示，请查看「嘉兴丰禾植保作业风险评估」">绍兴电力电力巡检风险评估</a><div class="sub mono">RA-20261030-0003</div></td>
+            <td>绍兴电力巡检服务有限公司</td>
+            <td>DL-8 / C1</td>
             <td class="text-center num">1</td>
-            <td><span class="tag tag-purple">报告审核中</span></td>
-            <td><div class="load-list"><div class="load-bar"><i class="p-90"></i></div></div><span class="fs-12 text-3 num">94%</span></td>
-            
-            <td class="nowrap">2026-12-15</td>
-            <td><span class="tag tag-orange">待签发</span></td>
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">查看</a></td>
-          </tr>
-          <tr data-show="seg=all,doing">
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">嵊泗海岛巡检评估</a><div class="sub mono">RA-20261125-0009</div></td>
-            <td>嵊泗海投</td>
-            <td class="text-center num">3</td>
-            <td><span class="tag tag-orange">待完成</span></td>
-            <td><div class="load-list"><div class="load-bar"><i class="p-100"></i></div></div><span class="fs-12 text-3 num">100%</span></td>
-            
-            <td class="nowrap">2026-12-05</td>
-            <td><span class="tag tag-green">已签发</span></td>
-            <td><a data-toast="待完成状态需平台确认完成条件（Q4）">确认完成</a></td>
-          </tr>
-          <tr data-show="seg=all,accept">
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">台州农联植保机队评估</a><div class="sub mono">RA-20261204-0002</div></td>
-            <td>台州农联</td>
-            <td class="text-center num">2</td>
-            <td><span class="tag tag-blue">资料收集中</span></td>
-            <td><div class="load-list"><div class="load-bar"><i class="p-10"></i></div></div><span class="fs-12 text-3 num">8%</span></td>
-            
-            <td class="nowrap">2027-01-10</td>
-            <td class="text-3">—</td>
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">查看</a></td>
-          </tr>
-          <tr data-show="seg=all,accept">
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">湖州经纬测绘评估</a><div class="sub mono">RA-20261115-0004</div></td>
-            <td>湖州经纬</td>
-            <td class="text-center num">1</td>
-            <td><span class="tag tag-blue">资料收集中</span></td>
-            <td><div class="load-list"><div class="load-bar"><i class="p-10"></i></div></div><span class="fs-12 text-3 num">12%</span></td>
-            
-            <td class="nowrap">2026-12-20</td>
-            <td class="text-3">—</td>
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">查看</a></td>
-          </tr>
-          <tr data-show="seg=all,paused">
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">台州农联植保评估</a><div class="sub mono">RA-20261130-0006</div></td>
-            <td>台州农联</td>
-            <td class="text-center num">1</td>
-            <td><span class="tag tag-gray">已暂停</span></td>
-            <td><div class="load-list"><div class="load-bar"><i class="p-40"></i></div></div><span class="fs-12 text-3 num">41%</span></td>
-            
-            <td class="nowrap">2026-12-24</td>
-            <td class="text-3">—</td>
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">查看</a></td>
-          </tr>
-          <tr data-show="seg=all,delivered">
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">舟山蓝海海洋巡检评估</a><div class="sub mono">RA-20261120-0002</div></td>
-            <td>舟山蓝海</td>
-            <td class="text-center num">1</td>
-            <td><span class="tag tag-green">已完成</span></td>
-            <td><div class="load-list"><div class="load-bar"><i class="p-100"></i></div></div><span class="fs-12 text-3 num">100%</span></td>
-            
-            <td class="nowrap">2026-11-30</td>
-            <td><span class="tag tag-green">已签发</span></td>
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">查看</a></td>
-          </tr>
-          <tr data-show="seg=all,delivered">
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">金华农联植保评估</a><div class="sub mono">RA-20261028-0007</div></td>
-            <td>金华农联</td>
-            <td class="text-center num">2</td>
-            <td><span class="tag tag-green">已完成</span></td>
-            <td><div class="load-list"><div class="load-bar"><i class="p-100"></i></div></div><span class="fs-12 text-3 num">100%</span></td>
-            
-            <td class="nowrap">2026-11-18</td>
-            <td><span class="tag tag-green">已签发</span></td>
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">查看</a></td>
-          </tr>
-          <tr data-show="seg=all,cancelled">
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">衢州电力巡检评估</a><div class="sub mono">RA-20261012-0008</div></td>
-            <td>衢州电力</td>
-            <td class="text-center num">1</td>
-            <td><span class="tag tag-gray">已取消</span></td>
-            <td><div class="load-list"><div class="load-bar"><i class="p-10"></i></div></div><span class="fs-12 text-3 num">6%</span></td>
-            
             <td class="nowrap">2026-10-30</td>
-            <td class="text-3">—</td>
-            <td><a data-toast="原型仅提供 RA-20261201-0001 的详情页演示">查看</a></td>
+            <td><span class="tag tag-orange">待签发</span></td>
+            <td><a data-toast="该评估暂无详情演示，请查看「嘉兴丰禾植保作业风险评估」">查看</a></td>
           </tr>
+          <tr data-show="seg=all,delivered" data-ra data-status="已完成" data-submit="2026-10-22" data-overdue="0">
+            <td><a href="i-04-assessment-detail.html?state=status=done">舟山蓝海海洋巡检风险评估</a><div class="sub mono">RA-20261022-0002</div></td>
+            <td>舟山蓝海海洋科技有限公司</td>
+            <td>HY-4 / C1</td>
+            <td class="text-center num">1</td>
+            <td class="nowrap">2026-10-22</td>
+            <td><span class="tag tag-green">已签发</span></td>
+            <td><a href="i-04-assessment-detail.html?state=status=done">查看</a></td>
+          </tr>
+          <tr data-show="seg=all,closed" data-ra data-status="已取消" data-submit="2026-10-22" data-overdue="0">
+            <td><a href="i-04-assessment-detail.html?state=status=cancel">衢州电力电力巡检风险评估</a><div class="sub mono">RA-20261022-0001</div></td>
+            <td>衢州电力巡检有限公司</td>
+            <td>DL-6 / C1</td>
+            <td class="text-center num">1</td>
+            <td class="nowrap">2026-10-22</td>
+            <td class="text-3">未出具</td>
+            <td><a href="i-04-assessment-detail.html?state=status=cancel">查看</a></td>
+          </tr>
+          <tr id="filter-empty" style="display:none"><td colspan="7" class="text-center text-3">没有符合条件的评估，请调整筛选条件</td></tr>
         </tbody>
       </table>
     </div>
     <div class="pagination">
-      <span>共 10 条</span>
+      <span id="page-count">共 7 条</span>
       <span class="page active">1</span>
-      <span class="page">2</span>
     </div>
   </div>
 
@@ -209,7 +160,45 @@
       <a class="btn mt-16" data-set-state="seg=all">查看全部评估</a>
     </div>
   </div>
+
+  <div class="card hidden" data-show="seg=confirm">
+    <div class="empty">
+      <div class="e-icon"><i data-icon="check-circle"></i></div>
+      <div class="e-title">暂无待完成评估</div>
+      <div>报告已出具、等待平台确认交付条件的评估会显示在这里；当前没有此类评估。</div>
+      <a class="btn mt-16" data-set-state="seg=all">查看全部评估</a>
+    </div>
+  </div>
 </div>
+<script>
+/* 筛选与重置（示意）：按当前进度、是否逾期、提交时间过滤表格行；重置清空条件并显示全部 */
+(function () {
+  var bar = document.querySelector(".filter-bar");
+  var sels = bar.querySelectorAll("select"), date = bar.querySelector("input");
+  var rows = document.querySelectorAll("tr[data-ra]");
+  var empty = document.getElementById("filter-empty");
+  function range() { var m = /(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})/.exec(date.value); return m ? [m[1], m[2]] : null; }
+  function apply() {
+    var st = sels[0].selectedIndex > 0 ? sels[0].value : "", od = sels[1].value, r = range(), n = 0;
+    rows.forEach(function (tr) {
+      var ok = (!st || tr.getAttribute("data-status") === st) &&
+        (od === "全部" || (od === "已逾期") === (tr.getAttribute("data-overdue") === "1")) &&
+        (!r || (tr.getAttribute("data-submit") >= r[0] && tr.getAttribute("data-submit") <= r[1]));
+      tr.style.display = ok ? "" : "none";
+      if (ok) n++;
+    });
+    empty.style.display = n ? "none" : "";
+    document.getElementById("list-count").textContent = "共 " + n + " 条";
+    document.getElementById("page-count").textContent = "共 " + n + " 条";
+  }
+  document.getElementById("btn-query").addEventListener("click", function () { apply(); if (window.Proto) Proto.toast("筛选已应用"); });
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    sels.forEach(function (s) { s.selectedIndex = 0; });
+    date.value = "";
+    apply();
+  });
+})();
+</script>
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
 </body>

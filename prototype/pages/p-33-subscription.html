@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-62 订阅</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端订阅（建议新增，用于承载 SaaS 商业层）。快照 2026-12-08 -->
+<body data-page="PL-62" data-default-state="tab=plans">
+<div id="app-content">
+
+  <div class="page-header">
+    <div>
+      <h1>订阅</h1>
+      <div class="desc">统一管理企业客户与保险机构的套餐、配额与续费提醒；当前以检测 / 评估服务费为主，订阅与 API 计费为辅。</div>
+    </div>
+    <div class="actions">
+      <button class="btn" data-toast="导出订阅清单（示意）"><i data-icon="download"></i>导出</button>
+      <button class="btn btn-primary" data-toast="新建订阅（示意）"><i data-icon="plus"></i>新建订阅</button>
+    </div>
+  </div>
+
+  <div class="banner banner-info mb-16">
+    <i data-icon="info" class="b-icon"></i>
+    <div class="b-body">订阅为建议新增模块：先服务两条真实业务线的项目 / 评估计费，再逐步沉淀套餐、配额与 API 用量。</div>
+  </div>
+
+  <div class="card mb-16">
+    <div class="tabs">
+      <span class="tab active" data-set-state="tab=plans">套餐与配额</span>
+      <span class="tab" data-set-state="tab=renewals">到期与续费提醒 <span class="tag tag-orange">3</span></span>
+    </div>
+  </div>
+
+  <div data-show="tab=plans">
+    <div class="stat-grid mb-16">
+      <div class="stat"><div class="stat-label">有效订阅</div><div class="stat-value">12</div><div class="stat-sub">企业 8 · 保险 4</div></div>
+      <div class="stat"><div class="stat-label">30 天内到期</div><div class="stat-value">3</div><div class="stat-sub">需跟进续费</div></div>
+      <div class="stat"><div class="stat-label">已用项目配额</div><div class="stat-value">17 / 30</div><div class="stat-sub">本年度累计</div></div>
+      <div class="stat"><div class="stat-label">API 调用配额</div><div class="stat-value">6,240 / 20,000</div><div class="stat-sub">保险端 · 本月</div></div>
+    </div>
+
+    <div class="card mb-16">
+      <div class="filter-bar">
+        <div class="field"><label>客户 / 机构</label><input class="input" placeholder="名称 / USCC"></div>
+        <div class="field"><label>业务线</label><select class="select"><option>全部</option><option>企业客户</option><option>保险机构</option></select></div>
+        <div class="field"><label>计费方式</label><select class="select"><option>全部</option><option>按项目</option><option>按评估</option><option>按次</option><option>年度框架</option><option>订阅</option></select></div>
+        <div class="field"><label>状态</label><select class="select"><option>全部</option><option>有效</option><option>即将到期</option><option>已到期</option><option>已停用</option></select></div>
+        <div class="filter-actions"><button class="btn">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>客户 / 机构</th><th>业务线</th><th>套餐名称</th><th>计费方式</th><th class="col-num">项目配额</th><th class="col-num">评估配额</th><th class="col-num">机型配额</th><th class="col-num">API 配额</th><th>已用量</th><th>有效期</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="p-02-customers.html?state=tab=cust-ent-detail">浙江云翼科技有限公司</a></td>
+              <td>企业客户</td>
+              <td>适航检测年度框架</td>
+              <td>年度框架</td>
+              <td class="col-num">12 项</td>
+              <td class="col-num">—</td>
+              <td class="col-num">20 架</td>
+              <td class="col-num">—</td>
+              <td>7 项 / 8 架</td>
+              <td class="nowrap">2026-01-01 ~ 2026-12-31</td>
+              <td><span class="tag tag-green">有效</span></td>
+              <td><span class="link-actions"><a data-toast="查看订阅（示意）">查看</a><a data-toast="调整配额（示意）">调整配额</a></span></td>
+            </tr>
+            <tr>
+              <td><a href="p-02-customers.html?state=tab=cust-ent-detail">宁波天巡无人机有限公司</a></td>
+              <td>企业客户</td>
+              <td>按项目计费</td>
+              <td>按项目</td>
+              <td class="col-num">按需</td>
+              <td class="col-num">—</td>
+              <td class="col-num">—</td>
+              <td class="col-num">—</td>
+              <td>3 项</td>
+              <td class="nowrap">2026-06-01 ~ 2027-05-31</td>
+              <td><span class="tag tag-green">有效</span></td>
+              <td><span class="link-actions"><a data-toast="查看订阅（示意）">查看</a></span></td>
+            </tr>
+            <tr class="row-warning">
+              <td><a href="p-02-customers.html?state=tab=cust-ins-detail">太平科技保险股份有限公司</a></td>
+              <td>保险机构</td>
+              <td>风险评估年框</td>
+              <td>年度框架</td>
+              <td class="col-num">—</td>
+              <td class="col-num">30 次</td>
+              <td class="col-num">60 架</td>
+              <td class="col-num">20,000 次</td>
+              <td>18 次 · 6,240 调用</td>
+              <td class="nowrap">2026-01-15 ~ 2026-12-31</td>
+              <td><span class="tag tag-orange">即将到期</span></td>
+              <td><span class="link-actions"><a data-toast="查看订阅（示意）">查看</a><a data-toast="续费提醒已发送">续费提醒</a></span></td>
+            </tr>
+            <tr>
+              <td><a href="p-02-customers.html?state=tab=cust-ins-detail">平安产险浙江分公司</a></td>
+              <td>保险机构</td>
+              <td>按评估计费</td>
+              <td>按评估</td>
+              <td class="col-num">—</td>
+              <td class="col-num">按需</td>
+              <td class="col-num">—</td>
+              <td class="col-num">5,000 次</td>
+              <td>4 次 · 1,860 调用</td>
+              <td class="nowrap">2026-03-01 ~ 2027-02-28</td>
+              <td><span class="tag tag-green">有效</span></td>
+              <td><span class="link-actions"><a data-toast="查看订阅（示意）">查看</a></span></td>
+            </tr>
+            <tr class="row-warning">
+              <td><a href="p-02-customers.html?state=tab=cust-ent-detail">苏州星图智能科技有限公司</a></td>
+              <td>企业客户</td>
+              <td>基础订阅</td>
+              <td>订阅</td>
+              <td class="col-num">6 项</td>
+              <td class="col-num">—</td>
+              <td class="col-num">10 架</td>
+              <td class="col-num">—</td>
+              <td>2 项 / 2 架</td>
+              <td class="nowrap">2025-12-20 ~ 2026-12-19</td>
+              <td><span class="tag tag-orange">即将到期</span></td>
+              <td><span class="link-actions"><a data-toast="查看订阅（示意）">查看</a><a data-toast="续费提醒已发送">续费提醒</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination"><span>共 12 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+    </div>
+  </div>
+
+  <div data-show="tab=renewals" class="hidden">
+    <div class="card">
+      <div class="table-toolbar">
+        <div class="segmented"><span class="seg active">30 天内到期 3</span><span class="seg">已到期 0</span><span class="seg">全部提醒记录</span></div>
+        <span class="text-3 fs-12">建议按到期前 30 / 15 / 7 天提醒负责销售</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>客户 / 机构</th><th>业务线</th><th>到期日</th><th class="col-num">剩余天数</th><th>提醒方式</th><th>负责销售</th><th>续费状态</th><th>备注</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr class="row-warning">
+              <td>苏州星图智能科技有限公司</td>
+              <td>企业客户</td>
+              <td class="nowrap">2026-12-19</td>
+              <td class="col-num">11 天</td>
+              <td>站内消息 / 短信</td>
+              <td>沈悦</td>
+              <td><span class="tag tag-orange">待跟进</span></td>
+              <td>年度框架续签中</td>
+              <td><span class="link-actions"><a data-toast="续费提醒已发送">提醒</a><a data-toast="登记续费（示意）">登记续费</a></span></td>
+            </tr>
+            <tr class="row-warning">
+              <td>太平科技保险股份有限公司</td>
+              <td>保险机构</td>
+              <td class="nowrap">2026-12-31</td>
+              <td class="col-num">23 天</td>
+              <td>站内消息</td>
+              <td>陈可</td>
+              <td><span class="tag tag-orange">待跟进</span></td>
+              <td>需确认次年 API 配额</td>
+              <td><span class="link-actions"><a data-toast="续费提醒已发送">提醒</a><a data-toast="登记续费（示意）">登记续费</a></span></td>
+            </tr>
+            <tr>
+              <td>浙江云翼科技有限公司</td>
+              <td>企业客户</td>
+              <td class="nowrap">2026-12-31</td>
+              <td class="col-num">23 天</td>
+              <td>站内消息</td>
+              <td>陆晨</td>
+              <td><span class="tag tag-blue">已沟通</span></td>
+              <td>已确认续签意向</td>
+              <td><span class="link-actions"><a data-toast="续费提醒已发送">提醒</a><a data-toast="登记续费（示意）">登记续费</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

@@ -29,20 +29,20 @@
   <div class="card">
     <div class="tabs">
       <span class="tab active" data-set-state="tab=ent">企业报告 6</span>
-      <span class="tab" data-set-state="tab=ins">保险报告 4</span>
-      <span class="tab" data-set-state="tab=mine">我待处理 3</span>
+      <span class="tab" data-set-state="tab=ins">保险报告 6</span>
+      <span class="tab" data-set-state="tab=mine">待处理 3</span>
     </div>
 
-    <!-- 我待处理（合并两库） -->
+    <!-- 我待处理（合并两库）：林岚 = 待确认交付 2 + 待登记交付 1 -->
     <div data-show="tab=mine">
-      <div class="banner banner-info mb-16"><i data-icon="info" class="b-icon"></i><div class="b-body">按当前登录人的角色合并企业库与保险库中待我处理的报告，标注业务线；点击报告编号查看详情。</div></div>
+      <div class="banner banner-info mb-16"><i data-icon="info" class="b-icon"></i><div class="b-body">按当前登录人（运营 · 林岚）合并企业库与保险库中待我处理的报告，标注业务线；点击报告编号查看详情。</div></div>
       <div class="table-wrap">
-        <table class="table">
+        <table class="table table-scroll-full">
           <thead><tr><th>业务线</th><th>报告编号</th><th>报告类型</th><th>项目号</th><th>客户</th><th>状态</th><th>当前处理人</th><th>操作</th></tr></thead>
           <tbody>
-            <tr><td><span class="tag plain tag-blue">企业</span></td><td><a class="mono" data-open="modal-detail">ZS-EP-2026-0011</a></td><td><span class="tag plain tag-orange">① 检测认证</span></td><td class="mono">EP-20261202-0006</td><td>杭州澜天</td><td><span class="tag tag-orange">待审核</span></td><td>高翔（待审核）</td><td><a data-open="modal-review">审核</a></td></tr>
-            <tr><td><span class="tag plain tag-blue">企业</span></td><td><a class="mono" data-open="modal-detail">ZS-EP-2026-0010</a></td><td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td><td class="mono">EP-20261105-0010</td><td>无锡云帆</td><td><span class="tag tag-orange">待确认交付</span></td><td>运营 · 林岚</td><td><a data-open="modal-confirm">确认交付</a></td></tr>
-            <tr><td><span class="tag plain tag-blue">保险</span></td><td><a class="mono" data-open="modal-detail">ZS-IP-2026-0009</a></td><td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td><td class="mono">IP-20261201-0002</td><td>嘉兴丰禾农业服务有限公司</td><td><span class="tag tag-orange">待审核</span></td><td>高翔（待审核）</td><td><a data-open="modal-review">审核</a></td></tr>
+            <tr><td><span class="tag plain tag-blue">企业</span></td><td><a class="mono" data-open="modal-detail" data-rep="ZS-EP-2026-0010:V1">ZS-EP-2026-0010</a></td><td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td><td class="mono">EP-20261117-0004</td><td>无锡云帆</td><td><span class="tag tag-orange">待确认交付</span></td><td>运营 · 林岚</td><td><a data-open="modal-detail" data-rep="ZS-EP-2026-0010:V1">查看</a></td></tr>
+            <tr><td><span class="tag plain tag-blue">保险</span></td><td><a class="mono" data-open="modal-detail" data-rep="ZS-IP-2026-0011:V1">ZS-IP-2026-0011</a></td><td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td><td class="mono">IP-20261105-0003</td><td>平安产险浙江 · 杭州启航</td><td><span class="tag tag-orange">待确认交付</span></td><td>运营 · 林岚</td><td><a data-open="modal-detail" data-rep="ZS-IP-2026-0011:V1">查看</a></td></tr>
+            <tr><td><span class="tag plain tag-blue">企业</span></td><td><a class="mono" data-open="modal-detail" data-rep="ZS-EP-2026-0009:V1">ZS-EP-2026-0009</a></td><td><span class="tag plain tag-orange">① 检测认证</span></td><td class="mono">EP-20261120-0005</td><td>杭州澜天</td><td><span class="tag tag-orange">待登记交付</span></td><td>运营 · 林岚</td><td><a data-open="modal-detail" data-rep="ZS-EP-2026-0009:V1">查看</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -52,25 +52,26 @@
     <div data-show="tab=ent">
       <div class="table-toolbar">
         <div class="segmented">
-          <span class="seg active" data-set-state="seg=all">全部 6</span>
+          <span class="seg active" data-set-state="seg=all">全部 7</span>
           <span class="seg" data-set-state="seg=pending">待审核 1</span>
           <span class="seg" data-set-state="seg=confirm">待确认交付 1</span>
           <span class="seg" data-set-state="seg=delivered">待登记交付 1</span>
           <span class="seg" data-set-state="seg=done">已交付 2</span>
+          <span class="seg" data-set-state="seg=replaced">已换版 1</span>
           <span class="seg" data-set-state="seg=returned">已退回 1</span>
         </div>
-        <span class="text-3 fs-13">企业库 · 最近更新 2026-12-08 09:10</span>
+        <span class="text-3 fs-13">企业库 · 6 份报告 7 个版本 · 最近更新 2026-12-08 09:10</span>
       </div>
 
       <div class="table-wrap">
-        <table class="table">
+        <table class="table table-scroll-full">
           <thead><tr><th>业务线</th><th>报告编号</th><th>报告类型</th><th>项目号</th><th>企业客户</th><th>版本</th><th>上传人</th><th>上传 / 报告日期</th><th>审核人</th><th>状态</th><th>工作量</th><th>交付 / 交付日期</th><th>当前处理人</th><th>操作</th></tr></thead>
           <tbody>
             <tr data-show="seg=all,pending">
               <td><span class="tag plain tag-blue">企业</span></td>
-              <td><a class="mono" data-open="modal-detail">ZS-EP-2026-0011</a></td>
-              <td><span class="tag plain tag-orange">① 检测认证</span></td>
-              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261202-0006</a></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-EP-2026-0011:V1">ZS-EP-2026-0011</a></td>
+              <td><span class="tag plain tag-green">② 可靠性分析</span></td>
+              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0007 的详情页">EP-20261202-0009</a></td>
               <td>杭州澜天</td>
               <td>V1</td>
               <td>郑楠</td>
@@ -80,116 +81,150 @@
               <td>已填写</td>
               <td>—</td>
               <td>高翔（待审核）</td>
-              <td><span class="link-actions"><a data-open="modal-review">审核</a><a data-open="modal-version">版本</a></span></td>
+              <td><a data-open="modal-detail" data-rep="ZS-EP-2026-0011:V1">查看</a></td>
             </tr>
             <tr data-show="seg=all,confirm">
               <td><span class="tag plain tag-blue">企业</span></td>
-              <td><a class="mono" data-open="modal-detail">ZS-EP-2026-0010</a></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-EP-2026-0010:V1">ZS-EP-2026-0010</a></td>
               <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
-              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261105-0010</a></td>
+              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0007 的详情页">EP-20261117-0004</a></td>
               <td>无锡云帆</td>
               <td>V1</td>
               <td>高翔</td>
               <td class="mono">2026-12-06 16:20</td>
-              <td>郑楠<div class="sub">2026-12-07 10:05</div></td>
+              <td>郑楠<div class="sub">2026-12-07</div></td>
               <td><span class="tag tag-orange">待确认交付</span></td>
               <td>已填写</td>
               <td>—</td>
               <td>运营 · 林岚</td>
-              <td><span class="link-actions"><a data-open="modal-confirm">确认交付</a><a data-open="modal-detail">预览</a></span></td>
+              <td><a data-open="modal-detail" data-rep="ZS-EP-2026-0010:V1">查看</a></td>
             </tr>
             <tr data-show="seg=all,delivered">
               <td><span class="tag plain tag-blue">企业</span></td>
-              <td><a class="mono" data-open="modal-detail">ZS-EP-2026-0009</a></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-EP-2026-0009:V1">ZS-EP-2026-0009</a></td>
               <td><span class="tag plain tag-orange">① 检测认证</span></td>
-              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261120-0005</a></td>
+              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0007 的详情页">EP-20261120-0005</a></td>
               <td>杭州澜天</td>
               <td>V1</td>
               <td>郑楠</td>
               <td class="mono">2026-12-02 15:30</td>
-              <td>高翔<div class="sub">2026-12-03 09:20</div></td>
+              <td>高翔<div class="sub">2026-12-03</div></td>
               <td><span class="tag tag-orange">待登记交付</span><div class="sub">已确认交付条件</div></td>
               <td>已填写</td>
               <td>待登记</td>
               <td>运营 · 林岚</td>
-              <td><span class="link-actions"><a data-open="modal-deliver">登记交付</a><a data-open="modal-detail">预览</a></span></td>
+              <td><a data-open="modal-detail" data-rep="ZS-EP-2026-0009:V1">查看</a></td>
             </tr>
             <tr data-show="seg=all,done">
               <td><span class="tag plain tag-blue">企业</span></td>
-              <td><a class="mono" data-open="modal-detail">ZS-EP-2026-0008</a></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-EP-2026-0008:V2">ZS-EP-2026-0008</a></td>
               <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
-              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261118-0008</a></td>
+              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0007 的详情页">EP-20261026-0001</a></td>
               <td>浙江云翼</td>
               <td>V2</td>
               <td>高翔</td>
               <td class="mono">2026-11-28 11:10</td>
-              <td>郑楠<div class="sub">2026-11-29 14:00</div></td>
+              <td>郑楠<div class="sub">2026-11-29</div></td>
               <td><span class="tag tag-green">已交付</span></td>
               <td>已填写</td>
               <td>邮件 · 陈立<div class="sub">2026-11-30</div></td>
               <td>—</td>
-              <td><span class="link-actions"><a data-open="modal-detail">预览</a><a data-open="modal-version">版本</a><a data-open="modal-deliver">交付记录</a></span></td>
+              <td><a data-open="modal-detail" data-rep="ZS-EP-2026-0008:V2">查看</a></td>
+            </tr>
+            <tr data-show="seg=all,replaced">
+              <td><span class="tag plain tag-blue">企业</span></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-EP-2026-0008:V1">ZS-EP-2026-0008</a></td>
+              <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0007 的详情页">EP-20261026-0001</a></td>
+              <td>浙江云翼</td>
+              <td>V1</td>
+              <td>高翔</td>
+              <td class="mono">2026-11-20 11:00</td>
+              <td>郑楠<div class="sub">2026-11-21</div></td>
+              <td><span class="tag tag-gray">已换版</span></td>
+              <td>已填写</td>
+              <td>—</td>
+              <td>—</td>
+              <td><a data-open="modal-detail" data-rep="ZS-EP-2026-0008:V1">查看</a></td>
             </tr>
             <tr data-show="seg=all,done">
               <td><span class="tag plain tag-blue">企业</span></td>
-              <td><a class="mono" data-open="modal-detail">ZS-EP-2026-0004</a></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-EP-2026-0004:V1">ZS-EP-2026-0004</a></td>
               <td><span class="tag plain tag-green">② 可靠性分析</span></td>
-              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261108-0002</a></td>
+              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0007 的详情页">EP-20261114-0003</a></td>
               <td>苏州星图</td>
               <td>V1</td>
               <td>高翔</td>
               <td class="mono">2026-11-20 10:00</td>
-              <td>郑楠<div class="sub">2026-11-21 09:30</div></td>
+              <td>郑楠<div class="sub">2026-11-21</div></td>
               <td><span class="tag tag-green">已交付</span></td>
               <td>已填写</td>
               <td>纸质快递 · 许文<div class="sub">2026-11-25</div></td>
               <td>—</td>
-              <td><span class="link-actions"><a data-open="modal-detail">预览</a><a data-open="modal-deliver">交付记录</a></span></td>
+              <td><a data-open="modal-detail" data-rep="ZS-EP-2026-0004:V1">查看</a></td>
             </tr>
             <tr class="row-warning" data-show="seg=all,returned">
               <td><span class="tag plain tag-blue">企业</span></td>
-              <td><a class="mono" data-open="modal-detail">ZS-EP-2026-0007</a></td>
-              <td><span class="tag plain tag-green">② 可靠性分析</span></td>
-              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261126-0003</a></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-EP-2026-0007:V1">ZS-EP-2026-0007</a></td>
+              <td><span class="tag plain tag-blue">③ UQ 复合风险分析</span></td>
+              <td><a class="mono" data-toast="示例仅提供 EP-20261201-0007 的详情页">EP-20261126-0006</a></td>
               <td>宁波天巡</td>
               <td>V1</td>
               <td>高翔</td>
               <td class="mono">2026-12-01 16:20</td>
-              <td>郑楠<div class="sub">2026-12-02 09:00</div></td>
+              <td>郑楠<div class="sub">2026-12-02</div></td>
               <td><span class="tag tag-red">已退回</span><div class="sub">意见：缺授权签字人签字页</div></td>
               <td>已填写</td>
               <td>—</td>
               <td>—</td>
-              <td><span class="link-actions"><a data-open="modal-upload">重新上传</a><a data-toast="退回意见：PDF 缺授权签字人签字页">意见</a></span></td>
+              <td><a data-open="modal-detail" data-rep="ZS-EP-2026-0007:V1">查看</a></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="pagination"><span>共 6 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+      <div class="pagination"><span>共 7 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
     </div>
 
     <!-- 保险报告 -->
     <div data-show="tab=ins">
       <div class="table-toolbar">
         <div class="segmented">
-          <span class="seg active" data-set-state="seg=all">全部 4</span>
-          <span class="seg" data-set-state="seg=pending">待审核 1</span>
+          <span class="seg active" data-set-state="seg=all">全部 7</span>
+          <span class="seg" data-set-state="seg=pending">待审核 2</span>
           <span class="seg" data-set-state="seg=confirm">待确认交付 1</span>
-          <span class="seg" data-set-state="seg=done">已交付 1</span>
+          <span class="seg" data-set-state="seg=done">已交付 3</span>
           <span class="seg" data-set-state="seg=returned">已退回 1</span>
         </div>
-        <span class="text-3 fs-13">保险库 · 最近更新 2026-12-08 09:10</span>
+        <span class="text-3 fs-13">保险库 · 6 份报告 7 个版本 · 最近更新 2026-12-08 09:10</span>
       </div>
 
       <div class="table-wrap">
-        <table class="table">
+        <table class="table table-scroll-full">
           <thead><tr><th>业务线</th><th>报告编号</th><th>报告类型</th><th>项目号</th><th>保险机构</th><th>被保企业</th><th>机型 / 配置</th><th class="col-num">单机数</th><th>版本</th><th>上传人</th><th>上传 / 报告日期</th><th>状态</th><th>关键指标</th><th>交付 / 交付日期</th><th>当前处理人</th><th>操作</th></tr></thead>
           <tbody>
             <tr data-show="seg=all,pending">
               <td><span class="tag plain tag-blue">保险</span></td>
-              <td><a class="mono" data-open="modal-detail">ZS-IP-2026-0009</a></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-IP-2026-0002:V2">ZS-IP-2026-0002</a></td>
               <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
-              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0002 的详情">IP-20261201-0002</a></td>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261102-0002</a></td>
+              <td>太平科技保险</td>
+              <td>绍兴电力巡检服务有限公司</td>
+              <td class="mono">DL-8 / C1</td>
+              <td class="col-num">1</td>
+              <td>V2</td>
+              <td>高翔<div class="sub">2026-12-06 14:00</div></td>
+              <td>—</td>
+              <td><span class="tag tag-orange">待审核</span></td>
+              <td><span class="tag plain tag-green">已填写</span></td>
+              <td>—</td>
+              <td>郑楠（待审核）</td>
+              <td><a data-open="modal-detail" data-rep="ZS-IP-2026-0002:V2">查看</a></td>
+            </tr>
+            <tr data-show="seg=all,pending">
+              <td><span class="tag plain tag-blue">保险</span></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-IP-2026-0009:V1">ZS-IP-2026-0009</a></td>
+              <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261201-0008</a></td>
               <td>太平科技保险</td>
               <td>嘉兴丰禾农业服务有限公司</td>
               <td class="mono">FW-30 / C1</td>
@@ -201,13 +236,13 @@
               <td><span class="tag plain tag-green">已填写</span></td>
               <td>—</td>
               <td>高翔（待审核）</td>
-              <td><span class="link-actions"><a data-open="modal-review">审核</a><a data-open="modal-detail">预览</a></span></td>
+              <td><a data-open="modal-detail" data-rep="ZS-IP-2026-0009:V1">查看</a></td>
             </tr>
             <tr data-show="seg=all,confirm">
               <td><span class="tag plain tag-blue">保险</span></td>
-              <td><a class="mono" data-open="modal-detail">ZS-IP-2026-0011</a></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-IP-2026-0011:V1">ZS-IP-2026-0011</a></td>
               <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
-              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0002 的详情">IP-20261105-0007</a></td>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261105-0003</a></td>
               <td>平安产险浙江</td>
               <td>杭州启航航空服务有限公司</td>
               <td class="mono">TX-25 / C2</td>
@@ -219,13 +254,49 @@
               <td><span class="tag plain tag-green">已填写</span></td>
               <td>—</td>
               <td>运营 · 林岚</td>
-              <td><span class="link-actions"><a data-open="modal-confirm">确认交付</a><a data-open="modal-detail">预览</a></span></td>
+              <td><a data-open="modal-detail" data-rep="ZS-IP-2026-0011:V1">查看</a></td>
             </tr>
             <tr data-show="seg=all,done">
               <td><span class="tag plain tag-blue">保险</span></td>
-              <td><a class="mono" data-open="modal-detail">ZS-IP-2026-0007</a></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-IP-2026-0002:V1">ZS-IP-2026-0002</a></td>
               <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
-              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0002 的详情">IP-20261118-0004</a></td>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261102-0002</a></td>
+              <td>太平科技保险</td>
+              <td>绍兴电力巡检服务有限公司</td>
+              <td class="mono">DL-8 / C1</td>
+              <td class="col-num">1</td>
+              <td>V1</td>
+              <td>高翔<div class="sub">2026-11-12 10:00</div></td>
+              <td>—</td>
+              <td><span class="tag tag-green">已交付</span></td>
+              <td><span class="tag plain tag-green">已填写</span></td>
+              <td>邮件 · 周敏<div class="sub">2026-11-18</div></td>
+              <td>—</td>
+              <td><a data-open="modal-detail" data-rep="ZS-IP-2026-0002:V1">查看</a></td>
+            </tr>
+            <tr data-show="seg=all,done">
+              <td><span class="tag plain tag-blue">保险</span></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-IP-2026-0003:V1">ZS-IP-2026-0003</a></td>
+              <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261026-0001</a></td>
+              <td>太平科技保险</td>
+              <td>舟山蓝海海洋科技有限公司</td>
+              <td class="mono">HY-4 / C1</td>
+              <td class="col-num">1</td>
+              <td>V1</td>
+              <td>郑楠<div class="sub">2026-11-10 15:00</div></td>
+              <td>—</td>
+              <td><span class="tag tag-green">已交付</span></td>
+              <td><span class="tag plain tag-green">已填写</span></td>
+              <td>邮件 · 周敏<div class="sub">2026-11-20</div></td>
+              <td>—</td>
+              <td><a data-open="modal-detail" data-rep="ZS-IP-2026-0003:V1">查看</a></td>
+            </tr>
+            <tr data-show="seg=all,done">
+              <td><span class="tag plain tag-blue">保险</span></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-IP-2026-0007:V1">ZS-IP-2026-0007</a></td>
+              <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261118-0005</a></td>
               <td>国寿财险杭州</td>
               <td>金华云途通航有限公司</td>
               <td class="mono">LT-4 / C1</td>
@@ -235,16 +306,16 @@
               <td>—</td>
               <td><span class="tag tag-green">已交付</span></td>
               <td><span class="tag plain tag-green">已填写</span></td>
-              <td>邮件 · 周敏<div class="sub">2026-11-30</div></td>
+              <td>邮件 · 李涛<div class="sub">2026-11-30</div></td>
               <td>—</td>
-              <td><span class="link-actions"><a data-open="modal-detail">预览</a><a data-open="modal-deliver">交付记录</a></span></td>
+              <td><a data-open="modal-detail" data-rep="ZS-IP-2026-0007:V1">查看</a></td>
             </tr>
             <tr class="row-warning" data-show="seg=all,returned">
               <td><span class="tag plain tag-blue">保险</span></td>
-              <td><a class="mono" data-open="modal-detail">ZS-IP-2026-0006</a></td>
+              <td><a class="mono" data-open="modal-detail" data-rep="ZS-IP-2026-0006:V1">ZS-IP-2026-0006</a></td>
               <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
-              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0002 的详情">IP-20261112-0005</a></td>
-              <td>太平科技保险</td>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261116-0004</a></td>
+              <td>平安产险浙江</td>
               <td>台州翔宇无人机有限公司</td>
               <td class="mono">WF-30 / C1</td>
               <td class="col-num">1</td>
@@ -255,12 +326,12 @@
               <td><span class="tag plain tag-red">需修正</span></td>
               <td>—</td>
               <td>—</td>
-              <td><span class="link-actions"><a data-open="modal-upload">重新上传</a><a data-toast="退回意见：关键指标与 PDF 不一致">意见</a></span></td>
+              <td><a data-open="modal-detail" data-rep="ZS-IP-2026-0006:V1">查看</a></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="pagination"><span>共 4 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+      <div class="pagination"><span>共 7 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
     </div>
   </div>
 </div>
@@ -272,8 +343,8 @@
     <div class="modal-body">
       <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">上传人为技术负责人：① 为实验室主任，②③④⑤ 为 UQ 部门主管或其指定人员；保险项目须同时填写关键指标（R-40、R-41）。</div></div>
       <div class="form-grid cols-2 mt-16">
-        <div class="field"><label>项目</label><select class="select"><option>EP-20261202-0006 · LT-4 检测认证</option><option>IP-20261201-0002 · FW-30 / C1</option></select></div>
-        <div class="field"><label>报告编号</label><input class="input mono" value="ZS-EP-2026-0011"></div>
+        <div class="field"><label>项目</label><select class="select" id="up-proj"><option value="EP-20261202-0009">EP-20261202-0009 · LT-4 / C1 · ② 可靠性分析</option><option value="IP-20261201-0008">IP-20261201-0008 · FW-30 / C1 · ⑤ 综合风险分析</option><option value="EP-20261126-0006">EP-20261126-0006 · TX-25 / C2 · ③ UQ 复合风险分析</option><option value="IP-20261116-0004">IP-20261116-0004 · WF-30 / C1 · ⑤ 综合风险分析</option></select></div>
+        <div class="field"><label>报告编号</label><input class="input mono" id="up-no" value="ZS-EP-2026-0011"></div>
         <div class="field"><label>版本</label><select class="select"><option>V1</option><option>V2（换版）</option></select></div>
         <div class="field"><label>报告日期</label><input class="input" type="date" value="2026-12-08"></div>
         <div class="field span-all"><label>摘要</label><textarea class="textarea" placeholder="报告摘要（客户可见）"></textarea></div>
@@ -312,14 +383,16 @@
 <!-- 审核报告 -->
 <div class="mask" id="modal-review">
   <div class="modal wide">
-    <div class="modal-header"><h2>审核报告 · ZS-IP-2026-0009</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2>审核报告 · <span id="rv-title">ZS-IP-2026-0009 V1</span></h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">上传人与审核人不得为同一人（R-42）；请核对 PDF 与所填信息一致。</div></div>
       <div class="desc-list cols-2 mb-16">
-        <div class="desc-item"><span class="k">项目</span><span class="v">IP-20261201-0002 · FW-30 / C1</span></div>
-        <div class="desc-item"><span class="k">上传人</span><span class="v">郑楠 · 2026-12-07 17:20</span></div>
-        <div class="desc-item"><span class="k">报告日期</span><span class="v">2026-12-07</span></div>
-        <div class="desc-item"><span class="k">PDF</span><span class="v"><a data-toast="PDF 预览（示意）">ZS-IP-2026-0009_V1.pdf</a></span></div>
+        <div class="desc-item"><span class="k">项目</span><span class="v" id="rv-proj">IP-20261201-0008 · FW-30 / C1</span></div>
+        <div class="desc-item"><span class="k">上传人</span><span class="v" id="rv-up">郑楠 · 2026-12-07 17:20</span></div>
+        <div class="desc-item"><span class="k">报告类型</span><span class="v" id="rv-type">⑤ 综合风险分析</span></div>
+        <div class="desc-item"><span class="k">审核人</span><span class="v" id="rv-rev">高翔（待审核）</span></div>
+        <div class="desc-item"><span class="k">报告日期</span><span class="v" id="rv-date">2026-12-07</span></div>
+        <div class="desc-item"><span class="k">PDF</span><span class="v"><a data-toast="PDF 预览（示意）" id="rv-pdf">ZS-IP-2026-0009_V1.pdf</a></span></div>
       </div>
       <div class="flex gap-24 mb-16">
         <label class="checkbox"><input type="checkbox" checked> PDF 与报告编号、版本、日期一致</label>
@@ -335,7 +408,7 @@
 <!-- 确认交付条件 -->
 <div class="mask" id="modal-confirm">
   <div class="modal">
-    <div class="modal-header"><h2>确认交付条件</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2>确认交付条件 · <span id="cf-title">ZS-EP-2026-0010 V1</span></h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">请在线下确认交付条件（如款项）；系统不记录金额（R-43）。确认后项目变为「已完成」，随后登记交付记录。</div></div>
       <div class="field mt-16"><label class="checkbox"><input type="checkbox"> 已确认交付条件（款项等）</label></div>
@@ -348,14 +421,14 @@
 <!-- 交付登记 -->
 <div class="mask" id="modal-deliver">
   <div class="modal">
-    <div class="modal-header"><h2>登记交付记录</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2>登记交付记录 · <span id="dl-title">ZS-EP-2026-0009 V1</span></h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="form-grid cols-2">
-        <div class="field"><label>交付方式</label><select class="select"><option>邮件</option><option>纸质快递</option><option>当面</option><option>其他</option></select></div>
-        <div class="field"><label>接收人</label><input class="input" placeholder="姓名"></div>
+        <div class="field"><label>交付方式</label><select class="select" id="dl-method"><option>邮件</option><option>纸质快递</option><option>当面</option><option>其他</option></select></div>
+        <div class="field"><label>接收人</label><input class="input" id="dl-recv" placeholder="姓名"></div>
         <div class="field"><label>接收人联系方式</label><input class="input" placeholder="手机号 / 邮箱"></div>
         <div class="field"><label>快递单号</label><input class="input" placeholder="纸质快递时必填"></div>
-        <div class="field"><label>交付时间</label><input class="input" type="date" value="2026-12-08"></div>
+        <div class="field"><label>交付时间</label><input class="input" type="date" id="dl-date" value="2026-12-08"></div>
         <div class="field"><label>回执</label><div class="upload-zone" data-toast="已选择回执（示意）"><i data-icon="upload"></i> 上传回执</div></div>
         <div class="field span-all"><label>备注</label><input class="input" placeholder="选填"></div>
       </div>
@@ -368,12 +441,12 @@
 <!-- 版本记录 -->
 <div class="mask" id="modal-version">
   <div class="modal wide">
-    <div class="modal-header"><h2>版本记录 · ZS-EP-2026-0008</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2>版本记录 · <span id="ver-title">ZS-EP-2026-0008</span></h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="table-wrap">
         <table class="table">
           <thead><tr><th>版本</th><th>报告日期</th><th>上传人</th><th>审核人</th><th>状态</th><th>说明</th></tr></thead>
-          <tbody>
+          <tbody id="ver-body">
             <tr><td>V2</td><td class="nowrap">2026-11-28</td><td>高翔</td><td>郑楠</td><td><span class="tag tag-green">已交付</span></td><td>更新环境分布与 UQ 结果</td></tr>
             <tr><td>V1</td><td class="nowrap">2026-11-20</td><td>高翔</td><td>郑楠</td><td><span class="tag tag-gray">已换版</span></td><td>旧版保留，不删除（R-45）</td></tr>
           </tbody>
@@ -387,13 +460,14 @@
 <!-- 报告详情 -->
 <div class="mask" id="modal-detail">
   <div class="modal wide">
-    <div class="modal-header"><h2>报告预览 · ZS-EP-2026-0011</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2>报告预览 · <span id="dt-title">ZS-EP-2026-0011 V1</span></h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="desc-list cols-2 mb-16">
-        <div class="desc-item"><span class="k">项目</span><span class="v">EP-20261202-0006 · LT-4 检测认证</span></div>
-        <div class="desc-item"><span class="k">报告编号 / 版本</span><span class="v mono">ZS-EP-2026-0011 · V1</span></div>
-        <div class="desc-item"><span class="k">报告日期</span><span class="v">2026-12-07</span></div>
-        <div class="desc-item"><span class="k">状态</span><span class="v"><span class="tag tag-orange">待审核</span></span></div>
+        <div class="desc-item"><span class="k">项目</span><span class="v" id="dt-proj">EP-20261202-0009 · LT-4 / C1</span></div>
+        <div class="desc-item"><span class="k">报告编号 / 版本</span><span class="v mono" id="dt-no">ZS-EP-2026-0011 · V1</span></div>
+        <div class="desc-item"><span class="k">报告类型</span><span class="v" id="dt-type">② 可靠性分析</span></div>
+        <div class="desc-item"><span class="k">报告日期</span><span class="v" id="dt-date">2026-12-07</span></div>
+        <div class="desc-item"><span class="k">状态</span><span class="v" id="dt-st"><span class="tag tag-orange">待审核</span></span></div>
       </div>
       <div class="upload-zone pdf-preview"><i data-icon="file"></i> PDF 预览区域（示意）</div>
       <div class="banner banner-lock mt-16"><i data-icon="lock" class="b-icon"></i><div class="b-body">报告须包含「数据效力以报告为准；平台不参与费率厘定与承保决策」声明（R-46）。</div></div>
@@ -413,5 +487,64 @@
 
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+(function () {
+  /* 按所点行填充弹窗：行内链接带 data-rep="报告号:版本"，数据取自 master-data 第 7 节 */
+  var T = { 1: "① 检测认证", 2: "② 可靠性分析", 3: "③ UQ 复合风险分析", 5: "⑤ 综合风险分析" };
+  var R = {
+    "ZS-EP-2026-0004:V1": { p: "EP-20261114-0003 · XT-12 / C1", t: 2, up: "高翔 · 2026-11-20 10:00", rv: "郑楠 · 2026-11-21", d: "2026-11-20", st: "已交付", c: "green", dm: "纸质快递", dr: "许文", dd: "2026-11-25" },
+    "ZS-EP-2026-0007:V1": { p: "EP-20261126-0006 · TX-25 / C2", t: 3, up: "高翔 · 2026-12-01 16:20", rv: "郑楠 · 2026-12-02（已退回）", d: "2026-12-01", st: "已退回", c: "red", pv: "EP-20261126-0006" },
+    "ZS-EP-2026-0008:V1": { p: "EP-20261026-0001 · NY-06 / C1", t: 5, up: "高翔 · 2026-11-20 11:00", rv: "郑楠 · 2026-11-21", d: "2026-11-20", st: "已换版", c: "gray" },
+    "ZS-EP-2026-0008:V2": { p: "EP-20261026-0001 · NY-06 / C1", t: 5, up: "高翔 · 2026-11-28 11:10", rv: "郑楠 · 2026-11-29", d: "2026-11-28", st: "已交付", c: "green", dm: "邮件", dr: "陈立", dd: "2026-11-30" },
+    "ZS-EP-2026-0009:V1": { p: "EP-20261120-0005 · LT-4 / C1", t: 1, up: "郑楠 · 2026-12-02 15:30", rv: "高翔 · 2026-12-03", d: "2026-12-02", st: "待登记交付", c: "orange" },
+    "ZS-EP-2026-0010:V1": { p: "EP-20261117-0004 · WF-30 / C1", t: 5, up: "高翔 · 2026-12-06 16:20", rv: "郑楠 · 2026-12-07", d: "2026-12-06", st: "待确认交付", c: "orange" },
+    "ZS-EP-2026-0011:V1": { p: "EP-20261202-0009 · LT-4 / C1", t: 2, up: "郑楠 · 2026-12-07 17:40", rv: "高翔（待审核）", d: "2026-12-07", st: "待审核", c: "orange", pv: "EP-20261202-0009" },
+    "ZS-IP-2026-0002:V1": { p: "IP-20261102-0002 · DL-8 / C1", t: 5, up: "高翔 · 2026-11-12 10:00", rv: "郑楠 · 2026-11-14", d: "2026-11-12", st: "已交付", c: "green", dm: "邮件", dr: "周敏", dd: "2026-11-18" },
+    "ZS-IP-2026-0002:V2": { p: "IP-20261102-0002 · DL-8 / C1", t: 5, up: "高翔 · 2026-12-06 14:00", rv: "郑楠（待审核）", d: "2026-12-06", st: "待审核", c: "orange" },
+    "ZS-IP-2026-0003:V1": { p: "IP-20261026-0001 · HY-4 / C1", t: 5, up: "郑楠 · 2026-11-10 15:00", rv: "高翔 · 2026-11-12", d: "2026-11-10", st: "已交付", c: "green", dm: "邮件", dr: "周敏", dd: "2026-11-20" },
+    "ZS-IP-2026-0006:V1": { p: "IP-20261116-0004 · WF-30 / C1", t: 5, up: "郑楠 · 2026-12-03 11:00", rv: "高翔 · 2026-12-04（已退回）", d: "2026-12-03", st: "已退回", c: "red", pv: "IP-20261116-0004" },
+    "ZS-IP-2026-0007:V1": { p: "IP-20261118-0005 · LT-4 / C1", t: 5, up: "郑楠 · 2026-11-27 15:30", rv: "高翔 · 2026-11-28", d: "2026-11-27", st: "已交付", c: "green", dm: "邮件", dr: "李涛", dd: "2026-11-30" },
+    "ZS-IP-2026-0009:V1": { p: "IP-20261201-0008 · FW-30 / C1", t: 5, up: "郑楠 · 2026-12-07 17:20", rv: "高翔（待审核）", d: "2026-12-07", st: "待审核", c: "orange" },
+    "ZS-IP-2026-0011:V1": { p: "IP-20261105-0003 · TX-25 / C2", t: 5, up: "高翔 · 2026-12-05 10:20", rv: "郑楠 · 2026-12-07 18:20", d: "2026-12-05", st: "待确认交付", c: "orange" }
+  };
+  var VERS = {
+    "ZS-EP-2026-0008": [["V2", "2026-11-28", "高翔", "郑楠", "已交付", "green", "更新环境分布与 UQ 结果"], ["V1", "2026-11-20", "高翔", "郑楠", "已换版", "gray", "旧版保留，不删除（R-45）"]],
+    "ZS-IP-2026-0002": [["V2", "2026-12-06", "高翔", "郑楠（待审）", "待审核", "orange", "补充最新运行数据后换版"], ["V1", "2026-11-12", "高翔", "郑楠", "已交付", "green", "旧版保留，不删除（R-45）"]]
+  };
+  function $(id) { return document.getElementById(id); }
+  function txt(id, v) { var e = $(id); if (e) e.textContent = v; }
+  function tag(st, c) { return '<span class="tag tag-' + c + '">' + st + "</span>"; }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-set-state^='tab=']");
+    if (t) window.Proto.setState("seg", "all");
+    t = e.target.closest("[data-rep]");
+    if (!t) return;
+    var key = t.getAttribute("data-rep"), r = R[key]; if (!r) return;
+    var no = key.split(":")[0], ver = key.split(":")[1], open = t.getAttribute("data-open");
+    if (open === "modal-review") {
+      txt("rv-title", no + " " + ver); txt("rv-proj", r.p); txt("rv-up", r.up); txt("rv-type", T[r.t]);
+      txt("rv-rev", r.rv); txt("rv-date", r.d); txt("rv-pdf", no + "_" + ver + ".pdf");
+    } else if (open === "modal-detail") {
+      txt("dt-title", no + " " + ver); txt("dt-proj", r.p); txt("dt-no", no + " · " + ver); txt("dt-type", T[r.t]); txt("dt-date", r.d);
+      $("dt-st").innerHTML = tag(r.st, r.c);
+    } else if (open === "modal-version") {
+      txt("ver-title", no);
+      var rows = VERS[no] || [[ver, r.d, r.up.split(" · ")[0], r.rv.split(" · ")[0].replace(/（.*/, ""), r.st, r.c, "首版"]];
+      $("ver-body").innerHTML = rows.map(function (v) {
+        return "<tr><td>" + v[0] + '</td><td class="nowrap">' + v[1] + "</td><td>" + v[2] + "</td><td>" + v[3] + "</td><td>" + tag(v[4], v[5]) + "</td><td>" + v[6] + "</td></tr>";
+      }).join("");
+    } else if (open === "modal-confirm") {
+      txt("cf-title", no + " " + ver);
+    } else if (open === "modal-deliver") {
+      txt("dl-title", no + " " + ver);
+      var m = $("dl-method"), rc = $("dl-recv"), dd = $("dl-date");
+      m.value = r.dm || "邮件"; rc.value = r.dr || ""; dd.value = r.dd || "2026-12-08";
+    } else if (open === "modal-upload") {
+      $("up-no").value = no;
+      var s = $("up-proj"); if (r.pv) s.value = r.pv;
+    }
+  });
+})();
+</script>
 </body>
 </html>

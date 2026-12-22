@@ -325,7 +325,7 @@ body[data-page^="PL-"] .sider .menu:not([data-platform-menu]) { visibility: hidd
 .filter-bar.with-actions { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
 .filter-bar .field label { font-size: 11.5px; margin-bottom: 5px; }
 .filter-actions { display: flex; gap: 8px; justify-content: flex-end; }
-body[data-page="PL-43"] .filter-actions .btn { border-color: #c5d0df; }
+body[data-page="PL-43"] .filter-actions .btn { border-color: #c5d0df; flex: 1; }
 body[data-page="PL-43"] .filter-actions .btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
 
 /* ---------- 7. 表格 ---------- */
@@ -334,19 +334,40 @@ body[data-page="PL-43"] .filter-actions .btn:hover { background: var(--primary);
 .table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
 .table th { background: #f8fafc; color: var(--text-2); font-weight: 600; font-size: 12.5px; letter-spacing: .02em; text-align: left; padding: 9px 12px; white-space: nowrap; border-bottom: 1px solid var(--border); }
 .table td { padding: 10px 12px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+body[data-page="PL-43"] .table td,
+body[data-page="PL-20"] .table td { padding-top: 19px; padding-bottom: 19px; }
 .table th:first-child, .table td:first-child { padding-left: 16px; }
 .table th:last-child, .table td:last-child { padding-right: 16px; }
 .table tbody tr { transition: background .1s; }
 .table tbody tr:hover { background: #f8fbff; }
+.table-sticky-ops th:last-child, .table-sticky-ops td:last-child { position: sticky; right: 0; background: #fff; box-shadow: -6px 0 8px -6px rgba(13,28,50,.12); z-index: 1; }
+.table-sticky-ops th:last-child { background: #f8fafc; z-index: 2; }
+.table-sticky-ops tbody tr:hover td:last-child { background: #f8fbff; }
 .table tbody tr:last-child td { border-bottom: none; }
 .table tr.row-warning { background: #fffbf5; }
 .table tr.row-warning:hover { background: #fff7ec; }
 .table .col-num { text-align: right; font-variant-numeric: tabular-nums; }
+.table .col-center { width: 64px; text-align: center; }
+.table .col-center-num { text-align: center; }
+.table .col-center-num .input { text-align: center; }
+.table .col-left-num { text-align: left; }
+.table .col-left-num .input { text-align: left; }
 .table-center-num th:nth-child(7), .table-center-num td:nth-child(7),
 .table-center-num th:nth-child(8), .table-center-num td:nth-child(8) { width: 80px; }
 .table-center-num th:nth-child(5), .table-center-num td:nth-child(5) { text-align: center; }
 .table.table-center-num .col-num { text-align: center; }
 .table .nowrap, .table td .mono, .table td .tag { white-space: nowrap; }
+body[data-page="PL-11"] .card > div[data-show] .table { min-width: 1320px; }
+body[data-page="PL-11"] .card > div[data-show] .table th,
+body[data-page="PL-11"] .card > div[data-show] .table td { white-space: nowrap; }
+body[data-page="PL-11"] .card > div[data-show] .table th:last-child,
+body[data-page="PL-11"] .card > div[data-show] .table td:last-child { position: sticky; right: 0; background: #fff; box-shadow: -6px 0 8px -6px rgba(13,28,50,.12); z-index: 1; }
+body[data-page="PL-11"] .card > div[data-show] .table th:last-child { background: #f8fafc; z-index: 2; }
+body[data-page="PL-11"] .card > div[data-show] .table tbody tr:hover td:last-child { background: #f8fbff; }
+.table-scroll-full th, .table-scroll-full td { white-space: nowrap; }
+.table-scroll-full th:last-child, .table-scroll-full td:last-child { position: sticky; right: 0; background: #fff; box-shadow: -6px 0 8px -6px rgba(13,28,50,.12); z-index: 1; }
+.table-scroll-full th:last-child { background: #f8fafc; z-index: 2; }
+.table-scroll-full tbody tr:hover td:last-child { background: #f8fbff; }
 .table-projects th, .table-projects td { padding-left: 9px; padding-right: 9px; white-space: nowrap; }
 .table-projects .col-num { width: 64px; text-align: center; }
 .table-projects .col-name { min-width: 200px; }
@@ -399,6 +420,9 @@ body[data-page="PL-43"] .filter-actions .btn:hover { background: var(--primary);
 .tabs .tab.active { color: var(--primary); font-weight: 600; }
 .tabs .tab.active::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; background: var(--primary); border-radius: 2px; }
 .card > .tabs { margin: -16px -18px 18px; padding: 0 18px; }
+.tabs.page-tabs { margin: 0 0 16px; padding: 0 4px; border-bottom-color: var(--border); }
+.tabs.page-tabs .tab { padding: 0 16px; font-size: 13px; }
+.tabs.page-tabs .tab.active::after { left: 10px; right: 10px; height: 2.5px; }
 
 /* 分段切换 */
 .segmented { display: inline-flex; background: #eef2f7; border-radius: 7px; padding: 2.5px; gap: 2px; }
@@ -614,7 +638,7 @@ body[data-page="PL-43"] .filter-actions .btn:hover { background: var(--primary);
 .watermark { position: absolute; inset: 0; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='160'%3E%3Ctext x='20' y='90' transform='rotate(-20 130 80)' fill='rgba(0,0,0,0.05)' font-size='14' font-family='sans-serif'%3ECONFIDENTIAL PROTOTYPE%3C/text%3E%3C/svg%3E"); }
 
 /* ---------- 20. 状态切换器（原型专用，用来演示同一页面的不同状态） ---------- */
-.state-switcher { display: flex; align-items: center; gap: 8px; padding: 8px 12px; margin-bottom: 16px; background: var(--primary-bg); border: 1px dashed var(--primary-border); border-radius: var(--radius); font-size: 12px; }
+.state-switcher { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 12px; margin-bottom: 16px; background: var(--primary-bg); border: 1px dashed var(--primary-border); border-radius: var(--radius); font-size: 12px; }
 .state-switcher .ss-label { color: var(--primary); font-weight: 600; }
 .state-switcher .ss-btn { padding: 3px 11px; border-radius: 14px; cursor: pointer; background: #fff; border: 1px solid var(--primary-border); color: var(--text-2); font-size: 11.5px; transition: all .13s; }
 .state-switcher .ss-btn:hover { border-color: var(--primary); color: var(--primary); }

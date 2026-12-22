@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../css/styles.css">
 </head>
 <!-- 平台端新建企业项目（A-08）：基本信息 → 单机 → 资料清单 → 提交。快照 2026-12-08 -->
-<body data-page="PL-45" data-default-state="svc=5">
+<body data-page="PL-45" data-default-state="svc=2">
 <div id="app-content">
 
   <div class="state-switcher">
@@ -39,16 +39,16 @@
       <div class="form-section">
         <div class="form-section-title">需求关联</div>
         <div class="form-grid cols-2">
-          <div class="field"><label>关联需求</label><select class="select"><option>ER-20261204-0005 · 浙江云翼 · ② 可靠性分析</option><option>不关联需求（直接建项目）</option></select><div class="help">直接建项目时，系统自动补一条来源为「直接建项目」的需求记录（R-11）。</div></div>
+          <div class="field"><label>关联需求</label><select class="select"><option>ER-20261204-0016 · 浙江云翼 · ② 可靠性分析 · YF-8X / C3 × 1</option><option>不关联需求（直接建项目）</option></select><div class="help">直接建项目时，系统自动补一条来源为「直接建项目」的需求记录（R-11）。</div></div>
           <div class="field"><label>企业客户</label><input class="input" value="浙江云翼航空科技有限公司" readonly></div>
-          <div class="field"><label><span class="req">*</span>服务类型</label><select class="select"><option>② 可靠性分析</option><option>① 检测认证</option><option>③ UQ 复合风险分析</option><option>④ SORA 风险分析</option><option>⑤ 综合风险分析</option></select></div>
+          <div class="field"><label><span class="req">*</span>服务类型</label><select class="select" id="f-svc"><option value="2">② 可靠性分析</option><option value="1">① 检测认证</option><option value="3">③ UQ 复合风险分析</option><option value="4">④ SORA 风险分析</option><option value="5">⑤ 综合风险分析</option></select></div>
           <div class="field"><label>需求意向与最终服务不一致的原因</label><input class="input" placeholder="需求意向为②，与本项目一致，可不填"></div>
-          <div class="field"><label><span class="req">*</span>项目名称</label><input class="input" value="YF-8X 可靠性分析"></div>
-          <div class="field"><label><span class="req">*</span>机型 / 配置</label><select class="select"><option>YF-8X / C3</option><option>YF-8X / C2</option><option>FH-25 / C2</option></select><div class="help mt-8"><a data-toast="已打开新增机型：型号、厂商、空机重量、最大起飞重量、构型（示意）">+ 新增机型</a>（新增后写入企业机型库）</div></div>
+          <div class="field"><label><span class="req">*</span>项目名称</label><input class="input" id="f-name" value="YF-8X 可靠性分析"></div>
+          <div class="field"><label><span class="req">*</span>机型 / 配置</label><select class="select" id="f-model"><option>YF-8X / C3</option><option>YF-8X / C2</option><option>NY-06 / C1</option></select><div class="help mt-8"><a data-toast="已打开新增机型：型号、厂商、空机重量、最大起飞重量、构型（示意）">+ 新增机型</a>（新增后写入企业机型库）</div></div>
           <div class="field"><label>用途 / 运行场景</label><input class="input" value="城郊物流航线"></div>
           <div class="field"><label>计划完成日</label><input class="input" type="date" value="2027-01-15"></div>
-          <div class="field"><label>负责销售</label><input class="input" value="林岚" readonly></div>
-          <div class="field"><label>技术负责人</label><select class="select"><option>高翔</option><option>郑楠</option></select><div class="help">由运营在受理时指定，或按服务类型默认（3.2）。</div></div>
+          <div class="field"><label>负责销售</label><input class="input" value="陆晨" readonly></div>
+          <div class="field"><label>技术负责人</label><select class="select" id="f-tech"><option>高翔</option><option>郑楠</option></select><div class="help">由运营在受理时指定，或按服务类型默认（3.2）。</div></div>
         </div>
       </div>
       <div class="footer-bar">
@@ -67,10 +67,9 @@
         <div class="form-section-title">单机清单</div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>序号</th><th>机身序列号</th><th>出厂日期</th><th class="col-num">累计飞行小时</th><th>维护状态</th><th>备注</th><th>操作</th></tr></thead>
+            <thead><tr><th class="col-center">序号</th><th>样品号</th><th>出厂日期</th><th class="col-num col-left-num">累计飞行小时</th><th>维护状态</th><th>备注</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td class="col-num">1</td><td><input class="input mono" placeholder="SN-"></td><td><input class="input" type="date"></td><td class="col-num"><input class="input w-100" placeholder="0"></td><td><select class="select"><option>正常</option><option>待维护</option><option>已维护</option></select></td><td><input class="input" placeholder="选填"></td><td><a class="text-3" data-toast="已移除该单机（示意）">移除</a></td></tr>
-              <tr><td class="col-num">2</td><td><input class="input mono" placeholder="SN-"></td><td><input class="input" type="date"></td><td class="col-num"><input class="input w-100" placeholder="0"></td><td><select class="select"><option>正常</option><option>待维护</option><option>已维护</option></select></td><td><input class="input" placeholder="选填"></td><td><a class="text-3" data-toast="已移除该单机（示意）">移除</a></td></tr>
+              <tr><td class="col-center">1</td><td><input class="input mono" placeholder="请输入样品号"></td><td><input class="input" type="date"></td><td class="col-num col-left-num"><input class="input w-100" placeholder="0"></td><td><select class="select"><option>正常</option><option>待维护</option><option>已维护</option></select></td><td><input class="input" placeholder="选填"></td><td><a class="text-3" data-toast="已移除该单机（示意）">移除</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -105,7 +104,7 @@
         <div class="help mt-8">项目按服务类型带出资料清单（附录 A）；销售逐项登记收集情况，运营在项目中复核（R-15、R-30）。</div>
       </div>
 
-      <div class="form-section">
+      <div class="form-section" data-show="svc=5">
         <div class="form-section-title">模块来源说明（⑤ 综合风险分析必填）</div>
         <div class="table-wrap">
           <table class="table">
@@ -144,24 +143,24 @@
         <div class="form-section-title">提交确认</div>
         <div class="desc-list cols-3">
           <div class="desc-item"><span class="k">企业客户</span><span class="v">浙江云翼航空科技有限公司</span></div>
-          <div class="desc-item"><span class="k">服务类型</span><span class="v">② 可靠性分析</span></div>
-          <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono">YF-8X / C3</span></div>
-          <div class="desc-item"><span class="k">单机数量</span><span class="v">2 架（序列号待补）</span></div>
-          <div class="desc-item"><span class="k">负责销售</span><span class="v">林岚</span></div>
-          <div class="desc-item"><span class="k">技术负责人</span><span class="v">高翔</span></div>
+          <div class="desc-item"><span class="k">服务类型</span><span class="v" id="c-svc">② 可靠性分析</span></div>
+          <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono" id="c-model">YF-8X / C3</span></div>
+          <div class="desc-item"><span class="k">单机数量</span><span class="v" id="c-count">1 架（序列号待补）</span></div>
+          <div class="desc-item"><span class="k">负责销售</span><span class="v">陆晨</span></div>
+          <div class="desc-item"><span class="k">技术负责人</span><span class="v" id="c-tech">高翔</span></div>
           <div class="desc-item"><span class="k">资料清单</span><span class="v">5 项 · 已收集 2 项</span></div>
           <div class="desc-item"><span class="k">计划完成日</span><span class="v">2027-01-15</span></div>
-          <div class="desc-item"><span class="k">关联需求</span><span class="v">ER-20261204-0005</span></div>
-          <div class="desc-item"><span class="k">交付报告名称</span><span class="v">可靠性分析报告</span></div>
+          <div class="desc-item"><span class="k">关联需求</span><span class="v">ER-20261204-0016</span></div>
+          <div class="desc-item"><span class="k">交付报告名称</span><span class="v" id="c-report">② 可靠性分析报告</span></div>
           <div class="desc-item"><span class="k">默认工期</span><span class="v">20 个工作日</span></div>
         </div>
       </div>
-      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">提交后状态为「待受理」；受理时运营在线下确认价格与合同，系统不记录金额（R-14）。资料未齐可先提交，后续在项目详情中补录。</div></div>
+      <div class="banner banner-info mt-16 mb-16"><i data-icon="info" class="b-icon"></i><div class="b-body">提交后状态为「待受理」；受理时运营在线下确认价格与合同，系统不记录金额（R-14）。资料未齐可先提交，后续在项目详情中补录。</div></div>
       <div class="footer-bar">
         <span class="left">步骤 4 / 4</span>
         <button class="btn" data-wizard-prev="newproj">上一步</button>
-        <a class="btn" href="p-04-projects.html" data-toast="项目草稿已保存">保存草稿</a>
-        <a class="btn btn-primary" href="p-04-projects.html" data-toast="项目已提交，状态：待受理">提交项目</a>
+        <button class="btn" id="save-draft">保存草稿</button>
+        <button class="btn btn-primary" id="submit-proj">提交项目</button>
       </div>
     </div>
   </div>
@@ -169,5 +168,38 @@
 
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function toast(msg) { var t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 1800); }
+  function goStep(n) { var s = document.querySelectorAll('[data-wizard="newproj"] .step')[n - 1]; if (s) s.click(); }
+  var NAME = { "1": "① 检测认证", "2": "② 可靠性分析", "3": "③ UQ 复合风险分析", "4": "④ SORA 风险分析", "5": "⑤ 综合风险分析" };
+  var TECH = { "1": "高翔", "2": "高翔", "3": "郑楠", "4": "郑楠", "5": "高翔" };   /* 默认技术负责人，见 master-data 1.3 */
+
+  /* 服务类型切换：⑤ 才显示模块来源；同步默认技术负责人与提交确认页 */
+  function syncSvc() {
+    var v = $("f-svc").value;
+    document.querySelectorAll('[data-show="svc=5"]').forEach(function (el) { el.classList.toggle("hidden", v !== "5"); });
+    $("f-tech").value = TECH[v];
+    $("c-svc").textContent = NAME[v];
+    $("c-tech").textContent = TECH[v];
+    $("c-report").textContent = NAME[v] + "报告";
+  }
+  $("f-svc").addEventListener("change", syncSvc);
+  $("f-tech").addEventListener("change", function () { $("c-tech").textContent = this.value; });
+  $("f-model").addEventListener("change", function () { $("c-model").textContent = this.value; });
+  document.addEventListener("input", function (e) { e.target.classList.remove("error"); });
+  document.addEventListener("change", function (e) { e.target.classList.remove("error"); });
+
+  function validate() {
+    var bad = !$("f-name").value.trim() ? $("f-name") : (!$("f-model").value ? $("f-model") : null);
+    if (bad) { goStep(1); bad.classList.add("error"); toast("请填写项目名称并选择机型 / 配置"); return false; }
+    return true;
+  }
+  function go(msg, url, check) { if (check && !validate()) return; toast(msg); setTimeout(function () { location.href = url; }, 800); }
+  $("save-draft").addEventListener("click", function () { go("项目草稿已保存", "p-04-projects.html", false); });
+  $("submit-proj").addEventListener("click", function () { go("项目已提交，状态：待受理", "p-04-projects.html", true); });
+})();
+</script>
 </body>
 </html>

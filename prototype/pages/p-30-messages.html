@@ -16,13 +16,13 @@
       <div class="desc">待办、提醒与系统消息；点击消息跳转到关联的需求、项目或报告。站内消息不可关闭。</div>
     </div>
     <div class="actions">
-      <button class="btn" data-toast="全部消息已标记为已读"><i data-icon="check-square"></i>全部已读</button>
+      <button class="btn" id="msg-readall"><i data-icon="check-square"></i>全部已读</button>
     </div>
   </div>
 
   <div class="card">
     <div class="tabs">
-      <span class="tab active" data-set-state="tab=all">全部消息 <span class="tag plain tag-red">5</span></span>
+      <span class="tab active" data-set-state="tab=all">全部消息 <span class="tag plain tag-red" id="msg-badge">5</span></span>
       <span class="tab" data-set-state="tab=todo">待办</span>
       <span class="tab" data-set-state="tab=remind">提醒</span>
       <span class="tab" data-set-state="tab=system">系统</span>
@@ -34,8 +34,8 @@
         <span class="seg" data-set-state="read=unread">未读</span>
       </div>
       <div class="flex gap-8">
-        <select class="select w-150"><option>全部业务线</option><option>企业</option><option>保险</option><option>系统</option></select>
-        <button class="btn btn-sm" data-toast="筛选已应用（示意）"><i data-icon="search"></i>筛选</button>
+        <select class="select w-150" id="msg-line"><option value="">全部业务线</option><option value="企业">企业</option><option value="保险">保险</option><option value="系统">系统</option></select>
+        <button class="btn btn-sm" id="msg-filter"><i data-icon="search"></i>筛选</button>
       </div>
     </div>
 
@@ -43,86 +43,133 @@
       <table class="table">
         <thead><tr><th>消息标题</th><th>类型</th><th>业务线</th><th>关联对象</th><th>时间</th><th>状态</th><th>操作</th></tr></thead>
         <tbody>
-          <tr>
-            <td><a href="p-32-post-audit.html"><b>【待审核】YF-8X 综合项目的动态待审核</b></a></td>
+          <tr data-type="todo" data-line="企业" data-unread="1">
+            <td><a href="p-32-post-audit.html"><b>【待审核】YF-8X / C3 综合风险分析项目的动态待审核</b></a></td>
             <td><span class="tag plain tag-red">待办</span></td>
             <td><span class="tag plain tag-blue">企业</span></td>
-            <td class="mono">EP-20261201-0001</td>
+            <td class="mono">EP-20261201-0007</td>
             <td class="nowrap">2026-12-08 10:12</td>
-            <td><span class="text-3">未读</span></td>
-            <td><span class="link-actions"><a data-toast="已标记为已读"><i data-icon="check-square"></i>已读</a></span></td>
+            <td><span class="text-3 st">未读</span></td>
+            <td><span class="link-actions"><a data-mark-read><i data-icon="check-square"></i>已读</a></span></td>
           </tr>
-          <tr>
-            <td><a href="p-20-reports.html"><b>【待确认交付】ER-20261206-0011 已审核通过</b></a></td>
-            <td><span class="tag plain tag-red">待办</span></td>
-            <td><span class="tag plain tag-blue">企业</span></td>
-            <td class="mono">ER-20261206-0011</td>
-            <td class="nowrap">2026-12-08 09:50</td>
-            <td><span class="text-3">未读</span></td>
-            <td><span class="link-actions"><a data-toast="已标记为已读"><i data-icon="check-square"></i>已读</a></span></td>
-          </tr>
-          <tr>
-            <td><a href="p-08-insurance-projects.html?state=tab=requests"><b>【需求登记】IR-20261207-0002 待核对授权书</b></a></td>
-            <td><span class="tag plain tag-red">待办</span></td>
-            <td><span class="tag plain tag-cyan">保险</span></td>
-            <td class="mono">IR-20261207-0002</td>
-            <td class="nowrap">2026-12-07 17:32</td>
-            <td><span class="text-3">未读</span></td>
-            <td><span class="link-actions"><a data-toast="已标记为已读"><i data-icon="check-square"></i>已读</a></span></td>
-          </tr>
-          <tr>
-            <td><a href="p-05-project-detail.html"><b>【逾期提醒】EP-20261201-0001 计划完成日已过</b></a></td>
+          <tr data-type="remind" data-line="企业" data-unread="1">
+            <td><a href="p-05-project-detail.html"><b>【逾期提醒】EP-20261117-0004 计划完成日已过 6 天</b></a></td>
             <td><span class="tag plain tag-orange">提醒</span></td>
             <td><span class="tag plain tag-blue">企业</span></td>
-            <td class="mono">EP-20261201-0001</td>
-            <td class="nowrap">2026-12-07 09:00</td>
-            <td><span class="text-3">未读</span></td>
-            <td><span class="link-actions"><a data-toast="已标记为已读"><i data-icon="check-square"></i>已读</a></span></td>
+            <td class="mono">EP-20261117-0004</td>
+            <td class="nowrap">2026-12-08 09:00</td>
+            <td><span class="text-3 st">未读</span></td>
+            <td><span class="link-actions"><a data-mark-read><i data-icon="check-square"></i>已读</a></span></td>
           </tr>
-          <tr>
-            <td><a href="p-04-projects.html"><b>【超过 7 天未更新】EP-20261126-0004 进度停滞</b></a></td>
-            <td><span class="tag plain tag-orange">提醒</span></td>
-            <td><span class="tag plain tag-blue">企业</span></td>
-            <td class="mono">EP-20261126-0004</td>
-            <td class="nowrap">2026-12-06 08:30</td>
-            <td><span class="text-3">未读</span></td>
-            <td><span class="link-actions"><a data-toast="已标记为已读"><i data-icon="check-square"></i>已读</a></span></td>
-          </tr>
-          <tr>
-            <td><a href="p-09-insurance-detail.html"><b>报告退回：IR-20261204-0006 V1 需补充测算说明</b></a></td>
+          <tr data-type="remind" data-line="保险" data-unread="1">
+            <td><a href="p-09-insurance-detail.html?state=tab=materials"><b>【补充资料逾期】SUP-2026-0021 历史出险与理赔记录已逾期 2 天</b></a></td>
             <td><span class="tag plain tag-orange">提醒</span></td>
             <td><span class="tag plain tag-cyan">保险</span></td>
-            <td class="mono">IR-20261204-0006</td>
-            <td class="nowrap">2026-12-05 16:20</td>
-            <td><span class="text-3">已读</span></td>
-            <td><span class="link-actions"><a data-toast="该消息已是已读状态">已读</a></span></td>
+            <td class="mono">SUP-2026-0021</td>
+            <td class="nowrap">2026-12-08 08:30</td>
+            <td><span class="text-3 st">未读</span></td>
+            <td><span class="link-actions"><a data-mark-read><i data-icon="check-square"></i>已读</a></span></td>
           </tr>
-          <tr>
+          <tr data-type="todo" data-line="保险" data-unread="1">
+            <td><a href="p-25-requests.html"><b>【需求登记】IR-20261207-0012 待处理</b></a></td>
+            <td><span class="tag plain tag-red">待办</span></td>
+            <td><span class="tag plain tag-cyan">保险</span></td>
+            <td class="mono">IR-20261207-0012</td>
+            <td class="nowrap">2026-12-07 15:40</td>
+            <td><span class="text-3 st">未读</span></td>
+            <td><span class="link-actions"><a data-mark-read><i data-icon="check-square"></i>已读</a></span></td>
+          </tr>
+          <tr data-type="todo" data-line="企业" data-unread="1">
+            <td><a href="p-20-reports.html?state=tab=ent;seg=confirm"><b>【待确认交付】ZS-EP-2026-0010 V1 已审核通过</b></a></td>
+            <td><span class="tag plain tag-red">待办</span></td>
+            <td><span class="tag plain tag-blue">企业</span></td>
+            <td class="mono">ZS-EP-2026-0010</td>
+            <td class="nowrap">2026-12-07 10:05</td>
+            <td><span class="text-3 st">未读</span></td>
+            <td><span class="link-actions"><a data-mark-read><i data-icon="check-square"></i>已读</a></span></td>
+          </tr>
+          <tr data-type="system" data-line="系统" data-unread="0">
             <td><a href="p-03-settings.html?state=tab=notices"><b>系统维护：12 月 10 日 22:00-23:00 平台升级</b></a></td>
             <td><span class="tag plain tag-gray">系统</span></td>
             <td><span class="tag plain tag-gray">系统</span></td>
             <td class="text-3">—</td>
             <td class="nowrap">2026-12-05 10:00</td>
-            <td><span class="text-3">已读</span></td>
-            <td><span class="link-actions"><a data-toast="该消息已是已读状态">已读</a></span></td>
+            <td><span class="text-3 st">已读</span></td>
+            <td><span class="link-actions"><a data-mark-read>已读</a></span></td>
           </tr>
-          <tr>
+          <tr data-type="remind" data-line="保险" data-unread="0">
+            <td><a href="p-20-reports.html?state=tab=ins;seg=returned"><b>报告退回：ZS-IP-2026-0006 V1 关键指标与 PDF 不一致</b></a></td>
+            <td><span class="tag plain tag-orange">提醒</span></td>
+            <td><span class="tag plain tag-cyan">保险</span></td>
+            <td class="mono">ZS-IP-2026-0006</td>
+            <td class="nowrap">2026-12-04 15:10</td>
+            <td><span class="text-3 st">已读</span></td>
+            <td><span class="link-actions"><a data-mark-read>已读</a></span></td>
+          </tr>
+          <tr data-type="system" data-line="系统" data-unread="0">
             <td><a href="p-24-accounts.html"><b>账号安全：新设备登录验证已开启</b></a></td>
             <td><span class="tag plain tag-gray">系统</span></td>
             <td><span class="tag plain tag-gray">系统</span></td>
             <td class="text-3">—</td>
             <td class="nowrap">2026-12-04 09:00</td>
-            <td><span class="text-3">已读</span></td>
-            <td><span class="link-actions"><a data-toast="该消息已是已读状态">已读</a></span></td>
+            <td><span class="text-3 st">已读</span></td>
+            <td><span class="link-actions"><a data-mark-read>已读</a></span></td>
           </tr>
         </tbody>
       </table>
     </div>
-    <div class="pagination"><span>共 8 条 · 未读 5 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+    <div class="pagination"><span id="msg-count">共 8 条 · 未读 5 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
   </div>
 </div>
 
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+(function () {
+  /* 页签 / 未读 / 业务线筛选：按行上的 data-type、data-unread、data-line 过滤 */
+  function rows() { return Array.prototype.slice.call(document.querySelectorAll("tbody tr[data-type]")); }
+  function apply() {
+    var tab = document.body.getAttribute("data-st-tab") || "all", rd = document.body.getAttribute("data-st-read") || "all";
+    var line = document.getElementById("msg-line").value, shown = 0, unread = 0;
+    rows().forEach(function (r) {
+      var ok = (tab === "all" || r.getAttribute("data-type") === tab) && (rd === "all" || r.getAttribute("data-unread") === "1") && (!line || r.getAttribute("data-line") === line);
+      r.classList.toggle("hidden", !ok);
+      if (ok) shown++;
+      if (r.getAttribute("data-unread") === "1") unread++;
+    });
+    document.getElementById("msg-badge").textContent = unread;
+    document.getElementById("msg-badge").classList.toggle("hidden", unread === 0);
+    document.getElementById("msg-count").textContent = "共 " + shown + " 条 · 未读 " + unread + " 条";
+    var tb = document.querySelector("tbody"), empty = document.getElementById("msg-empty");
+    if (!empty) {
+      empty = document.createElement("tr"); empty.id = "msg-empty";
+      empty.innerHTML = '<td colspan="7"><div class="empty"><div class="e-title">没有符合条件的消息</div>请调整页签、未读或业务线筛选</div></td>';
+      tb.appendChild(empty);
+    }
+    empty.classList.toggle("hidden", shown > 0);
+  }
+  function markRead(r) {
+    r.setAttribute("data-unread", "0");
+    r.querySelector(".st").textContent = "已读";
+  }
+  document.addEventListener("click", function (e) {
+    var t;
+    if ((t = e.target.closest("[data-mark-read]"))) {
+      var r = t.closest("tr");
+      if (r.getAttribute("data-unread") === "1") { markRead(r); window.Proto.toast("已标记为已读"); } else window.Proto.toast("该消息已是已读状态");
+    } else if (e.target.closest("#msg-readall")) {
+      rows().forEach(markRead); window.Proto.toast("全部消息已标记为已读");
+    } else if (e.target.closest("#msg-filter")) {
+      window.Proto.toast("筛选已应用");
+    } else if (e.target.closest("a[href]") && e.target.closest("tbody tr[data-type]")) {
+      markRead(e.target.closest("tr"));   /* 点开消息即视为已读 */
+      return;
+    } else if (!e.target.closest("[data-set-state]")) { return; }
+    setTimeout(apply, 0);   /* 等 app.js 先更新页签 / 分段状态 */
+  });
+  document.getElementById("msg-line").addEventListener("change", apply);
+  apply();
+})();
+</script>
 </body>
 </html>

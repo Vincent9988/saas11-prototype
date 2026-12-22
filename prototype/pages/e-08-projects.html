@@ -3,173 +3,164 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EN-08 项目列表</title>
+<title>EN-08 需求列表</title>
 <link rel="stylesheet" href="../css/styles.css">
 </head>
-<!-- 企业端项目列表：一个项目对应平台端一条项目需求，平台按机型建的项目作为子项显示（S-16）。示例快照：2026-12-04 10:00 -->
+<!-- 企业端需求列表：一个需求对应平台端一条企业需求，平台按机型建立的项目作为子项显示。示例快照：2026-12-08 10:00 -->
 <body data-page="EN-08" data-default-state="seg=all">
 <div id="app-content">
 
   <div class="page-header">
     <div>
-      <h1>项目列表</h1>
-      <div class="desc">查看本企业全部项目、子项进度与报告。平台按机型建立的项目以“子项”呈现。</div>
+      <h1>需求列表</h1>
+      <div class="desc">查看本企业全部需求、子项进度与报告。平台按机型建立的项目以“子项”呈现。</div>
     </div>
-    <div class="actions"><a class="btn btn-primary" href="e-04-create.html"><i data-icon="plus"></i>新建项目</a></div>
+    <div class="actions"><a class="btn btn-primary" href="e-04-create.html"><i data-icon="plus"></i>新建需求</a></div>
   </div>
 
   <div class="card mb-16">
     <div class="filter-bar">
-      <div class="field"><label>关键字</label><input class="input" placeholder="项目编号 / 项目名称 / 机型"></div>
-      <div class="field"><label>意向服务</label><select class="select"><option>全部</option><option>① 检测认证</option><option>② 可靠性分析</option><option>③ UQ 复合风险分析</option><option>④ SORA 风险分析</option><option>⑤ 综合风险分析</option><option>不确定，请销售推荐</option></select></div>
-      <div class="field"><label>状态</label><select class="select"><option>全部</option><option>平台对接中</option><option>进行中</option><option>待确认</option><option>已完成</option><option>已关闭</option></select></div>
-      <div class="field"><label>提交时间</label><input class="input" value="2026-11-01 ~ 2026-12-04"></div>
-      <div class="filter-actions"><button class="btn">重置</button><button class="btn btn-primary"><i data-icon="search"></i>查询</button></div>
+      <div class="field"><label>关键字</label><input class="input" id="flt-kw" placeholder="需求编号 / 需求名称 / 机型"></div>
+      <div class="field"><label>意向服务</label><select class="select" id="flt-svc"><option>全部</option><option>① 检测认证</option><option>② 可靠性分析</option><option>③ UQ 复合风险分析</option><option>④ SORA 风险分析</option><option>⑤ 综合风险分析</option><option>不确定，请销售推荐</option></select></div>
+      <div class="field"><label>状态</label><select class="select" id="flt-st"><option>全部</option><option>平台对接中</option><option>进行中</option><option>待确认</option><option>已完成</option><option>已关闭</option><option>草稿</option></select></div>
+      <div class="field"><label>提交时间</label><input class="input" id="flt-date" value="2026-10-01 ~ 2026-12-08"></div>
+      <div class="filter-actions"><button class="btn" id="flt-reset">重置</button><button class="btn btn-primary" id="flt-go"><i data-icon="search"></i>查询</button></div>
     </div>
   </div>
 
   <div class="card">
     <div class="table-toolbar">
       <div class="segmented">
-        <span class="seg active" data-set-state="seg=all">全部 9</span>
-        <span class="seg" data-set-state="seg=platform">平台对接中 2</span>
+        <span class="seg active" data-set-state="seg=all">全部 5</span>
+        <span class="seg" data-set-state="seg=platform">平台对接中 1</span>
         <span class="seg" data-set-state="seg=doing">进行中 3</span>
-        <span class="seg" data-set-state="seg=confirm">待确认 1</span>
-        <span class="seg" data-set-state="seg=done">已完成 2</span>
-        <span class="seg" data-set-state="seg=closed">已关闭 1</span>
+        <span class="seg" data-set-state="seg=confirm">待确认 0</span>
+        <span class="seg" data-set-state="seg=done">已完成 1</span>
+        <span class="seg" data-set-state="seg=closed">已关闭 0</span>
+        <span class="seg" data-set-state="seg=draft">草稿 1</span>
       </div>
-      <span class="text-3 fs-13">最近更新 2026-12-04 09:40</span>
+      <span class="text-3 fs-13">最近更新 2026-12-08 09:40 · 草稿未提交，不计入需求总数</span>
     </div>
 
     <div class="table-wrap">
       <table class="table table-projects">
-        <thead><tr><th>项目编号</th><th class="col-name">项目名称</th><th>意向服务</th><th class="col-num">机型数</th><th class="col-num">子项数</th><th>状态</th><th>提交方式</th><th>提交时间</th><th>最近更新</th><th>操作</th></tr></thead>
+        <thead><tr><th>需求编号</th><th class="col-name">需求名称</th><th>意向服务</th><th class="col-num">机型数</th><th class="col-num">子项数</th><th>状态</th><th>提交方式</th><th>提交时间</th><th>最近更新</th><th>操作</th></tr></thead>
         <tbody>
-          <!-- 主角项目：进入详情 -->
+          <tr data-show="seg=all,platform">
+            <td><a class="mono" href="e-09-project-detail.html?p=ER-20261204-0016">ER-20261204-0016</a></td>
+            <td class="col-name"><a href="e-09-project-detail.html?p=ER-20261204-0016">YF-8X 可靠性分析</a><div class="sub">植保作业机队</div></td>
+            <td><span class="tag plain tag-blue">② 可靠性分析</span></td>
+            <td class="col-num">1</td>
+            <td class="col-num">0</td>
+            <td><span class="tag tag-orange">平台对接中</span><div class="sub">销售将与您联系</div></td>
+            <td>平台录入<div class="sub">陆晨</div></td>
+            <td class="nowrap">2026-12-04 11:15</td>
+            <td class="nowrap">2026-12-04 11:15</td>
+            <td><span class="link-actions"><a href="e-09-project-detail.html?p=ER-20261204-0016">查看</a></span></td>
+          </tr>
           <tr data-show="seg=all,doing">
-            <td><a class="mono" href="e-09-project-detail.html">XM-20261201-0001</a></td>
-            <td class="col-name"><a href="e-09-project-detail.html">YF-8X 综合风险分析</a><div class="sub">面向城郊物流航线</div></td>
+            <td><a class="mono" href="e-09-project-detail.html?p=ER-20261128-0009">ER-20261128-0009</a></td>
+            <td class="col-name"><a href="e-09-project-detail.html?p=ER-20261128-0009">YF-8X 综合风险分析</a><div class="sub">城郊物流航线</div></td>
             <td><span class="tag plain tag-blue">⑤ 综合风险分析</span></td>
             <td class="col-num">2</td>
-            <td class="col-num">3</td>
-            <td><span class="tag tag-blue">进行中</span><div class="sub">1 / 3 已完成</div></td>
-            <td>客户提交</td>
-            <td class="nowrap">2026-12-01 09:20</td>
-            <td class="nowrap">2026-12-04 09:40</td>
-            <td><span class="link-actions"><a href="e-09-project-detail.html">查看</a><a href="e-09-project-detail.html" data-toast="已定位到项目的补充资料请求">补资料</a></span></td>
+            <td class="col-num">1</td>
+            <td><span class="tag tag-blue">进行中</span><div class="sub">0 / 1 已完成</div></td>
+            <td>平台录入<div class="sub">陆晨</div></td>
+            <td class="nowrap">2026-11-28 15:40</td>
+            <td class="nowrap">2026-12-08 09:40</td>
+            <td><span class="link-actions"><a href="e-09-project-detail.html?p=ER-20261128-0009">查看</a><a href="e-09-project-detail.html?p=ER-20261128-0009&amp;tab=supp">补资料</a></span></td>
           </tr>
-
           <tr data-show="seg=all,doing">
-            <td><a class="mono" data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261203-0008</a></td>
-            <td class="col-name"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">FH-25 可靠性分析</a><div class="sub">植保作业机队</div></td>
+            <td><a class="mono" href="e-09-project-detail.html?p=ER-20261118-0006">ER-20261118-0006</a></td>
+            <td class="col-name"><a href="e-09-project-detail.html?p=ER-20261118-0006">YF-8X 检测认证</a><div class="sub">新增机型检测</div></td>
+            <td><span class="tag plain tag-blue">① 检测认证</span></td>
+            <td class="col-num">1</td>
+            <td class="col-num">1</td>
+            <td><span class="tag tag-blue">进行中</span><div class="sub">0 / 1 已完成</div></td>
+            <td>平台录入<div class="sub">陆晨</div></td>
+            <td class="nowrap">2026-11-18 09:30</td>
+            <td class="nowrap">2026-12-05 10:20</td>
+            <td><span class="link-actions"><a href="e-09-project-detail.html?p=ER-20261118-0006">查看</a></span></td>
+          </tr>
+          <tr data-show="seg=all,doing">
+            <td><a class="mono" href="e-09-project-detail.html?p=ER-20261108-0002">ER-20261108-0002</a></td>
+            <td class="col-name"><a href="e-09-project-detail.html?p=ER-20261108-0002">YF-8X 可靠性分析</a><div class="sub">可靠性验证</div></td>
             <td><span class="tag plain tag-blue">② 可靠性分析</span></td>
             <td class="col-num">1</td>
             <td class="col-num">1</td>
             <td><span class="tag tag-blue">进行中</span><div class="sub">0 / 1 已完成</div></td>
-            <td>客户提交</td>
-            <td class="nowrap">2026-12-03 17:20</td>
-            <td class="nowrap">2026-12-04 08:10</td>
-            <td><span class="link-actions"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">查看</a></span></td>
+            <td>平台录入<div class="sub">陆晨</div></td>
+            <td class="nowrap">2026-11-08 14:20</td>
+            <td class="nowrap">2026-12-02 15:10</td>
+            <td><span class="link-actions"><a href="e-09-project-detail.html?p=ER-20261108-0002">查看</a></span></td>
           </tr>
-
-          <tr data-show="seg=all,confirm">
-            <td><a class="mono" data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261128-0003</a></td>
-            <td class="col-name"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">TX-25 综合风险分析</a><div class="sub">巡检场景</div></td>
-            <td><span class="tag plain tag-blue">⑤ 综合风险分析</span></td>
-            <td class="col-num">2</td>
-            <td class="col-num">2</td>
-            <td><span class="tag tag-orange">待确认</span><div class="sub">2 / 2 报告待确认</div></td>
-            <td>平台录入<div class="sub">林岚</div></td>
-            <td class="nowrap">2026-11-28 14:10</td>
-            <td class="nowrap">2026-12-03 16:20</td>
-            <td><span class="link-actions"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">查看</a><a data-toast="报告已出具，请联系平台确认交付条件">确认</a></span></td>
-          </tr>
-
-          <tr data-show="seg=all,doing">
-            <td><a class="mono" data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261126-0002</a></td>
-            <td class="col-name"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">LT-4 SORA 风险分析</a><div class="sub">固定航线运行</div></td>
-            <td><span class="tag plain tag-blue">④ SORA 风险分析</span></td>
-            <td class="col-num">1</td>
-            <td class="col-num">1</td>
-            <td><span class="tag tag-blue">进行中</span><div class="sub">0 / 1 已完成</div></td>
-            <td>客户提交</td>
-            <td class="nowrap">2026-11-26 10:35</td>
-            <td class="nowrap">2026-12-02 11:05</td>
-            <td><span class="link-actions"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">查看</a></span></td>
-          </tr>
-
           <tr data-show="seg=all,done">
-            <td><a class="mono" data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261120-0005</a></td>
-            <td class="col-name"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">LT-4 检测认证</a><div class="sub">整机性能检测</div></td>
-            <td><span class="tag plain tag-blue">① 检测认证</span></td>
-            <td class="col-num">1</td>
-            <td class="col-num">1</td>
-            <td><span class="tag tag-green">已完成</span><div class="sub">1 / 1 已完成</div></td>
-            <td>客户提交</td>
-            <td class="nowrap">2026-11-20 09:05</td>
-            <td class="nowrap">2026-12-03 15:20</td>
-            <td><span class="link-actions"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">查看</a><a href="e-10-reports.html">报告</a></span></td>
-          </tr>
-
-          <tr data-show="seg=all,platform">
-            <td><a class="mono" data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261202-0009</a></td>
-            <td class="col-name"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">YF-8X 综合风险分析</a><div class="sub">多机型打包咨询</div></td>
-            <td><span class="tag plain tag-blue">⑤ 综合风险分析</span></td>
-            <td class="col-num">3</td>
-            <td class="col-num">0</td>
-            <td><span class="tag tag-orange">平台对接中</span><div class="sub">销售将与您联系</div></td>
-            <td>客户提交</td>
-            <td class="nowrap">2026-12-02 16:40</td>
-            <td class="nowrap">2026-12-04 09:10</td>
-            <td><span class="link-actions"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">查看</a></span></td>
-          </tr>
-
-          <tr data-show="seg=all,done">
-            <td><a class="mono" data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261118-0008</a></td>
-            <td class="col-name"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">XT-12 综合风险分析</a><div class="sub">历史项目</div></td>
+            <td><a class="mono" href="e-09-project-detail.html?p=ER-20261022-0001">ER-20261022-0001</a></td>
+            <td class="col-name"><a href="e-09-project-detail.html?p=ER-20261022-0001">NY-06 综合风险分析</a><div class="sub">运行许可沟通</div></td>
             <td><span class="tag plain tag-blue">⑤ 综合风险分析</span></td>
             <td class="col-num">1</td>
             <td class="col-num">1</td>
             <td><span class="tag tag-green">已完成</span><div class="sub">1 / 1 已完成</div></td>
-            <td>平台录入<div class="sub">林岚</div></td>
-            <td class="nowrap">2026-11-18 11:20</td>
-            <td class="nowrap">2026-12-02 10:00</td>
-            <td><span class="link-actions"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">查看</a><a href="e-10-reports.html">报告</a></span></td>
-          </tr>
-
-          <tr data-show="seg=all,closed">
-            <td><a class="mono" data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261110-0007</a></td>
-            <td class="col-name"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">WF-30 UQ 复合风险分析</a><div class="sub">客户取消</div></td>
-            <td><span class="tag plain tag-blue">③ UQ 复合风险分析</span></td>
-            <td class="col-num">1</td>
-            <td class="col-num">1</td>
-            <td><span class="tag tag-gray">已关闭</span><div class="sub">原因：客户取消本次分析</div></td>
-            <td>客户提交</td>
-            <td class="nowrap">2026-11-10 09:50</td>
+            <td>平台录入<div class="sub">陆晨</div></td>
+            <td class="nowrap">2026-10-22 11:00</td>
             <td class="nowrap">2026-11-30 17:30</td>
-            <td><span class="link-actions"><a data-toast="关闭原因：客户取消本次分析">原因</a></span></td>
+            <td><span class="link-actions"><a href="e-09-project-detail.html?p=ER-20261022-0001">查看</a><a href="e-10-reports.html">报告</a></span></td>
           </tr>
-
-          <tr data-show="seg=all,platform">
-            <td><a class="mono" data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261204-0010</a></td>
-            <td class="col-name"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">FH-25 检测认证</a><div class="sub">刚提交</div></td>
-            <td><span class="tag plain tag-blue">① 检测认证</span></td>
-            <td class="col-num">1</td>
+          <!-- 草稿：仅在“草稿”分段与状态筛选“草稿”时显示，未提交、无需求编号 -->
+          <tr data-show="seg=draft">
+            <td class="text-3">—</td>
+            <td class="col-name"><a href="e-04-create.html">YF-8X 综合风险分析（草稿）</a><div class="sub">物流配送运行风险评估</div></td>
+            <td><span class="tag plain tag-blue">⑤ 综合风险分析</span></td>
+            <td class="col-num">2</td>
             <td class="col-num">0</td>
-            <td><span class="tag tag-orange">平台对接中</span><div class="sub">销售将与您联系</div></td>
-            <td>客户提交</td>
-            <td class="nowrap">2026-12-04 08:50</td>
-            <td class="nowrap">2026-12-04 08:50</td>
-            <td><span class="link-actions"><a data-toast="示例仅提供 XM-20261201-0001 的详情页">查看</a></span></td>
+            <td><span class="tag tag-gray">草稿</span><div class="sub">未提交，可继续填写</div></td>
+            <td>—</td>
+            <td class="nowrap text-3">—</td>
+            <td class="nowrap">2026-12-08 09:50</td>
+            <td><span class="link-actions"><a href="e-04-create.html">继续填写</a><a data-toast="草稿已删除（示意）">删除</a></span></td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div class="pagination"><span>共 9 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+    <div class="empty hidden" id="list-empty">
+      <div class="e-icon"><i data-icon="search"></i></div>
+      <div class="e-title">没有符合条件的需求</div>
+      <div>请调整关键字或筛选条件，或点击“重置”。</div>
+    </div>
+
+    <div class="pagination"><span id="list-total">共 5 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
   </div>
 </div>
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+/* 筛选：关键字 / 意向服务 / 状态在当前分段内再过滤；无结果显示空状态 */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function rows() { return Array.prototype.slice.call(document.querySelectorAll(".table-projects tbody tr")); }
+  function refresh() {
+    var kw = $("flt-kw").value.trim().toLowerCase(), svc = $("flt-svc").value, st = $("flt-st").value, n = 0;
+    rows().forEach(function (r) {
+      var txt = r.textContent.toLowerCase(), stTxt = (r.children[5] || {}).textContent || "";
+      var ok = (!kw || txt.indexOf(kw) > -1) &&
+        (svc === "全部" || (r.children[2].textContent.indexOf(svc) > -1)) &&
+        (st === "全部" || stTxt.indexOf(st) === 0);
+      r.style.display = ok ? "" : "none";
+      if (ok && !r.classList.contains("hidden")) n++;
+    });
+    $("list-empty").classList.toggle("hidden", n > 0);
+    $("list-total").textContent = "共 " + n + " 条";
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#flt-go")) refresh();
+    else if (e.target.closest("#flt-reset")) {
+      $("flt-kw").value = ""; $("flt-svc").selectedIndex = 0; $("flt-st").selectedIndex = 0; $("flt-date").value = "2026-10-01 ~ 2026-12-08";
+      Proto.setState("seg", "all"); refresh();
+    } else if (e.target.closest(".segmented .seg")) setTimeout(refresh, 0);
+  });
+  document.addEventListener("DOMContentLoaded", function () { setTimeout(refresh, 0); });
+})();
+</script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <title>PL-47 新建项目</title>
 <link rel="stylesheet" href="../css/styles.css">
 </head>
-<!-- 平台端新建保险项目（A-14）：被保企业与运行信息 → 机型配置 → 资料与授权 → 提交。快照 2026-12-09 -->
+<!-- 平台端新建保险项目（A-14）：被保企业与运行信息 → 机型配置 → 资料与说明 → 提交。快照 2026-12-08 -->
 <body data-page="PL-47">
 <div id="app-content">
 
@@ -14,7 +14,7 @@
     <span class="ss-label">步骤演示：</span>
     <span class="ss-btn" data-wizard-goto="insproj:1">① 被保企业与运行信息</span>
     <span class="ss-btn" data-wizard-goto="insproj:2">② 机型配置</span>
-    <span class="ss-btn" data-wizard-goto="insproj:3">③ 资料与授权</span>
+    <span class="ss-btn" data-wizard-goto="insproj:3">③ 资料与说明</span>
     <span class="ss-btn" data-wizard-goto="insproj:4">④ 提交</span>
   </div>
 
@@ -28,13 +28,13 @@
 
   <div class="banner banner-info mb-16">
     <i data-icon="info" class="b-icon"></i>
-    <div class="b-body">仅授权核对通过的需求可建项目；项目与报告均存于保险库（IP- 编号）。</div>
+    <div class="b-body">项目与报告均存于保险库（IP- 编号）。</div>
   </div>
 
   <div class="steps" data-wizard="insproj">
     <div class="step" data-wizard-goto="insproj:1"><span class="circle">1</span><span class="s-title">被保企业与运行信息</span></div>
     <div class="step" data-wizard-goto="insproj:2"><span class="circle">2</span><span class="s-title">机型配置</span></div>
-    <div class="step" data-wizard-goto="insproj:3"><span class="circle">3</span><span class="s-title">资料与授权</span></div>
+    <div class="step" data-wizard-goto="insproj:3"><span class="circle">3</span><span class="s-title">资料与说明</span></div>
     <div class="step" data-wizard-goto="insproj:4"><span class="circle">4</span><span class="s-title">提交</span></div>
   </div>
 
@@ -44,14 +44,11 @@
       <div class="form-section">
         <div class="form-section-title">项目基本信息</div>
         <div class="form-grid cols-2">
-          <div class="field"><label>来源需求（授权已核对）</label><select class="select"><option>IR-20261202-0001 · 太平科技保险 · 宁波天巡</option><option>IR-20261112-0002 · 平安产险 · 台州翔宇</option></select></div>
+          <div class="field"><label>来源需求</label><select class="select"><option>IR-20261202-0010 · 太平科技保险 · 宁波天巡（已建 1 / 2）</option></select></div>
           <div class="field"><label>保险机构</label><input class="input" value="太平科技保险股份有限公司" readonly></div>
-          <div class="field"><label>负责销售</label><input class="input" value="林岚" readonly></div>
+          <div class="field"><label>负责销售</label><input class="input" value="陈可" readonly></div>
           <div class="field"><label>被保企业</label><input class="input" value="宁波天巡无人机有限公司" readonly></div>
           <div class="field"><label>被保企业 USCC</label><input class="input mono" value="91330212MA2C9Y****" readonly></div>
-          <div class="field"><label>运行场景</label><input class="input" value="电力巡检 · 城郊与山区"></div>
-          <div class="field"><label>作业区域 / 航线</label><input class="input" value="宁波市鄞州区输电线路"></div>
-          <div class="field"><label>作业高度 / 时段</label><input class="input" value="30 ~ 80 m · 07:00 ~ 17:00"></div>
           <div class="field"><label>计划完成日</label><input class="input" type="date" value="2027-01-06"></div>
           <div class="field span-all"><label>备注</label><textarea class="textarea" placeholder="选填"></textarea></div>
         </div>
@@ -73,27 +70,17 @@
         <div class="config-list">
           <div class="config-item">
             <div class="config-grid">
-              <div class="field"><label>机型</label><input class="input" value="FH-25"></div>
-              <div class="field"><label>单机数</label><input class="input" value="2"></div>
-              <div class="field"><label>用途 / 运行场景</label><input class="input" value="电力巡检"></div>
-              <div class="field"><label>生成项目</label>
-                <div class="config-result"><span class="tag tag-green">1 个⑤项目</span><a class="config-remove" data-toast="已移除该配置（示意）">移除</a></div>
-              </div>
-            </div>
-          </div>
-          <div class="config-item">
-            <div class="config-grid">
-              <div class="field"><label>机型</label><input class="input" value="FH-25"></div>
+              <div class="field"><label>机型 / 配置</label><input class="input" value="FH-16 / C1"></div>
               <div class="field"><label>单机数</label><input class="input" value="1"></div>
-              <div class="field"><label>用途 / 运行场景</label><input class="input" value="备用机"></div>
+              <div class="field"><label>用途 / 运行场景</label><input class="input" value="巡检"></div>
               <div class="field"><label>生成项目</label>
-                <div class="config-result"><span class="tag tag-green">1 个⑤项目</span><a class="config-remove" data-toast="已移除该配置（示意）">移除</a></div>
+                <select class="select"><option selected>1 个⑤项目</option><option>暂不生成</option></select>
               </div>
             </div>
           </div>
         </div>
         <button class="btn mt-16" data-toast="已增加一行配置"><i data-icon="plus"></i>添加配置</button>
-        <div class="help mt-8">合计 2 个配置、3 架单机，将生成 2 个项目。</div>
+        <div class="help mt-8">合计 1 个配置、1 架单机；本次将生成 1 个项目（FH-16 / C1）。</div>
       </div>
       <div class="footer-bar">
         <span class="left">步骤 2 / 4</span>
@@ -107,44 +94,22 @@
   <div class="hidden" data-wizard-panel="insproj" data-step="3">
     <div class="card">
       <div class="form-section">
-        <div class="form-section-title">授权状态</div>
-        <div class="desc-list cols-3">
-          <div class="desc-item"><span class="k">授权书</span><span class="v"><a data-toast="授权书预览（示意）">被保企业授权书_2026.pdf</a></span></div>
-          <div class="desc-item"><span class="k">有效期</span><span class="v">2026-12-01 ~ 2027-03-31</span></div>
-          <div class="desc-item"><span class="k">联系被保企业</span><span class="v">允许（R-23）</span></div>
-          <div class="desc-item"><span class="k">复用被保企业成果</span><span class="v">允许</span></div>
-          <div class="desc-item"><span class="k">核对状态</span><span class="v"><span class="tag tag-green">已核对通过</span></span></div>
-          <div class="desc-item"><span class="k">核对人 / 时间</span><span class="v">林岚 · 2026-12-02 16:10</span></div>
-        </div>
+        <div class="form-section-title">评估说明</div>
+        <textarea class="textarea" readonly>用于城郊固定航线物流配送，需对 FH-16 / C1 配置进行综合风险分析，并出具可用于投保的综合报告。</textarea>
       </div>
-
       <div class="form-section">
-        <div class="form-section-title">资料清单</div>
+        <div class="form-section-title">附件清单</div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>资料项</th><th>是否必需</th><th>来源</th><th>收集状态</th><th>收集日期</th><th>附件</th></tr></thead>
+            <thead><tr><th>附件名称</th><th>资料类型</th><th>上传人</th><th>上传时间</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td>机型技术参数</td><td><span class="tag plain tag-red">必需</span></td><td><select class="select"><option>被保企业提供</option><option>平台已有</option><option>保险机构提供</option></select></td><td><span class="tag tag-green">已收集</span></td><td class="nowrap">2026-12-03</td><td><a data-toast="附件预览（示意）">FH-25参数.pdf</a></td></tr>
-              <tr><td>维护与故障记录</td><td><span class="tag plain tag-red">必需</span></td><td><select class="select"><option>被保企业提供</option><option>平台已有</option><option>保险机构提供</option></select></td><td><span class="tag tag-green">已收集</span></td><td class="nowrap">2026-12-04</td><td><a data-toast="附件预览（示意）">维护记录.xlsx</a></td></tr>
-              <tr><td>运行剖面 / 任务场景</td><td><span class="tag plain tag-red">必需</span></td><td><select class="select"><option>被保企业提供</option><option>平台已有</option><option>保险机构提供</option></select></td><td><span class="tag tag-orange">待收集</span></td><td>—</td><td>—</td></tr>
-              <tr><td>历史出险与理赔记录</td><td><span class="tag plain tag-gray">选填</span></td><td><select class="select"><option>保险机构提供</option><option>被保企业提供</option><option>平台已有</option></select></td><td><span class="tag tag-gray">未开始</span></td><td>—</td><td>—</td></tr>
+              <tr><td>FH-16参数.pdf</td><td>机型技术参数</td><td>周敏（保险机构）</td><td class="nowrap">2026-12-03 10:20</td><td><a data-toast="附件预览（示意）">预览</a> <a data-toast="附件下载（示意）">下载</a></td></tr>
+              <tr><td>维护记录.xlsx</td><td>维护与故障记录</td><td>周敏（保险机构）</td><td class="nowrap">2026-12-04 09:15</td><td><a data-toast="附件预览（示意）">预览</a> <a data-toast="附件下载（示意）">下载</a></td></tr>
+              <tr><td>配置清单.xlsx</td><td>机型配置清单</td><td>周敏（保险机构）</td><td class="nowrap">2026-12-04 09:18</td><td><a data-toast="附件预览（示意）">预览</a> <a data-toast="附件下载（示意）">下载</a></td></tr>
             </tbody>
           </table>
         </div>
-      </div>
-
-      <div class="form-section">
-        <div class="form-section-title">复用说明</div>
-        <div class="table-wrap">
-          <table class="table">
-            <thead><tr><th>成果类型</th><th>是否复用</th><th>客户可见表述</th></tr></thead>
-            <tbody>
-              <tr><td>同配置可靠性成果</td><td><select class="select"><option>复用</option><option>不复用</option></select></td><td>已有成果核验</td></tr>
-              <tr><td>同机型检测成果</td><td><select class="select"><option>复用</option><option>不复用</option></select></td><td>已有成果核验</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="help mt-8">复用不说明来源；企业库与保险库的成果不互相复用（R-04）。</div>
+        <div class="help mt-8">以上说明与附件来自保险端提交的评估资料；如需补充，可在项目详情中继续收集。</div>
       </div>
 
       <div class="footer-bar">
@@ -161,25 +126,27 @@
       <div class="form-section">
         <div class="form-section-title">提交确认</div>
         <div class="desc-list cols-3">
-          <div class="desc-item"><span class="k">项目名称</span><span class="v">FH-25 / C2 综合风险分析</span></div>
-          <div class="desc-item"><span class="k">保险机构</span><span class="v">太平科技保险</span></div>
+          <div class="desc-item"><span class="k">项目名称</span><span class="v">宁波天巡 FH-16 / C1 综合风险分析</span></div>
+          <div class="desc-item"><span class="k">来源需求</span><span class="v mono">IR-20261202-0010</span></div>
+          <div class="desc-item"><span class="k">保险机构</span><span class="v">太平科技保险股份有限公司</span></div>
           <div class="desc-item"><span class="k">被保企业</span><span class="v">宁波天巡无人机有限公司</span></div>
-          <div class="desc-item"><span class="k">配置 / 单机</span><span class="v">2 个 / 3 架</span></div>
+          <div class="desc-item"><span class="k">配置 / 单机</span><span class="v">1 个 / 1 架（FH-16 / C1）</span></div>
+          <div class="desc-item"><span class="k">用途 / 运行场景</span><span class="v">巡检</span></div>
           <div class="desc-item"><span class="k">服务</span><span class="v">综合风险分析（固定）</span></div>
-          <div class="desc-item"><span class="k">交付报告名称</span><span class="v">FH-25 综合风险分析报告</span></div>
+          <div class="desc-item"><span class="k">交付报告名称</span><span class="v">FH-16 综合风险分析报告</span></div>
           <div class="desc-item"><span class="k">默认工期</span><span class="v">30 个工作日</span></div>
           <div class="desc-item"><span class="k">计划完成日</span><span class="v">2027-01-06</span></div>
-          <div class="desc-item"><span class="k">授权</span><span class="v">已核对通过</span></div>
-          <div class="desc-item"><span class="k">生成项目</span><span class="v">2 个（待受理）</span></div>
-          <div class="desc-item"><span class="k">负责销售</span><span class="v">林岚</span></div>
+          <div class="desc-item"><span class="k">生成项目</span><span class="v">1 个（待受理）</span></div>
+          <div class="desc-item"><span class="k">负责销售</span><span class="v">陈可</span></div>
+          <div class="desc-item"><span class="k">附件</span><span class="v">3 个（评估说明已填写）</span></div>
         </div>
       </div>
-      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">提交后生成 2 个⑤ 项目，状态为「待受理」；由运营线下确认价格与合同后受理。</div></div>
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">提交后生成 1 个⑤ 项目，状态为「待受理」；由运营线下确认价格与合同后受理。</div></div>
       <div class="footer-bar">
         <span class="left">步骤 4 / 4</span>
         <button class="btn" data-wizard-prev="insproj">上一步</button>
-        <a class="btn" href="p-08-insurance-projects.html?state=tab=requests" data-toast="项目草稿已保存">保存草稿</a>
-        <a class="btn btn-primary" href="p-08-insurance-projects.html?state=tab=orders" data-toast="项目已创建，生成 2 个⑤项目（待受理）">提交</a>
+        <a class="btn" href="p-08-insurance-projects.html?state=tab=requests" data-go="p-08-insurance-projects.html?state=tab=requests" data-toast="项目草稿已保存">保存草稿</a>
+        <a class="btn btn-primary" href="p-08-insurance-projects.html?state=tab=orders" data-go="p-08-insurance-projects.html?state=tab=orders" data-toast="项目已创建，生成 1 个⑤项目（待受理）">提交</a>
       </div>
     </div>
   </div>

@@ -6,13 +6,13 @@
 <title>PL-09 保险项目详情</title>
 <link rel="stylesheet" href="../css/styles.css">
 </head>
-<!-- 平台端保险项目详情（A-15）：固定⑤；一个机型配置一个项目、一份报告。快照 2026-12-09 -->
+<!-- 平台端保险项目详情（A-15）：固定⑤；一个机型配置一个项目、一份报告。快照 2026-12-08 -->
 <body data-page="PL-09" data-default-state="tab=overview">
 <div id="app-content">
 
   <div class="page-header">
     <div>
-      <h1>IP-20261201-0002 · FW-30 / C1 综合风险分析</h1>
+      <h1>IP-20261201-0008 · FW-30 / C1 综合风险分析</h1>
       <div class="desc">
         <span class="tag plain tag-orange">保险项目</span>
         <span class="tag tag-purple">报告审核中</span>
@@ -33,15 +33,14 @@
   </div>
 
   <div class="summary-card mb-16">
-    <div class="s-head"><span class="mono fw-600">IP-20261201-0002</span><span class="tag plain tag-orange">⑤ 综合风险分析</span><span class="text-3">创建 2026-12-01 · 计划完成 2026-12-15</span></div>
+    <div class="s-head"><span class="mono fw-600">IP-20261201-0008</span><span class="tag plain tag-orange">⑤ 综合风险分析</span><span class="text-3">创建 2026-12-01 · 计划完成 2026-12-15</span></div>
     <div class="desc-list cols-4">
       <div class="desc-item"><span class="k">保险机构</span><span class="v">太平科技保险股份有限公司</span></div>
       <div class="desc-item"><span class="k">被保企业</span><span class="v">嘉兴丰禾农业服务有限公司</span></div>
-      <div class="desc-item"><span class="k">来源需求</span><span class="v"><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0001</a></span></div>
+      <div class="desc-item"><span class="k">来源需求</span><span class="v"><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></span></div>
       <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono">FW-30 / C1</span></div>
       <div class="desc-item"><span class="k">单机数</span><span class="v">2 架</span></div>
       <div class="desc-item"><span class="k">技术负责人</span><span class="v">郑楠</span></div>
-      <div class="desc-item"><span class="k">授权状态</span><span class="v"><span class="tag tag-green">已核对</span></span></div>
       <div class="desc-item"><span class="k">报告状态</span><span class="v"><span class="tag tag-orange">待审核</span></span></div>
     </div>
   </div>
@@ -49,12 +48,10 @@
   <div class="card">
     <div class="tabs">
       <span class="tab active" data-set-state="tab=overview">项目概况</span>
-      <span class="tab" data-set-state="tab=auth">授权书</span>
       <span class="tab" data-set-state="tab=contacts">联系记录</span>
       <span class="tab" data-set-state="tab=materials">资料与补充</span>
       <span class="tab" data-set-state="tab=progress">进展</span>
       <span class="tab" data-set-state="tab=reports">报告</span>
-      <span class="tab" data-set-state="tab=logs">操作日志</span>
     </div>
 
     <div data-show="tab=overview">
@@ -64,14 +61,13 @@
           <div class="desc-item"><span class="k">项目名称</span><span class="v">FW-30 / C1 综合风险分析</span></div>
           <div class="desc-item"><span class="k">保险机构</span><span class="v">太平科技保险股份有限公司</span></div>
           <div class="desc-item"><span class="k">被保企业</span><span class="v">嘉兴丰禾农业服务有限公司</span></div>
-          <div class="desc-item"><span class="k">来源需求</span><span class="v"><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0001</a></span></div>
+          <div class="desc-item"><span class="k">来源需求</span><span class="v"><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></span></div>
           <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono">FW-30 / C1</span></div>
           <div class="desc-item"><span class="k">服务</span><span class="v">⑤ 综合风险分析（固定）</span></div>
           <div class="desc-item"><span class="k">作业场景</span><span class="v">植保作业 · 嘉兴市南湖区农田与城郊</span></div>
           <div class="desc-item"><span class="k">作业高度 / 时段</span><span class="v">3 ~ 8 m · 06:00 ~ 18:00</span></div>
           <div class="desc-item"><span class="k">技术负责人</span><span class="v">郑楠</span></div>
           <div class="desc-item"><span class="k">计划完成日</span><span class="v">2026-12-15</span></div>
-          <div class="desc-item"><span class="k">授权状态</span><span class="v"><span class="tag tag-green">已核对 · 见授权书页签</span></span></div>
           <div class="desc-item"><span class="k">备注</span><span class="v">服务保险机构 2027 年度承保定价。</span></div>
         </div>
       </div>
@@ -94,34 +90,8 @@
         <div class="form-section-title">操作</div>
         <div class="flex gap-8 flex-wrap">
           <button class="btn" data-open="modal-pause-ins"><i data-icon="alert"></i>暂停项目</button>
-          <button class="btn" data-toast="取消项目需运营确认（示意）">取消项目</button>
+          <button class="btn" data-open="modal-cancel-ins">取消项目</button>
           <a class="btn btn-primary" href="p-20-reports.html?state=tab=ins"><i data-icon="upload"></i>上传报告</a>
-        </div>
-      </div>
-    </div>
-
-    <div data-show="tab=auth">
-      <div class="form-section">
-        <div class="form-section-title">被保企业授权书</div>
-        <div class="desc-list cols-2 mb-16">
-          <div class="desc-item"><span class="k">文件</span><span class="v"><a data-toast="授权书预览（示意）">被保企业授权书_2026.pdf</a></span></div>
-          <div class="desc-item"><span class="k">有效期</span><span class="v">2026-12-01 ~ 2027-03-31</span></div>
-          <div class="desc-item"><span class="k">授权范围</span><span class="v">嘉兴丰禾农业服务有限公司 · 用于本项目</span></div>
-          <div class="desc-item"><span class="k">核对状态</span><span class="v"><span class="tag tag-green">已核对通过</span> · 林岚 2026-11-25 16:10</span></div>
-          <div class="desc-item"><span class="k">同意联系被保企业</span><span class="v">同意</span></div>
-          <div class="desc-item"><span class="k">同意复用成果</span><span class="v">允许</span></div>
-        </div>
-        <div class="table-wrap">
-          <table class="table">
-            <thead><tr><th>核对项</th><th>核对结果</th><th>说明</th></tr></thead>
-            <tbody>
-              <tr><td>授权范围（被保企业、用于本项目）</td><td><span class="tag tag-green">通过</span></td><td>与需求登记一致</td></tr>
-              <tr><td>有效期</td><td><span class="tag tag-green">通过</span></td><td>覆盖项目计划完成日</td></tr>
-              <tr><td>同意联系被保企业收集资料与协调送样</td><td><span class="tag tag-green">通过</span></td><td>可凭授权书直接联系</td></tr>
-              <tr><td>同意复用被保企业在平台上的成果</td><td><span class="tag tag-green">通过</span></td><td>复用显示为已有成果核验</td></tr>
-              <tr><td>签章</td><td><span class="tag tag-green">通过</span></td><td>被保企业公章清晰</td></tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </div>
@@ -133,9 +103,9 @@
           <table class="table">
             <thead><tr><th>时间</th><th>方式</th><th>联系人</th><th>内容</th><th>下次跟进日</th><th>登记人</th></tr></thead>
             <tbody>
-              <tr><td class="nowrap">2026-12-04 10:20</td><td>电话</td><td>张岚</td><td>确认机型与运行场景，约定补充资料时间</td><td class="nowrap">2026-12-11</td><td>林岚</td></tr>
-              <tr><td class="nowrap">2026-12-03 15:40</td><td>微信</td><td>张岚</td><td>发送资料清单与送样安排</td><td class="nowrap">2026-12-04</td><td>林岚</td></tr>
-              <tr><td class="nowrap">2026-11-28 09:30</td><td>电话</td><td>张岚</td><td>授权核对通过后首次联系，说明项目流程</td><td class="nowrap">2026-12-03</td><td>林岚</td></tr>
+              <tr><td class="nowrap">2026-12-04 10:20</td><td>电话</td><td>张岚</td><td>确认机型与运行场景，约定补充资料时间</td><td class="nowrap">2026-12-11</td><td>陈可</td></tr>
+              <tr><td class="nowrap">2026-12-03 15:40</td><td>微信</td><td>张岚</td><td>发送资料清单与送样安排</td><td class="nowrap">2026-12-04</td><td>陈可</td></tr>
+              <tr><td class="nowrap">2026-11-28 09:30</td><td>电话</td><td>张岚</td><td>首次联系，说明项目流程</td><td class="nowrap">2026-12-03</td><td>陈可</td></tr>
             </tbody>
           </table>
         </div>
@@ -168,7 +138,7 @@
             <tbody>
               <tr class="row-warning"><td class="mono">SUP-2026-0021</td><td>历史出险与理赔记录</td><td><span class="tag tag-blue">发给客户</span></td><td>太平科技保险 · 周敏</td><td class="nowrap"><span class="text-red">2026-12-06</span><div class="sub text-red">逾期 2 天</div></td><td><span class="tag tag-red">逾期</span></td><td><a data-toast="已催办（示意）">催办</a> <a data-toast="已延期至 2026-12-13">延期</a> <a class="text-3" data-toast="请求已关闭（示意）">关闭</a></td></tr>
               <tr><td class="mono">SUP-2026-0022</td><td>维护记录补充（2026 年）</td><td><span class="tag tag-blue">发给客户</span></td><td>太平科技保险 · 周敏</td><td class="nowrap">2026-12-10</td><td><span class="tag tag-orange">待复核</span><div class="sub">客户已上传</div></td><td><a data-toast="复核通过，已计入齐备度（示意）">复核</a> <a class="text-3" data-toast="已退回客户补充（示意）">退回</a></td></tr>
-              <tr><td class="mono">SUP-2026-0023</td><td>运行剖面补充说明</td><td><span class="tag tag-gray">内部待办</span></td><td>林岚</td><td class="nowrap">2026-12-15</td><td><span class="tag tag-blue">进行中</span></td><td><a class="text-3" data-toast="待办已关闭（示意）">关闭</a></td></tr>
+              <tr><td class="mono">SUP-2026-0023</td><td>运行剖面补充说明</td><td><span class="tag tag-gray">内部待办</span></td><td>陈可</td><td class="nowrap">2026-12-15</td><td><span class="tag tag-blue">进行中</span></td><td><a class="text-3" data-toast="待办已关闭（示意）">关闭</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -196,10 +166,18 @@
           <table class="table">
             <thead><tr><th>工作项</th><th>负责人</th><th>计划完成日</th><th>状态</th><th>更新时间</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td>资料收集与核对</td><td>郑楠</td><td class="nowrap">2026-12-05</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-05 10:15</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
-              <tr><td>现场检测与数据采集</td><td>郑楠</td><td class="nowrap">2026-12-07</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-07 16:20</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
-              <tr><td>仿真分析与可靠性计算</td><td>高翔</td><td class="nowrap">2026-12-09</td><td><span class="tag tag-purple">报告审核中</span></td><td class="nowrap">2026-12-08 09:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
-              <tr><td>报告编制</td><td>郑楠</td><td class="nowrap">2026-12-12</td><td><span class="tag tag-blue">进行中</span></td><td class="nowrap">2026-12-08 09:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>1 资料清单确认</td><td>郑楠</td><td class="nowrap">2026-12-02</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-02 10:30</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>2 机型技术参数收集</td><td>郑楠</td><td class="nowrap">2026-12-03</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-03 15:40</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>3 维护与故障记录收集</td><td>郑楠</td><td class="nowrap">2026-12-04</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-04 10:20</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>4 运行剖面与任务场景确认</td><td>郑楠</td><td class="nowrap">2026-12-05</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-05 09:30</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>5 样机收样与外观检查</td><td>郑楠</td><td class="nowrap">2026-12-05</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-05 10:15</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>6 单机序列号登记</td><td>郑楠</td><td class="nowrap">2026-12-05</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-05 11:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>7 现场检测与数据采集</td><td>郑楠</td><td class="nowrap">2026-12-07</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-07 16:20</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>8 环境与载荷谱整理</td><td>高翔</td><td class="nowrap">2026-12-07</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-07 17:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>9 仿真分析</td><td>高翔</td><td class="nowrap">2026-12-08</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-08 08:30</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>10 可靠性与失效概率计算</td><td>高翔</td><td class="nowrap">2026-12-08</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-08 08:50</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>11 风险指标汇总与复核</td><td>郑楠</td><td class="nowrap">2026-12-08</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-08 09:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>12 报告编制与审核</td><td>郑楠</td><td class="nowrap">2026-12-15</td><td><span class="tag tag-purple">报告审核中</span></td><td class="nowrap">2026-12-08 09:26</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -209,13 +187,13 @@
         <div class="form-section-title">工作动态（客户可见）</div>
         <div class="flex gap-16 flex-wrap mb-16">
           <div class="card w-card-2">
-            <div class="flex-between mb-8"><span class="tag tag-green">客户可见</span><span class="text-3 fs-12">2026-12-08 09:00</span></div>
-            <div class="text-2">FW-30 项目已完成 28 / 30 个工作项，报告编制中。</div>
+            <div class="flex-between mb-8"><span class="tag tag-green">客户可见</span><span class="text-3 fs-12">2026-12-07 16:20</span></div>
+            <div class="text-2">FW-30 / C1 项目已完成 10 / 12 个工作项，仿真与可靠性计算进行中。</div>
             <div class="text-3 fs-12 mt-8">UQ 分析团队 · 已审核</div>
           </div>
           <div class="card w-card-2">
-            <div class="flex-between mb-8"><span class="tag tag-orange">待审核</span><span class="text-3 fs-12">2026-12-07 16:20</span></div>
-            <div class="text-2">完成第 2 架样机外观检查与资料核对，现场照片已提交。</div>
+            <div class="flex-between mb-8"><span class="tag tag-orange">待审核</span><span class="text-3 fs-12">2026-12-08 09:26</span></div>
+            <div class="text-2">FW-30 / C1 报告初稿已上传并进入内部审核，关键指标已与 PDF 核对一致。</div>
             <div class="text-3 fs-12 mt-8">检测实验室 · 提交审核</div>
           </div>
         </div>
@@ -224,14 +202,14 @@
       </div>
 
       <div class="form-section">
-        <div class="form-section-title">7D 客户视角预览（只读）</div>
+        <div class="form-section-title">客户视角预览（只读）</div>
         <div class="banner banner-info mb-16"><i data-icon="info" class="b-icon"></i><div class="b-body">以下为客户即将看到的进度总览、工作项、动态与工作量，仅展示已审核为「客户可见」的内容；被保企业与保险机构在本项目中均为只读对象。</div></div>
         <div class="desc-list cols-4">
-          <div class="desc-item"><span class="k">进度总览</span><span class="v">9 / 24 项 · 38%</span></div>
-          <div class="desc-item"><span class="k">工作项</span><span class="v">检测 9 / 24 项</span></div>
+          <div class="desc-item"><span class="k">进度总览</span><span class="v">11 / 12 项 · 92%</span></div>
+          <div class="desc-item"><span class="k">工作项</span><span class="v">已完成 11 / 12 项</span></div>
           <div class="desc-item"><span class="k">动态</span><span class="v">1 条客户可见</span></div>
           <div class="desc-item"><span class="k">工作量</span><span class="v">检测 16 项 · 工况 24 组</span></div>
-          <div class="desc-item span-all"><span class="k">最新动态</span><span class="v">完成第 2 架样机外观检查与资料核对，进入检测阶段。（2026-12-08 09:10）</span></div>
+          <div class="desc-item span-all"><span class="k">最新动态</span><span class="v">FW-30 / C1 项目已完成 10 / 12 个工作项，仿真与可靠性计算进行中。（2026-12-07 16:20）</span></div>
         </div>
       </div>
 
@@ -257,7 +235,7 @@
           <table class="table">
             <thead><tr><th>报告编号</th><th>对应项目</th><th>版本</th><th>上传人</th><th>审核人</th><th>状态</th><th>交付</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td class="mono">ZS-IP-2026-0009</td><td class="mono">IP-20261201-0002</td><td>V1</td><td>郑楠</td><td>—</td><td><span class="tag tag-orange">待审核</span></td><td>—</td><td><a href="p-20-reports.html?state=tab=ins;seg=pending">查看</a></td></tr>
+              <tr><td class="mono">ZS-IP-2026-0009</td><td class="mono">IP-20261201-0008</td><td>V1</td><td>郑楠</td><td>高翔（待审）</td><td><span class="tag tag-orange">待审核</span></td><td>—</td><td><a href="p-20-reports.html?state=tab=ins;seg=pending">查看</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -267,7 +245,7 @@
         <div class="form-section-title">关键指标（附录 B，仅内部）</div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>指标</th><th class="col-num">FW-30 / C1（IP-20261201-0002）</th><th>说明</th></tr></thead>
+            <thead><tr><th>指标</th><th class="col-num">FW-30 / C1（IP-20261201-0008）</th><th>说明</th></tr></thead>
             <tbody>
               <tr><td>单机数</td><td class="col-num">2</td><td>同一配置共用报告</td></tr>
               <tr><td>场景系数 Ks</td><td class="col-num">1.12</td><td>植保作业场景</td></tr>
@@ -288,11 +266,10 @@
           <table class="table">
             <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>说明</th></tr></thead>
             <tbody>
-              <tr><td class="nowrap">2026-12-08 09:00</td><td>郑楠</td><td>更新工作项</td><td>IP-20261201-0002 · 28 / 30</td></tr>
+              <tr><td class="nowrap">2026-12-08 09:00</td><td>郑楠</td><td>更新工作项</td><td>IP-20261201-0008 · 11 / 12</td></tr>
               <tr><td class="nowrap">2026-12-07 17:20</td><td>郑楠</td><td>上传报告</td><td>ZS-IP-2026-0009 V1，填写关键指标</td></tr>
               <tr><td class="nowrap">2026-12-05 10:15</td><td>林岚</td><td>登记收样</td><td>SAM-2026-0039 · 整机 2 架</td></tr>
-              <tr><td class="nowrap">2026-11-25 16:10</td><td>林岚</td><td>核对授权书</td><td>IR-20261125-0001 核对通过</td></tr>
-              <tr><td class="nowrap">2026-12-01 09:40</td><td>林岚</td><td>新建项目</td><td>IR-20261125-0001 生成 IP-20261201-0002</td></tr>
+              <tr><td class="nowrap">2026-12-01 09:40</td><td>陈可</td><td>新建项目</td><td>IR-20261125-0009 生成 IP-20261201-0008</td></tr>
             </tbody>
           </table>
         </div>
@@ -307,14 +284,14 @@
     <div class="modal-header"><h2>登记联系记录</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="form-grid cols-2">
-        <div class="field"><label>时间</label><input class="input" type="datetime-local" value="2026-12-08T11:00"></div>
-        <div class="field"><label>方式</label><select class="select"><option>电话</option><option>微信</option><option>邮件</option><option>面谈</option></select></div>
-        <div class="field"><label>联系人</label><input class="input" value="张岚"></div>
-        <div class="field"><label>下次跟进日</label><input class="input" type="date" value="2026-12-11"></div>
-        <div class="field span-all"><label>联系内容</label><textarea class="textarea" placeholder="必填"></textarea></div>
+        <div class="field"><label>时间</label><input class="input" type="datetime-local" id="c09-time" value="2026-12-08T11:00"></div>
+        <div class="field"><label>方式</label><select class="select" id="c09-way"><option>电话</option><option>微信</option><option>邮件</option><option>面谈</option></select></div>
+        <div class="field"><label>联系人</label><input class="input" id="c09-who" value="张岚"></div>
+        <div class="field"><label>下次跟进日</label><input class="input" type="date" id="c09-next" value="2026-12-11"></div>
+        <div class="field span-all"><label><span class="req">*</span>联系内容</label><textarea class="textarea" id="c09-text" placeholder="必填"></textarea></div>
       </div>
     </div>
-    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="联系记录已登记">保存</button></div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" id="c09-save">保存</button></div>
   </div>
 </div>
 
@@ -326,12 +303,12 @@
       <div class="banner banner-info mb-16"><i data-icon="info" class="b-icon"></i><div class="b-body">只读预览：与保险机构登录后看到的项目详情一致，仅显示客户可见内容（S-50、S-56）。</div></div>
 
       <div class="summary-card mb-16">
-        <div class="s-head"><span class="mono fw-600">RA-20261201-0001</span><span class="tag tag-blue">进行中</span></div>
+        <div class="s-head"><span class="mono fw-600">RA-20261125-0005</span><span class="tag tag-blue">履约中</span></div>
         <div class="desc-list cols-4 mt-8">
-          <div class="desc-item"><span class="k">项目名称</span><span class="v">FW-30 / C1 综合风险分析</span></div>
+          <div class="desc-item"><span class="k">评估名称</span><span class="v">嘉兴丰禾植保作业风险评估</span></div>
           <div class="desc-item"><span class="k">被保企业</span><span class="v">嘉兴丰禾农业服务有限公司</span></div>
-          <div class="desc-item"><span class="k">配置 / 单机</span><span class="v">2 个配置 · 10 台</span></div>
-          <div class="desc-item"><span class="k">齐备度</span><span class="v num">68%</span></div>
+          <div class="desc-item"><span class="k">配置 / 单机</span><span class="v">2 个配置 · 3 台</span></div>
+          <div class="desc-item"><span class="k">齐备度</span><span class="v num">75%</span></div>
         </div>
       </div>
 
@@ -348,9 +325,9 @@
           <div class="step"><span class="circle">8</span><span class="s-title">已完成</span></div>
         </div>
         <div class="desc-list cols-4 mt-16">
-          <div class="desc-item"><span class="k">配置完成</span><span class="v num">1 / 2</span></div>
-          <div class="desc-item"><span class="k">已进行 / 计划</span><span class="v num">6 天 / 27 天</span></div>
-          <div class="desc-item"><span class="k">预计完成日</span><span class="v num">2026-12-28</span></div>
+          <div class="desc-item"><span class="k">配置完成</span><span class="v num">0 / 2</span></div>
+          <div class="desc-item"><span class="k">已进行 / 计划</span><span class="v num">7 天 / 17 天</span></div>
+          <div class="desc-item"><span class="k">预计完成日</span><span class="v num">2026-12-18</span></div>
           <div class="desc-item"><span class="k">负责团队</span><span class="v">实验室 · 仿真</span></div>
         </div>
       </div>
@@ -361,8 +338,8 @@
           <table class="table">
             <thead><tr><th>配置</th><th>服务内容</th><th class="col-num">完成</th><th>状态</th></tr></thead>
             <tbody>
-              <tr><td>FW-30 标准配置</td><td>检测认证、仿真分析、风险建模</td><td class="col-num">28 / 32</td><td><span class="tag tag-blue">进行中</span></td></tr>
-              <tr><td>FW-30 高配</td><td>检测认证、仿真分析、风险建模</td><td class="col-num">20 / 32</td><td><span class="tag tag-blue">进行中</span></td></tr>
+              <tr><td>FW-30 / C1（IP-20261201-0008）</td><td>⑤ 综合风险分析</td><td class="col-num">11 / 12</td><td><span class="tag tag-purple">报告审核中</span></td></tr>
+              <tr><td>FW-30 / C2（IP-20261201-0009）</td><td>⑤ 综合风险分析</td><td class="col-num">6 / 12</td><td><span class="tag tag-blue">进行中</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -371,19 +348,19 @@
       <div class="form-section">
         <div class="form-section-title">最近工作动态</div>
         <ul class="timeline">
-          <li class="green"><div class="t-title">完成高配机型第 2 轮仿真计算</div><div class="fs-12 text-3">2026-12-07 · 仿真组</div></li>
-          <li class="green"><div class="t-title">完成 28 / 32 项检测工作项</div><div class="fs-12 text-3">2026-12-06 · 实验室</div></li>
-          <li class="gray"><div class="t-title">建立项目，按机型配置生成 1 个项目</div><div class="fs-12 text-3">2026-12-04 · 运营</div></li>
+          <li class="green"><div class="t-title">FW-30 / C1 项目已完成 10 / 12 个工作项</div><div class="fs-12 text-3">2026-12-07 · UQ 分析团队</div></li>
+          <li class="green"><div class="t-title">FW-30 / C2 项目完成 6 / 12 个工作项</div><div class="fs-12 text-3">2026-12-07 · 检测实验室</div></li>
+          <li class="gray"><div class="t-title">建立项目，按机型配置生成 2 个项目</div><div class="fs-12 text-3">2026-12-01 · 运营</div></li>
         </ul>
       </div>
 
       <div class="form-section">
         <div class="form-section-title">工作量统计</div>
         <div class="desc-list cols-4">
-          <div class="desc-item"><span class="k">检测项目</span><span class="v num">32 项</span></div>
-          <div class="desc-item"><span class="k">测试工况</span><span class="v num">18 个</span></div>
-          <div class="desc-item"><span class="k">仿真计算</span><span class="v num">12 次</span></div>
-          <div class="desc-item"><span class="k">失效原因</span><span class="v num">9 项</span></div>
+          <div class="desc-item"><span class="k">检测项目</span><span class="v num">16 项</span></div>
+          <div class="desc-item"><span class="k">测试工况</span><span class="v num">24 组</span></div>
+          <div class="desc-item"><span class="k">仿真计算</span><span class="v num">960 次</span></div>
+          <div class="desc-item"><span class="k">失效原因</span><span class="v num">4 项</span></div>
         </div>
       </div>
 
@@ -407,7 +384,7 @@
       </div>
       <div class="form-grid cols-2 mt-16">
         <div class="field span-all"><label>资料项</label><input class="input" placeholder="如：历史出险与理赔记录"></div>
-        <div class="field"><label>接收方 / 指派销售</label><select class="select"><option>太平科技保险 · 周敏</option><option>林岚</option></select></div>
+        <div class="field"><label>接收方 / 指派销售</label><select class="select"><option>太平科技保险 · 周敏</option><option>陈可</option></select></div>
         <div class="field"><label>截止日</label><input class="input" type="date" value="2026-12-15"></div>
         <div class="field span-all"><label>模板（选填）</label><div class="upload-zone" data-toast="模板已选择（示意）"><i data-icon="upload"></i> 上传资料模板</div></div>
         <div class="field span-all"><label>说明</label><textarea class="textarea" placeholder="选填"></textarea></div>
@@ -434,25 +411,50 @@
 <!-- 暂停 -->
 <div class="mask" id="modal-pause-ins">
   <div class="modal">
-    <div class="modal-header"><h2>暂停项目</h2><span class="modal-close" data-close>×</span></div>
-    <div class="modal-body"><div class="field"><label>暂停原因</label><textarea class="textarea" placeholder="必填"></textarea></div></div>
-    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="项目已暂停">确认暂停</button></div>
+    <div class="modal-header"><h2>暂停项目 · IP-20261201-0008</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body"><div class="field"><label><span class="req">*</span>暂停原因</label><textarea class="textarea" id="pause-reason" placeholder="必填"></textarea></div></div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-need="pause-reason" data-ok="项目已暂停" data-warn="请填写暂停原因">确认暂停</button></div>
   </div>
 </div>
 
-<!-- 授权撤回 -->
-<div class="mask" id="modal-revoke">
+<!-- 取消项目 -->
+<div class="mask" id="modal-cancel-ins">
   <div class="modal">
-    <div class="modal-header"><h2>登记授权撤回</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2>取消项目 · IP-20261201-0008</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
-      <div class="banner banner-error"><i data-icon="alert" class="b-icon"></i><div class="b-body">撤回后停止联系被保企业；未建项目的需求关闭，已签发报告不受影响（R-24）。</div></div>
-      <div class="field mt-16"><label>撤回原因</label><textarea class="textarea" placeholder="必填"></textarea></div>
+      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">取消后项目状态变为「已取消」，工作项与进行中的补充资料请求同时关闭；此操作不可撤销，需运营确认。</div></div>
+      <div class="field mt-16"><label><span class="req">*</span>取消原因</label><textarea class="textarea" id="cancel-reason" placeholder="必填，将写入操作日志"></textarea></div>
     </div>
-    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="授权撤回已登记，已停止联系被保企业">确认撤回</button></div>
+    <div class="modal-footer"><button class="btn" data-close>返回</button><button class="btn btn-danger" data-need="cancel-reason" data-ok="取消申请已提交，待运营确认" data-warn="请填写取消原因">确认取消项目</button></div>
   </div>
 </div>
 
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+(function () {
+  function $(i) { return document.getElementById(i); }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-need]");
+    if (t) {
+      /* 必填原因校验：为空不关闭弹窗，填写后关闭并提示 */
+      var f = $(t.getAttribute("data-need"));
+      if (!f.value.trim()) { window.Proto.toast(t.getAttribute("data-warn")); return; }
+      window.Proto.toast(t.getAttribute("data-ok")); f.value = "";
+      t.closest(".mask").classList.remove("open");
+      return;
+    }
+    if (e.target.closest("#c09-save")) {
+      if (!$("c09-text").value.trim() || !$("c09-who").value.trim()) { window.Proto.toast("请填写联系人和联系内容"); return; }
+      var tr = document.createElement("tr");
+      [$("c09-time").value.replace("T", " "), $("c09-way").value, $("c09-who").value, $("c09-text").value.trim(), $("c09-next").value || "—", "陈可"].forEach(function (v, i) {
+        var td = document.createElement("td"); if (i === 0 || i === 4) td.className = "nowrap"; td.textContent = v; tr.appendChild(td);
+      });
+      var body = document.querySelector('[data-show="tab=contacts"] tbody'); body.insertBefore(tr, body.firstChild);
+      $("c09-text").value = ""; $("modal-contact").classList.remove("open"); window.Proto.toast("联系记录已登记，可在「联系记录」页签查看");
+    }
+  });
+})();
+</script>
 </body>
 </html>

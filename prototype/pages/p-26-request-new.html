@@ -6,7 +6,7 @@
 <title>PL-44 新建需求</title>
 <link rel="stylesheet" href="../css/styles.css">
 </head>
-<!-- 平台端新建企业需求（A-06）：客户信息 → 服务类型 → 服务内容 → 需求说明。快照 2026-12-09 -->
+<!-- 平台端新建企业需求（A-06）：客户信息 → 服务类型 → 服务内容 → 需求说明。快照 2026-12-08；当前登录销售：沈悦 -->
 <body data-page="PL-44">
 <div id="app-content">
 
@@ -44,11 +44,11 @@
       <div class="form-section">
         <div class="form-section-title">客户信息</div>
         <div class="form-grid cols-2">
-          <div class="field"><label><span class="req">*</span>企业客户</label><select class="select"><option>浙江云翼航空科技有限公司</option><option>宁波天巡无人机有限公司</option><option>苏州星图航空科技有限公司</option><option>无锡云帆科技有限公司</option></select><div class="help">仅可选择本人负责的客户；客户状态须为「正常」。</div></div>
-          <div class="field"><label>负责销售</label><input class="input" value="林岚（本人）" readonly></div>
-          <div class="field"><label><span class="req">*</span>需求来源渠道</label><select class="select"><option>电话</option><option>微信</option><option>邮件</option><option>面谈</option><option>官网表单</option><option>其他</option></select></div>
+          <div class="field"><label><span class="req">*</span>企业客户</label><select class="select" id="f-cust"><option>宁波天巡无人机有限公司</option><option>苏州星图航空科技有限公司</option></select><div class="help">仅可选择本人负责的客户；客户状态须为「正常」。</div></div>
+          <div class="field"><label>负责销售</label><input class="input" value="沈悦（本人）" readonly></div>
+          <div class="field"><label><span class="req">*</span>需求来源渠道</label><select class="select" id="f-channel"><option value="">请选择</option><option>电话</option><option>微信</option><option>邮件</option><option>面谈</option><option>官网表单</option><option>其他</option></select></div>
           <div class="field"><label>需求日期</label><input class="input" type="date" value="2026-12-08"></div>
-          <div class="field"><label>客户联系人</label><select class="select"><option>陈立 · 运营总监 · 138****2046</option><option>新增联系人…</option></select></div>
+          <div class="field"><label>客户联系人</label><select class="select" id="f-contact"><option>周航 · 技术经理 · 137****5521</option><option>新增联系人…</option></select></div>
           <div class="field"><label>下次跟进日</label><input class="input" type="date" value="2026-12-10"></div>
         </div>
       </div>
@@ -64,8 +64,8 @@
   <div class="hidden" data-wizard-panel="entreq" data-step="2">
     <div class="card">
       <div class="form-section">
-        <div class="form-section-title">服务类型</div>
-        <div class="radio-cards row">
+        <div class="form-section-title"><span class="req">*</span>意向服务（可多选）</div>
+        <div class="radio-cards row" id="svc-cards">
           <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">① 检测认证</span><span class="rc-desc">性能、环境、可靠性检测</span></span></label>
           <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">② 可靠性分析</span><span class="rc-desc">失效模式与可靠度</span></span></label>
           <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">③ UQ 复合风险分析</span><span class="rc-desc">不确定量化与场景系数</span></span></label>
@@ -73,7 +73,8 @@
           <label class="radio-card selected"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">⑤ 综合风险分析</span><span class="rc-desc">含①～④，常用于保险定价</span></span></label>
           <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">待定</span><span class="rc-desc">建项目时再确定服务</span></span></label>
         </div>
-        <div class="field mt-16"><label>待定 / 与服务不一致的原因</label><input class="input" placeholder="若选择待定，请说明客户尚在确认的内容"></div>
+        <div class="help mt-8">可同时选择多项服务；选「待定」时不能再选其他服务。</div>
+        <div class="field mt-16"><label>待定 / 与服务不一致的原因</label><input class="input" id="f-svc-reason" placeholder="若选择待定，请说明客户尚在确认的内容"></div>
       </div>
       <div class="footer-bar">
         <span class="left">步骤 2 / 4</span>
@@ -90,29 +91,28 @@
         <div class="flex-between mb-8">
           <div class="form-section-title">服务内容</div>
           <div class="flex gap-8">
-            <button class="btn" data-toast="已增加一个机型配置"><i data-icon="plus"></i>添加机型</button>
-            <button class="btn" data-toast="已增加一个部件"><i data-icon="plus"></i>添加部件</button>
+            <button class="btn" id="add-config"><i data-icon="plus"></i>添加机型</button>
           </div>
         </div>
-        <div class="config-list">
+        <div class="config-list" id="config-list">
           <div class="config-item">
             <div class="config-grid">
-              <div class="field"><label>部件</label><input class="input" value="YF-8X"></div>
-              <div class="field"><label>部件数</label><input class="input" value="2"></div>
-              <div class="field"><label>用途 / 运行场景</label><input class="input" value="城郊物流航线"></div>
-              <div class="field"><label>备注</label><input class="input" placeholder="选填"></div>
-            </div>
-          </div>
-          <div class="config-item">
-            <div class="config-grid">
-              <div class="field"><label>机型</label><input class="input" value="FH-25"></div>
+              <div class="field"><label><span class="req">*</span>机型 / 配置</label><input class="input" value="FH-25 / C2"></div>
               <div class="field"><label>单机数</label><input class="input" value="1"></div>
-              <div class="field"><label>用途 / 运行场景</label><input class="input" value="植保作业"></div>
+              <div class="field"><label>用途 / 运行场景</label><input class="input" value="植保作业机队"></div>
+              <div class="field"><label>备注</label><input class="input" placeholder="选填"></div>
+            </div>
+          </div>
+          <div class="config-item">
+            <div class="config-grid">
+              <div class="field"><label><span class="req">*</span>机型 / 配置</label><input class="input" value="TX-25 / C2"></div>
+              <div class="field"><label>单机数</label><input class="input" value="1"></div>
+              <div class="field"><label>用途 / 运行场景</label><input class="input" value="固定航线运行"></div>
               <div class="field"><label>备注</label><input class="input" placeholder="选填"></div>
             </div>
           </div>
         </div>
-        <div class="help mt-8">合计 2 个机型、3 架单机；建项目时按「配置 + 服务」分别建单。</div>
+        <div class="help mt-8" id="config-sum">合计 2 个机型配置、2 架单机；建项目时按「配置 + 服务」分别建单。</div>
       </div>
       <div class="footer-bar">
         <span class="left">步骤 3 / 4</span>
@@ -127,15 +127,15 @@
     <div class="card">
       <div class="form-section">
         <div class="form-section-title">需求说明</div>
-        <div class="field"><label>客户描述</label><textarea class="textarea minh-96">客户计划在城郊物流航线使用 YF-8X，需要综合风险分析用于内部运行许可与保险沟通；同时希望对 FH-25 植保机队做可靠性分析。</textarea></div>
+        <div class="field"><label>客户描述</label><textarea class="textarea minh-96">客户计划在固定航线使用 TX-25，并对 FH-25 植保机队开展风险评估，需要综合风险分析用于运行许可与保险沟通。</textarea></div>
         <div class="field mt-16"><label>客户提供的资料（选填）</label><div class="upload-zone" data-toast="已选择文件（示意）"><i data-icon="upload"></i> 上传需求说明、机型资料等，单个不超过 50 MB</div></div>
         <div class="field mt-16"><label>备注</label><input class="input" placeholder="选填"></div>
       </div>
       <div class="footer-bar">
         <span class="left">保存后需求状态为「资料收集中」，可在需求列表继续建项目</span>
         <button class="btn" data-wizard-prev="entreq">上一步</button>
-        <a class="btn" href="p-25-requests.html" data-toast="需求已登记：ER-20261208-0009">保存需求</a>
-        <a class="btn btn-primary" href="p-27-project-new.html">保存并建项目</a>
+        <button class="btn" id="save-req">保存需求</button>
+        <button class="btn btn-primary" id="save-req-proj">保存并建项目</button>
       </div>
     </div>
   </div>
@@ -143,5 +143,62 @@
 
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function toast(msg) { var t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 1800); }
+  function goStep(n) { var s = document.querySelectorAll('[data-wizard="entreq"] .step')[n - 1]; if (s) s.click(); }
+
+  /* 客户 -> 联系人联动 */
+  var CONTACT = { "宁波天巡无人机有限公司": "周航 · 技术经理 · 137****5521", "苏州星图航空科技有限公司": "许文 · 项目经理 · 136****1177" };
+  $("f-cust").addEventListener("change", function () {
+    $("f-contact").innerHTML = "<option>" + CONTACT[this.value] + "</option><option>新增联系人…</option>";
+  });
+
+  /* 意向服务多选；「待定」与其他互斥。捕获阶段拦截，避免 app.js 的单选逻辑 */
+  var cards = $("svc-cards");
+  cards.addEventListener("click", function (e) {
+    var c = e.target.closest(".radio-card"); if (!c) return;
+    e.stopPropagation(); e.preventDefault();
+    var pending = c.textContent.indexOf("待定") > -1;
+    if (pending) {
+      cards.querySelectorAll(".radio-card").forEach(function (x) { x.classList.toggle("selected", x === c ? !c.classList.contains("selected") : false); });
+    } else {
+      cards.querySelectorAll(".radio-card").forEach(function (x) { if (x.textContent.indexOf("待定") > -1) x.classList.remove("selected"); });
+      c.classList.toggle("selected");
+    }
+    cards.classList.remove("error-box");
+  }, true);
+
+  /* 机型配置：添加、合计 */
+  function sum() {
+    var items = document.querySelectorAll("#config-list .config-item"), n = 0;
+    items.forEach(function (it) { var v = it.querySelectorAll("input")[1]; n += parseInt(v && v.value, 10) || 0; });
+    $("config-sum").textContent = "合计 " + items.length + " 个机型配置、" + n + " 架单机；建项目时按「配置 + 服务」分别建单。";
+  }
+  $("add-config").addEventListener("click", function () {
+    var list = $("config-list"), clone = list.lastElementChild.cloneNode(true);
+    clone.querySelectorAll("input").forEach(function (i, k) { i.value = k === 1 ? "1" : ""; i.classList.remove("error"); });
+    list.appendChild(clone); sum();
+  });
+  document.addEventListener("input", function (e) { if (e.target.closest("#config-list")) sum(); e.target.classList.remove("error"); });
+  document.addEventListener("change", function (e) { e.target.classList.remove("error"); });
+
+  /* 提交校验：来源渠道、至少一项意向服务、每个机型配置名称 */
+  function validate() {
+    if (!$("f-channel").value) { goStep(1); $("f-channel").classList.add("error"); toast("请选择需求来源渠道"); return false; }
+    var sel = cards.querySelectorAll(".radio-card.selected");
+    if (!sel.length) { goStep(2); toast("请至少选择一项意向服务，或选择「待定」"); return false; }
+    if (sel[0].textContent.indexOf("待定") > -1 && !$("f-svc-reason").value.trim()) { goStep(2); $("f-svc-reason").classList.add("error"); toast("选择「待定」时请填写原因"); return false; }
+    var bad = null;
+    document.querySelectorAll("#config-list .config-item").forEach(function (it) { var i = it.querySelector("input"); if (!bad && !i.value.trim()) bad = i; });
+    if (bad) { goStep(3); bad.classList.add("error"); toast("请填写机型 / 配置"); return false; }
+    return true;
+  }
+  function submit(msg, url) { if (!validate()) return; toast(msg); setTimeout(function () { location.href = url; }, 800); }
+  $("save-req").addEventListener("click", function () { submit("需求已登记：ER-20261208-0018，状态：资料收集中", "p-25-requests.html"); });
+  $("save-req-proj").addEventListener("click", function () { submit("需求已登记：ER-20261208-0018，正在进入新建项目", "p-27-project-new.html"); });
+})();
+</script>
 </body>
 </html>

@@ -20,13 +20,14 @@
     <span class="ss-btn" data-set-state="status=confirm">待确认交付</span>
     <span class="ss-btn" data-set-state="status=done">已完成</span>
     <span class="ss-btn" data-set-state="status=paused">已暂停</span>
+    <span class="ss-btn" data-set-state="status=cancelled">已取消</span>
   </div>
 
   <div class="page-header">
     <div>
-      <h1>EP-20261201-0001 · YF-8X 综合风险分析</h1>
+      <h1><span id="f-ep">EP-20261201-0007</span> · <span id="f-name">YF-8X 综合风险分析</span></h1>
       <div class="desc">
-        <span class="tag plain tag-purple">⑤ 综合风险分析</span>
+        <span class="tag plain tag-purple" id="f-svc-tag">⑤ 综合风险分析</span>
         <span class="tag tag-orange" data-show="status=pending">待受理</span>
         <span class="tag tag-blue" data-show="status=accepted">已受理</span>
         <span class="tag tag-blue" data-show="status=materials">资料复核与补充中</span>
@@ -35,7 +36,8 @@
         <span class="tag tag-orange" data-show="status=confirm">待确认交付</span>
         <span class="tag tag-green" data-show="status=done">已完成</span>
         <span class="tag tag-gray" data-show="status=paused">已暂停</span>
-        <span class="text-3">企业库 · 浙江云翼航空科技有限公司</span>
+        <span class="tag tag-gray" data-show="status=cancelled">已取消</span>
+        <span class="text-3">企业库 · <span id="f-client-h">浙江云翼航空科技有限公司</span></span>
       </div>
     </div>
     <div class="actions">
@@ -47,20 +49,22 @@
     </div>
   </div>
 
+  <div class="banner banner-info mb-16 hidden" id="sample-note"><i data-icon="info" class="b-icon"></i><div class="b-body">本页为项目详情示例：页头与摘要按所选项目显示，下方各页签内容取自示例项目 EP-20261201-0007。</div></div>
+
   <div class="summary-card mb-16">
     <div class="s-head">
-      <span class="mono fw-600">EP-20261201-0001</span>
+      <span class="mono fw-600" id="f-ep2">EP-20261201-0007</span>
       <span class="tag plain tag-blue">企业项目</span>
       <span class="text-3">提交 2026-12-01 09:20 · 受理 2026-12-02 10:05</span>
     </div>
     <div class="desc-list cols-4">
-      <div class="desc-item"><span class="k">企业客户</span><span class="v">浙江云翼航空科技有限公司</span></div>
-      <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono">YF-8X / C3</span></div>
-      <div class="desc-item"><span class="k">单机数</span><span class="v">2 架</span></div>
+      <div class="desc-item"><span class="k">企业客户</span><span class="v" id="f-client">浙江云翼航空科技有限公司</span></div>
+      <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono" id="f-model">YF-8X / C3</span></div>
+      <div class="desc-item"><span class="k">单机数</span><span class="v" id="f-units">2 架</span></div>
       <div class="desc-item"><span class="k">用途 / 场景</span><span class="v">城郊物流航线</span></div>
-      <div class="desc-item"><span class="k">负责销售</span><span class="v">林岚</span></div>
-      <div class="desc-item"><span class="k">技术负责人</span><span class="v">高翔</span></div>
-      <div class="desc-item"><span class="k">计划完成日</span><span class="v">2026-12-25</span></div>
+      <div class="desc-item"><span class="k">负责销售</span><span class="v" id="f-sales">陆晨</span></div>
+      <div class="desc-item"><span class="k">技术负责人</span><span class="v" id="f-tech">高翔</span></div>
+      <div class="desc-item"><span class="k">计划完成日</span><span class="v" id="f-plan">2026-12-25</span></div>
       <div class="desc-item"><span class="k">资料齐备度</span><span class="v"><span class="tag plain tag-green">5 / 5</span></span></div>
     </div>
   </div>
@@ -78,8 +82,8 @@
       <div class="form-section">
         <div class="form-section-title">基本信息</div>
         <div class="desc-list cols-3">
-          <div class="desc-item"><span class="k">项目名称</span><span class="v">YF-8X 综合风险分析</span></div>
-          <div class="desc-item"><span class="k">关联需求</span><span class="v"><a href="p-25-requests.html">ER-20261201-0002</a></span></div>
+          <div class="desc-item"><span class="k">项目名称</span><span class="v" id="f-name2">YF-8X 综合风险分析</span></div>
+          <div class="desc-item"><span class="k">关联需求</span><span class="v"><a href="p-25-requests.html" id="f-er">ER-20261128-0009</a></span></div>
           <div class="desc-item"><span class="k">服务类型</span><span class="v">⑤ 综合风险分析（含①～④）</span></div>
           <div class="desc-item"><span class="k">提交方式</span><span class="v">销售建项目</span></div>
           <div class="desc-item"><span class="k">确定服务原因</span><span class="v">需求意向为⑤，与最终服务一致</span></div>
@@ -92,10 +96,10 @@
         <div class="form-section-title">单机清单（2 架）</div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>序号</th><th>机身序列号</th><th>出厂日期</th><th class="col-num">累计飞行小时</th><th>维护状态</th><th>备注</th></tr></thead>
+            <thead><tr><th class="col-center">序号</th><th>机身序列号</th><th>出厂日期</th><th class="col-num">累计飞行小时</th><th>维护状态</th><th>备注</th></tr></thead>
             <tbody>
-              <tr><td class="col-num">1</td><td class="mono">YF8X-C3-2025-0417</td><td class="nowrap">2025-04-17</td><td class="col-num">326.5</td><td><span class="tag plain tag-green">正常</span></td><td>已完成 200 h 定检</td></tr>
-              <tr><td class="col-num">2</td><td class="mono">YF8X-C3-2025-0522</td><td class="nowrap">2025-05-22</td><td class="col-num">214.0</td><td><span class="tag plain tag-green">正常</span></td><td>—</td></tr>
+              <tr><td class="col-center">1</td><td class="mono">YF8X-C3-2025-0417</td><td class="nowrap">2025-04-17</td><td class="col-num">326.5</td><td><span class="tag plain tag-green">正常</span></td><td>已完成 200 h 定检</td></tr>
+              <tr><td class="col-center">2</td><td class="mono">YF8X-C3-2025-0522</td><td class="nowrap">2025-05-22</td><td class="col-num">214.0</td><td><span class="tag plain tag-green">正常</span></td><td>—</td></tr>
             </tbody>
           </table>
         </div>
@@ -139,10 +143,10 @@
           <table class="table">
             <thead><tr><th>模块</th><th>来源</th><th>说明</th><th>更新人 / 时间</th></tr></thead>
             <tbody>
-              <tr><td>① 检测认证</td><td><span class="tag plain tag-green">平台已有成果</span></td><td>引用 2026-08 同配置整机检测报告（已有成果核验）</td><td>林岚 · 2026-12-01</td></tr>
-              <tr><td>② 可靠性分析</td><td><span class="tag plain tag-green">平台已有成果</span></td><td>复用 C3 配置可靠性成果，按 200 h 定检记录核验</td><td>林岚 · 2026-12-01</td></tr>
-              <tr><td>③ UQ 复合风险</td><td><span class="tag plain tag-blue">平台补做</span></td><td>按城郊物流航线环境分布重新计算</td><td>林岚 · 2026-12-01</td></tr>
-              <tr><td>④ SORA 风险</td><td><span class="tag plain tag-blue">平台补做</span></td><td>按固定航线 SAIL 评估</td><td>林岚 · 2026-12-01</td></tr>
+              <tr><td>① 检测认证</td><td><span class="tag plain tag-green">平台已有成果</span></td><td>引用 2026-08 同配置整机检测报告（已有成果核验）</td><td>陆晨 · 2026-12-01</td></tr>
+              <tr><td>② 可靠性分析</td><td><span class="tag plain tag-green">平台已有成果</span></td><td>复用 C3 配置可靠性成果，按 200 h 定检记录核验</td><td>陆晨 · 2026-12-01</td></tr>
+              <tr><td>③ UQ 复合风险</td><td><span class="tag plain tag-blue">平台补做</span></td><td>按城郊物流航线环境分布重新计算</td><td>陆晨 · 2026-12-01</td></tr>
+              <tr><td>④ SORA 风险</td><td><span class="tag plain tag-blue">平台补做</span></td><td>按固定航线 SAIL 评估</td><td>陆晨 · 2026-12-01</td></tr>
             </tbody>
           </table>
         </div>
@@ -152,10 +156,11 @@
         <div class="form-section-title">补充资料待办</div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>待办编号</th><th>资料项</th><th>指派销售</th><th>截止日</th><th>提醒 / 逾期</th><th>状态</th><th>操作</th></tr></thead>
+            <thead><tr><th>待办编号</th><th>资料项</th><th>渠道 · 指派 / 接收方</th><th>截止日</th><th>提醒 / 逾期</th><th>状态</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td class="mono">SUP-2026-0018</td><td>T 来源说明（签字版）</td><td>林岚</td><td class="nowrap">2026-12-10</td><td>截止前 2 天提醒</td><td><span class="tag tag-blue">进行中</span></td><td><a data-toast="已延期（示意）">延期</a> <a class="text-3" data-toast="待办已关闭（示意）">关闭</a></td></tr>
-              <tr><td class="mono">SUP-2026-0015</td><td>设计文件补充页</td><td>林岚</td><td class="nowrap">2026-12-04</td><td><span class="text-red">已关闭 · 资料到位</span></td><td><span class="tag tag-gray">已关闭</span></td><td><a class="text-3" data-toast="查看关闭记录（示意）">记录</a></td></tr>
+              <tr><td class="mono">SUP-2026-0027</td><td>技术参数表（含最大起飞重量）</td><td>发给客户 · 浙江云翼 · 陈立</td><td class="nowrap">2026-12-06</td><td><span class="text-red">已逾期 2 天</span></td><td><span class="tag tag-orange">待响应</span></td><td><a data-toast="已延期（示意）">延期</a> <a class="text-3" data-toast="待办已关闭（示意）">关闭</a></td></tr>
+              <tr><td class="mono">SUP-2026-0018</td><td>T 来源说明（签字版）</td><td>内部待办 · 陆晨</td><td class="nowrap">2026-12-10</td><td>截止前 2 天提醒</td><td><span class="tag tag-blue">进行中</span></td><td><a data-toast="已延期（示意）">延期</a> <a class="text-3" data-toast="待办已关闭（示意）">关闭</a></td></tr>
+              <tr><td class="mono">SUP-2026-0015</td><td>设计文件补充页</td><td>内部待办 · 陆晨</td><td class="nowrap">2026-12-04</td><td>已关闭 · 资料到位</td><td><span class="tag tag-gray">已关闭</span></td><td><a class="text-3" data-toast="查看关闭记录（示意）">记录</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -182,8 +187,8 @@
           <table class="table">
             <thead><tr><th>时间</th><th>方式</th><th>联系人</th><th>内容</th><th>下次跟进</th><th>登记人</th></tr></thead>
             <tbody>
-              <tr><td class="nowrap">2026-12-03 15:20</td><td>电话</td><td>陈立</td><td>确认收样安排与运行场景</td><td class="nowrap">2026-12-10</td><td>林岚</td></tr>
-              <tr><td class="nowrap">2026-12-01 10:00</td><td>微信</td><td>陈立</td><td>确认需求与报告用途</td><td class="nowrap">—</td><td>林岚</td></tr>
+              <tr><td class="nowrap">2026-12-03 15:20</td><td>电话</td><td>陈立</td><td>确认收样安排与运行场景</td><td class="nowrap">2026-12-10</td><td>陆晨</td></tr>
+              <tr><td class="nowrap">2026-12-01 10:00</td><td>微信</td><td>陈立</td><td>确认需求与报告用途</td><td class="nowrap">—</td><td>陆晨</td></tr>
             </tbody>
           </table>
         </div>
@@ -197,18 +202,26 @@
         <div class="form-section-title">工作项（客户可见）</div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>工作项</th><th>所属模块</th><th>计数</th><th class="col-num">已完成 / 计划</th><th>状态</th><th>开始</th><th>完成</th><th>更新人</th><th>更新时间</th><th>操作</th></tr></thead>
+            <thead><tr><th>工作项（已完成 5 / 12）</th><th>所属模块</th><th>计数</th><th class="col-num">已完成 / 计划</th><th>状态</th><th>开始</th><th>完成</th><th>更新人</th><th>更新时间</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td>整机检测执行</td><td>① 检测认证</td><td>检测项目</td><td class="col-num">18 / 18</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-02</td><td class="nowrap">2026-12-05</td><td>高翔</td><td class="nowrap">2026-12-05 17:30</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
-              <tr><td>可靠性建模与计算</td><td>② 可靠性分析</td><td>失效模式</td><td class="col-num">5 / 5</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-05</td><td class="nowrap">2026-12-06</td><td>高翔</td><td class="nowrap">2026-12-06 11:20</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
-              <tr><td>UQ 批量仿真</td><td>③ UQ 复合风险</td><td>工况</td><td class="col-num">18 / 32</td><td><span class="tag tag-blue">进行中</span></td><td class="nowrap">2026-12-07</td><td>—</td><td>高翔</td><td class="nowrap">2026-12-08 09:10</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
-              <tr><td>SORA 三链分析</td><td>④ SORA 风险</td><td>航段</td><td class="col-num">0 / 6</td><td><span class="tag tag-gray">未开始</span></td><td>—</td><td>—</td><td>高翔</td><td class="nowrap">2026-12-06 18:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>样机接收与外观检查</td><td>① 检测认证</td><td>样机</td><td class="col-num">2 / 2</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-03</td><td class="nowrap">2026-12-03</td><td>林岚</td><td class="nowrap">2026-12-03 10:05</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>整机性能检测执行</td><td>① 检测认证</td><td>检测项目</td><td class="col-num">18 / 18</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-03</td><td class="nowrap">2026-12-05</td><td>高翔</td><td class="nowrap">2026-12-05 17:30</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>检测数据整理与归档</td><td>① 检测认证</td><td>数据包</td><td class="col-num">1 / 1</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-05</td><td class="nowrap">2026-12-05</td><td>高翔</td><td class="nowrap">2026-12-05 18:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>失效模式梳理</td><td>② 可靠性分析</td><td>失效模式</td><td class="col-num">5 / 5</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-05</td><td class="nowrap">2026-12-05</td><td>高翔</td><td class="nowrap">2026-12-05 20:10</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>可靠性建模与计算</td><td>② 可靠性分析</td><td>模型</td><td class="col-num">1 / 1</td><td><span class="tag tag-green">已完成</span></td><td class="nowrap">2026-12-05</td><td class="nowrap">2026-12-06</td><td>高翔</td><td class="nowrap">2026-12-06 11:20</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>可靠性结果复核</td><td>② 可靠性分析</td><td>复核项</td><td class="col-num">1 / 3</td><td><span class="tag tag-blue">进行中</span></td><td class="nowrap">2026-12-07</td><td>—</td><td>高翔</td><td class="nowrap">2026-12-07 15:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>UQ 参数分布建模</td><td>③ UQ 复合风险</td><td>参数</td><td class="col-num">6 / 8</td><td><span class="tag tag-blue">进行中</span></td><td class="nowrap">2026-12-07</td><td>—</td><td>高翔</td><td class="nowrap">2026-12-08 08:40</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>UQ 批量仿真</td><td>③ UQ 复合风险</td><td>工况</td><td class="col-num">18 / 24</td><td><span class="tag tag-blue">进行中</span></td><td class="nowrap">2026-12-07</td><td>—</td><td>高翔</td><td class="nowrap">2026-12-08 09:10</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>UQ 结果汇总</td><td>③ UQ 复合风险</td><td>结果表</td><td class="col-num">0 / 1</td><td><span class="tag tag-gray">未开始</span></td><td>—</td><td>—</td><td>高翔</td><td class="nowrap">2026-12-06 18:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>运行场景与航段划分</td><td>④ SORA 风险</td><td>航段</td><td class="col-num">0 / 6</td><td><span class="tag tag-gray">未开始</span></td><td>—</td><td>—</td><td>高翔</td><td class="nowrap">2026-12-06 18:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>SORA 三链分析</td><td>④ SORA 风险</td><td>分析链</td><td class="col-num">0 / 3</td><td><span class="tag tag-gray">未开始</span></td><td>—</td><td>—</td><td>高翔</td><td class="nowrap">2026-12-06 18:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
+              <tr><td>风险缓解措施评估</td><td>④ SORA 风险</td><td>措施</td><td class="col-num">0 / 1</td><td><span class="tag tag-gray">未开始</span></td><td>—</td><td>—</td><td>高翔</td><td class="nowrap">2026-12-06 18:00</td><td><a data-toast="更新工作项（示意）">更新</a></td></tr>
             </tbody>
           </table>
         </div>
         <div class="flex gap-8 mt-16">
-          <button class="btn" data-toast="已增加工作项（示意）" data-show="status=accepted,materials,doing"><i data-icon="plus"></i>增加工作项</button>
-          <button class="btn" data-toast="已提交删除原因（示意）" data-show="status=accepted,materials,doing">删除工作项</button>
+          <button class="btn" data-open="modal-wi-add" data-show="status=accepted,materials,doing"><i data-icon="plus"></i>增加工作项</button>
+          <button class="btn" data-open="modal-wi-del" data-show="status=accepted,materials,doing">删除工作项</button>
           <span class="text-3 fs-12">增删工作项须填写原因（R-70）。</span>
         </div>
       </div>
@@ -218,7 +231,7 @@
         <div class="flex gap-16 flex-wrap mb-16">
           <div class="card w-card-3">
             <div class="flex-between mb-8"><span class="tag tag-green">客户可见</span><span class="text-3 fs-12">2026-12-08 09:10</span></div>
-            <div class="text-2">UQ 批量仿真已完成 18 / 32 组工况，预计本周完成全部计算。</div>
+            <div class="text-2">UQ 批量仿真已完成 18 / 24 组工况，预计本周完成全部计算。</div>
             <div class="text-3 fs-12 mt-8">UQ 分析团队 · 已审核</div>
           </div>
           <div class="card w-card-3">
@@ -243,11 +256,11 @@
         <div class="form-section-title">7D 客户视角预览（只读）</div>
         <div class="banner banner-info mb-16"><i data-icon="info" class="b-icon"></i><div class="b-body">以下为客户即将看到的进度总览、工作项、动态与工作量，仅展示已审核为「客户可见」的内容；二期客户端上线后即为客户所见。</div></div>
         <div class="desc-list cols-4">
-          <div class="desc-item"><span class="k">进度总览</span><span class="v">12 / 32 项 · 38%</span></div>
-          <div class="desc-item"><span class="k">工作项</span><span class="v">UQ 仿真 18 / 32 组</span></div>
+          <div class="desc-item"><span class="k">进度总览</span><span class="v">5 / 12 项 · 42%</span></div>
+          <div class="desc-item"><span class="k">工作项</span><span class="v">UQ 仿真 18 / 24 组</span></div>
           <div class="desc-item"><span class="k">动态</span><span class="v">2 条客户可见</span></div>
-          <div class="desc-item"><span class="k">工作量</span><span class="v">检测 18 项 · 工况 32 组</span></div>
-          <div class="desc-item span-all"><span class="k">最新动态</span><span class="v">UQ 批量仿真已完成 18 / 32 组工况，预计本周完成全部计算。（2026-12-08 09:10）</span></div>
+          <div class="desc-item"><span class="k">工作量</span><span class="v">检测 18 项 · 工况 24 组</span></div>
+          <div class="desc-item span-all"><span class="k">最新动态</span><span class="v">UQ 批量仿真已完成 18 / 24 组工况，预计本周完成全部计算。（2026-12-08 09:10）</span></div>
         </div>
       </div>
 
@@ -258,7 +271,7 @@
             <thead><tr><th>统计项</th><th class="col-num">数值</th><th>说明</th><th>更新时间</th></tr></thead>
             <tbody>
               <tr><td>检测项目数</td><td class="col-num">18 项</td><td>整机性能与环境检测</td><td class="nowrap">2026-12-05</td></tr>
-              <tr><td>测试工况数</td><td class="col-num">32 组</td><td>UQ 批量仿真工况</td><td class="nowrap">2026-12-08</td></tr>
+              <tr><td>测试工况数</td><td class="col-num">24 组</td><td>UQ 批量仿真工况</td><td class="nowrap">2026-12-08</td></tr>
               <tr><td>仿真计算次数</td><td class="col-num">1,280 次</td><td>含批量样本计算</td><td class="nowrap">2026-12-08</td></tr>
               <tr><td>分析失效原因数</td><td class="col-num">5 项</td><td>可靠性分析</td><td class="nowrap">2026-12-06</td></tr>
               <tr><td>参与团队数</td><td class="col-num">3 个</td><td>检测实验室、UQ 分析团队、仿真团队</td><td class="nowrap">2026-12-08</td></tr>
@@ -274,15 +287,7 @@
     <div data-show="tab=reports">
       <div class="form-section">
         <div class="form-section-title">报告</div>
-        <div class="table-wrap">
-          <table class="table">
-            <thead><tr><th>报告编号</th><th>版本</th><th>上传人</th><th>审核人</th><th>状态</th><th>交付方式</th><th>交付时间</th><th>操作</th></tr></thead>
-            <tbody>
-              <tr><td class="mono">ZS-EP-2026-0018</td><td>V1</td><td>高翔</td><td>郑楠</td><td><span class="tag tag-purple">报告审核中</span></td><td>—</td><td>—</td><td><a href="p-20-reports.html?state=tab=ent;seg=pending">查看</a></td></tr>
-              <tr><td class="mono">ZS-EP-2026-0011</td><td>V1</td><td>高翔</td><td>郑楠</td><td><span class="tag tag-gray">已换版</span><div class="sub">由 V2 替代</div></td><td>—</td><td>—</td><td><a data-toast="查看旧版本（示意）">查看</a></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="empty"><div class="e-icon"><i data-icon="file"></i></div><div class="e-title">暂无报告</div><div>该项目尚未上传报告。技术负责人上传后，将在此显示版本、审核与交付状态。</div></div>
         <div class="flex gap-8 mt-16">
           <a class="btn btn-primary" href="p-20-reports.html?state=tab=ent;seg=pending" data-show="status=accepted,materials,doing,review"><i data-icon="upload"></i>上传报告</a>
           <span class="text-3 fs-12">上传人为技术负责人；保险项目须另填关键指标（R-40、R-41）。</span>
@@ -295,11 +300,12 @@
           <table class="table">
             <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>说明</th></tr></thead>
             <tbody>
-              <tr><td class="nowrap">2026-12-08 09:10</td><td>高翔</td><td>更新工作项</td><td>UQ 批量仿真 18 / 32 工况</td></tr>
+              <tr><td class="nowrap">2026-12-08 09:10</td><td>高翔</td><td>更新工作项</td><td>UQ 批量仿真 18 / 24 工况</td></tr>
               <tr><td class="nowrap">2026-12-07 17:20</td><td>高翔</td><td>发布动态</td><td>检测实验室现场照片，提交审核</td></tr>
               <tr><td class="nowrap">2026-12-05 17:30</td><td>高翔</td><td>更新工作项</td><td>整机检测 18 / 18 完成</td></tr>
               <tr><td class="nowrap">2026-12-03 10:05</td><td>林岚</td><td>登记收样</td><td>SAM-2026-0042 · 整机 2 架</td></tr>
               <tr><td class="nowrap">2026-12-02 10:05</td><td>林岚</td><td>受理项目</td><td>生成工作项，指定技术负责人高翔</td></tr>
+              <tr><td class="nowrap">2026-12-01 09:20</td><td>陆晨</td><td>提交项目</td><td>来源需求 ER-20261128-0009</td></tr>
             </tbody>
           </table>
         </div>
@@ -340,10 +346,38 @@
   <div class="modal">
     <div class="modal-header"><h2>取消项目</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
-      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">取消后项目结束，已签发报告不受影响；原因须留痕（R-50）。</div></div>
-      <div class="field mt-16"><label>取消原因</label><textarea class="textarea" placeholder="必填"></textarea></div>
+      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">取消后项目结束且不可恢复，已签发报告不受影响；原因须留痕（R-50）。取消后项目在项目列表中显示为「已取消」。</div></div>
+      <div class="field mt-16"><label><span class="req">*</span>取消原因</label><textarea class="textarea" id="cancel-reason" placeholder="必填"></textarea></div>
+      <div class="mt-16"><label class="checkbox"><input type="checkbox" id="cancel-confirm"> 我确认取消项目 <span class="mono" id="cancel-ep">EP-20261201-0007</span></label></div>
     </div>
-    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="项目已取消，原因已留痕">确认取消</button></div>
+    <div class="modal-footer"><button class="btn" data-close>返回</button><button class="btn btn-primary" id="btn-cancel-ok">确认取消</button></div>
+  </div>
+</div>
+
+<!-- 增加工作项 -->
+<div class="mask" id="modal-wi-add">
+  <div class="modal">
+    <div class="modal-header"><h2>增加工作项</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid cols-2">
+        <div class="field"><label><span class="req">*</span>工作项名称</label><input class="input" placeholder="如：补充环境工况仿真"></div>
+        <div class="field"><label>所属模块</label><select class="select"><option>① 检测认证</option><option>② 可靠性分析</option><option>③ UQ 复合风险</option><option>④ SORA 风险</option></select></div>
+        <div class="field span-all"><label><span class="req">*</span>增加原因</label><textarea class="textarea" id="wi-add-reason" placeholder="必填，增删工作项须留痕（R-70）"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-need="wi-add-reason" data-ok="已增加工作项，原因已留痕">确认增加</button></div>
+  </div>
+</div>
+
+<!-- 删除工作项 -->
+<div class="mask" id="modal-wi-del">
+  <div class="modal">
+    <div class="modal-header"><h2>删除工作项</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="field"><label>要删除的工作项</label><select class="select"><option>UQ 结果汇总</option><option>运行场景与航段划分</option><option>SORA 三链分析</option><option>风险缓解措施评估</option></select><div class="help">仅未开始的工作项可删除。</div></div>
+      <div class="field mt-16"><label><span class="req">*</span>删除原因</label><textarea class="textarea" id="wi-del-reason" placeholder="必填，增删工作项须留痕（R-70）"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-need="wi-del-reason" data-ok="工作项已删除，原因已留痕">确认删除</button></div>
   </div>
 </div>
 
@@ -365,7 +399,7 @@
     <div class="modal-body">
       <div class="form-grid cols-2">
         <div class="field span-all"><label>资料项</label><input class="input" placeholder="如：T 来源说明（签字版）"></div>
-        <div class="field"><label>指派销售</label><select class="select"><option>林岚</option></select></div>
+        <div class="field"><label>指派销售</label><select class="select"><option>陆晨</option></select></div>
         <div class="field"><label>截止日</label><input class="input" type="date" value="2026-12-15"></div>
         <div class="field span-all"><label>说明</label><textarea class="textarea" placeholder="选填"></textarea></div>
       </div>
@@ -416,7 +450,7 @@
     <div class="modal-header"><h2>发布工作动态</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">只描述「做了什么、做了多少」；不得包含原始数据、计算结果、指标数值、分包信息与内部人员姓名（R-74）。发布后须经运营审核。</div></div>
-      <div class="field mt-16"><label>动态内容</label><textarea class="textarea minh-90" placeholder="例如：完成 UQ 批量仿真 18 / 32 组工况"></textarea></div>
+      <div class="field mt-16"><label>动态内容</label><textarea class="textarea minh-90" placeholder="例如：完成 UQ 批量仿真 18 / 24 组工况"></textarea></div>
       <div class="field mt-16"><label>照片（最多 9 张）</label><div class="upload-zone" data-toast="已选择照片（示意）"><i data-icon="upload"></i> 上传现场照片</div></div>
       <div class="field mt-16"><label>团队名称</label><select class="select"><option>检测实验室</option><option>UQ 分析团队</option><option>仿真团队</option></select></div>
     </div>
@@ -426,5 +460,57 @@
 
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+(function () {
+  var DATA = {
+    "EP-20261026-0001": ["NY-06 综合风险分析","浙江云翼航空科技有限公司","⑤ 综合风险分析","tag-purple","NY-06 / C1","1 架","ER-20261022-0001","陆晨","高翔","2026-11-30"],
+    "EP-20261112-0002": ["YF-8X 可靠性分析","浙江云翼航空科技有限公司","② 可靠性分析","tag-green","YF-8X / C2","1 架","ER-20261108-0002","陆晨","高翔","2026-12-30"],
+    "EP-20261114-0003": ["XT-12 可靠性分析","苏州星图航空科技有限公司","② 可靠性分析","tag-green","XT-12 / C1","1 架","ER-20261112-0003","沈悦","高翔","2026-11-30"],
+    "EP-20261117-0004": ["WF-30 综合风险分析","无锡云帆科技有限公司","⑤ 综合风险分析","tag-purple","WF-30 / C1","1 架","ER-20261115-0004","陈可","高翔","2026-12-02"],
+    "EP-20261120-0005": ["LT-4 检测认证","杭州澜天智能科技有限公司","① 检测认证","tag-orange","LT-4 / C1","1 架","ER-20261115-0005","陈可","郑楠","2026-12-03"],
+    "EP-20261126-0006": ["TX-25 UQ 复合风险分析","宁波天巡无人机有限公司","③ UQ 复合风险分析","tag-purple","TX-25 / C2","1 架","ER-20261126-0008","沈悦","高翔","2026-12-20"],
+    "EP-20261201-0007": ["YF-8X 综合风险分析","浙江云翼航空科技有限公司","⑤ 综合风险分析","tag-purple","YF-8X / C3","2 架","ER-20261128-0009","陆晨","高翔","2026-12-25"],
+    "EP-20261202-0008": ["YF-8X 检测认证","浙江云翼航空科技有限公司","① 检测认证","tag-orange","YF-8X / C3","1 架","ER-20261118-0006","陆晨","郑楠","2026-12-28"],
+    "EP-20261202-0009": ["LT-4 可靠性分析","杭州澜天智能科技有限公司","② 可靠性分析","tag-green","LT-4 / C1","1 架","ER-20261201-0012","陈可","郑楠","2026-12-12"],
+    "EP-20261203-0010": ["FH-25 可靠性分析","宁波天巡无人机有限公司","② 可靠性分析","tag-green","FH-25 / C2","1 架","ER-20261130-0011","沈悦","高翔","2027-01-06"],
+    "EP-20261205-0011": ["FH-25 检测认证","宁波天巡无人机有限公司","① 检测认证","tag-orange","FH-25 / C2","1 架","ER-20261201-0013","沈悦","—（受理时指定）","2027-01-10"],
+    "EP-20261207-0012": ["XT-12 SORA 风险分析","苏州星图航空科技有限公司","④ SORA 风险分析","tag-purple","XT-12 / C1","1 架","ER-20261203-0015","沈悦","—（受理时指定）","2027-01-18"]
+  };
+  var m = /[?&]ep=([^&#]+)/.exec(location.search);
+  var ep = m ? decodeURIComponent(m[1]) : "EP-20261201-0007";
+  var d = DATA[ep] || DATA["EP-20261201-0007"]; if (!DATA[ep]) ep = "EP-20261201-0007";
+  function set(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+  set("f-ep", ep); set("f-ep2", ep); set("cancel-ep", ep);
+  set("f-name", d[0]); set("f-name2", d[0]); set("f-client", d[1]); set("f-client-h", d[1]);
+  set("f-svc-tag", d[2]); document.getElementById("f-svc-tag").className = "tag plain " + d[3];
+  set("f-model", d[4]); set("f-units", d[5]); set("f-er", d[6]); set("f-sales", d[7]); set("f-tech", d[8]); set("f-plan", d[9]);
+  if (ep !== "EP-20261201-0007") document.getElementById("sample-note").classList.remove("hidden");
+
+  /* 取消项目：校验原因与确认勾选，成功后回到项目列表的「已取消」分段 */
+  document.getElementById("btn-cancel-ok").addEventListener("click", function (e) {
+    e.stopPropagation(); e.preventDefault();
+    var r = document.getElementById("cancel-reason").value.trim();
+    if (!r) { toastMsg("请填写取消原因"); return; }
+    if (!document.getElementById("cancel-confirm").checked) { toastMsg("请勾选确认取消"); return; }
+    document.getElementById("modal-cancel").classList.remove("open");
+    toastMsg("项目已取消，原因已留痕");
+    setTimeout(function () { location.href = "p-04-projects.html?state=seg=cancelled&cancelled=" + encodeURIComponent(ep); }, 800);
+  });
+  /* 增删工作项：原因必填 */
+  document.querySelectorAll("[data-need]").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      e.stopPropagation(); e.preventDefault();
+      var ta = document.getElementById(b.getAttribute("data-need"));
+      if (!ta.value.trim()) { toastMsg("请填写原因"); return; }
+      ta.value = ""; b.closest(".mask").classList.remove("open"); toastMsg(b.getAttribute("data-ok"));
+    });
+  });
+  function toastMsg(t) {
+    var el = document.createElement("div"); el.className = "toast"; el.textContent = t;
+    document.body.appendChild(el); setTimeout(function () { el.remove(); }, 1800);
+  }
+  var pm = /[?&]state=status=([a-z]+)/.exec(location.search);
+})();
+</script>
 </body>
 </html>

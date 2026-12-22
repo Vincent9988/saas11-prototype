@@ -3,187 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IN-04 评估详情</title>
+<title>IN-04 评估详情 · 进度</title>
 <link rel="stylesheet" href="../css/styles.css">
 </head>
-<!-- 保险端评估详情（I-08）：依据《保险端二期需求文档 V1.2》5.4、S-16、S-50～S-56。快照 2026-12-08 -->
+<!-- 保险端评估详情（I-08）：依据《保险端二期需求文档 V1.2》5.4、S-16、S-50～S-56。快照 2026-12-08。数据以 master-data.md 第 8 节为准 -->
 <body data-page="IN-04" data-default-state="tab=progress;status=doing;dfil=all">
 <div id="app-content">
   <div class="state-switcher">
     <span class="ss-label">演示评估状态：</span>
-    <span class="ss-btn" data-set-state="status=auth">授权核对中</span>
-    <span class="ss-btn" data-set-state="status=authback">授权退回</span>
-    <span class="ss-btn" data-set-state="status=docking">平台对接中</span>
-    <span class="ss-btn active" data-set-state="status=doing">进行中</span>
-    <span class="ss-btn" data-set-state="status=confirm">待确认</span>
+    <span class="ss-btn" data-set-state="status=auth">待处理</span>
+    <span class="ss-btn" data-set-state="status=collect">资料收集中</span>
+    <span class="ss-btn active" data-set-state="status=doing">履约中</span>
+    <span class="ss-btn" data-set-state="status=confirm">待完成</span>
     <span class="ss-btn" data-set-state="status=done">已完成</span>
-    <span class="ss-btn" data-set-state="status=closed">已关闭</span>
+    <span class="ss-btn" data-set-state="status=cancel">已取消</span>
+  </div>
+  <div class="banner banner-info mb-16">
+    <i data-icon="info" class="b-icon"></i>
+    <div class="b-body">对应评估：待处理 = RA-20261207-0007 · 资料收集中 = RA-20261202-0006 · 履约中 / 待完成 = RA-20261125-0005（待完成为示意）· 已完成 = RA-20261022-0002 · 已取消 = RA-20261022-0001</div>
   </div>
 
-  <div class="summary-card">
+  <!-- ===== 概要：待处理 · RA-20261207-0007 ===== -->
+  <div class="summary-card hidden" data-show="status=auth">
     <div class="s-head">
-      <h1>丰禾农业植保机队风险评估
-        <span class="tag tag-orange" data-show="status=auth">授权核对中</span>
-        <span class="tag tag-red hidden" data-show="status=authback">授权退回</span>
-        <span class="tag tag-orange hidden" data-show="status=docking">平台对接中</span>
-        <span class="tag tag-blue hidden" data-show="status=doing">进行中</span>
-        <span class="tag tag-orange hidden" data-show="status=confirm">待确认</span>
-        <span class="tag tag-green hidden" data-show="status=done">已完成</span>
-        <span class="tag tag-gray hidden" data-show="status=closed">已关闭</span>
+      <h1>湖州经纬城际物流风险评估
+        <span class="tag tag-orange">待处理</span>
       </h1>
       <div class="actions">
-        <button class="btn" data-toast="原型仅演示当前评估，切换评估（示意）"><i data-icon="list"></i>切换评估</button>
+        <a class="btn" href="i-03-assessments.html"><i data-icon="list"></i>返回评估列表</a>
         <a class="btn btn-primary" href="i-02-create.html"><i data-icon="plus"></i>新建评估</a>
       </div>
     </div>
     <div class="desc-list cols-4">
-      <div class="desc-item"><span class="k">评估编号</span><span class="v mono">RA-20261201-0001</span></div>
+      <div class="desc-item"><span class="k">评估编号</span><span class="v mono">RA-20261207-0007</span></div>
       <div class="desc-item"><span class="k">保险机构</span><span class="v">太平科技保险股份有限公司</span></div>
-      <div class="desc-item"><span class="k">被保企业</span><span class="v">嘉兴丰禾农业服务有限公司</span></div>
-      <div class="desc-item"><span class="k">配置 / 单机</span><span class="v">2 个配置 · 10 台</span></div>
+      <div class="desc-item"><span class="k">被保企业</span><span class="v">湖州经纬物流有限公司</span></div>
+      <div class="desc-item"><span class="k">配置 / 单机</span><span class="v">1 个配置 · 3 台</span></div>
       <div class="desc-item"><span class="k">提交方式</span><span class="v">客户提交 · 周敏</span></div>
-      <div class="desc-item"><span class="k">提交时间</span><span class="v num">2026-12-01 09:40</span></div>
-      <div class="desc-item"><span class="k">齐备度</span><span class="v num">68%</span></div>
-      <div class="desc-item"><span class="k">最近更新</span><span class="v num">2026-12-04 09:10</span></div>
+      <div class="desc-item"><span class="k">提交时间</span><span class="v num">2026-12-07 15:40</span></div>
+      <div class="desc-item"><span class="k">齐备度</span><span class="v num">—</span></div>
+      <div class="desc-item"><span class="k">最近更新</span><span class="v num">2026-12-07 15:40</span></div>
     </div>
   </div>
 
-  <div class="banner banner-info" data-show="status=auth">
-    <i data-icon="info" class="b-icon"></i>
-    <div class="b-body"><div class="b-title">授权核对中 · 平台运营正在核对授权书</div>核对通过后显示「平台对接中」，由负责销售联系被保企业收集资料；建立评估项目后，本页显示各机型配置的进度。</div>
+  <!-- ===== 概要：资料收集中 · RA-20261202-0006 ===== -->
+  <div class="summary-card hidden" data-show="status=collect">
+    <div class="s-head">
+      <h1>宁波天巡巡检风险评估
+        <span class="tag tag-blue">资料收集中</span>
+      </h1>
+      <div class="actions">
+        <a class="btn" href="i-03-assessments.html"><i data-icon="list"></i>返回评估列表</a>
+        <a class="btn btn-primary" href="i-02-create.html"><i data-icon="plus"></i>新建评估</a>
+      </div>
+    </div>
+    <div class="desc-list cols-4">
+      <div class="desc-item"><span class="k">评估编号</span><span class="v mono">RA-20261202-0006</span></div>
+      <div class="desc-item"><span class="k">保险机构</span><span class="v">太平科技保险股份有限公司</span></div>
+      <div class="desc-item"><span class="k">被保企业</span><span class="v">宁波天巡无人机有限公司</span></div>
+      <div class="desc-item"><span class="k">配置 / 单机</span><span class="v">2 个配置 · 3 台（1 个配置已建项目）</span></div>
+      <div class="desc-item"><span class="k">提交方式</span><span class="v">客户提交 · 周敏</span></div>
+      <div class="desc-item"><span class="k">提交时间</span><span class="v num">2026-12-02 10:05</span></div>
+      <div class="desc-item"><span class="k">齐备度</span><span class="v num">60%</span></div>
+      <div class="desc-item"><span class="k">最近更新</span><span class="v num">2026-12-05 14:30</span></div>
+    </div>
   </div>
-  <div class="banner banner-error hidden" data-show="status=authback">
-    <i data-icon="x-circle" class="b-icon"></i>
-    <div class="b-body"><div class="b-title">授权退回 · 2026-12-02 14:10</div>退回原因：授权书有效期已过，且未勾选「联系许可」。请重新上传 2027 年度授权书后再次提交。</div>
-    <span class="b-action"><button class="btn btn-sm" data-open="modal-auth"><i data-icon="upload"></i>重新上传授权书</button></span>
+
+  <!-- ===== 概要：履约中 / 待完成 · RA-20261125-0005 ===== -->
+  <div class="summary-card" data-show="status=doing,confirm">
+    <div class="s-head">
+      <h1>嘉兴丰禾植保作业风险评估
+        <span class="tag tag-blue" data-show="status=doing">履约中</span>
+        <span class="tag tag-orange hidden" data-show="status=confirm">待完成</span>
+      </h1>
+      <div class="actions">
+        <a class="btn" href="i-03-assessments.html"><i data-icon="list"></i>返回评估列表</a>
+        <a class="btn btn-primary" href="i-02-create.html"><i data-icon="plus"></i>新建评估</a>
+      </div>
+    </div>
+    <div class="desc-list cols-4">
+      <div class="desc-item"><span class="k">评估编号</span><span class="v mono">RA-20261125-0005</span></div>
+      <div class="desc-item"><span class="k">保险机构</span><span class="v">太平科技保险股份有限公司</span></div>
+      <div class="desc-item"><span class="k">被保企业</span><span class="v">嘉兴丰禾农业服务有限公司</span></div>
+      <div class="desc-item"><span class="k">配置 / 单机</span><span class="v">2 个配置 · 3 台</span></div>
+      <div class="desc-item"><span class="k">提交方式</span><span class="v">客户提交 · 周敏</span></div>
+      <div class="desc-item"><span class="k">提交时间</span><span class="v num">2026-11-25 15:30</span></div>
+      <div class="desc-item"><span class="k">齐备度</span><span class="v num">90%</span></div>
+      <div class="desc-item"><span class="k">最近更新</span><span class="v num">2026-12-07 17:20</span></div>
+    </div>
   </div>
-  <div class="banner banner-info hidden" data-show="status=docking">
-    <i data-icon="info" class="b-icon"></i>
-    <div class="b-body"><div class="b-title">平台对接中 · 授权已通过</div>负责销售正在联系被保企业收集资料并建立评估项目，进展会显示在本页；本机构无需操作。</div>
+
+  <!-- ===== 概要：已完成 · RA-20261022-0002 ===== -->
+  <div class="summary-card hidden" data-show="status=done">
+    <div class="s-head">
+      <h1>舟山蓝海海洋巡检风险评估
+        <span class="tag tag-green">已完成</span>
+      </h1>
+      <div class="actions">
+        <a class="btn" href="i-03-assessments.html"><i data-icon="list"></i>返回评估列表</a>
+        <a class="btn btn-primary" href="i-02-create.html"><i data-icon="plus"></i>新建评估</a>
+      </div>
+    </div>
+    <div class="desc-list cols-4">
+      <div class="desc-item"><span class="k">评估编号</span><span class="v mono">RA-20261022-0002</span></div>
+      <div class="desc-item"><span class="k">保险机构</span><span class="v">太平科技保险股份有限公司</span></div>
+      <div class="desc-item"><span class="k">被保企业</span><span class="v">舟山蓝海海洋科技有限公司</span></div>
+      <div class="desc-item"><span class="k">配置 / 单机</span><span class="v">1 个配置 · 1 台</span></div>
+      <div class="desc-item"><span class="k">提交方式</span><span class="v">客户提交 · 周敏</span></div>
+      <div class="desc-item"><span class="k">提交时间</span><span class="v num">2026-10-22 14:30</span></div>
+      <div class="desc-item"><span class="k">齐备度</span><span class="v num">100%</span></div>
+      <div class="desc-item"><span class="k">最近更新</span><span class="v num">2026-11-20 16:00</span></div>
+    </div>
   </div>
-  <div class="banner banner-info hidden" data-show="status=doing">
+
+  <!-- ===== 概要：已取消 · RA-20261022-0001 ===== -->
+  <div class="summary-card hidden" data-show="status=cancel">
+    <div class="s-head">
+      <h1>衢州电力电力巡检风险评估
+        <span class="tag tag-gray">已取消</span>
+      </h1>
+      <div class="actions">
+        <a class="btn" href="i-03-assessments.html"><i data-icon="list"></i>返回评估列表</a>
+        <a class="btn btn-primary" href="i-02-create.html"><i data-icon="plus"></i>新建评估</a>
+      </div>
+    </div>
+    <div class="desc-list cols-4">
+      <div class="desc-item"><span class="k">评估编号</span><span class="v mono">RA-20261022-0001</span></div>
+      <div class="desc-item"><span class="k">保险机构</span><span class="v">太平科技保险股份有限公司</span></div>
+      <div class="desc-item"><span class="k">被保企业</span><span class="v">衢州电力巡检有限公司</span></div>
+      <div class="desc-item"><span class="k">配置 / 单机</span><span class="v">1 个配置 · 1 台</span></div>
+      <div class="desc-item"><span class="k">提交方式</span><span class="v">客户提交 · 周敏</span></div>
+      <div class="desc-item"><span class="k">提交时间</span><span class="v num">2026-10-22 10:20</span></div>
+      <div class="desc-item"><span class="k">齐备度</span><span class="v num">6%</span></div>
+      <div class="desc-item"><span class="k">最近更新</span><span class="v num">2026-10-30 14:00</span></div>
+    </div>
+  </div>
+
+  <!-- ===== 状态横幅 ===== -->
+  <div class="banner banner-info hidden" data-show="status=auth">
     <i data-icon="info" class="b-icon"></i>
-    <div class="b-body"><div class="b-title">进行中 · 2 个配置，1 个已完成</div>每个配置对应一个项目与一份报告，可在「进度」查看工作项与齐备度；只显示客户可见内容，不展示原始数据与内部技术过程。</div>
+    <div class="b-body"><div class="b-title">待处理 · 平台运营正在受理评估</div>平台受理后显示「资料收集中」，由负责销售陈可联系被保企业收集资料；建立评估项目后，本页显示各机型配置的进度。</div>
+  </div>
+  <div class="banner banner-info hidden" data-show="status=collect">
+    <i data-icon="info" class="b-icon"></i>
+    <div class="b-body"><div class="b-title">资料收集中 · 平台已受理</div>负责销售陈可正在联系被保企业收集资料；已建立 1 个项目（FH-25/C2），另 1 个配置（FH-16/C1）待建项目。本机构可补充资料，无需其他操作。</div>
+  </div>
+  <div class="banner banner-info" data-show="status=doing">
+    <i data-icon="info" class="b-icon"></i>
+    <div class="b-body"><div class="b-title">履约中 · 2 个配置，0 个已完成</div>每个配置对应一个项目与一份报告，可在「进度」查看工作项与齐备度；只显示客户可见内容，不展示原始数据与内部技术过程。</div>
   </div>
   <div class="banner banner-warning hidden" data-show="status=confirm">
     <i data-icon="alert" class="b-icon"></i>
-    <div class="b-body"><div class="b-title">报告已出具 · 待确认</div>请联系平台确认；确认交付前仅展示报告目录与本报告包含的指标清单，不显示指标数值与报告内容。</div>
+    <div class="b-body"><div class="b-title">待完成 · 2 个配置的报告均已出具</div>请联系平台确认交付条件；确认交付前仅展示报告目录与本报告包含的指标清单，不显示指标数值与报告内容。</div>
   </div>
   <div class="banner banner-success hidden" data-show="status=done">
     <i data-icon="check-circle" class="b-icon"></i>
     <div class="b-body"><div class="b-title">评估已完成 · 报告已交付</div>本机构可在「结果与报告」或报告中心在线查看指标卡、预览与下载 PDF，也可通过 API 取数。</div>
     <span class="b-action"><a class="btn btn-sm" href="i-08-reports.html">前往报告中心</a></span>
   </div>
-  <div class="banner banner-error hidden" data-show="status=closed">
+  <div class="banner banner-error hidden" data-show="status=cancel">
     <i data-icon="x-circle" class="b-icon"></i>
-    <div class="b-body"><div class="b-title">评估已关闭 · 2026-12-05</div>关闭原因：被保企业撤回授权。已产生的检测与资料按合同约定处理；如需继续，请重新发起评估。</div>
+    <div class="b-body"><div class="b-title">评估已取消 · 2026-10-30</div>取消原因：保险机构取消评估。本评估为只读，不能再上传资料；如需继续，请重新发起评估。</div>
   </div>
-
 
   <div class="card">
     <div class="tabs">
       <span class="tab active" data-set-state="tab=progress">进度</span>
-      <span class="tab" data-set-state="tab=dynamics">工作动态</span>
-      <span class="tab" data-set-state="tab=workload">工作量</span>
       <span class="tab" data-set-state="tab=info">新建信息</span>
       <span class="tab" data-set-state="tab=contacts">联系记录</span>
       <span class="tab" data-set-state="tab=materials">评估资料</span>
-      <span class="tab" data-set-state="tab=requests">补充资料请求</span>
       <span class="tab" data-set-state="tab=result">结果与报告</span>
     </div>
 
+    <!-- ================= 进度 ================= -->
     <div data-show="tab=progress">
-      <div class="form-section" data-show="status=auth,authback,docking">
-        <div class="form-section-title">授权核对结果（建立评估项目前）</div>
+      <!-- 待处理（建立项目前） -->
+      <div class="form-section hidden" data-show="status=auth">
+        <div class="form-section-title">受理信息（建立评估项目前）</div>
         <div class="desc-list cols-4">
-          <div class="desc-item"><span class="k">授权书</span><span class="v"><a data-toast="授权书预览（示意）">被保企业授权书_2026.pdf</a></span></div>
-          <div class="desc-item"><span class="k">有效期</span><span class="v num">2026-12-01 ~ 2027-03-31</span></div>
-          <div class="desc-item"><span class="k">核对结果</span><span class="v">
-            <span class="tag tag-orange" data-show="status=auth">待核对</span>
-            <span class="tag tag-red hidden" data-show="status=authback">已退回</span>
-            <span class="tag tag-green hidden" data-show="status=docking">已通过</span>
-          </span></div>
-          <div class="desc-item"><span class="k">负责销售</span><span class="v">陆晨</span></div>
+          <div class="desc-item"><span class="k">负责销售</span><span class="v">陈可</span></div>
+          <div class="desc-item"><span class="k">当前状态</span><span class="v"><span class="tag tag-orange">待处理</span></span></div>
         </div>
-        <div class="banner banner-error mt-16 hidden" data-show="status=authback">
-          <i data-icon="x-circle" class="b-icon"></i>
-          <div class="b-body"><div class="b-title">退回原因</div>授权书有效期已过，且未勾选「联系许可」，无法联系被保企业收集资料。</div>
-          <span class="b-action"><button class="btn btn-sm" data-open="modal-auth"><i data-icon="upload"></i>重新上传授权书</button></span>
-        </div>
-        <div class="fs-12 text-3 mt-16" data-show="status=auth">运营核对通过后，本页显示「平台对接中」；建立评估项目后按配置显示进度。</div>
-        <div class="fs-12 text-3 mt-16 hidden" data-show="status=docking">销售正在联系被保企业收集资料并建立评估项目；建立后本页按配置显示检测与分析进度。</div>
+        <div class="fs-12 text-3 mt-16">平台受理后，本页显示「资料收集中」；建立评估项目后按配置显示进度。</div>
       </div>
 
-      <div data-show="status=doing,confirm,done">
+      <!-- 资料收集中 · RA-20261202-0006 -->
+      <div class="hidden" data-show="status=collect">
+        <div class="form-section-title mt-16">各配置进度（每个配置对应一个项目、一份报告）</div>
+        <details class="card outline fold-card mb-16" open>
+          <summary class="card-header">
+            <h2>FH-25/C2 · 2 台</h2>
+            <span class="flex gap-8">
+              <span class="tag tag-orange">待受理</span>
+              <span class="fold-hint"></span>
+            </span>
+          </summary>
+          <div class="desc-list cols-4 mb-16">
+            <div class="desc-item"><span class="k">项目编号</span><span class="v mono">IP-20261202-0010</span></div>
+            <div class="desc-item"><span class="k">机型配置</span><span class="v">FH-25 / C2</span></div>
+            <div class="desc-item"><span class="k">单机数</span><span class="v num">2 台</span></div>
+            <div class="desc-item"><span class="k">预计完成日</span><span class="v num">2027-01-06</span></div>
+            <div class="desc-item"><span class="k">报告状态</span><span class="v"><span class="tag tag-gray">未出具</span></span></div>
+            <div class="desc-item"><span class="k">资料齐备度</span><span class="v num">60% · 已收齐 3 / 5 项</span></div>
+            <div class="desc-item"><span class="k">当前负责团队</span><span class="v">平台运营（待受理）</span></div>
+            <div class="desc-item"><span class="k">已完成工作项</span><span class="v num">— （受理后按服务模板生成 12 项）</span></div>
+          </div>
+          <div class="steps" data-flow="1"></div>
+        </details>
+        <div class="card outline mb-16">
+          <div class="card-header"><h2>FH-16/C1 · 1 台</h2><span class="tag tag-gray">待建项目</span></div>
+          <div class="fs-12 text-2">该配置尚未建立评估项目，由负责销售陈可与被保企业确认资料后建立；建立后本页显示其进度。</div>
+        </div>
+      </div>
+
+      <!-- 履约中 / 待完成 · RA-20261125-0005 -->
+      <div data-show="status=doing,confirm">
         <div class="form-section-title mt-16">各配置进度（每个配置对应一个项目、一份报告）</div>
 
         <details class="card outline fold-card mb-16" open>
           <summary class="card-header">
-            <h2>FH-25 · 小型</h2>
+            <h2>FW-30/C1 · 2 台</h2>
             <span class="flex gap-8">
-              <span class="tag tag-blue" data-show="status=doing">进行中</span>
-              <span class="tag tag-orange hidden" data-show="status=confirm">待确认</span>
-              <span class="tag tag-green hidden" data-show="status=done">已完成</span>
+              <span class="tag tag-purple" data-show="status=doing">报告审核中</span>
+              <span class="tag tag-orange hidden" data-show="status=confirm">待确认交付</span>
               <span class="fold-hint"></span>
             </span>
           </summary>
           <div class="desc-list cols-4 mb-16">
-            <div class="desc-item"><span class="k">项目编号</span><span class="v mono">IP-20261201-0002</span></div>
-            <div class="desc-item"><span class="k">配置版本</span><span class="v">V2 · 植保版双电池</span></div>
-            <div class="desc-item"><span class="k">单机数</span><span class="v num">6 台</span></div>
-            <div class="desc-item"><span class="k">预计完成日</span><span class="v num">2026-12-18</span></div>
-            <div class="desc-item"><span class="k">报告状态</span><span class="v">
-              <span class="tag tag-gray" data-show="status=doing">未上传</span>
-              <span class="tag tag-orange hidden" data-show="status=confirm">待确认</span>
-              <span class="tag tag-green hidden" data-show="status=done">已签发</span>
-            </span></div>
-            <div class="desc-item"><span class="k">资料齐备度</span><span class="v num">72% · 已收齐 6 / 8 项</span></div>
-            <div class="desc-item"><span class="k">当前负责团队</span><span class="v">实验室 · 仿真</span></div>
-            <div class="desc-item"><span class="k">已完成工作项</span><span class="v num">16 / 32 项</span></div>
+            <div class="desc-item"><span class="k">项目编号</span><span class="v mono">IP-20261201-0008</span></div>
+            <div class="desc-item"><span class="k">机型配置</span><span class="v">FW-30 / C1</span></div>
+            <div class="desc-item"><span class="k">单机数</span><span class="v num">2 台</span></div>
+            <div class="desc-item"><span class="k">预计完成日</span><span class="v num">2026-12-15</span></div>
+            <div class="desc-item"><span class="k">报告状态</span><span class="v"><span class="tag tag-orange">待签发</span></span></div>
+            <div class="desc-item"><span class="k">资料齐备度</span><span class="v num">100% · 已收齐 5 / 5 项</span></div>
+            <div class="desc-item"><span class="k">当前负责团队</span><span class="v">技术团队 · 报告审核</span></div>
+            <div class="desc-item"><span class="k">已完成工作项</span><span class="v num"><span data-show="status=doing">11 / 12 项</span><span class="hidden" data-show="status=confirm">12 / 12 项</span></span></div>
           </div>
-          <div class="steps" data-show="status=doing">
-            <div class="step done"><span class="circle">1</span><span class="s-title">已受理</span></div>
-            <div class="step done"><span class="circle">2</span><span class="s-title">资料准备</span></div>
-            <div class="step active"><span class="circle">3</span><span class="s-title">检测与分析</span></div>
-            <div class="step"><span class="circle">4</span><span class="s-title">报告编制</span></div>
-            <div class="step"><span class="circle">5</span><span class="s-title">报告审核</span></div>
-            <div class="step"><span class="circle">6</span><span class="s-title">待确认</span></div>
-            <div class="step"><span class="circle">7</span><span class="s-title">已完成</span></div>
-          </div>
-          <div class="steps hidden" data-show="status=confirm">
-            <div class="step done"><span class="circle">1</span><span class="s-title">已受理</span></div>
-            <div class="step done"><span class="circle">2</span><span class="s-title">资料准备</span></div>
-            <div class="step done"><span class="circle">3</span><span class="s-title">检测与分析</span></div>
-            <div class="step done"><span class="circle">4</span><span class="s-title">报告编制</span></div>
-            <div class="step done"><span class="circle">5</span><span class="s-title">报告审核</span></div>
-            <div class="step active"><span class="circle">6</span><span class="s-title">待确认</span></div>
-            <div class="step"><span class="circle">7</span><span class="s-title">已完成</span></div>
-          </div>
-          <div class="steps hidden" data-show="status=done">
-            <div class="step done"><span class="circle">1</span><span class="s-title">已受理</span></div>
-            <div class="step done"><span class="circle">2</span><span class="s-title">资料准备</span></div>
-            <div class="step done"><span class="circle">3</span><span class="s-title">检测与分析</span></div>
-            <div class="step done"><span class="circle">4</span><span class="s-title">报告编制</span></div>
-            <div class="step done"><span class="circle">5</span><span class="s-title">报告审核</span></div>
-            <div class="step done"><span class="circle">6</span><span class="s-title">待确认</span></div>
-            <div class="step done"><span class="circle">7</span><span class="s-title">已完成</span></div>
-          </div>
-          <div class="form-section">
+          <div class="steps" data-flow="5" data-show="status=doing"></div>
+          <div class="steps hidden" data-flow="6" data-show="status=confirm"></div>
+          <div class="form-section" data-show="status=doing">
             <div class="form-section-title">服务内容清单</div>
             <div class="table-wrap">
               <table class="table">
                 <thead><tr><th>模块</th><th>工作项</th><th>状态</th><th class="col-num">数量</th><th>完成日期</th></tr></thead>
                 <tbody>
-                  <tr><td>检测认证</td><td>结构与电气安全检测</td><td><span class="tag tag-blue">进行中</span></td><td class="col-num">22 / 32 项</td><td class="text-3">—</td></tr>
-                  <tr><td>检测认证</td><td>电池与动力系统检测</td><td><span class="tag tag-green">已完成</span></td><td class="col-num">8 / 8 项</td><td class="nowrap">2026-12-04</td></tr>
-                  <tr><td>可靠性分析</td><td>整机可靠性建模</td><td><span class="tag tag-blue">进行中</span></td><td class="col-num">3 / 5 轮</td><td class="text-3">—</td></tr>
-                  <tr><td>UQ 复合风险</td><td>抽样计算</td><td><span class="tag tag-blue">进行中</span></td><td class="col-num">2 / 3 批</td><td class="text-3">—</td></tr>
-                  <tr><td>SORA 风险</td><td>地面与空中风险分析</td><td><span class="tag plain">未开始</span></td><td class="col-num">—</td><td class="text-3">—</td></tr>
-                  <tr><td>综合评定</td><td>五级风险评定</td><td><span class="tag plain">未开始</span></td><td class="col-num">—</td><td class="text-3">—</td></tr>
-                  <tr><td>检测认证</td><td>历史检测成果复用</td><td><span class="tag plain">已有成果核验</span></td><td class="col-num">1 项</td><td class="nowrap">2026-12-02</td></tr>
+                  <tr><td>检测认证</td><td>结构与电气安全、电池与动力系统、整机性能检测</td><td><span class="tag tag-green">已完成</span></td><td class="col-num">3 / 3 项</td><td class="nowrap">2026-12-04</td></tr>
+                  <tr><td>可靠性分析</td><td>整机可靠性建模与验证</td><td><span class="tag tag-green">已完成</span></td><td class="col-num">3 / 3 项</td><td class="nowrap">2026-12-05</td></tr>
+                  <tr><td>UQ 复合风险</td><td>抽样计算</td><td><span class="tag tag-green">已完成</span></td><td class="col-num">2 / 2 项</td><td class="nowrap">2026-12-06</td></tr>
+                  <tr><td>SORA 风险</td><td>地面与空中风险分析</td><td><span class="tag tag-green">已完成</span></td><td class="col-num">2 / 2 项</td><td class="nowrap">2026-12-06</td></tr>
+                  <tr><td>综合评定</td><td>五级风险评定</td><td><span class="tag tag-purple">报告审核中</span></td><td class="col-num">1 / 2 项</td><td class="text-3">—</td></tr>
                 </tbody>
               </table>
             </div>
+          </div>
+          <div class="form-section hidden" data-show="status=confirm">
+            <div class="form-section-title">服务内容清单</div>
+            <div class="fs-12 text-2">12 项工作项已全部完成，报告已通过内部审核，等待平台确认交付条件。</div>
           </div>
           <div class="form-section">
             <div class="form-section-title">单机清单</div>
@@ -191,15 +266,14 @@
               <table class="table">
                 <thead><tr><th>序列号</th><th>状态</th><th>铭牌照片</th><th>最近检测</th></tr></thead>
                 <tbody>
-                  <tr><td class="mono">FH25-2024-001</td><td><span class="tag tag-green">在役</span></td><td><span class="tag tag-green">已录入</span></td><td class="nowrap">2026-12-04</td></tr>
-                  <tr><td class="mono">FH25-2024-002</td><td><span class="tag tag-green">在役</span></td><td><span class="tag tag-green">已录入</span></td><td class="nowrap">2026-12-04</td></tr>
-                  <tr><td class="mono">FH25-2024-003</td><td><span class="tag tag-green">在役</span></td><td><span class="tag tag-orange">待补充</span></td><td class="text-3">—</td></tr>
+                  <tr><td class="mono">FW30-2025-001</td><td><span class="tag tag-green">在役</span></td><td><span class="tag tag-green">已录入</span></td><td class="nowrap">2026-12-04</td></tr>
+                  <tr><td class="mono">FW30-2025-002</td><td><span class="tag tag-green">在役</span></td><td><span class="tag tag-green">已录入</span></td><td class="nowrap">2026-12-04</td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="fs-12 text-3 mt-8">共 6 台，序列号与铭牌照片须在报告审核前补齐。</div>
+            <div class="fs-12 text-3 mt-8">共 2 台，序列号与铭牌照片已齐备。</div>
           </div>
-          <div class="form-section" data-show="status=confirm">
+          <div class="form-section hidden" data-show="status=confirm">
             <div class="form-section-title">结果预告</div>
             <div class="desc-list cols-2">
               <div class="desc-item"><span class="k">报告目录</span><span class="v">1 检测认证 / 2 可靠性分析 / 3 UQ 复合风险 / 4 SORA 风险 / 5 综合评定</span></div>
@@ -211,70 +285,46 @@
 
         <details class="card outline fold-card mb-16" open>
           <summary class="card-header">
-            <h2>FH-16 · 轻型</h2>
+            <h2>FW-30/C2 · 1 台</h2>
             <span class="flex gap-8">
               <span class="tag tag-blue" data-show="status=doing">进行中</span>
-              <span class="tag tag-orange hidden" data-show="status=confirm">待确认</span>
-              <span class="tag tag-green hidden" data-show="status=done">已完成</span>
+              <span class="tag tag-orange hidden" data-show="status=confirm">待确认交付</span>
               <span class="fold-hint"></span>
             </span>
           </summary>
           <div class="desc-list cols-4 mb-16">
-            <div class="desc-item"><span class="k">项目编号</span><span class="v mono">IP-20261201-0003</span></div>
-            <div class="desc-item"><span class="k">配置版本</span><span class="v">V1 · 巡检版云台相机</span></div>
-            <div class="desc-item"><span class="k">单机数</span><span class="v num">4 台</span></div>
-            <div class="desc-item"><span class="k">预计完成日</span><span class="v num">2026-12-24</span></div>
+            <div class="desc-item"><span class="k">项目编号</span><span class="v mono">IP-20261201-0009</span></div>
+            <div class="desc-item"><span class="k">机型配置</span><span class="v">FW-30 / C2</span></div>
+            <div class="desc-item"><span class="k">单机数</span><span class="v num">1 台</span></div>
+            <div class="desc-item"><span class="k">预计完成日</span><span class="v num">2026-12-18</span></div>
             <div class="desc-item"><span class="k">报告状态</span><span class="v">
-              <span class="tag tag-gray" data-show="status=doing">未上传</span>
-              <span class="tag tag-orange hidden" data-show="status=confirm">待确认</span>
-              <span class="tag tag-green hidden" data-show="status=done">已签发</span>
+              <span class="tag tag-gray" data-show="status=doing">未出具</span>
+              <span class="tag tag-orange hidden" data-show="status=confirm">待签发</span>
             </span></div>
-            <div class="desc-item"><span class="k">资料齐备度</span><span class="v num">62% · 已收齐 5 / 8 项</span></div>
-            <div class="desc-item"><span class="k">当前负责团队</span><span class="v">实验室</span></div>
-            <div class="desc-item"><span class="k">已完成工作项</span><span class="v num">4 / 28 项</span></div>
+            <div class="desc-item"><span class="k">资料齐备度</span><span class="v num">80% · 已收齐 4 / 5 项</span></div>
+            <div class="desc-item"><span class="k">当前负责团队</span><span class="v">实验室 · 仿真</span></div>
+            <div class="desc-item"><span class="k">已完成工作项</span><span class="v num"><span data-show="status=doing">6 / 12 项</span><span class="hidden" data-show="status=confirm">12 / 12 项</span></span></div>
           </div>
-          <div class="steps" data-show="status=doing">
-            <div class="step done"><span class="circle">1</span><span class="s-title">已受理</span></div>
-            <div class="step active"><span class="circle">2</span><span class="s-title">资料准备</span></div>
-            <div class="step"><span class="circle">3</span><span class="s-title">检测与分析</span></div>
-            <div class="step"><span class="circle">4</span><span class="s-title">报告编制</span></div>
-            <div class="step"><span class="circle">5</span><span class="s-title">报告审核</span></div>
-            <div class="step"><span class="circle">6</span><span class="s-title">待确认</span></div>
-            <div class="step"><span class="circle">7</span><span class="s-title">已完成</span></div>
-          </div>
-          <div class="steps hidden" data-show="status=confirm">
-            <div class="step done"><span class="circle">1</span><span class="s-title">已受理</span></div>
-            <div class="step done"><span class="circle">2</span><span class="s-title">资料准备</span></div>
-            <div class="step done"><span class="circle">3</span><span class="s-title">检测与分析</span></div>
-            <div class="step done"><span class="circle">4</span><span class="s-title">报告编制</span></div>
-            <div class="step done"><span class="circle">5</span><span class="s-title">报告审核</span></div>
-            <div class="step active"><span class="circle">6</span><span class="s-title">待确认</span></div>
-            <div class="step"><span class="circle">7</span><span class="s-title">已完成</span></div>
-          </div>
-          <div class="steps hidden" data-show="status=done">
-            <div class="step done"><span class="circle">1</span><span class="s-title">已受理</span></div>
-            <div class="step done"><span class="circle">2</span><span class="s-title">资料准备</span></div>
-            <div class="step done"><span class="circle">3</span><span class="s-title">检测与分析</span></div>
-            <div class="step done"><span class="circle">4</span><span class="s-title">报告编制</span></div>
-            <div class="step done"><span class="circle">5</span><span class="s-title">报告审核</span></div>
-            <div class="step done"><span class="circle">6</span><span class="s-title">待确认</span></div>
-            <div class="step done"><span class="circle">7</span><span class="s-title">已完成</span></div>
-          </div>
-          <div class="form-section">
+          <div class="steps" data-flow="4" data-show="status=doing"></div>
+          <div class="steps hidden" data-flow="6" data-show="status=confirm"></div>
+          <div class="form-section" data-show="status=doing">
             <div class="form-section-title">服务内容清单</div>
             <div class="table-wrap">
               <table class="table">
                 <thead><tr><th>模块</th><th>工作项</th><th>状态</th><th class="col-num">数量</th><th>完成日期</th></tr></thead>
                 <tbody>
-                  <tr><td>检测认证</td><td>结构与电气安全检测</td><td><span class="tag tag-blue">进行中</span></td><td class="col-num">12 / 32 项</td><td class="text-3">—</td></tr>
-                  <tr><td>检测认证</td><td>云台与载荷检测</td><td><span class="tag plain">未开始</span></td><td class="col-num">—</td><td class="text-3">—</td></tr>
-                  <tr><td>可靠性分析</td><td>整机可靠性建模</td><td><span class="tag plain">未开始</span></td><td class="col-num">—</td><td class="text-3">—</td></tr>
-                  <tr><td>UQ 复合风险</td><td>抽样计算</td><td><span class="tag plain">未开始</span></td><td class="col-num">—</td><td class="text-3">—</td></tr>
-                  <tr><td>综合评定</td><td>五级风险评定</td><td><span class="tag plain">未开始</span></td><td class="col-num">—</td><td class="text-3">—</td></tr>
-                  <tr><td>检测认证</td><td>历史检测成果复用</td><td><span class="tag plain">已有成果核验</span></td><td class="col-num">1 项</td><td class="nowrap">2026-12-02</td></tr>
+                  <tr><td>检测认证</td><td>结构与电气安全、电池与动力系统、整机性能检测</td><td><span class="tag tag-green">已完成</span></td><td class="col-num">3 / 3 项</td><td class="nowrap">2026-12-04</td></tr>
+                  <tr><td>可靠性分析</td><td>整机可靠性建模与验证</td><td><span class="tag tag-green">已完成</span></td><td class="col-num">3 / 3 项</td><td class="nowrap">2026-12-05</td></tr>
+                  <tr><td>UQ 复合风险</td><td>抽样计算</td><td><span class="tag tag-blue">进行中</span></td><td class="col-num">0 / 2 项</td><td class="text-3">—</td></tr>
+                  <tr><td>SORA 风险</td><td>地面与空中风险分析</td><td><span class="tag plain">未开始</span></td><td class="col-num">0 / 2 项</td><td class="text-3">—</td></tr>
+                  <tr><td>综合评定</td><td>五级风险评定</td><td><span class="tag plain">未开始</span></td><td class="col-num">0 / 2 项</td><td class="text-3">—</td></tr>
                 </tbody>
               </table>
             </div>
+          </div>
+          <div class="form-section hidden" data-show="status=confirm">
+            <div class="form-section-title">服务内容清单</div>
+            <div class="fs-12 text-2">12 项工作项已全部完成，报告已通过内部审核，等待平台确认交付条件。</div>
           </div>
           <div class="form-section">
             <div class="form-section-title">单机清单</div>
@@ -282,14 +332,13 @@
               <table class="table">
                 <thead><tr><th>序列号</th><th>状态</th><th>铭牌照片</th><th>最近检测</th></tr></thead>
                 <tbody>
-                  <tr><td class="mono">FH16-2023-011</td><td><span class="tag tag-green">在役</span></td><td><span class="tag tag-orange">待补充</span></td><td class="text-3">—</td></tr>
-                  <tr><td class="mono">FH16-2023-012</td><td><span class="tag tag-green">在役</span></td><td><span class="tag tag-orange">待补充</span></td><td class="text-3">—</td></tr>
+                  <tr><td class="mono">FW30-2025-003</td><td><span class="tag tag-green">在役</span></td><td><span class="tag tag-orange">待补充</span></td><td class="nowrap">2026-12-05</td></tr>
                 </tbody>
               </table>
             </div>
-            <div class="fs-12 text-3 mt-8">共 4 台，配置清单缺电池型号，铭牌照片待平台销售向企业收集。</div>
+            <div class="fs-12 text-3 mt-8">共 1 台，配置清单缺电池型号与数量（见「补充资料请求」SUP-2026-0024），铭牌照片待补充。</div>
           </div>
-          <div class="form-section" data-show="status=confirm">
+          <div class="form-section hidden" data-show="status=confirm">
             <div class="form-section-title">结果预告</div>
             <div class="desc-list cols-2">
               <div class="desc-item"><span class="k">报告目录</span><span class="v">1 检测认证 / 2 可靠性分析 / 3 UQ 复合风险 / 4 SORA 风险 / 5 综合评定</span></div>
@@ -300,58 +349,127 @@
         </details>
       </div>
 
-      <div class="empty" data-show="status=closed">
+      <!-- 已完成 · RA-20261022-0002 -->
+      <div class="hidden" data-show="status=done">
+        <div class="form-section-title mt-16">各配置进度（每个配置对应一个项目、一份报告）</div>
+        <details class="card outline fold-card mb-16" open>
+          <summary class="card-header">
+            <h2>HY-4/C1 · 1 台</h2>
+            <span class="flex gap-8">
+              <span class="tag tag-green">已完成</span>
+              <span class="fold-hint"></span>
+            </span>
+          </summary>
+          <div class="desc-list cols-4 mb-16">
+            <div class="desc-item"><span class="k">项目编号</span><span class="v mono">IP-20261026-0001</span></div>
+            <div class="desc-item"><span class="k">机型配置</span><span class="v">HY-4 / C1</span></div>
+            <div class="desc-item"><span class="k">单机数</span><span class="v num">1 台</span></div>
+            <div class="desc-item"><span class="k">完成日</span><span class="v num">2026-11-19</span></div>
+            <div class="desc-item"><span class="k">报告状态</span><span class="v"><span class="tag tag-green">已签发</span></span></div>
+            <div class="desc-item"><span class="k">资料齐备度</span><span class="v num">100% · 已收齐 5 / 5 项</span></div>
+            <div class="desc-item"><span class="k">当前负责团队</span><span class="v">—（已完成）</span></div>
+            <div class="desc-item"><span class="k">已完成工作项</span><span class="v num">12 / 12 项</span></div>
+          </div>
+          <div class="steps" data-flow="8"></div>
+          <div class="form-section">
+            <div class="form-section-title">服务内容清单</div>
+            <div class="fs-12 text-2">12 项工作项已全部完成，报告已于 2026-11-20 交付。</div>
+          </div>
+          <div class="form-section">
+            <div class="form-section-title">单机清单</div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>序列号</th><th>状态</th><th>铭牌照片</th><th>最近检测</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">HY4-2025-001</td><td><span class="tag tag-green">在役</span></td><td><span class="tag tag-green">已录入</span></td><td class="nowrap">2026-11-06</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="empty hidden" data-show="status=cancel">
         <div class="e-icon"><i data-icon="x-circle"></i></div>
-        <div class="e-title">评估已关闭</div>
-        <div>平台于 2026-12-05 关闭需求：被保企业撤回授权。如需继续，请重新发起评估。</div>
+        <div class="e-title">评估已取消</div>
+        <div>平台于 2026-10-30 关闭本需求：保险机构取消评估，未建立评估项目。如需继续，请重新发起评估。</div>
         <a class="btn mt-16" href="i-02-create.html">新建评估</a>
       </div>
     </div>
 
-    <div class="hidden" data-show="tab=dynamics">
-      <div class="flex-between mb-16">
-        <div class="segmented">
-          <span class="seg active" data-set-state="dfil=all">全部配置</span>
-          <span class="seg" data-set-state="dfil=fh25">FH-25</span>
-          <span class="seg" data-set-state="dfil=fh16">FH-16</span>
+    <!-- ================= 工作动态 ================= -->
+    <div class="hidden" data-show="tab=progress">
+      <div data-show="status=doing,confirm">
+        <div class="flex-between mb-16">
+          <div class="segmented">
+            <span class="seg active" data-set-state="dfil=all">全部配置</span>
+            <span class="seg" data-set-state="dfil=c1">FW-30/C1</span>
+            <span class="seg" data-set-state="dfil=c2">FW-30/C2</span>
+          </div>
+          <span class="fs-12 text-3">只显示客户可见的动态 · 按时间倒序</span>
         </div>
-        <span class="fs-12 text-3">只显示客户可见的动态 · 按时间倒序</span>
+        <ul class="timeline">
+          <li class="green" data-show="dfil=all,c1">
+            <div class="t-title"><span class="tag tag-blue">自动</span>FW-30/C1 报告提交内部审核 · 技术团队 <span class="text-3">FW-30/C1</span></div>
+            <div class="t-time">2026-12-07 17:20</div>
+            <div class="t-body">FW-30/C1 累计 11 / 12 项工作项已完成，报告进入审核。</div>
+          </li>
+          <li class="green" data-show="dfil=all,c2">
+            <div class="t-title"><span class="tag tag-blue">自动</span>FW-30/C2 完成运行剖面仿真 · 仿真团队 <span class="text-3">FW-30/C2</span></div>
+            <div class="t-time">2026-12-05 11:00</div>
+            <div class="t-body">按配置 C2 完成运行剖面仿真，FW-30/C2 累计 6 / 12 项工作项。</div>
+          </li>
+          <li class="green" data-show="dfil=all,c1">
+            <div class="t-title"><span class="tag tag-purple">手动</span>FW-30/C1 配置清单归档 · 陈可 <span class="text-3">FW-30/C1</span></div>
+            <div class="t-time">2026-12-03 16:20</div>
+            <div class="t-body">配置清单已归档，供仿真与 UQ 引用。 <span class="text-3">（经运营审核后可见）</span></div>
+          </li>
+          <li class="green" data-show="dfil=all,c2">
+            <div class="t-title"><span class="tag tag-blue">自动</span>FW-30/C2 配置清单复核退回 · 平台运营 <span class="text-3">FW-30/C2</span></div>
+            <div class="t-time">2026-12-03 14:05</div>
+            <div class="t-body">配置清单缺少电池型号与数量，已发起补充资料请求 SUP-2026-0024。</div>
+          </li>
+          <li class="gray" data-show="dfil=all">
+            <div class="t-title"><span class="tag tag-blue">自动</span>平台受理项目 · 平台运营</div>
+            <div class="t-time">2026-12-02 10:05</div>
+            <div class="t-body">2 个机型配置、3 台设备纳入本次评估范围。</div>
+          </li>
+        </ul>
+        <div class="banner banner-info mt-16">
+          <i data-icon="info" class="b-icon"></i>
+          <div class="b-body">新动态对客户可见时发送站内消息；短信默认关闭，可在个人中心开启。手动动态须经运营审核或免审后展示。</div>
+        </div>
       </div>
-      <ul class="timeline">
-        <li class="green" data-show="dfil=all,fh25">
-          <div class="t-title"><span class="tag tag-blue">自动</span>完成 22 项检测并出具过程记录 · 实验室 <span class="text-3">FH-25</span></div>
-          <div class="t-time">2026-12-04 16:20</div>
-          <div class="t-body">电气安全、结构强度等 22 项通过测试，FH-25 累计 22 / 32 项。</div>
-        </li>
-        <li class="green" data-show="dfil=all,fh25">
-          <div class="t-title"><span class="tag tag-blue">自动</span>启动 FH-25 整机仿真建模 · 仿真团队 <span class="text-3">FH-25</span></div>
-          <div class="t-time">2026-12-04 10:00</div>
-          <div class="t-body">按配置版本 V2 建立整机模型，已完成 3 轮迭代。</div>
-        </li>
-        <li class="green" data-show="dfil=all,fh16">
-          <div class="t-title"><span class="tag tag-blue">自动</span>完成 FH-16 电池清单核对 · 实验室 <span class="text-3">FH-16</span></div>
-          <div class="t-time">2026-12-03 17:40</div>
-          <div class="t-body">电池清单已录入，配置清单仍缺电池型号，已标记待补充。</div>
-        </li>
-        <li class="green" data-show="dfil=all,fh25">
-          <div class="t-title"><span class="tag tag-purple">手动</span>FH-25 配置清单归档 · 陆晨 <span class="text-3">FH-25</span></div>
-          <div class="t-time">2026-12-03 16:20</div>
-          <div class="t-body">配置版本 V2 已归档，供仿真与 UQ 引用。 <span class="text-3">（经运营审核后可见）</span></div>
-        </li>
-        <li class="gray" data-show="dfil=all">
-          <div class="t-title"><span class="tag tag-blue">自动</span>平台受理评估 · 平台运营</div>
-          <div class="t-time">2026-12-01 15:30</div>
-          <div class="t-body">2 个机型配置、10 台设备纳入本次评估范围。</div>
-        </li>
-      </ul>
-      <div class="banner banner-info mt-16">
-        <i data-icon="info" class="b-icon"></i>
-        <div class="b-body">新动态对客户可见时发送站内消息；短信默认关闭，可在个人中心开启。手动动态须经运营审核或免审后展示。</div>
+      <div class="hidden" data-show="status=done">
+        <div class="fs-12 text-3 mb-16">评估已完成，以下为历史动态（只读）· 按时间倒序</div>
+        <ul class="timeline">
+          <li class="green">
+            <div class="t-title"><span class="tag tag-blue">自动</span>报告已交付 · 平台运营</div>
+            <div class="t-time">2026-11-20 16:00</div>
+            <div class="t-body">ZS-IP-2026-0003 V1 已通过邮件交付至周敏。</div>
+          </li>
+          <li class="green">
+            <div class="t-title"><span class="tag tag-blue">自动</span>确认交付条件，评估完成 · 平台运营</div>
+            <div class="t-time">2026-11-19 10:00</div>
+            <div class="t-body">项目 IP-20261026-0001 完成，12 / 12 项工作项已全部完成。</div>
+          </li>
+          <li class="gray">
+            <div class="t-title"><span class="tag tag-blue">自动</span>平台受理项目 · 平台运营</div>
+            <div class="t-time">2026-10-26 09:30</div>
+            <div class="t-body">1 个机型配置、1 台设备纳入本次评估范围。</div>
+          </li>
+        </ul>
+      </div>
+      <div class="empty hidden" data-show="status=auth,collect,cancel">
+        <div class="e-icon"><i data-icon="clock"></i></div>
+        <div class="e-title">暂无工作动态</div>
+        <div><span data-show="status=auth">平台受理并建立评估项目后，这里按配置显示客户可见的工作动态。</span><span class="hidden" data-show="status=collect">平台受理项目后，这里按配置显示客户可见的工作动态。</span><span class="hidden" data-show="status=cancel">评估已取消，未产生工作动态。</span></div>
       </div>
     </div>
 
-    <div class="hidden" data-show="tab=workload">
-      <div data-show="status=doing,confirm,done">
+    <!-- ================= 工作量 ================= -->
+    <div class="hidden" data-show="tab=progress">
+      <div data-show="status=doing">
         <div class="banner banner-info mb-16">
           <i data-icon="info" class="b-icon"></i>
           <div class="b-body">工作量在技术负责人阶段性更新或报告完成后展示，只显示数量与实际用时，不展示原始数据、仿真计算过程与中间指标。</div>
@@ -359,7 +477,7 @@
         <div class="grid-4 mb-16">
           <div class="card kpi-card">
             <div class="fs-12 text-2">检测项目数</div>
-            <div class="big-num">37 <span class="fs-12 text-3">/ 57</span></div>
+            <div class="big-num">30 <span class="fs-12 text-3">/ 40</span></div>
             <div class="fs-12 text-3 kpi-sub">覆盖 2 个机型配置</div>
           </div>
           <div class="card kpi-card">
@@ -369,7 +487,7 @@
           </div>
           <div class="card kpi-card">
             <div class="fs-12 text-2">仿真计算次数</div>
-            <div class="big-num">3 <span class="fs-12 text-3">轮 / 5,000 次</span></div>
+            <div class="big-num">4 <span class="fs-12 text-3">轮 / 5,000 次</span></div>
             <div class="fs-12 text-3 kpi-sub">可靠性分析与 UQ 抽样</div>
           </div>
           <div class="card kpi-card">
@@ -382,220 +500,467 @@
           <table class="table">
             <thead><tr><th>配置</th><th class="col-num">检测项目</th><th class="col-num">测试工况</th><th class="col-num">仿真计算</th><th class="col-num">失效原因</th><th>参与团队</th><th class="col-num">实际用时</th></tr></thead>
             <tbody>
-              <tr><td class="mono">FH-25 / V2</td><td class="col-num">25 / 32</td><td class="col-num">12</td><td class="col-num">3 轮</td><td class="col-num">3</td><td>实验室 · 仿真 · UQ</td><td class="col-num">86 h</td></tr>
-              <tr><td class="mono">FH-16 / V1</td><td class="col-num">12 / 25</td><td class="col-num">6</td><td class="col-num">—</td><td class="col-num">1</td><td>实验室</td><td class="col-num">40 h</td></tr>
-              <tr><td>合计</td><td class="col-num">37 / 57</td><td class="col-num">18</td><td class="col-num">3 轮 / 5,000 次</td><td class="col-num">4</td><td>4 个团队</td><td class="col-num">126 h</td></tr>
+              <tr><td class="mono">FW-30 / C1</td><td class="col-num">20 / 22</td><td class="col-num">12</td><td class="col-num">3 轮</td><td class="col-num">3</td><td>实验室 · 仿真 · UQ</td><td class="col-num">86 h</td></tr>
+              <tr><td class="mono">FW-30 / C2</td><td class="col-num">10 / 18</td><td class="col-num">6</td><td class="col-num">1 轮</td><td class="col-num">1</td><td>实验室 · 仿真</td><td class="col-num">40 h</td></tr>
+              <tr><td>合计</td><td class="col-num">30 / 40</td><td class="col-num">18</td><td class="col-num">4 轮 / 5,000 次</td><td class="col-num">4</td><td>3 个团队</td><td class="col-num">126 h</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="fs-12 text-3 mt-8">报告完成后同步最终工作量；当前为阶段性统计，更新于 2026-12-04 16:20。</div>
+        <div class="fs-12 text-3 mt-8">报告完成后同步最终工作量；当前为阶段性统计，更新于 2026-12-07 17:20。</div>
       </div>
-      <div class="empty" data-show="status=auth,authback,docking,closed">
+      <div class="hidden" data-show="status=confirm">
+        <div class="banner banner-info mb-16">
+          <i data-icon="info" class="b-icon"></i>
+          <div class="b-body">各配置工作项已全部完成，以下为最终工作量；只显示数量与实际用时，不展示原始数据、仿真计算过程与中间指标。</div>
+        </div>
+        <div class="grid-4 mb-16">
+          <div class="card kpi-card">
+            <div class="fs-12 text-2">检测项目数</div>
+            <div class="big-num">40 <span class="fs-12 text-3">/ 40</span></div>
+            <div class="fs-12 text-3 kpi-sub">覆盖 2 个机型配置</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="fs-12 text-2">测试工况数</div>
+            <div class="big-num">18</div>
+            <div class="fs-12 text-3 kpi-sub">按运行场景组合</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="fs-12 text-2">仿真计算次数</div>
+            <div class="big-num">5 <span class="fs-12 text-3">轮 / 8,000 次</span></div>
+            <div class="fs-12 text-3 kpi-sub">可靠性分析与 UQ 抽样</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="fs-12 text-2">分析的失效原因数</div>
+            <div class="big-num">4 <span class="fs-12 text-3">项</span></div>
+            <div class="fs-12 text-3 kpi-sub">已纳入风险分析</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>配置</th><th class="col-num">检测项目</th><th class="col-num">测试工况</th><th class="col-num">仿真计算</th><th class="col-num">失效原因</th><th>参与团队</th><th class="col-num">实际用时</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">FW-30 / C1</td><td class="col-num">22 / 22</td><td class="col-num">12</td><td class="col-num">3 轮</td><td class="col-num">3</td><td>实验室 · 仿真 · UQ</td><td class="col-num">86 h</td></tr>
+              <tr><td class="mono">FW-30 / C2</td><td class="col-num">18 / 18</td><td class="col-num">6</td><td class="col-num">2 轮</td><td class="col-num">1</td><td>实验室 · 仿真</td><td class="col-num">52 h</td></tr>
+              <tr><td>合计</td><td class="col-num">40 / 40</td><td class="col-num">18</td><td class="col-num">5 轮 / 8,000 次</td><td class="col-num">4</td><td>3 个团队</td><td class="col-num">138 h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fs-12 text-3 mt-8">最终工作量，更新于 2026-12-07 17:20。</div>
+      </div>
+      <div class="hidden" data-show="status=done">
+        <div class="grid-4 mb-16">
+          <div class="card kpi-card">
+            <div class="fs-12 text-2">检测项目数</div>
+            <div class="big-num">22 <span class="fs-12 text-3">/ 22</span></div>
+            <div class="fs-12 text-3 kpi-sub">覆盖 1 个机型配置</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="fs-12 text-2">测试工况数</div>
+            <div class="big-num">8</div>
+            <div class="fs-12 text-3 kpi-sub">按运行场景组合</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="fs-12 text-2">仿真计算次数</div>
+            <div class="big-num">2 <span class="fs-12 text-3">轮 / 3,000 次</span></div>
+            <div class="fs-12 text-3 kpi-sub">可靠性分析与 UQ 抽样</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="fs-12 text-2">分析的失效原因数</div>
+            <div class="big-num">2 <span class="fs-12 text-3">项</span></div>
+            <div class="fs-12 text-3 kpi-sub">已纳入风险分析</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>配置</th><th class="col-num">检测项目</th><th class="col-num">测试工况</th><th class="col-num">仿真计算</th><th class="col-num">失效原因</th><th>参与团队</th><th class="col-num">实际用时</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">HY-4 / C1</td><td class="col-num">22 / 22</td><td class="col-num">8</td><td class="col-num">2 轮 / 3,000 次</td><td class="col-num">2</td><td>实验室 · 仿真 · UQ</td><td class="col-num">64 h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fs-12 text-3 mt-8">最终工作量，随报告交付同步于 2026-11-20。</div>
+      </div>
+      <div class="empty hidden" data-show="status=auth,collect,cancel">
         <div class="e-icon"><i data-icon="chart"></i></div>
         <div class="e-title">暂无工作量统计</div>
         <div>建立评估项目并开始检测后，这里会显示检测项目数、测试工况数、仿真计算次数与实际用时。</div>
       </div>
     </div>
 
+    <!-- ================= 新建信息 ================= -->
     <div class="hidden" data-show="tab=info">
-      <div class="form-section">
-        <div class="form-section-title">新建信息</div>
-        <div class="desc-list cols-3">
-          <div class="desc-item"><span class="k">被保企业</span><span class="v">嘉兴丰禾农业服务有限公司</span></div>
-          <div class="desc-item"><span class="k">统一社会信用代码</span><span class="v mono">91330400MA2CX8K21Q</span></div>
-          <div class="desc-item"><span class="k">联系人</span><span class="v">徐建国 · 138****6721</span></div>
-          <div class="desc-item"><span class="k">运行场景</span><span class="v">植保作业 · 农田与城郊</span></div>
-          <div class="desc-item"><span class="k">提交方式</span><span class="v">客户提交</span></div>
-          <div class="desc-item"><span class="k">提交人 / 时间</span><span class="v">周敏 · 2026-12-01 09:40</span></div>
-          <div class="desc-item span-all"><span class="k">需求说明</span><span class="v">用于 2027 年度承保定价，需评估 2 个机型配置、10 台设备的运行风险，期望 12 月底前出具报告。</span></div>
+      <!-- RA-20261207-0007 -->
+      <div class="hidden" data-show="status=auth">
+        <div class="form-section">
+          <div class="form-section-title">新建信息</div>
+          <div class="desc-list cols-3">
+            <div class="desc-item"><span class="k">被保企业</span><span class="v">湖州经纬物流有限公司</span></div>
+            <div class="desc-item"><span class="k">统一社会信用代码</span><span class="v mono">91330502MA2B1X6R4W</span></div>
+            <div class="desc-item"><span class="k">联系人</span><span class="v">吕强 · 137****2210</span></div>
+            <div class="desc-item"><span class="k">运行场景</span><span class="v">城际物流配送</span></div>
+            <div class="desc-item"><span class="k">提交方式</span><span class="v">客户提交</span></div>
+            <div class="desc-item"><span class="k">提交人 / 时间</span><span class="v">周敏 · 2026-12-07 15:40</span></div>
+            <div class="desc-item span-all"><span class="k">需求说明</span><span class="v">用于 2027 年度承保定价，需评估 TX-25/C2 × 3 台设备的运行风险。</span></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">附件</div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>文件</th><th>类型</th><th>大小</th><th>上传时间</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td>企业营业执照.pdf</td><td>企业证照</td><td class="num">2.4 MB</td><td class="nowrap">2026-12-07 15:39</td><td><a data-toast="附件下载已开始（示意）">下载</a></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
-      <div class="form-section">
-        <div class="form-section-title">附件</div>
+
+      <!-- RA-20261202-0006 -->
+      <div class="hidden" data-show="status=collect">
+        <div class="form-section">
+          <div class="form-section-title">新建信息</div>
+          <div class="desc-list cols-3">
+            <div class="desc-item"><span class="k">被保企业</span><span class="v">宁波天巡无人机有限公司</span></div>
+            <div class="desc-item"><span class="k">统一社会信用代码</span><span class="v mono">91330212MA2C9Y4L8R</span></div>
+            <div class="desc-item"><span class="k">联系人</span><span class="v">周航 · 137****5521</span></div>
+            <div class="desc-item"><span class="k">运行场景</span><span class="v">固定航线巡检</span></div>
+            <div class="desc-item"><span class="k">提交方式</span><span class="v">客户提交</span></div>
+            <div class="desc-item"><span class="k">提交人 / 时间</span><span class="v">周敏 · 2026-12-02 10:05</span></div>
+            <div class="desc-item span-all"><span class="k">需求说明</span><span class="v">用于 2027 年度承保定价，需评估 FH-25/C2 × 2、FH-16/C1 × 1 共 3 台设备的运行风险，期望 2027 年 1 月上旬出具报告。</span></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">附件</div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>文件</th><th>类型</th><th>大小</th><th>上传时间</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td>企业营业执照.pdf</td><td>企业证照</td><td class="num">2.2 MB</td><td class="nowrap">2026-12-02 10:04</td><td><a data-toast="附件下载已开始（示意）">下载</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- RA-20261125-0005 -->
+      <div data-show="status=doing,confirm">
+        <div class="form-section">
+          <div class="form-section-title">新建信息</div>
+          <div class="desc-list cols-3">
+            <div class="desc-item"><span class="k">被保企业</span><span class="v">嘉兴丰禾农业服务有限公司</span></div>
+            <div class="desc-item"><span class="k">统一社会信用代码</span><span class="v mono">91330402MA2D3W8Q5V</span></div>
+            <div class="desc-item"><span class="k">联系人</span><span class="v">张岚 · 133****0098</span></div>
+            <div class="desc-item"><span class="k">运行场景</span><span class="v">植保作业 · 农田与城郊</span></div>
+            <div class="desc-item"><span class="k">提交方式</span><span class="v">客户提交</span></div>
+            <div class="desc-item"><span class="k">提交人 / 时间</span><span class="v">周敏 · 2026-11-25 15:30</span></div>
+            <div class="desc-item span-all"><span class="k">需求说明</span><span class="v">用于 2027 年度承保定价，需评估 FW-30/C1 × 2、FW-30/C2 × 1 共 3 台设备的运行风险，期望 12 月 18 日前出具报告。</span></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">附件</div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>文件</th><th>类型</th><th>大小</th><th>上传时间</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td>运行场景说明.docx</td><td>需求附件</td><td class="num">380 KB</td><td class="nowrap">2026-11-25 15:29</td><td><a data-toast="附件下载已开始（示意）">下载</a></td></tr>
+                <tr><td>企业营业执照.pdf</td><td>企业证照</td><td class="num">2.6 MB</td><td class="nowrap">2026-11-25 15:29</td><td><a data-toast="附件下载已开始（示意）">下载</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- RA-20261022-0002 -->
+      <div class="hidden" data-show="status=done">
+        <div class="form-section">
+          <div class="form-section-title">新建信息</div>
+          <div class="desc-list cols-3">
+            <div class="desc-item"><span class="k">被保企业</span><span class="v">舟山蓝海海洋科技有限公司</span></div>
+            <div class="desc-item"><span class="k">统一社会信用代码</span><span class="v mono">91330901MA2H8X1W9C</span></div>
+            <div class="desc-item"><span class="k">联系人</span><span class="v">邵海 · 137****8804</span></div>
+            <div class="desc-item"><span class="k">运行场景</span><span class="v">海洋巡检</span></div>
+            <div class="desc-item"><span class="k">提交方式</span><span class="v">客户提交</span></div>
+            <div class="desc-item"><span class="k">提交人 / 时间</span><span class="v">周敏 · 2026-10-22 14:30</span></div>
+            <div class="desc-item span-all"><span class="k">需求说明</span><span class="v">用于承保定价，需评估 HY-4/C1 × 1 台设备的运行风险。</span></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">附件</div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>文件</th><th>类型</th><th>大小</th><th>上传时间</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td>企业营业执照.pdf</td><td>企业证照</td><td class="num">2.1 MB</td><td class="nowrap">2026-10-22 14:29</td><td><a data-toast="附件下载已开始（示意）">下载</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- RA-20261022-0001 -->
+      <div class="hidden" data-show="status=cancel">
+        <div class="form-section">
+          <div class="form-section-title">新建信息</div>
+          <div class="desc-list cols-3">
+            <div class="desc-item"><span class="k">被保企业</span><span class="v">衢州电力巡检有限公司</span></div>
+            <div class="desc-item"><span class="k">统一社会信用代码</span><span class="v mono">91330802MA2L2A4Z3F</span></div>
+            <div class="desc-item"><span class="k">联系人</span><span class="v">柯明 · 136****5598</span></div>
+            <div class="desc-item"><span class="k">运行场景</span><span class="v">电力巡检</span></div>
+            <div class="desc-item"><span class="k">提交方式</span><span class="v">客户提交</span></div>
+            <div class="desc-item"><span class="k">提交人 / 时间</span><span class="v">周敏 · 2026-10-22 10:20</span></div>
+            <div class="desc-item span-all"><span class="k">需求说明</span><span class="v">用于承保定价，需评估 DL-6/C1 × 1 台设备的运行风险。</span></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">附件</div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>文件</th><th>类型</th><th>大小</th><th>上传时间</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td>企业营业执照.pdf</td><td>企业证照</td><td class="num">2.0 MB</td><td class="nowrap">2026-10-22 10:19</td><td><a data-toast="附件下载已开始（示意）">下载</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 联系记录 ================= -->
+    <div class="hidden" data-show="tab=contacts">
+      <!-- RA-20261125-0005 -->
+      <div data-show="status=doing,confirm">
+        <div class="desc-list cols-3 mb-16">
+          <div class="desc-item"><span class="k">联系次数</span><span class="v num">3 次</span></div>
+          <div class="desc-item"><span class="k">最近一次联系</span><span class="v num">2026-12-03 10:20</span></div>
+          <div class="desc-item"><span class="k">负责销售</span><span class="v">陈可</span></div>
+        </div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>文件</th><th>类型</th><th>大小</th><th>上传时间</th><th>操作</th></tr></thead>
+            <thead><tr><th>时间</th><th>方式</th><th>联系对象</th><th>内容摘要</th><th>结果</th></tr></thead>
             <tbody>
-              <tr><td>被保企业授权书_2026.pdf</td><td>授权书</td><td class="num">1.2 MB</td><td class="nowrap">2026-12-01 09:38</td><td><a data-toast="附件下载已开始（示意）">下载</a></td></tr>
-              <tr><td>运行场景说明.docx</td><td>需求附件</td><td class="num">380 KB</td><td class="nowrap">2026-12-01 09:39</td><td><a data-toast="附件下载已开始（示意）">下载</a></td></tr>
-              <tr><td>企业营业执照.pdf</td><td>企业证照</td><td class="num">2.6 MB</td><td class="nowrap">2026-12-01 09:39</td><td><a data-toast="附件下载已开始（示意）">下载</a></td></tr>
+              <tr><td class="nowrap">2026-12-03 10:20</td><td>电话</td><td>张岚 · 负责人</td><td>说明 FW-30/C2 配置清单缺电池型号，约定补充</td><td><span class="tag tag-blue">待企业回复</span></td></tr>
+              <tr><td class="nowrap">2026-12-01 16:40</td><td>微信</td><td>张岚 · 负责人</td><td>发送资料收集清单与填写说明</td><td><span class="tag tag-green">已确认收到</span></td></tr>
+              <tr><td class="nowrap">2026-11-28 15:50</td><td>电话</td><td>张岚 · 负责人</td><td>告知评估已受理，说明后续资料收集安排</td><td><span class="tag tag-green">已接通</span></td></tr>
             </tbody>
           </table>
         </div>
+        <div class="fs-12 text-3 mt-8">联系记录由负责销售维护，对保险机构可见；不显示平台内部人员信息。</div>
       </div>
-      <div class="form-section">
-        <div class="form-section-title">授权书</div>
-        <div class="desc-list cols-4">
-          <div class="desc-item"><span class="k">有效期</span><span class="v num">2026-12-01 ~ 2027-03-31</span></div>
-          <div class="desc-item"><span class="k">联系许可</span><span class="v">允许联系被保企业</span></div>
-          <div class="desc-item"><span class="k">复用许可</span><span class="v">不允许复用成果</span></div>
-          <div class="desc-item"><span class="k">核对结果</span><span class="v">
-            <span class="tag tag-orange" data-show="status=auth">待核对</span>
-            <span class="tag tag-red hidden" data-show="status=authback">已退回</span>
-            <span class="tag tag-green hidden" data-show="status=docking,doing,confirm,done">已通过 · 2026-12-01 15:10</span>
-            <span class="tag tag-gray hidden" data-show="status=closed">已失效</span>
-          </span></div>
-          <div class="desc-item span-all"><span class="k">授权范围</span><span class="v">嘉兴丰禾农业服务有限公司 · 2 个机型配置 / 10 台设备 · 用于本次风险评估与保险核保引用。</span></div>
+      <!-- RA-20261202-0006 -->
+      <div class="hidden" data-show="status=collect">
+        <div class="desc-list cols-3 mb-16">
+          <div class="desc-item"><span class="k">联系次数</span><span class="v num">3 次</span></div>
+          <div class="desc-item"><span class="k">最近一次联系</span><span class="v num">2026-12-05 14:30</span></div>
+          <div class="desc-item"><span class="k">负责销售 · 下次跟进</span><span class="v">陈可 · <span class="num">2026-12-11</span></span></div>
         </div>
-        <div class="banner banner-error mt-16 hidden" data-show="status=authback">
-          <i data-icon="alert" class="b-icon"></i>
-          <div class="b-body"><div class="b-title">授权书已退回</div>有效期已过且未勾选「联系许可」。请重新上传 2027 年度授权书，核对通过后继续。</div>
-          <span class="b-action"><button class="btn btn-sm" data-open="modal-auth"><i data-icon="upload"></i>重新上传</button></span>
-        </div>
-      </div>
-      <div class="form-section">
-        <div class="form-section-title">授权撤回</div>
-        <div class="fs-12 text-2 mb-8">保险管理员可上传撤回通知，平台停止后续工作；已产生费用按合同约定处理。撤回记录对双方可见。</div>
-        <button class="btn btn-danger" data-open="modal-revoke"><i data-icon="upload"></i>上传撤回通知</button>
-        <div class="table-wrap mt-16">
+        <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>时间</th><th>操作人</th><th>说明</th><th>附件</th></tr></thead>
+            <thead><tr><th>时间</th><th>方式</th><th>联系对象</th><th>内容摘要</th><th>结果</th></tr></thead>
             <tbody>
-              <tr><td class="text-3 nowrap">—</td><td class="text-3">暂无记录</td><td class="text-3">未发起授权撤回</td><td class="text-3">—</td></tr>
+              <tr><td class="nowrap">2026-12-05 14:30</td><td>电话</td><td>周航 · 技术经理</td><td>确认 FH-16/C1 配置清单与运行数据，约定补充</td><td><span class="tag tag-blue">待企业回复</span></td></tr>
+              <tr><td class="nowrap">2026-12-02 15:20</td><td>微信</td><td>周航 · 技术经理</td><td>发送资料收集清单与填写说明</td><td><span class="tag tag-green">已确认收到</span></td></tr>
+              <tr><td class="nowrap">2026-12-02 11:00</td><td>电话</td><td>周航 · 技术经理</td><td>告知评估已受理，说明后续资料收集安排</td><td><span class="tag tag-green">已接通</span></td></tr>
             </tbody>
           </table>
         </div>
+        <div class="fs-12 text-3 mt-8">联系记录由负责销售维护，对保险机构可见；不显示平台内部人员信息。</div>
+      </div>
+      <!-- RA-20261022-0002 -->
+      <div class="hidden" data-show="status=done">
+        <div class="desc-list cols-3 mb-16">
+          <div class="desc-item"><span class="k">联系次数</span><span class="v num">2 次</span></div>
+          <div class="desc-item"><span class="k">最近一次联系</span><span class="v num">2026-10-28 11:00</span></div>
+          <div class="desc-item"><span class="k">负责销售</span><span class="v">陈可</span></div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>时间</th><th>方式</th><th>联系对象</th><th>内容摘要</th><th>结果</th></tr></thead>
+            <tbody>
+              <tr><td class="nowrap">2026-10-28 11:00</td><td>电话</td><td>邵海 · 联系人</td><td>确认技术参数表与历史飞行数据已收齐</td><td><span class="tag tag-green">已接通</span></td></tr>
+              <tr><td class="nowrap">2026-10-26 10:30</td><td>微信</td><td>邵海 · 联系人</td><td>发送资料收集清单与填写说明</td><td><span class="tag tag-green">已确认收到</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fs-12 text-3 mt-8">评估已完成，联系记录为只读。</div>
+      </div>
+      <div class="empty hidden" data-show="status=auth,cancel">
+        <div class="e-icon"><i data-icon="message"></i></div>
+        <div class="e-title">暂无联系记录</div>
+        <div><span data-show="status=auth">平台受理后，由负责销售陈可联系被保企业，联系记录显示在这里。</span><span class="hidden" data-show="status=cancel">评估已取消，未产生联系记录。</span></div>
       </div>
     </div>
 
-    <div class="hidden" data-show="tab=contacts">
-      <div class="desc-list cols-3 mb-16">
-        <div class="desc-item"><span class="k">联系次数</span><span class="v num">3 次</span></div>
-        <div class="desc-item"><span class="k">最近一次联系</span><span class="v num">2026-12-02 10:20</span></div>
-        <div class="desc-item"><span class="k">负责销售</span><span class="v">陆晨</span></div>
-      </div>
-      <div class="table-wrap">
-        <table class="table">
-          <thead><tr><th>时间</th><th>方式</th><th>联系对象</th><th>内容摘要</th><th>结果</th></tr></thead>
-          <tbody>
-            <tr>
-              <td class="nowrap">2026-12-02 10:20</td><td>电话</td><td>徐建国 · 企业负责人</td>
-              <td>说明资料清单，约定补充配置清单与铭牌照片</td><td><span class="tag tag-blue">待企业回复</span></td>
-            </tr>
-            <tr>
-              <td class="nowrap">2026-12-01 16:40</td><td>微信</td><td>徐建国 · 企业负责人</td>
-              <td>发送资料收集清单与填写说明</td><td><span class="tag tag-green">已确认收到</span></td>
-            </tr>
-            <tr>
-              <td class="nowrap">2026-12-01 15:50</td><td>电话</td><td>徐建国 · 企业负责人</td>
-              <td>告知评估已受理，说明后续资料收集安排</td><td><span class="tag tag-green">已接通</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="fs-12 text-3 mt-8">联系记录由负责销售维护，对保险机构可见；不显示平台内部人员信息。</div>
-    </div>
-
+    <!-- ================= 评估资料 ================= -->
     <div class="hidden" data-show="tab=materials">
-      <div class="banner banner-info mb-16">
+      <div class="banner banner-info mb-16" data-show="status=collect,doing,confirm,done">
         <i data-icon="info" class="b-icon"></i>
         <div class="b-body">资料由平台销售按企业信息录入并维护；保险机构可补充资料或对录入内容提出异议，复核通过后更新状态。</div>
       </div>
-      <div class="flex gap-8 mb-16">
-        <button class="btn" data-open="modal-upload"><i data-icon="upload"></i>上传补充资料</button>
-        <button class="btn" data-open="modal-objection"><i data-icon="message"></i>提出异议</button>
+      <div class="flex gap-8 mb-16" data-show="status=collect,doing,confirm,done,cancel">
+        <button class="btn" data-open="modal-upload" data-enable-when="status=collect,doing,confirm"><i data-icon="upload"></i>上传补充资料</button>
+        <button class="btn" data-open="modal-objection" data-enable-when="status=collect,doing,confirm"><i data-icon="message"></i>提出异议</button>
         <button class="btn" data-toast="资料模板已下载（示意）"><i data-icon="download"></i>下载模板</button>
+        <span class="fs-12 text-3 hidden" data-show="status=done,cancel">评估已完成 / 已取消，资料为只读，不能再上传或提出异议。</span>
       </div>
-      <div class="table-wrap">
-        <table class="table">
-          <thead><tr><th>资料项</th><th>关联配置</th><th>版本</th><th>复核状态</th><th>退回原因</th><th>更新时间</th><th>操作</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>技术参数表</td><td>FH-25</td><td>V2</td>
-              <td><span class="tag tag-green">已通过</span></td><td class="text-3">—</td>
-              <td class="nowrap">2026-12-03 16:20</td><td><a data-toast="资料详情（示意）">查看</a></td>
-            </tr>
-            <tr class="row-warning">
-              <td>配置清单</td><td>FH-16</td><td>V1</td>
-              <td><span class="tag tag-red">已退回</span></td><td class="text-3">缺少电池型号</td>
-              <td class="nowrap">2026-12-03 14:05</td><td><a data-open="modal-upload">重新上传</a></td>
-            </tr>
-            <tr>
-              <td>运行数据</td><td>FH-25</td><td>V1</td>
-              <td><span class="tag tag-orange">待复核</span></td><td class="text-3">—</td>
-              <td class="nowrap">2026-12-04 09:10</td><td><a data-open="modal-objection">提出异议</a></td>
-            </tr>
-            <tr>
-              <td>历史飞行数据</td><td>FH-25 / FH-16</td><td>V1</td>
-              <td><span class="tag tag-green">已通过</span></td><td class="text-3">—</td>
-              <td class="nowrap">2026-12-02 11:30</td><td><a data-toast="资料详情（示意）">查看</a></td>
-            </tr>
-            <tr>
-              <td>授权书</td><td>全部配置</td><td>V1</td>
-              <td><span class="tag tag-green">已通过</span></td><td class="text-3">—</td>
-              <td class="nowrap">2026-12-01 15:10</td><td><a data-toast="授权书预览（示意）">查看</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="fs-12 text-3 mt-8">不展示平台补做的技术数据与原始结果；附件仅显示「已录入 / 缺失」。</div>
-    </div>
 
-    <div class="hidden" data-show="tab=requests">
-      <div class="flex-between mb-16">
-        <div class="fs-12 text-2">运营发起后可在本页下载模板、上传响应；默认截止日 7 天，逾期前会发送站内消息与短信提醒。</div>
-        <span class="tag tag-orange">2 项待响应</span>
+      <!-- RA-20261125-0005 -->
+      <div data-show="status=doing,confirm">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>资料项</th><th>关联配置</th><th>版本</th><th>复核状态</th><th>退回原因</th><th>更新时间</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td>技术参数表</td><td>FW-30/C1</td><td>V2</td><td><span class="tag tag-green">已通过</span></td><td class="text-3">—</td><td class="nowrap">2026-12-03 16:20</td><td><a data-toast="资料详情（示意）">查看</a></td></tr>
+              <tr class="row-warning"><td>配置清单</td><td>FW-30/C2</td><td>V1</td><td><span class="tag tag-red">已退回</span></td><td class="text-3">缺少电池型号与数量</td><td class="nowrap">2026-12-03 14:05</td><td><a data-open="modal-upload">重新上传</a></td></tr>
+              <tr><td>维护记录补充（2026 年）</td><td>FW-30/C1</td><td>V1</td><td><span class="tag tag-orange">待复核</span></td><td class="text-3">—</td><td class="nowrap">2026-12-06 09:10</td><td><a data-toast="资料详情（示意）">查看</a></td></tr>
+              <tr><td>运行数据补充说明</td><td>FW-30/C1</td><td>V1</td><td><span class="tag tag-green">已通过</span></td><td class="text-3">—</td><td class="nowrap">2026-12-05 10:00</td><td><a data-toast="资料详情（示意）">查看</a></td></tr>
+              <tr><td>历史飞行数据</td><td>FW-30/C1 / FW-30/C2</td><td>V1</td><td><span class="tag tag-green">已通过</span></td><td class="text-3">—</td><td class="nowrap">2026-12-02 11:30</td><td><a data-toast="资料详情（示意）">查看</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fs-12 text-3 mt-8">资料齐备度：FW-30/C1 5 / 5 项，FW-30/C2 4 / 5 项（配置清单已退回）。不展示平台补做的技术数据与原始结果；附件仅显示「已录入 / 缺失」。</div>
       </div>
-      <div class="table-wrap">
-        <table class="table">
-          <thead><tr><th>请求编号</th><th>类型</th><th>资料项</th><th>说明</th><th>截止日</th><th>状态</th><th>操作</th></tr></thead>
-          <tbody>
-            <tr class="row-warning">
-              <td class="mono">SR-20261204-0002</td><td>补充资料</td><td>配置清单（FH-16）</td>
-              <td class="text-3">补充电池型号与数量</td>
-              <td class="nowrap">2026-12-11</td>
-              <td><span class="tag tag-orange">待响应</span></td>
-              <td><a data-toast="补充资料模板已下载（示意）">下载模板</a> <a data-open="modal-upload">上传响应</a></td>
-            </tr>
-            <tr>
-              <td class="mono">SR-20261202-0001</td><td>送样</td><td>FH-25 送样检测</td>
-              <td class="text-3">送样 1 台，附送样清单</td>
-              <td class="nowrap">2026-12-09</td>
-              <td><span class="tag tag-blue">已上传 · 待复核</span></td>
-              <td><a data-toast="已上传文件（示意）">查看上传</a></td>
-            </tr>
-            <tr>
-              <td class="mono">SR-20261128-0003</td><td>补充资料</td><td>运行数据补充说明</td>
-              <td class="text-3">补充近 12 个月飞行小时统计</td>
-              <td class="nowrap">2026-12-05</td>
-              <td><span class="tag tag-green">已通过</span></td>
-              <td><a data-toast="请求详情（示意）">查看</a></td>
-            </tr>
-          </tbody>
-        </table>
+
+      <!-- RA-20261202-0006 -->
+      <div class="hidden" data-show="status=collect">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>资料项</th><th>关联配置</th><th>版本</th><th>复核状态</th><th>退回原因</th><th>更新时间</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td>技术参数表</td><td>FH-25/C2</td><td>V1</td><td><span class="tag tag-green">已通过</span></td><td class="text-3">—</td><td class="nowrap">2026-12-03 15:00</td><td><a data-toast="资料详情（示意）">查看</a></td></tr>
+              <tr><td>配置清单</td><td>FH-25/C2</td><td>V1</td><td><span class="tag tag-orange">待复核</span></td><td class="text-3">—</td><td class="nowrap">2026-12-04 10:30</td><td><a data-toast="资料详情（示意）">查看</a></td></tr>
+              <tr class="row-warning"><td>运行数据</td><td>FH-25/C2</td><td>V1</td><td><span class="tag tag-red">已退回</span></td><td class="text-3">缺少近 12 个月飞行小时统计</td><td class="nowrap">2026-12-04 16:10</td><td><a data-open="modal-upload">重新上传</a></td></tr>
+              <tr><td>历史飞行数据</td><td>FH-25/C2</td><td>V1</td><td><span class="tag tag-green">已通过</span></td><td class="text-3">—</td><td class="nowrap">2026-12-03 11:30</td><td><a data-toast="资料详情（示意）">查看</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fs-12 text-3 mt-8">资料齐备度：FH-25/C2 3 / 5 项。FH-16/C1 尚未建立项目，资料待销售联系被保企业收集；附件仅显示「已录入 / 缺失」。</div>
       </div>
-      <div class="card outline mt-16">
-        <div class="card-header"><h2>送样要求</h2><span class="tag tag-blue">SR-20261202-0001</span></div>
-        <div class="desc-list cols-3">
-          <div class="desc-item"><span class="k">送样数量</span><span class="v">FH-25 × 1 台（含电池 2 组）</span></div>
-          <div class="desc-item"><span class="k">送样地址</span><span class="v">杭州市滨江区检测实验室 · 收样组</span></div>
-          <div class="desc-item"><span class="k">截止日</span><span class="v num">2026-12-09</span></div>
-          <div class="desc-item"><span class="k">联系人</span><span class="v">陆晨 · 0571-8****210</span></div>
-          <div class="desc-item span-all"><span class="k">送样说明</span><span class="v">送样前请确认设备清洁、电池电量低于 30%，并附送样清单与序列号；运输由本机构安排。</span></div>
+
+      <!-- RA-20261022-0002 -->
+      <div class="hidden" data-show="status=done">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>资料项</th><th>关联配置</th><th>版本</th><th>复核状态</th><th>退回原因</th><th>更新时间</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td>技术参数表</td><td>HY-4/C1</td><td>V1</td><td><span class="tag tag-green">已通过</span></td><td class="text-3">—</td><td class="nowrap">2026-10-28 14:00</td><td><a data-toast="资料详情（示意）">查看</a></td></tr>
+              <tr><td>历史飞行数据</td><td>HY-4/C1</td><td>V1</td><td><span class="tag tag-green">已通过</span></td><td class="text-3">—</td><td class="nowrap">2026-10-28 11:00</td><td><a data-toast="资料详情（示意）">查看</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fs-12 text-3 mt-8">资料齐备度 100%（5 / 5 项）。</div>
+      </div>
+
+      <!-- RA-20261022-0001 -->
+      <div class="hidden" data-show="status=cancel">
+        <div class="empty">
+          <div class="e-icon"><i data-icon="file"></i></div>
+          <div class="e-title">暂无评估资料</div>
+          <div>评估已取消，未产生评估资料记录。</div>
         </div>
       </div>
+
+      <div class="empty hidden" data-show="status=auth">
+        <div class="e-icon"><i data-icon="file"></i></div>
+        <div class="e-title">暂无评估资料</div>
+        <div>平台受理后，平台销售开始收集并录入被保企业资料，复核状态与退回原因显示在这里。</div>
+      </div>
     </div>
 
+    <!-- ================= 补充资料请求 ================= -->
+    <div class="hidden" data-show="tab=materials">
+      <!-- 履约中 · RA-20261125-0005 -->
+      <div data-show="status=doing">
+        <div class="flex-between mb-16">
+          <div class="fs-12 text-2">运营发起后可在本页下载模板、上传响应；默认截止日 7 天，逾期前会发送站内消息与短信提醒。</div>
+          <span class="tag tag-orange">2 项待响应（其中 1 项逾期）</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>请求编号</th><th>类型</th><th>资料项</th><th>说明</th><th>截止日</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr class="row-warning">
+                <td class="mono">SUP-2026-0021</td><td>补充资料</td><td>历史出险与理赔记录（FW-30/C1）</td>
+                <td class="text-3">补充近 3 年出险与理赔明细</td>
+                <td class="nowrap">2026-12-06</td>
+                <td><span class="tag tag-red">待响应 · 逾期 2 天</span></td>
+                <td><a data-toast="补充资料模板已下载（示意）">下载模板</a> <a data-open="modal-upload">上传响应</a></td>
+              </tr>
+              <tr class="row-warning">
+                <td class="mono">SUP-2026-0024</td><td>补充资料</td><td>配置清单（FW-30/C2）</td>
+                <td class="text-3">补充电池型号与数量</td>
+                <td class="nowrap">2026-12-11</td>
+                <td><span class="tag tag-orange">待响应</span></td>
+                <td><a data-toast="补充资料模板已下载（示意）">下载模板</a> <a data-open="modal-upload">上传响应</a></td>
+              </tr>
+              <tr>
+                <td class="mono">SUP-2026-0022</td><td>补充资料</td><td>维护记录补充（2026 年，FW-30/C1）</td>
+                <td class="text-3">补充本年度维护保养记录</td>
+                <td class="nowrap">2026-12-10</td>
+                <td><span class="tag tag-blue">待复核</span></td>
+                <td><a data-toast="已上传文件（示意）">查看上传</a></td>
+              </tr>
+              <tr>
+                <td class="mono">SUP-2026-0025</td><td>送样</td><td>FW-30/C1 送样检测</td>
+                <td class="text-3">送样 1 台，附送样清单</td>
+                <td class="nowrap">2026-12-09</td>
+                <td><span class="tag tag-blue">待复核</span></td>
+                <td><a data-toast="已上传文件（示意）">查看上传</a></td>
+              </tr>
+              <tr>
+                <td class="mono">SUP-2026-0026</td><td>补充资料</td><td>运行数据补充说明（FW-30/C1）</td>
+                <td class="text-3">补充近 12 个月飞行小时统计</td>
+                <td class="nowrap">2026-12-05</td>
+                <td><span class="tag tag-green">已通过</span></td>
+                <td><a data-toast="请求详情（示意）">查看</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card outline mt-16">
+          <div class="card-header"><h2>送样要求</h2><span class="tag tag-blue">SUP-2026-0025</span></div>
+          <div class="desc-list cols-3">
+            <div class="desc-item"><span class="k">送样数量</span><span class="v">FW-30/C1 × 1 台（含电池 2 组）</span></div>
+            <div class="desc-item"><span class="k">送样地址</span><span class="v">杭州市滨江区检测实验室 · 收样组</span></div>
+            <div class="desc-item"><span class="k">截止日</span><span class="v num">2026-12-09</span></div>
+            <div class="desc-item"><span class="k">联系人</span><span class="v">陈可 · 139****5530</span></div>
+            <div class="desc-item span-all"><span class="k">送样说明</span><span class="v">送样前请确认设备清洁、电池电量低于 30%，并附送样清单与序列号；运输由本机构安排。</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="empty hidden" data-show="status=confirm,done">
+        <div class="e-icon"><i data-icon="check-circle"></i></div>
+        <div class="e-title">补充资料请求已全部处理</div>
+        <div>当前没有待响应的补充资料请求或送样要求。</div>
+      </div>
+      <div class="empty hidden" data-show="status=auth,collect,cancel">
+        <div class="e-icon"><i data-icon="inbox"></i></div>
+        <div class="e-title">暂无补充资料请求</div>
+        <div><span data-show="status=auth">平台受理并建立评估项目后，运营如需补充资料或送样会在这里发起请求。</span><span class="hidden" data-show="status=collect">运营复核资料后如需补充或送样，会在这里发起请求。</span><span class="hidden" data-show="status=cancel">评估已取消，不再发起补充资料请求。</span></div>
+      </div>
+    </div>
+
+    <!-- ================= 结果与报告 ================= -->
     <div class="hidden" data-show="tab=result">
       <div class="banner banner-lock mb-16">
         <i data-icon="lock" class="b-icon"></i>
         <div class="b-body">保险端仅展示核保所需的最终结果与报告，不展示原始数据、仿真或计算结果、中间指标数值与分包方信息；只显示团队名称与负责销售。</div>
       </div>
 
-      <div class="empty" data-show="status=auth,authback,docking,doing">
+      <div class="empty hidden" data-show="status=auth,collect,doing">
         <div class="e-icon"><i data-icon="lock"></i></div>
         <div class="e-title">报告未出具</div>
-        <div>各配置报告审核通过并进入「待确认」后，这里显示报告目录与指标清单；确认交付后开放指标卡与报告下载。</div>
+        <div>各配置报告审核通过并进入「待确认交付」后，这里显示报告目录与指标清单；确认交付后开放指标卡与报告下载。</div>
       </div>
 
-      <div data-show="status=confirm">
+      <div class="hidden" data-show="status=confirm">
         <div class="card outline">
-          <div class="card-header"><h2>结果预告</h2><span class="tag tag-orange">待确认</span></div>
+          <div class="card-header"><h2>结果预告</h2><span class="tag tag-orange">待完成</span></div>
           <div class="desc-list cols-2">
             <div class="desc-item"><span class="k">报告目录</span><span class="v">1 检测认证 / 2 可靠性分析 / 3 UQ 复合风险 / 4 SORA 风险 / 5 综合评定</span></div>
             <div class="desc-item"><span class="k">本报告包含的指标</span><span class="v">Pf（失效概率）、T（单次作业时长）、λ（等效失效率）、峰值伤亡率、五级综合评定、95% 置信区间</span></div>
-            <div class="desc-item"><span class="k">报告状态</span><span class="v"><span class="tag tag-orange">报告已出具 · 待确认</span></span></div>
-            <div class="desc-item"><span class="k">下一步</span><span class="v">联系平台负责销售确认交付条件；确认后报告对本机构开放。</span></div>
+            <div class="desc-item"><span class="k">报告状态</span><span class="v"><span class="tag tag-orange">待签发</span></span></div>
+            <div class="desc-item"><span class="k">下一步</span><span class="v">联系负责销售陈可确认交付条件；确认后报告对本机构开放。</span></div>
           </div>
           <div class="banner banner-warning mt-16">
             <i data-icon="alert" class="b-icon"></i>
@@ -604,71 +969,68 @@
         </div>
       </div>
 
-      <div data-show="status=done">
+      <div class="hidden" data-show="status=done">
         <div class="grid-4 mb-16">
           <div class="result-card accent-blue">
             <div class="rc-label">Pf<span>失效概率</span></div>
-            <div class="rc-value num">0.08<small>[0.05, 0.12]</small></div>
+            <div class="rc-value num">0.052<small>[0.031, 0.078]</small></div>
             <div class="rc-sub">95% 置信区间</div>
           </div>
           <div class="result-card accent-blue">
             <div class="rc-label">T<span>单次作业时长</span></div>
-            <div class="rc-value num">0.5<small>h</small></div>
+            <div class="rc-value num">0.4<small>h</small></div>
             <div class="rc-sub">按运行信息取值</div>
           </div>
           <div class="result-card accent-blue">
             <div class="rc-label">λ<span>等效失效率</span></div>
-            <div class="rc-value num">0.167<small>次/h</small></div>
-            <div class="rc-sub">飞行小时口径</div>
+            <div class="rc-value num">0.13<small>次/h</small></div>
+            <div class="rc-sub">λ = Pf ÷ T，飞行小时口径</div>
           </div>
-          <div class="result-card accent-red">
+          <div class="result-card accent-blue">
             <div class="rc-label">峰值伤亡率<span>每飞行小时</span></div>
-            <div class="rc-value num">3.25×10⁻⁷</div>
-            <div class="rc-sub">95% 区间上限水平</div>
+            <div class="rc-value num">1.8×10⁻⁷</div>
+            <div class="rc-sub">点估计</div>
           </div>
-          <div class="result-card accent-orange">
+          <div class="result-card accent-blue">
             <div class="rc-label">比值<span>峰值 / 目标线</span></div>
-            <div class="rc-value num">32.5<small>%</small></div>
+            <div class="rc-value num">18.0<small>%</small></div>
             <div class="rc-sub">目标线 1.0×10⁻⁶</div>
           </div>
-          <div class="result-card accent-orange">
+          <div class="result-card accent-green">
             <div class="rc-label">五级评定<span>综合风险</span></div>
-            <div class="rc-value level-mid">中高</div>
+            <div class="rc-value level-low">中低</div>
             <div class="rc-sub">低 / 中低 / 中 / 中高 / 高</div>
           </div>
-          <div class="result-card accent-red">
+          <div class="result-card accent-blue">
             <div class="rc-label">区间上限<span>95% 区间</span></div>
-            <div class="rc-value level-high">超线</div>
-            <div class="rc-sub">区间上限等级高于点估计</div>
+            <div class="rc-value num">2.6×10⁻⁷</div>
+            <div class="rc-sub">占目标线 26.0%，未超线</div>
           </div>
-          <div class="result-card accent-red">
+          <div class="result-card accent-green">
             <div class="rc-label">区间跨级<span>区间完整性</span></div>
-            <div class="rc-value level-high">跨级</div>
-            <div class="rc-sub">下界「中」、上界「超线」</div>
+            <div class="rc-value level-low">未跨级</div>
+            <div class="rc-sub">区间上、下界均在「中低」</div>
           </div>
         </div>
+        <div class="fs-12 text-3 mb-16">分级口径：比值（峰值伤亡率 ÷ 目标线）低于 10% 为低，10%～30% 为中低，30%～60% 为中，60%～100% 为中高，100% 及以上为高；区间上、下界按同一口径分级。</div>
 
         <div class="card outline">
           <div class="card-header"><h2>评估报告</h2><span class="tag tag-green">已签发</span></div>
           <div class="desc-list cols-3">
-            <div class="desc-item"><span class="k">报告编号</span><span class="v mono">ZS-CR-2026-0001</span></div>
-            <div class="desc-item"><span class="k">当前版本</span><span class="v">V2</span></div>
-            <div class="desc-item"><span class="k">签发日期</span><span class="v num">2026-12-04</span></div>
-            <div class="desc-item"><span class="k">客户可见时间</span><span class="v num">2026-12-05 10:20</span></div>
-            <div class="desc-item"><span class="k">负责销售</span><span class="v">陆晨</span></div>
-            <div class="desc-item"><span class="k">报告状态</span><span class="v"><span class="tag tag-green">已完成 · 已交付</span></span></div>
+            <div class="desc-item"><span class="k">报告编号</span><span class="v mono">ZS-IP-2026-0003</span></div>
+            <div class="desc-item"><span class="k">当前版本</span><span class="v">V1</span></div>
+            <div class="desc-item"><span class="k">签发日期</span><span class="v num">2026-11-12</span></div>
+            <div class="desc-item"><span class="k">交付</span><span class="v">邮件 · 周敏 · <span class="num">2026-11-20</span></span></div>
+            <div class="desc-item"><span class="k">负责销售</span><span class="v">陈可</span></div>
+            <div class="desc-item"><span class="k">报告状态</span><span class="v"><span class="tag tag-green">已交付</span></span></div>
           </div>
           <div class="table-wrap mt-16">
             <table class="table">
               <thead><tr><th>版本</th><th>状态</th><th>签发日期</th><th>说明</th><th>操作</th></tr></thead>
               <tbody>
                 <tr>
-                  <td>V2</td><td><span class="tag tag-green">当前有效</span></td><td class="nowrap">2026-12-04</td>
-                  <td class="text-3">换版后重新出具，替换 V1</td><td><a data-toast="报告预览（示意）：PDF 阅读器">预览</a></td>
-                </tr>
-                <tr>
-                  <td>V1</td><td><span class="tag tag-gray">已换版</span></td><td class="nowrap">2026-12-03</td>
-                  <td class="text-3">旧版仍可查看</td><td><a data-toast="旧版报告预览（示意）">预览</a></td>
+                  <td>V1</td><td><span class="tag tag-green">已交付</span></td><td class="nowrap">2026-11-12</td>
+                  <td class="text-3">首版，当前唯一版本</td><td><a data-toast="报告预览（示意）：PDF 阅读器">预览</a></td>
                 </tr>
               </tbody>
             </table>
@@ -682,67 +1044,11 @@
         </div>
       </div>
 
-      <div class="empty" data-show="status=closed">
+      <div class="empty hidden" data-show="status=cancel">
         <div class="e-icon"><i data-icon="lock"></i></div>
-        <div class="e-title">评估已关闭</div>
-        <div>需求关闭后不再出具报告；如已出具报告，历史版本仍可在报告中心查看。</div>
+        <div class="e-title">评估已取消</div>
+        <div>评估取消后不再出具报告；如已出具报告，历史版本仍可在报告中心查看。</div>
       </div>
-    </div>
-  </div>
-</div>
-
-<div class="mask" id="modal-auth">
-  <div class="modal">
-    <div class="modal-header"><h2>重新上传授权书</h2><span class="modal-close" data-close>×</span></div>
-    <div class="modal-body">
-      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">重新上传后由运营重新核对；核对期间评估保持「授权退回」，核对通过后转为「平台对接中」。</div></div>
-      <div class="field">
-        <label><span class="req">*</span>授权书文件</label>
-        <input class="input" type="file">
-        <div class="fs-12 text-3 mt-8">支持 PDF，须载明授权范围、有效期、联系许可与复用许可。</div>
-      </div>
-      <div class="grid-2 mt-16">
-        <div class="field"><label><span class="req">*</span>有效期开始</label><input class="input num" value="2026-12-08"></div>
-        <div class="field"><label><span class="req">*</span>有效期截止</label><input class="input num" value="2027-12-31"></div>
-      </div>
-      <div class="field mt-16">
-        <label>说明</label>
-        <textarea class="textarea" placeholder="请说明重新上传原因或授权范围变化"></textarea>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn" data-close>取消</button>
-      <button class="btn btn-primary" data-close data-toast="授权书已重新提交，等待平台运营核对（示意）">提交核对</button>
-    </div>
-  </div>
-</div>
-
-<div class="mask" id="modal-revoke">
-  <div class="modal">
-    <div class="modal-header"><h2>上传授权撤回通知</h2><span class="modal-close" data-close>×</span></div>
-    <div class="modal-body">
-      <div class="banner banner-error"><i data-icon="x-circle" class="b-icon"></i><div class="b-body">撤回后平台停止后续检测与报告工作，评估由平台关闭；已产生的费用按合同约定处理。</div></div>
-      <div class="field">
-        <label><span class="req">*</span>撤回通知文件</label>
-        <input class="input" type="file">
-      </div>
-      <div class="field mt-16">
-        <label><span class="req">*</span>撤回原因</label>
-        <select class="select">
-          <option>被保企业撤回授权</option>
-          <option>项目终止</option>
-          <option>授权范围调整</option>
-          <option>其他</option>
-        </select>
-      </div>
-      <div class="field mt-16">
-        <label>说明</label>
-        <textarea class="textarea" placeholder="请补充撤回说明"></textarea>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn" data-close>取消</button>
-      <button class="btn btn-danger-solid" data-close data-toast="撤回通知已提交，平台将停止后续工作（示意）">确认撤回</button>
     </div>
   </div>
 </div>
@@ -751,12 +1057,12 @@
   <div class="modal">
     <div class="modal-header"><h2>上传补充资料 / 响应</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
-      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">上传后状态变为「已上传」，平台运营复核通过或退回并附原因；请按模板要求命名文件。</div></div>
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">上传后状态变为「待复核」，平台运营复核通过或退回并附原因；请按模板要求命名文件。</div></div>
       <div class="field">
         <label><span class="req">*</span>对应请求 / 资料项</label>
         <select class="select">
-          <option>SR-20261204-0002 · 配置清单（FH-16）</option>
-          <option>SR-20261202-0001 · FH-25 送样检测</option>
+          <option>SUP-2026-0021 · 历史出险与理赔记录（FW-30/C1）</option>
+          <option>SUP-2026-0024 · 配置清单（FW-30/C2，补电池型号与数量）</option>
           <option>其他资料补充</option>
         </select>
       </div>
@@ -785,9 +1091,9 @@
       <div class="field">
         <label><span class="req">*</span>资料项</label>
         <select class="select">
-          <option>运行数据（FH-25）</option>
-          <option>技术参数表（FH-25）</option>
-          <option>历史飞行数据（FH-25 / FH-16）</option>
+          <option>技术参数表（FW-30/C1）</option>
+          <option>运行数据补充说明（FW-30/C1）</option>
+          <option>历史飞行数据（FW-30/C1 / FW-30/C2）</option>
           <option>其他</option>
         </select>
       </div>
@@ -803,6 +1109,18 @@
   </div>
 </div>
 
+<script>
+/* 进度条：按 data-flow（当前所在步骤 1~7；8 = 全部完成）生成，步骤名取项目的 7 个主流程状态 */
+(function () {
+  var L = ["待受理", "已受理", "资料复核与补充中", "进行中", "报告审核中", "待确认交付", "已完成"];
+  document.querySelectorAll("[data-flow]").forEach(function (el) {
+    var n = Number(el.getAttribute("data-flow"));
+    el.innerHTML = L.map(function (t, i) {
+      return '<div class="step' + (i + 1 < n ? " done" : i + 1 === n ? " active" : "") + '"><span class="circle">' + (i + 1) + '</span><span class="s-title">' + t + "</span></div>";
+    }).join("");
+  });
+})();
+</script>
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
 </body>

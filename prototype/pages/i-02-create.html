@@ -12,13 +12,13 @@
     <span class="ss-label">流程状态演示：</span>
     <span class="ss-btn active" data-wizard-goto="ins:1">① 被保企业</span>
     <span class="ss-btn" data-wizard-goto="ins:2">② 被保机型</span>
-    <span class="ss-btn" data-wizard-goto="ins:3">③ 授权承诺</span>
+    <span class="ss-btn" data-wizard-goto="ins:3">③ 说明与附件</span>
     <span class="ss-btn" data-wizard-goto="ins:4">④ 提交成功</span>
   </div>
   <div class="page-header">
     <div>
       <h1>新建评估</h1>
-      <div class="desc">服务固定为⑤综合风险分析；一台机型拆分为一张服务单，提交后进入资料收集，由平台销售联系被保企业补齐资料。</div>
+      <div class="desc">服务固定为⑤综合风险分析；一个机型配置对应一个项目。提交后由平台销售受理，进入资料收集，由负责销售联系被保企业补齐资料。</div>
     </div>
     <div class="actions">
       <a class="btn" href="i-03-assessments.html">返回评估列表</a>
@@ -28,30 +28,30 @@
   <div class="steps" data-wizard="ins">
     <div class="step" data-wizard-goto="ins:1"><span class="circle">1</span><span class="s-title">被保企业</span></div>
     <div class="step" data-wizard-goto="ins:2"><span class="circle">2</span><span class="s-title">被保机型</span></div>
-    <div class="step" data-wizard-goto="ins:3"><span class="circle">3</span><span class="s-title">授权承诺</span></div>
+    <div class="step" data-wizard-goto="ins:3"><span class="circle">3</span><span class="s-title">说明与附件</span></div>
   </div>
 
   <div data-wizard-panel="ins" data-step="1">
     <div class="card">
-      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">被保企业不进入平台，由保险机构代为录入资料并取得授权；企业名称与统一社会信用代码需与营业执照一致。</div></div>
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">被保企业不进入平台，由保险机构代为录入资料；企业名称与统一社会信用代码需与营业执照一致。</div></div>
       <div class="form-section">
         <div class="form-section-title">被保企业信息</div>
         <div class="form-grid">
           <div class="field">
             <label><span class="req">*</span>企业名称</label>
-            <input class="input" value="嘉兴丰禾农业服务有限公司">
+            <input class="input" id="f-name" placeholder="请输入被保企业全称，与营业执照一致">
           </div>
           <div class="field">
             <label><span class="req">*</span>统一社会信用代码</label>
-            <input class="input mono" value="91330402MA2CX9L21R">
+            <input class="input mono" id="f-uscc" placeholder="18 位统一社会信用代码">
           </div>
           <div class="field">
             <label><span class="req">*</span>联系人</label>
-            <input class="input" value="徐建国">
+            <input class="input" id="f-contact" placeholder="请输入被保企业联系人姓名">
           </div>
           <div class="field">
             <label><span class="req">*</span>手机号</label>
-            <input class="input" value="139****5518">
+            <input class="input" id="f-phone" placeholder="请输入联系人手机号">
             <div class="help">用于平台线下联系，被保企业不会获得平台账号</div>
           </div>
         </div>
@@ -60,69 +60,61 @@
     <div class="footer-bar">
       <span class="left">服务已固定为⑤综合风险分析</span>
       <a class="btn" href="i-03-assessments.html">取消</a>
-      <button class="btn btn-primary" data-wizard-next="ins">下一步</button>
+      <button class="btn btn-primary" data-wizard-next="ins" data-validate="1">下一步</button>
     </div>
   </div>
 
   <div class="hidden" data-wizard-panel="ins" data-step="2">
     <div class="card">
-      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">可添加多台机型；平台按“一机型一服务单”拆分，本单 2 台机型将拆分为 2 张服务单。</div></div>
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body" id="model-banner">可添加多个机型配置；平台按“一个机型配置一个项目”拆分，本单 1 个机型配置将建立 1 个项目。</div></div>
       <div class="table-wrap">
         <table class="table">
           <thead>
             <tr>
-              <th>机型</th>
+              <th>机型 / 配置</th>
               <th>厂商</th>
               <th class="col-num">数量（台）</th>
               <th>备注</th>
               <th>操作</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="model-rows">
             <tr>
-              <td><input class="input" value="FH-25"></td>
-              <td><input class="input" value="浙江丰飞航空科技有限公司"></td>
-              <td><input class="input num" value="6"></td>
-              <td><input class="input wide" value="植保版 · 双电池 · 20 L 药箱"></td>
-              <td><a class="text-red" data-toast="删除机型（示意）">删除</a></td>
-            </tr>
-            <tr>
-              <td><input class="input" value="FH-16"></td>
-              <td><input class="input" value="浙江丰飞航空科技有限公司"></td>
-              <td><input class="input num" value="4"></td>
-              <td><input class="input wide" value="巡检版 · 单电池 · 云台相机"></td>
-              <td><a class="text-red" data-toast="删除机型（示意）">删除</a></td>
+              <td><input class="input" placeholder="如 FW-30/C1"></td>
+              <td><input class="input" placeholder="请输入厂商全称"></td>
+              <td><input class="input num" placeholder="台数"></td>
+              <td><input class="input wide" placeholder="配置说明（选填）"></td>
+              <td><a class="text-red" data-del-model>删除</a></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <button class="btn mt-16" data-toast="已添加一行机型（示意）"><i data-icon="plus"></i>添加机型</button>
+      <button class="btn mt-16" id="btn-add-model"><i data-icon="plus"></i>添加机型</button>
     </div>
     <div class="footer-bar">
-      <span class="left">已录入 2 台机型，合计 10 台</span>
+      <span class="left" id="model-summary">已录入 1 个机型配置，合计 0 台</span>
       <button class="btn" data-wizard-prev="ins">上一步</button>
-      <button class="btn btn-primary" data-wizard-next="ins">下一步</button>
+      <button class="btn btn-primary" data-wizard-next="ins" data-validate="2">下一步</button>
     </div>
   </div>
 
   <div class="hidden" data-wizard-panel="ins" data-step="3">
     <div class="card">
       <div class="form-section">
-        <div class="form-section-title">授权与承诺</div>
-        <label class="checkbox"><input type="checkbox" checked><span>被保企业已授权平台处理其无人机数据，并同意将评估结果用于保险核保</span></label>
-        <div class="field mt-16">
-          <label><span class="req">*</span>授权书</label>
-          <div class="upload-zone" data-toast="上传被保企业盖章授权书（示意）"><i data-icon="upload"></i><div class="mt-8">上传被保企业盖章的授权书（PDF，≤10 MB）</div></div>
-          <div class="help">检测到 FH-25 存在平台可复用成果（RU-2026-0031），授权书为必填附件。</div>
-        </div>
+        <div class="form-section-title">评估说明</div>
+        <textarea class="textarea" id="f-desc" placeholder="请说明使用场景、运行环境、期望交付时间等">用于城郊固定航线物流配送，需评估检测、可靠性、UQ 与 SORA 综合风险，并出具可用于投保的综合报告。</textarea>
       </div>
-      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body"><div class="b-title">授权附件为必填</div>本单命中平台已有检测与仿真成果，缺少授权书将无法进入履约；请上传盖章授权书后再提交。</div></div>
-      <div class="banner banner-lock"><i data-icon="lock" class="b-icon"></i><div class="b-body">授权书仅用于确认数据处理与保险使用范围，平台不会向被保企业开放账号或原始技术数据。</div></div>
+      <div class="form-section">
+        <div class="form-section-title">附件</div>
+        <div class="upload-zone" data-toast="已选择文件（示意）"><i data-icon="upload"></i> 点击或拖拽上传技术参数表、配置清单、运行数据等，单个不超过 50 MB</div>
+        <div class="text-3 fs-12 mt-8">补充资料请求将在评估详情中按需发起。</div>
+      </div>
     </div>
     <div class="footer-bar">
-      <span class="left">提交人：周敏 · 2026-12-04 · 提交后状态为“资料收集中”</span>
+      <span class="left">提交人：周敏 · 2026-12-08 · 提交后状态为「平台对接中」</span>
       <button class="btn" data-wizard-prev="ins">上一步</button>
-      <button class="btn btn-primary" data-wizard-goto="ins:4">提交评估</button>
+      <button class="btn" data-toast="草稿已保存，正在前往评估列表“草稿”继续填写" data-go="i-03-assessments.html?state=seg=draft">保存草稿</button>
+      <button class="btn btn-primary" id="btn-submit">提交评估</button>
     </div>
   </div>
 
@@ -131,8 +123,8 @@
       <div class="result-page">
         <div class="r-icon">✓</div>
         <h1>评估已提交</h1>
-        <div class="text-2">评估号 <b class="mono">RA-20261204-0002</b> · 当前状态 <span class="tag tag-blue">资料收集中</span></div>
-        <div class="text-2 mt-8">平台销售将按本机构提供的企业信息联系被保企业，补齐资料后进入履约；进度可在评估列表查看。</div>
+        <div class="text-2">评估号 <b class="mono">RA-20261208-0008</b> · 当前状态 <span class="tag tag-orange">平台对接中</span></div>
+        <div class="text-2 mt-8">平台销售将尽快受理您的评估需求，并联系被保企业补齐资料；进度可在评估列表查看。</div>
         <div class="text-center mt-24">
           <a class="btn btn-primary mr-8" href="i-03-assessments.html">查看评估列表</a>
           <a class="btn" href="i-01-dashboard.html">返回工作台</a>
@@ -141,6 +133,79 @@
     </div>
   </div>
 </div>
+
+<div class="mask" id="modal-del-model">
+  <div class="modal">
+    <div class="modal-header"><h2>删除机型配置</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">确认删除这一行机型配置吗？删除后该配置不再纳入本次评估，需要时可重新添加。</div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" data-close>取消</button>
+      <button class="btn btn-danger-solid" id="btn-del-confirm" data-close>确认删除</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 新建评估向导：必填校验、机型增删（删除需二次确认） */
+(function () {
+  var rows = document.getElementById("model-rows");
+  var pendingRow = null;
+  function tip(msg) { if (window.Proto) Proto.toast(msg); }
+  function val(id) { return (document.getElementById(id).value || "").trim(); }
+  function refresh() {
+    var n = rows.querySelectorAll("tr").length, total = 0;
+    rows.querySelectorAll("tr").forEach(function (tr) { total += Number(tr.querySelectorAll("input")[2].value) || 0; });
+    document.getElementById("model-summary").textContent = "已录入 " + n + " 个机型配置，合计 " + total + " 台";
+    document.getElementById("model-banner").textContent = "可添加多个机型配置；平台按“一个机型配置一个项目”拆分，本单 " + n + " 个机型配置将建立 " + n + " 个项目。";
+  }
+  function validateStep(n) {
+    if (n === 1) {
+      if (!val("f-name") || !val("f-uscc") || !val("f-contact") || !val("f-phone")) { tip("请填写企业名称、统一社会信用代码、联系人和手机号"); return false; }
+      if (!/^[0-9A-Z]{18}$/.test(val("f-uscc").toUpperCase())) { tip("统一社会信用代码应为 18 位数字或大写字母"); return false; }
+    }
+    if (n === 2) {
+      var ok = true;
+      rows.querySelectorAll("tr").forEach(function (tr) {
+        var f = tr.querySelectorAll("input");
+        if (!f[0].value.trim() || !f[1].value.trim() || !(Number(f[2].value) > 0)) ok = false;
+      });
+      if (!ok) { tip("请填写每个机型配置的机型 / 配置、厂商和数量（大于 0）"); return false; }
+    }
+    return true;
+  }
+  /* 捕获阶段拦截“下一步”，校验不通过时不进入下一步 */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-validate]");
+    if (t && !validateStep(Number(t.getAttribute("data-validate")))) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+
+  document.getElementById("btn-add-model").addEventListener("click", function () {
+    var tr = rows.querySelector("tr").cloneNode(true);
+    tr.querySelectorAll("input").forEach(function (i) { i.value = ""; });
+    rows.appendChild(tr);
+    refresh();
+    tip("已添加一行机型配置");
+  });
+  rows.addEventListener("input", refresh);
+  rows.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-del-model]");
+    if (!a) return;
+    if (rows.querySelectorAll("tr").length < 2) { tip("至少保留一个机型配置"); return; }
+    pendingRow = a.closest("tr");
+    document.getElementById("modal-del-model").classList.add("open");
+  });
+  document.getElementById("btn-del-confirm").addEventListener("click", function () {
+    if (pendingRow) { pendingRow.remove(); pendingRow = null; refresh(); tip("已删除机型配置"); }
+  });
+
+  document.getElementById("btn-submit").addEventListener("click", function () {
+    if (!val("f-desc")) { tip("请填写评估说明"); return; }
+    if (window.Proto) Proto.gotoStep("ins", 4);
+  });
+})();
+</script>
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
 </body>

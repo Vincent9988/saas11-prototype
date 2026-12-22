@@ -6,7 +6,7 @@
 <title>EN-01 企业端工作台</title>
 <link rel="stylesheet" href="../css/styles.css">
 </head>
-<!-- 企业端工作台：企业管理员陈立视角。示例数据快照：2026-12-04 10:00 -->
+<!-- 企业端工作台：企业管理员陈立视角。示例数据快照：2026-12-08 10:00 -->
 <body data-page="EN-01" data-default-state="state=normal">
 <div id="app-content">
 
@@ -19,70 +19,70 @@
   <div class="page-header">
     <div>
       <h1>陈立，上午好</h1>
-      <div class="desc"><span data-show="state=normal">今天是 2026-12-04 星期五。您有 2 个项目在平台对接中、3 个项目进行中，1 项补充资料已逾期。</span><span data-show="state=empty">今天是 2026-12-04 星期五。当前还没有项目，可从“新建项目”开始，或先完善机型信息。</span></div>
+      <div class="desc"><span data-show="state=normal">今天是 2026-12-08 星期二。您有 1 个需求在平台对接中、3 个需求进行中，1 项补充资料已逾期。</span><span data-show="state=empty">今天是 2026-12-08 星期二。当前还没有需求，可从“新建需求”开始，或先完善机型信息。</span></div>
     </div>
-    <div class="actions"><a class="btn btn-primary" href="e-04-create.html"><i data-icon="plus"></i>新建项目</a></div>
+    <div class="actions"><a class="btn btn-primary" href="e-04-create.html"><i data-icon="plus"></i>新建需求</a></div>
   </div>
 
   <div data-hide="state=empty">
     <div class="grid-5 mb-16">
-      <a class="stat-card" href="e-08-projects.html"><div class="label">平台对接中<span class="stat-icon"><i data-icon="clock"></i></span></div><div class="big-num">2</div><div class="foot">销售将与您联系</div></a>
-      <a class="stat-card" href="e-08-projects.html"><div class="label">进行中<span class="stat-icon"><i data-icon="refresh"></i></span></div><div class="big-num">3</div><div class="foot">1 / 3 子项已完成</div></a>
-      <a class="stat-card warning" href="e-09-project-detail.html"><div class="label">待补资料<span class="stat-icon"><i data-icon="alert"></i></span></div><div class="big-num">1</div><div class="foot">技术参数表已逾期 1 天</div></a>
-      <a class="stat-card" href="e-08-projects.html"><div class="label">待确认<span class="stat-icon"><i data-icon="inbox"></i></span></div><div class="big-num">1</div><div class="foot">报告已出具，请联系平台</div></a>
-      <a class="stat-card" href="e-10-reports.html"><div class="label">本月已完成报告<span class="stat-icon"><i data-icon="file"></i></span></div><div class="big-num">2</div><div class="foot">含 ZS-DC-2026-0012</div></a>
+      <a class="stat-card" href="e-08-projects.html?state=seg=platform"><div class="label">平台对接中<span class="stat-icon"><i data-icon="clock"></i></span></div><div class="big-num">1</div><div class="foot">销售将与您联系</div></a>
+      <a class="stat-card" href="e-08-projects.html?state=seg=doing"><div class="label">进行中<span class="stat-icon"><i data-icon="refresh"></i></span></div><div class="big-num">3</div><div class="foot">0 / 3 子项已完成</div></a>
+      <a class="stat-card warning" href="e-09-project-detail.html?p=ER-20261128-0009&amp;tab=supp"><div class="label">待补资料<span class="stat-icon"><i data-icon="alert"></i></span></div><div class="big-num">1</div><div class="foot">技术参数表已逾期 2 天</div></a>
+      <a class="stat-card" href="e-08-projects.html?state=seg=confirm"><div class="label">待确认<span class="stat-icon"><i data-icon="inbox"></i></span></div><div class="big-num">0</div><div class="foot">暂无待确认的报告</div></a>
+      <a class="stat-card" href="e-10-reports.html"><div class="label">本月已完成报告<span class="stat-icon"><i data-icon="file"></i></span></div><div class="big-num">0</div><div class="foot">最近交付 ZS-EP-2026-0008 V2（11-30）</div></a>
     </div>
 
     <div class="grid-side">
       <div class="card">
-        <div class="card-header"><h2>最近项目</h2><a href="e-08-projects.html">查看全部</a></div>
+        <div class="card-header"><h2>最近需求</h2><a href="e-08-projects.html">查看全部</a></div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>项目编号</th><th>项目名称</th><th>意向服务</th><th class="col-num">子项</th><th>状态</th><th>最近更新</th><th>操作</th></tr></thead>
+            <thead><tr><th>需求编号</th><th>需求名称</th><th>意向服务</th><th class="col-num">子项</th><th>状态</th><th>最近更新</th><th>操作</th></tr></thead>
             <tbody>
               <tr>
-                <td><a class="mono" href="e-09-project-detail.html">XM-20261201-0001</a></td>
+                <td><a class="mono" href="e-09-project-detail.html?p=ER-20261204-0016">ER-20261204-0016</a></td>
+                <td>YF-8X 可靠性分析</td>
+                <td><span class="tag plain tag-blue">②</span></td>
+                <td class="col-num">0</td>
+                <td><span class="tag tag-orange">平台对接中</span><div class="sub">销售将与您联系</div></td>
+                <td class="nowrap">2026-12-04 11:15</td>
+                <td><a href="e-09-project-detail.html?p=ER-20261204-0016">查看</a></td>
+              </tr>
+              <tr>
+                <td><a class="mono" href="e-09-project-detail.html?p=ER-20261128-0009">ER-20261128-0009</a></td>
                 <td>YF-8X 综合风险分析</td>
                 <td><span class="tag plain tag-blue">⑤</span></td>
-                <td class="col-num">3</td>
-                <td><span class="tag tag-blue">进行中</span><div class="sub">1 / 3 已完成</div></td>
-                <td class="nowrap">2026-12-04 09:40</td>
-                <td><a href="e-09-project-detail.html">查看</a></td>
+                <td class="col-num">1</td>
+                <td><span class="tag tag-blue">进行中</span><div class="sub">0 / 1 已完成</div></td>
+                <td class="nowrap">2026-12-08 09:40</td>
+                <td><a href="e-09-project-detail.html?p=ER-20261128-0009">查看</a></td>
               </tr>
               <tr>
-                <td><a class="mono" data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261128-0003</a></td>
-                <td>TX-25 综合风险分析</td>
-                <td><span class="tag plain tag-blue">⑤</span></td>
-                <td class="col-num">2</td>
-                <td><span class="tag tag-orange">待确认</span><div class="sub">2 / 2 报告待确认</div></td>
-                <td class="nowrap">2026-12-03 16:20</td>
-                <td><a data-toast="报告已出具，请联系平台确认交付条件">查看</a></td>
+                <td><a class="mono" href="e-09-project-detail.html?p=ER-20261118-0006">ER-20261118-0006</a></td>
+                <td>YF-8X 检测认证</td>
+                <td><span class="tag plain tag-blue">①</span></td>
+                <td class="col-num">1</td>
+                <td><span class="tag tag-blue">进行中</span><div class="sub">0 / 1 已完成</div></td>
+                <td class="nowrap">2026-12-05 10:20</td>
+                <td><a href="e-09-project-detail.html?p=ER-20261118-0006">查看</a></td>
               </tr>
               <tr>
-                <td><a class="mono" data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261203-0008</a></td>
-                <td>FH-25 可靠性分析</td>
+                <td><a class="mono" href="e-09-project-detail.html?p=ER-20261108-0002">ER-20261108-0002</a></td>
+                <td>YF-8X 可靠性分析</td>
                 <td><span class="tag plain tag-blue">②</span></td>
                 <td class="col-num">1</td>
                 <td><span class="tag tag-blue">进行中</span><div class="sub">0 / 1 已完成</div></td>
-                <td class="nowrap">2026-12-04 08:10</td>
-                <td><a data-toast="示例仅提供 XM-20261201-0001 的详情页">查看</a></td>
+                <td class="nowrap">2026-12-02 15:10</td>
+                <td><a href="e-09-project-detail.html?p=ER-20261108-0002">查看</a></td>
               </tr>
               <tr>
-                <td><a class="mono" data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261202-0009</a></td>
-                <td>YF-8X 综合风险分析</td>
+                <td><a class="mono" href="e-09-project-detail.html?p=ER-20261022-0001">ER-20261022-0001</a></td>
+                <td>NY-06 综合风险分析</td>
                 <td><span class="tag plain tag-blue">⑤</span></td>
-                <td class="col-num">0</td>
-                <td><span class="tag tag-orange">平台对接中</span><div class="sub">销售将与您联系</div></td>
-                <td class="nowrap">2026-12-04 09:10</td>
-                <td><a data-toast="示例仅提供 XM-20261201-0001 的详情页">查看</a></td>
-              </tr>
-              <tr>
-                <td><a class="mono" data-toast="示例仅提供 XM-20261201-0001 的详情页">XM-20261120-0005</a></td>
-                <td>LT-4 检测认证</td>
-                <td><span class="tag plain tag-blue">①</span></td>
                 <td class="col-num">1</td>
                 <td><span class="tag tag-green">已完成</span><div class="sub">1 / 1 已完成</div></td>
-                <td class="nowrap">2026-12-03 15:20</td>
+                <td class="nowrap">2026-11-30 17:30</td>
                 <td><a href="e-10-reports.html">报告</a></td>
               </tr>
             </tbody>
@@ -92,26 +92,26 @@
 
       <div>
         <div class="card">
-          <div class="card-header"><h2>待办提醒</h2><a href="e-09-project-detail.html">全部</a></div>
+          <div class="card-header"><h2>待办提醒</h2><a href="e-09-project-detail.html?p=ER-20261128-0009&amp;tab=supp">全部</a></div>
           <ul class="timeline">
             <li class="red">
-              <div class="flex-between"><a class="fw-600" href="e-09-project-detail.html">补充资料待响应</a><span class="tag tag-orange">逾期 1 天</span></div>
-              <div class="text-2 fs-12">技术参数表（含最大起飞重量）· SO-2-20261205-0002</div>
-              <div class="text-3 fs-12">截止 2026-12-06 · 项目 XM-20261201-0001</div>
+              <div class="flex-between"><a class="fw-600" href="e-09-project-detail.html?p=ER-20261128-0009&amp;tab=supp">补充资料待响应</a><span class="tag tag-orange">逾期 2 天</span></div>
+              <div class="text-2 fs-12">技术参数表（含最大起飞重量）· SO-20261201-0007</div>
+              <div class="text-3 fs-12">截止 2026-12-06 · 需求 ER-20261128-0009</div>
             </li>
-            <li class="red">
-              <div class="flex-between"><a class="fw-600" href="e-09-project-detail.html">资料被退回</a><span class="tag tag-red">待重新上传</span></div>
-              <div class="text-2 fs-12">配置清单（C3 变更说明）· SO-1-20261205-0001</div>
-              <div class="text-3 fs-12">退回原因：未说明 C3 与 C2 的桨叶、电池变更</div>
+            <li>
+              <div class="flex-between"><a class="fw-600" href="e-09-project-detail.html?p=ER-20261108-0002">子项已暂停</a><span class="tag tag-gray">已暂停</span></div>
+              <div class="text-2 fs-12">② 可靠性分析 · SO-20261112-0002</div>
+              <div class="text-3 fs-12">需求 ER-20261108-0002 · 恢复安排请联系负责销售</div>
             </li>
             <li class="green">
-              <div class="flex-between"><a class="fw-600" href="e-10-reports.html">新完成报告</a><span class="tag tag-green">可查看</span></div>
-              <div class="text-2 fs-12">ZS-DC-2026-0012 · 检测报告 V1</div>
-              <div class="text-3 fs-12">YF-8X / C3 · 完成 2026-12-03</div>
+              <div class="flex-between"><a class="fw-600" href="e-09-project-detail.html?p=ER-20261118-0006">检测子项已受理</a><span class="tag tag-blue">已受理</span></div>
+              <div class="text-2 fs-12">① 检测认证 · SO-20261202-0008</div>
+              <div class="text-3 fs-12">样品 SAM-2026-0043 已于 2026-12-05 收样</div>
             </li>
             <li>
               <div class="flex-between"><a class="fw-600" href="e-10-reports.html">报告换版提醒</a><span class="tag tag-gray">已换版</span></div>
-              <div class="text-2 fs-12">ZS-DC-2025-0088 已换版至 V2</div>
+              <div class="text-2 fs-12">ZS-EP-2026-0008 已换版至 V2（2026-11-30 已交付）</div>
               <div class="text-3 fs-12">旧版仍可查看，请优先使用新版本</div>
             </li>
           </ul>
@@ -120,7 +120,7 @@
         <div class="card">
           <div class="card-header"><h2>快捷入口</h2></div>
           <div class="flex gap-8 flex-wrap">
-            <a class="btn" href="e-04-create.html"><i data-icon="plus"></i>新建项目</a>
+            <a class="btn" href="e-04-create.html"><i data-icon="plus"></i>新建需求</a>
             <a class="btn" href="e-02-aircraft.html"><i data-icon="cpu"></i>机型管理</a>
             <a class="btn" href="e-10-reports.html"><i data-icon="file"></i>报告中心</a>
           </div>
@@ -134,10 +134,10 @@
     <div class="card">
       <div class="empty">
         <div class="e-icon"><i data-icon="folder"></i></div>
-        <div class="e-title">还没有项目</div>
-        <div>新建项目后，平台销售将与您联系；平台按机型建立的项目会作为子项显示在项目详情中。</div>
+        <div class="e-title">还没有需求</div>
+        <div>新建需求后，平台销售将与您联系；平台按机型建立的项目会作为子项显示在需求详情中。</div>
         <div class="flex gap-12 mt-16">
-          <a class="btn btn-primary" href="e-04-create.html"><i data-icon="plus"></i>新建项目</a>
+          <a class="btn btn-primary" href="e-04-create.html"><i data-icon="plus"></i>新建需求</a>
           <a class="btn" href="e-02-aircraft.html">完善机型信息</a>
         </div>
       </div>

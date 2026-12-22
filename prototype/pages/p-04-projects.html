@@ -3,38 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PL-04 企业项目列表</title>
+<title>PL-04 项目列表</title>
 <link rel="stylesheet" href="../css/styles.css">
 </head>
-<!-- 平台端企业项目列表（A-07）。快照 2026-12-08 -->
-<body data-page="PL-04" data-default-state="seg=all">
+<!-- 平台端项目列表（A-07）。快照 2026-12-08 -->
+<body data-page="PL-04" data-default-state="biz=ent;seg=all">
 <div id="app-content">
 
   <div class="page-header">
     <div>
-      <h1>企业项目列表</h1>
-      <div class="desc">企业项目存于企业库，编号前缀 EP-；一张服务单对应一项服务、一个机型配置、一份报告。</div>
+      <h1 data-show="biz=ent">企业项目</h1>
+      <h1 data-show="biz=ins">保险项目</h1>
+      <div class="desc" data-show="biz=ent">企业项目存于企业库，编号前缀 EP-；一张服务单对应一项服务、一个机型配置、一份报告。</div>
+      <div class="desc hidden" data-show="biz=ins">保险项目存于保险库，编号前缀 IP-；被保企业不是平台客户，不建客户档案（R-60）。</div>
     </div>
     <div class="actions">
       <button class="btn" data-open="modal-export"><i data-icon="download"></i>导出</button>
-      <a class="btn btn-primary" href="p-27-project-new.html"><i data-icon="plus"></i>新建项目</a>
+      <a class="btn btn-primary" data-show="biz=ent" href="p-27-project-new.html"><i data-icon="plus"></i>新建企业项目</a>
+      <a class="btn btn-primary hidden" data-show="biz=ins" href="p-29-insurance-new.html"><i data-icon="plus"></i>新建保险项目</a>
     </div>
   </div>
 
+  <div data-show="biz=ent">
   <div class="banner banner-info mb-16">
     <i data-icon="info" class="b-icon"></i>
     <div class="b-body">项目提交后为「待受理」，运营在线下确认价格与合同后受理（R-14）；受理时按服务类型生成工作项，并指定技术负责人（R-70）。</div>
   </div>
 
   <div class="card mb-16">
+    <div class="tabs">
+      <span class="tab active" data-set-state="biz=ent">企业项目 6</span>
+      <span class="tab" data-set-state="biz=ins">保险项目 10</span>
+    </div>
     <div class="filter-bar">
-      <div class="field"><label>企业客户</label><select class="select"><option>全部</option><option>浙江云翼</option><option>宁波天巡</option><option>苏州星图</option><option>无锡云帆</option></select></div>
+      <div class="field"><label>企业客户</label><select class="select"><option>全部</option><option>浙江云翼</option><option>宁波天巡</option><option>杭州澜天</option><option>苏州星图</option><option>无锡云帆</option></select></div>
       <div class="field"><label>服务类型</label><select class="select"><option>全部</option><option>① 检测认证</option><option>② 可靠性分析</option><option>③ UQ 复合风险分析</option><option>④ SORA 风险分析</option><option>⑤ 综合风险分析</option></select></div>
-      <div class="field"><label>负责销售</label><select class="select"><option>全部</option><option>林岚</option><option>沈悦</option><option>何晓</option></select></div>
+      <div class="field"><label>负责销售</label><select class="select"><option>全部</option><option>陆晨</option><option>沈悦</option><option>陈可</option></select></div>
       <div class="field"><label>技术负责人</label><select class="select"><option>全部</option><option>高翔</option><option>郑楠</option></select></div>
       <div class="field"><label>是否逾期</label><select class="select"><option>全部</option><option>已逾期</option><option>未逾期</option></select></div>
-      <div class="field"><label>建立时间</label><input class="input" value="2026-11-01 ~ 2026-12-08"></div>
-      <div class="field"><label>计划完成日</label><input class="input" value="2026-12-01 ~ 2027-01-31"></div>
+      <div class="field"><label>建立时间</label><input class="input" value="2026-10-01 ~ 2026-12-08"></div>
+      <div class="field"><label>计划完成日</label><input class="input" value="2026-11-01 ~ 2027-01-31"></div>
       <div class="field"><label>关键字</label><input class="input" placeholder="项目号 / 需求编号 / 客户 / 机型"></div>
       <div class="filter-actions"><button class="btn">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
     </div>
@@ -43,139 +51,26 @@
   <div class="card">
     <div class="table-toolbar">
       <div class="segmented">
-        <span class="seg active" data-set-state="seg=all">全部 12</span>
-        <span class="seg" data-set-state="seg=pending">待受理 2</span>
-        <span class="seg" data-set-state="seg=accepted">已受理 1</span>
-        <span class="seg" data-set-state="seg=materials">资料复核与补充 2</span>
-        <span class="seg" data-set-state="seg=doing">进行中 3</span>
-        <span class="seg" data-set-state="seg=review">报告审核中 1</span>
-        <span class="seg" data-set-state="seg=confirm">待确认交付 1</span>
-        <span class="seg" data-set-state="seg=done">已完成 1</span>
-        <span class="seg" data-set-state="seg=paused">已暂停 1</span>
+        <span class="seg active" data-set-state="seg=all" data-seg-key="all">全部 12</span>
+        <span class="seg" data-set-state="seg=pending" data-seg-key="pending">待受理 2</span>
+        <span class="seg" data-set-state="seg=doing" data-seg-key="doing">进行中 6</span>
+        <span class="seg" data-set-state="seg=done" data-seg-key="done">已完成 3</span>
+        <span class="seg" data-set-state="seg=paused" data-seg-key="paused">已暂停 1</span>
       </div>
       <span class="text-3 fs-13">企业库 · 最近更新 2026-12-08 09:20</span>
     </div>
-    <div class="flex-between mb-8">
-      <div class="segmented">
-        <span class="seg active">列表视图</span>
-        <span class="seg" data-toast="已切换为按需求分组视图（示意）">按需求分组</span>
-      </div>
-      <span class="text-3 fs-12">一个需求可对应多个项目</span>
-    </div>
     <div class="table-wrap">
-      <table class="table">
+      <table class="table table-sticky-ops table-scroll-full">
         <thead><tr><th>项目编号</th><th>项目名称</th><th>企业客户</th><th>服务类型</th><th>机型 / 配置</th><th class="col-num">单机数</th><th>来源需求</th><th>负责销售</th><th>技术负责人</th><th>状态</th><th>资料齐备</th><th>建立时间</th><th>计划完成日</th><th>逾期</th><th>操作</th></tr></thead>
         <tbody>
-          <tr data-show="seg=all,doing">
-            <td><a class="mono" href="p-05-project-detail.html">EP-20261201-0001</a></td>
-            <td><a href="p-05-project-detail.html">YF-8X 综合风险分析</a><div class="sub">城郊物流航线</div></td>
-            <td>浙江云翼</td>
-            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
-            <td class="mono">YF-8X / C3</td>
-            <td class="col-num">2</td>
-            <td><span class="mono fs-12">ER-20261128-0002</span></td>
-            <td>林岚</td>
-            <td>高翔</td>
-            <td><span class="tag tag-blue">进行中</span><div class="sub">工作项 12 / 32</div></td>
-            <td><span class="tag plain tag-green">5 / 5</span></td>
-            <td class="nowrap">2026-12-01</td>
-            <td class="nowrap">2026-12-25</td>
-            <td>—</td>
-            <td><a href="p-05-project-detail.html">查看</a></td>
-          </tr>
-          <tr data-show="seg=all,confirm">
-            <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261105-0010</a></td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">WF-30 综合风险分析</a><div class="sub">多机型打包咨询</div></td>
-            <td>无锡云帆</td>
-            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
-            <td class="mono">WF-30 / C1</td>
-            <td class="col-num">1</td>
-            <td><span class="mono fs-12">ER-20261102-0009</span></td>
-            <td>何晓</td>
-            <td>高翔</td>
-            <td><span class="tag tag-orange">待确认交付</span><div class="sub">报告已审核通过</div></td>
-            <td><span class="tag plain tag-green">5 / 5</span></td>
-            <td class="nowrap">2026-11-05</td>
-            <td class="nowrap"><span class="text-red">2026-12-02</span></td>
-            <td><span class="tag tag-red">逾期 3 天</span></td>
-            <td><a href="p-05-project-detail.html">查看</a></td>
-          </tr>
-          <tr data-show="seg=all,review">
-            <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261202-0006</a></td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">LT-4 检测认证</a><div class="sub">整机性能检测</div></td>
-            <td>杭州澜天</td>
-            <td><span class="tag plain tag-orange">① 检测认证</span></td>
-            <td class="mono">LT-4 / C1</td>
-            <td class="col-num">1</td>
-            <td><span class="mono fs-12">ER-20261201-0006</span></td>
-            <td>林岚</td>
-            <td>郑楠</td>
-            <td><span class="tag tag-purple">报告审核中</span></td>
-            <td><span class="tag plain tag-green">4 / 4</span></td>
-            <td class="nowrap">2026-12-02</td>
-            <td class="nowrap">2026-12-12</td>
-            <td>—</td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">查看</a></td>
-          </tr>
-          <tr data-show="seg=all,materials">
-            <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261203-0008</a></td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">FH-25 可靠性分析</a><div class="sub">植保作业机队</div></td>
-            <td>宁波天巡</td>
-            <td><span class="tag plain tag-green">② 可靠性分析</span></td>
-            <td class="mono">FH-25 / C2</td>
-            <td class="col-num">1</td>
-            <td><span class="mono fs-12">ER-20261130-0005</span></td>
-            <td>沈悦</td>
-            <td>高翔</td>
-            <td><span class="tag tag-blue">资料复核与补充中</span></td>
-            <td><span class="tag plain tag-red">3 / 5</span></td>
-            <td class="nowrap">2026-12-03</td>
-            <td class="nowrap">2027-01-06</td>
-            <td>—</td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">查看</a></td>
-          </tr>
-          <tr data-show="seg=all,accepted">
-            <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261202-0007</a></td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">YF-8X 检测认证</a><div class="sub">新增机型检测</div></td>
-            <td>浙江云翼</td>
-            <td><span class="tag plain tag-orange">① 检测认证</span></td>
-            <td class="mono">YF-8X / C3</td>
-            <td class="col-num">1</td>
-            <td><span class="mono fs-12">ER-20261130-0001</span></td>
-            <td>林岚</td>
-            <td>郑楠</td>
-            <td><span class="tag tag-blue">已受理</span><div class="sub">已生成工作项</div></td>
-            <td><span class="tag plain tag-green">4 / 4</span></td>
-            <td class="nowrap">2026-12-02</td>
-            <td class="nowrap">2026-12-28</td>
-            <td>—</td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">查看</a></td>
-          </tr>
-          <tr data-show="seg=all,pending">
-            <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261205-0004</a></td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">FH-25 检测认证</a><div class="sub">刚提交</div></td>
-            <td>宁波天巡</td>
-            <td><span class="tag plain tag-orange">① 检测认证</span></td>
-            <td class="mono">FH-25 / C2</td>
-            <td class="col-num">1</td>
-            <td><span class="mono fs-12">ER-20261201-0003</span></td>
-            <td>沈悦</td>
-            <td>—</td>
-            <td><span class="tag tag-orange">待受理</span><div class="sub">等待线下确认合同</div></td>
-            <td><span class="tag plain tag-orange">3 / 4</span></td>
-            <td class="nowrap">2026-12-05</td>
-            <td class="nowrap">2027-01-10</td>
-            <td>—</td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">查看</a></td>
-          </tr>
-          <tr data-show="seg=all,pending">
-            <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261207-0011</a></td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">TX-25 SORA 风险分析</a><div class="sub">固定航线运行</div></td>
-            <td>苏州星图</td>
+          <tr data-ep="EP-20261207-0012" data-show="seg=all,pending">
+            <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261207-0012&amp;state=status=pending">EP-20261207-0012</a></td>
+            <td><a href="p-05-project-detail.html?ep=EP-20261207-0012&amp;state=status=pending">XT-12 SORA 风险分析</a></td>
+            <td>苏州星图航空科技有限公司</td>
             <td><span class="tag plain tag-purple">④ SORA 风险分析</span></td>
-            <td class="mono">TX-25 / C2</td>
+            <td class="mono">XT-12 / C1</td>
             <td class="col-num">1</td>
-            <td><span class="mono fs-12">ER-20261203-0007</span></td>
+            <td><span class="mono fs-12">ER-20261203-0015</span></td>
             <td>沈悦</td>
             <td>—</td>
             <td><span class="tag tag-orange">待受理</span></td>
@@ -183,46 +78,418 @@
             <td class="nowrap">2026-12-07</td>
             <td class="nowrap">2027-01-18</td>
             <td>—</td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">查看</a></td>
+            <td><span class="link-actions"><a href="p-05-project-detail.html?ep=EP-20261207-0012&amp;state=status=pending">查看</a></span></td>
           </tr>
-          <tr data-show="seg=all,done">
-            <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261120-0005</a></td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">LT-4 检测认证</a><div class="sub">整机性能检测</div></td>
-            <td>杭州澜天</td>
+          <tr data-ep="EP-20261205-0011" data-show="seg=all,pending">
+            <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261205-0011&amp;state=status=pending">EP-20261205-0011</a></td>
+            <td><a href="p-05-project-detail.html?ep=EP-20261205-0011&amp;state=status=pending">FH-25 检测认证</a></td>
+            <td>宁波天巡无人机有限公司</td>
+            <td><span class="tag plain tag-orange">① 检测认证</span></td>
+            <td class="mono">FH-25 / C2</td>
+            <td class="col-num">1</td>
+            <td><span class="mono fs-12">ER-20261201-0013</span></td>
+            <td>沈悦</td>
+            <td>—</td>
+            <td><span class="tag tag-orange">待受理</span><div class="sub">等待线下确认合同</div></td>
+            <td><span class="tag plain tag-orange">3 / 4</span></td>
+            <td class="nowrap">2026-12-05</td>
+            <td class="nowrap">2027-01-10</td>
+            <td>—</td>
+            <td><span class="link-actions"><a href="p-05-project-detail.html?ep=EP-20261205-0011&amp;state=status=pending">查看</a></span></td>
+          </tr>
+          <tr data-ep="EP-20261203-0010" data-show="seg=all,doing">
+            <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261203-0010&amp;state=status=materials">EP-20261203-0010</a></td>
+            <td><a href="p-05-project-detail.html?ep=EP-20261203-0010&amp;state=status=materials">FH-25 可靠性分析</a></td>
+            <td>宁波天巡无人机有限公司</td>
+            <td><span class="tag plain tag-green">② 可靠性分析</span></td>
+            <td class="mono">FH-25 / C2</td>
+            <td class="col-num">1</td>
+            <td><span class="mono fs-12">ER-20261130-0011</span></td>
+            <td>沈悦</td>
+            <td>高翔</td>
+            <td><span class="tag tag-blue">资料复核与补充中</span><div class="sub">工作项 0 / 6</div></td>
+            <td><span class="tag plain tag-red">3 / 5</span></td>
+            <td class="nowrap">2026-12-03</td>
+            <td class="nowrap">2027-01-06</td>
+            <td>—</td>
+            <td><span class="link-actions"><a href="p-05-project-detail.html?ep=EP-20261203-0010&amp;state=status=materials">查看</a></span></td>
+          </tr>
+          <tr data-ep="EP-20261202-0009" data-show="seg=all,doing">
+            <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261202-0009&amp;state=status=review">EP-20261202-0009</a></td>
+            <td><a href="p-05-project-detail.html?ep=EP-20261202-0009&amp;state=status=review">LT-4 可靠性分析</a></td>
+            <td>杭州澜天智能科技有限公司</td>
+            <td><span class="tag plain tag-green">② 可靠性分析</span></td>
+            <td class="mono">LT-4 / C1</td>
+            <td class="col-num">1</td>
+            <td><span class="mono fs-12">ER-20261201-0012</span></td>
+            <td>陈可</td>
+            <td>郑楠</td>
+            <td><span class="tag tag-purple">报告审核中</span><div class="sub">工作项 5 / 6</div></td>
+            <td><span class="tag plain tag-green">4 / 4</span></td>
+            <td class="nowrap">2026-12-02</td>
+            <td class="nowrap">2026-12-12</td>
+            <td>—</td>
+            <td><span class="link-actions"><a href="p-05-project-detail.html?ep=EP-20261202-0009&amp;state=status=review">查看</a></span></td>
+          </tr>
+          <tr data-ep="EP-20261202-0008" data-show="seg=all,doing">
+            <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261202-0008&amp;state=status=accepted">EP-20261202-0008</a></td>
+            <td><a href="p-05-project-detail.html?ep=EP-20261202-0008&amp;state=status=accepted">YF-8X 检测认证</a></td>
+            <td>浙江云翼航空科技有限公司</td>
+            <td><span class="tag plain tag-orange">① 检测认证</span></td>
+            <td class="mono">YF-8X / C3</td>
+            <td class="col-num">1</td>
+            <td><span class="mono fs-12">ER-20261118-0006</span></td>
+            <td>陆晨</td>
+            <td>郑楠</td>
+            <td><span class="tag tag-blue">已受理</span><div class="sub">已生成工作项 0 / 8</div></td>
+            <td><span class="tag plain tag-green">4 / 4</span></td>
+            <td class="nowrap">2026-12-02</td>
+            <td class="nowrap">2026-12-28</td>
+            <td>—</td>
+            <td><span class="link-actions"><a href="p-05-project-detail.html?ep=EP-20261202-0008&amp;state=status=accepted">查看</a></span></td>
+          </tr>
+          <tr data-ep="EP-20261201-0007" data-show="seg=all,doing">
+            <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261201-0007&amp;state=status=doing">EP-20261201-0007</a></td>
+            <td><a href="p-05-project-detail.html?ep=EP-20261201-0007&amp;state=status=doing">YF-8X 综合风险分析</a></td>
+            <td>浙江云翼航空科技有限公司</td>
+            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+            <td class="mono">YF-8X / C3</td>
+            <td class="col-num">2</td>
+            <td><span class="mono fs-12">ER-20261128-0009</span></td>
+            <td>陆晨</td>
+            <td>高翔</td>
+            <td><span class="tag tag-blue">进行中</span><div class="sub">工作项 5 / 12</div></td>
+            <td><span class="tag plain tag-green">5 / 5</span></td>
+            <td class="nowrap">2026-12-01</td>
+            <td class="nowrap">2026-12-25</td>
+            <td>—</td>
+            <td><span class="link-actions"><a href="p-05-project-detail.html?ep=EP-20261201-0007&amp;state=status=doing">查看</a></span></td>
+          </tr>
+          <tr data-ep="EP-20261126-0006" data-show="seg=all,doing">
+            <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261126-0006&amp;state=status=doing">EP-20261126-0006</a></td>
+            <td><a href="p-05-project-detail.html?ep=EP-20261126-0006&amp;state=status=doing">TX-25 UQ 复合风险分析</a></td>
+            <td>宁波天巡无人机有限公司</td>
+            <td><span class="tag plain tag-purple">③ UQ 复合风险分析</span></td>
+            <td class="mono">TX-25 / C2</td>
+            <td class="col-num">1</td>
+            <td><span class="mono fs-12">ER-20261126-0008</span></td>
+            <td>沈悦</td>
+            <td>高翔</td>
+            <td><span class="tag tag-blue">进行中</span><div class="sub">工作项 6 / 7</div></td>
+            <td><span class="tag plain tag-green">5 / 5</span></td>
+            <td class="nowrap">2026-11-26</td>
+            <td class="nowrap">2026-12-20</td>
+            <td>—</td>
+            <td><span class="link-actions"><a href="p-05-project-detail.html?ep=EP-20261126-0006&amp;state=status=doing">查看</a></span></td>
+          </tr>
+          <tr data-ep="EP-20261120-0005" data-show="seg=all,done">
+            <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261120-0005&amp;state=status=done">EP-20261120-0005</a></td>
+            <td><a href="p-05-project-detail.html?ep=EP-20261120-0005&amp;state=status=done">LT-4 检测认证</a></td>
+            <td>杭州澜天智能科技有限公司</td>
             <td><span class="tag plain tag-orange">① 检测认证</span></td>
             <td class="mono">LT-4 / C1</td>
             <td class="col-num">1</td>
-            <td><span class="mono fs-12">ER-20261115-0002</span></td>
-            <td>林岚</td>
+            <td><span class="mono fs-12">ER-20261115-0005</span></td>
+            <td>陈可</td>
             <td>郑楠</td>
-            <td><span class="tag tag-green">已完成</span><div class="sub">报告已交付</div></td>
+            <td><span class="tag tag-green">已完成</span><div class="sub">报告待登记交付</div></td>
             <td><span class="tag plain tag-green">4 / 4</span></td>
             <td class="nowrap">2026-11-20</td>
             <td class="nowrap">2026-12-03</td>
             <td>—</td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">查看</a></td>
+            <td><span class="link-actions"><a href="p-05-project-detail.html?ep=EP-20261120-0005&amp;state=status=done">查看</a></span></td>
           </tr>
-          <tr data-show="seg=all,paused">
-            <td><a class="mono" data-toast="示例仅提供 EP-20261201-0001 的详情页">EP-20261112-0003</a></td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">YF-8X 可靠性分析</a><div class="sub">客户等待新样机</div></td>
-            <td>浙江云翼</td>
+          <tr data-ep="EP-20261117-0004" data-show="seg=all,doing">
+            <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261117-0004&amp;state=status=confirm">EP-20261117-0004</a></td>
+            <td><a href="p-05-project-detail.html?ep=EP-20261117-0004&amp;state=status=confirm">WF-30 综合风险分析</a></td>
+            <td>无锡云帆科技有限公司</td>
+            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+            <td class="mono">WF-30 / C1</td>
+            <td class="col-num">1</td>
+            <td><span class="mono fs-12">ER-20261115-0004</span></td>
+            <td>陈可</td>
+            <td>高翔</td>
+            <td><span class="tag tag-orange">待确认交付</span><div class="sub">报告已审核通过</div></td>
+            <td><span class="tag plain tag-green">5 / 5</span></td>
+            <td class="nowrap">2026-11-17</td>
+            <td class="nowrap"><span class="text-red">2026-12-02</span></td>
+            <td><span class="tag tag-red">逾期 6 天</span></td>
+            <td><span class="link-actions"><a href="p-05-project-detail.html?ep=EP-20261117-0004&amp;state=status=confirm">查看</a></span></td>
+          </tr>
+          <tr data-ep="EP-20261114-0003" data-show="seg=all,done">
+            <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261114-0003&amp;state=status=done">EP-20261114-0003</a></td>
+            <td><a href="p-05-project-detail.html?ep=EP-20261114-0003&amp;state=status=done">XT-12 可靠性分析</a></td>
+            <td>苏州星图航空科技有限公司</td>
+            <td><span class="tag plain tag-green">② 可靠性分析</span></td>
+            <td class="mono">XT-12 / C1</td>
+            <td class="col-num">1</td>
+            <td><span class="mono fs-12">ER-20261112-0003</span></td>
+            <td>沈悦</td>
+            <td>高翔</td>
+            <td><span class="tag tag-green">已完成</span><div class="sub">报告已交付</div></td>
+            <td><span class="tag plain tag-green">5 / 5</span></td>
+            <td class="nowrap">2026-11-14</td>
+            <td class="nowrap">2026-11-30</td>
+            <td>—</td>
+            <td><span class="link-actions"><a href="p-05-project-detail.html?ep=EP-20261114-0003&amp;state=status=done">查看</a></span></td>
+          </tr>
+          <tr data-ep="EP-20261112-0002" data-show="seg=all,paused">
+            <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261112-0002&amp;state=status=paused">EP-20261112-0002</a></td>
+            <td><a href="p-05-project-detail.html?ep=EP-20261112-0002&amp;state=status=paused">YF-8X 可靠性分析</a></td>
+            <td>浙江云翼航空科技有限公司</td>
             <td><span class="tag plain tag-green">② 可靠性分析</span></td>
             <td class="mono">YF-8X / C2</td>
             <td class="col-num">1</td>
-            <td><span class="mono fs-12">ER-20261108-0001</span></td>
-            <td>林岚</td>
+            <td><span class="mono fs-12">ER-20261108-0002</span></td>
+            <td>陆晨</td>
             <td>高翔</td>
             <td><span class="tag tag-gray">已暂停</span><div class="sub">原因：等待客户送样</div></td>
             <td><span class="tag plain tag-green">5 / 5</span></td>
             <td class="nowrap">2026-11-12</td>
             <td class="nowrap">2026-12-30</td>
             <td>—</td>
-            <td><a data-toast="示例仅提供 EP-20261201-0001 的详情页">查看</a></td>
+            <td><span class="link-actions"><a href="p-05-project-detail.html?ep=EP-20261112-0002&amp;state=status=paused">查看</a></span></td>
+          </tr>
+          <tr data-ep="EP-20261026-0001" data-show="seg=all,done">
+            <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261026-0001&amp;state=status=done">EP-20261026-0001</a></td>
+            <td><a href="p-05-project-detail.html?ep=EP-20261026-0001&amp;state=status=done">NY-06 综合风险分析</a></td>
+            <td>浙江云翼航空科技有限公司</td>
+            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
+            <td class="mono">NY-06 / C1</td>
+            <td class="col-num">1</td>
+            <td><span class="mono fs-12">ER-20261022-0001</span></td>
+            <td>陆晨</td>
+            <td>高翔</td>
+            <td><span class="tag tag-green">已完成</span><div class="sub">报告已交付</div></td>
+            <td><span class="tag plain tag-green">5 / 5</span></td>
+            <td class="nowrap">2026-10-26</td>
+            <td class="nowrap">2026-11-30</td>
+            <td>—</td>
+            <td><span class="link-actions"><a href="p-05-project-detail.html?ep=EP-20261026-0001&amp;state=status=done">查看</a></span></td>
+          </tr>
+          <tr data-show="seg=cancelled" id="row-cancelled-empty">
+            <td colspan="15"><div class="empty"><div class="e-title">暂无已取消项目</div><div>在项目详情中取消项目后，会出现在这里；已取消项目不计逾期。</div></div></td>
           </tr>
         </tbody>
       </table>
     </div>
-    <div class="pagination"><span>共 12 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">2</span><span class="page">›</span></div>
+    <div class="pagination"><span>共 12 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+  </div>
+  </div>
+
+  <!-- 保险项目 -->
+  <div data-show="biz=ins" class="hidden">
+    <div class="banner banner-warning mb-16">
+      <i data-icon="alert" class="b-icon"></i>
+      <div class="b-body"><b>保险库（服务器 B）：</b>与企业库不做关联。每个机型配置对应一个项目、一份报告；被保企业不是平台客户（R-60）。</div>
+    </div>
+
+    <div class="card mb-16">
+      <div class="tabs">
+        <span class="tab" data-set-state="biz=ent">企业项目 6</span>
+        <span class="tab active" data-set-state="biz=ins">保险项目 10</span>
+      </div>
+      <div class="filter-bar">
+        <div class="field"><label>保险机构</label><select class="select"><option>全部</option><option>太平科技保险</option><option>平安产险浙江</option><option>人保财险浙江</option><option>国寿财险杭州</option></select></div>
+        <div class="field"><label>被保企业</label><input class="input" placeholder="名称 / USCC"></div>
+        <div class="field"><label>技术负责人</label><select class="select"><option>全部</option><option>郑楠</option><option>高翔</option></select></div>
+        <div class="field"><label>是否逾期</label><select class="select"><option>全部</option><option>已逾期</option><option>未逾期</option></select></div>
+        <div class="field"><label>状态</label><select class="select"><option>全部</option><option>待受理</option><option>资料复核与补充中</option><option>进行中</option><option>报告审核中</option><option>待确认交付</option><option>已完成</option><option>已暂停</option></select></div>
+        <div class="field"><label>关键字</label><input class="input" placeholder="项目编号 / 项目名称 / 需求编号"></div>
+        <div class="filter-actions"><button class="btn">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-toolbar">
+        <div class="segmented">
+          <span class="seg active">全部 10</span>
+          <span class="seg">待受理 1</span>
+          <span class="seg">进行中 4</span>
+          <span class="seg">已完成 2</span>
+          <span class="seg">已暂停 1</span>
+        </div>
+        <span class="text-3 fs-12">一个需求可对应多个项目</span>
+      </div>
+      <div class="table-wrap">
+        <table class="table table-sticky-ops table-scroll-full">
+          <thead><tr><th>项目编号</th><th>项目名称</th><th>保险机构</th><th>被保企业</th><th>机型 / 配置</th><th class="col-num">单机数</th><th>来源需求</th><th>负责销售</th><th>技术负责人</th><th>状态</th><th>建立时间</th><th>计划完成日</th><th>逾期</th><th>报告状态</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261202-0010</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">宁波天巡 FH-25 / C2 项目</a></td>
+              <td>太平科技保险</td>
+              <td>宁波天巡无人机有限公司</td>
+              <td class="mono">FH-25 / C2</td>
+              <td class="col-num">2</td>
+              <td><span class="mono fs-12">IR-20261202-0010</span></td>
+              <td>陈可</td>
+              <td>—</td>
+              <td><span class="tag tag-orange">待受理</span></td>
+              <td class="nowrap">2026-12-02</td>
+              <td class="nowrap">2027-01-06</td>
+              <td>—</td>
+              <td><span class="tag tag-gray">未上传</span></td>
+              <td><span class="link-actions"><a data-toast="示例仅提供 IP-20261201-0008 的详情">查看</a></span></td>
+            </tr>
+            <tr>
+              <td><a class="mono" href="p-09-insurance-detail.html">IP-20261201-0008</a></td>
+              <td><a href="p-09-insurance-detail.html">嘉兴丰禾 FW-30 / C1 项目</a></td>
+              <td>太平科技保险</td>
+              <td>嘉兴丰禾农业服务有限公司</td>
+              <td class="mono">FW-30 / C1</td>
+              <td class="col-num">2</td>
+              <td><a class="mono fs-12" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></td>
+              <td>陈可</td>
+              <td>郑楠</td>
+              <td><span class="tag tag-purple">报告审核中</span></td>
+              <td class="nowrap">2026-12-01</td>
+              <td class="nowrap">2026-12-15</td>
+              <td>—</td>
+              <td><span class="tag tag-orange">待审核</span></td>
+              <td><a href="p-09-insurance-detail.html">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261201-0009</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">嘉兴丰禾 FW-30 / C2 项目</a></td>
+              <td>太平科技保险</td>
+              <td>嘉兴丰禾农业服务有限公司</td>
+              <td class="mono">FW-30 / C2</td>
+              <td class="col-num">1</td>
+              <td><a class="mono fs-12" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></td>
+              <td>陈可</td>
+              <td>郑楠</td>
+              <td><span class="tag tag-blue">进行中</span></td>
+              <td class="nowrap">2026-12-01</td>
+              <td class="nowrap">2026-12-18</td>
+              <td>—</td>
+              <td><span class="tag tag-gray">未上传</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261130-0007</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">台州农联 ZN-9 / C1 项目</a></td>
+              <td>太平科技保险</td>
+              <td>台州农联植保服务有限公司</td>
+              <td class="mono">ZN-9 / C1</td>
+              <td class="col-num">1</td>
+              <td><span class="mono fs-12">IR-20261125-0008</span></td>
+              <td>陈可</td>
+              <td>高翔</td>
+              <td><span class="tag tag-gray">已暂停</span></td>
+              <td class="nowrap">2026-11-30</td>
+              <td class="nowrap">2026-12-24</td>
+              <td>—</td>
+              <td><span class="tag tag-gray">未上传</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261125-0006</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">绍兴越飞 YF-8X / C2 项目</a></td>
+              <td>人保财险浙江</td>
+              <td>绍兴越飞农业科技有限公司</td>
+              <td class="mono">YF-8X / C2</td>
+              <td class="col-num">2</td>
+              <td><span class="mono fs-12">IR-20261120-0007</span></td>
+              <td>陆晨</td>
+              <td>高翔</td>
+              <td><span class="tag tag-blue">资料复核与补充中</span></td>
+              <td class="nowrap">2026-11-25</td>
+              <td class="nowrap">2026-12-28</td>
+              <td>—</td>
+              <td><span class="tag tag-gray">未上传</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261118-0005</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">金华云途 LT-4 / C1 项目</a></td>
+              <td>国寿财险杭州</td>
+              <td>金华云途通航有限公司</td>
+              <td class="mono">LT-4 / C1</td>
+              <td class="col-num">1</td>
+              <td><span class="mono fs-12">IR-20261118-0006</span></td>
+              <td>沈悦</td>
+              <td>郑楠</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td class="nowrap">2026-11-18</td>
+              <td class="nowrap">2026-12-05</td>
+              <td>—</td>
+              <td><span class="tag tag-green">已交付</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261116-0004</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">台州翔宇 WF-30 / C1 项目</a></td>
+              <td>平安产险浙江</td>
+              <td>台州翔宇无人机有限公司</td>
+              <td class="mono">WF-30 / C1</td>
+              <td class="col-num">1</td>
+              <td><span class="mono fs-12">IR-20261112-0005</span></td>
+              <td>沈悦</td>
+              <td>郑楠</td>
+              <td><span class="tag tag-blue">进行中</span></td>
+              <td class="nowrap">2026-11-16</td>
+              <td class="nowrap">2026-12-20</td>
+              <td>—</td>
+              <td><span class="tag tag-red">已退回</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">查看</a></td>
+            </tr>
+            <tr class="row-warning">
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261105-0003</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">杭州启航 TX-25 / C2 项目</a></td>
+              <td>平安产险浙江</td>
+              <td>杭州启航航空服务有限公司</td>
+              <td class="mono">TX-25 / C2</td>
+              <td class="col-num">1</td>
+              <td><span class="mono fs-12">IR-20261102-0004</span></td>
+              <td>沈悦</td>
+              <td>高翔</td>
+              <td><span class="tag tag-orange">待确认交付</span></td>
+              <td class="nowrap">2026-11-05</td>
+              <td class="nowrap"><span class="text-red">2026-12-02</span></td>
+              <td><span class="tag tag-red">逾期 6 天</span></td>
+              <td><span class="tag tag-orange">待确认交付</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261102-0002</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">绍兴电力 DL-8 / C1 项目</a></td>
+              <td>太平科技保险</td>
+              <td>绍兴电力巡检服务有限公司</td>
+              <td class="mono">DL-8 / C1</td>
+              <td class="col-num">1</td>
+              <td><span class="mono fs-12">IR-20261030-0003</span></td>
+              <td>陈可</td>
+              <td>高翔</td>
+              <td><span class="tag tag-purple">报告审核中</span></td>
+              <td class="nowrap">2026-11-02</td>
+              <td class="nowrap">2026-12-15</td>
+              <td>—</td>
+              <td><span class="tag tag-orange">待审核</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">查看</a></td>
+            </tr>
+            <tr>
+              <td><a class="mono" data-toast="示例仅提供 IP-20261201-0008 的详情">IP-20261026-0001</a></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">舟山蓝海 HY-4 / C1 项目</a></td>
+              <td>太平科技保险</td>
+              <td>舟山蓝海海洋科技有限公司</td>
+              <td class="mono">HY-4 / C1</td>
+              <td class="col-num">1</td>
+              <td><span class="mono fs-12">IR-20261022-0002</span></td>
+              <td>陈可</td>
+              <td>郑楠</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td class="nowrap">2026-10-26</td>
+              <td class="nowrap">2026-11-30</td>
+              <td>—</td>
+              <td><span class="tag tag-green">已交付</span></td>
+              <td><a data-toast="示例仅提供 IP-20261201-0008 的详情">查看</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination"><span>共 10 条</span><span class="page">‹</span><span class="page active">1</span><span class="page">›</span></div>
+    </div>
   </div>
 </div>
 
@@ -233,8 +500,10 @@
     <div class="modal-body">
       <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">受理前请在线下确认价格与合同，系统不记录金额（R-14）。受理后按服务类型生成工作项，并通知负责销售。</div></div>
       <div class="form-grid cols-2 mt-16">
-        <div class="field"><label>技术负责人</label><select class="select"><option>高翔</option><option>郑楠</option></select></div>
-        <div class="field"><label>计划完成日</label><input class="input" type="date" value="2027-01-15"></div>
+        <div class="field"><label>项目</label><input class="input mono" id="acc-ep" value="EP-20261205-0011" readonly></div>
+        <div class="field"><label>服务类型</label><input class="input" id="acc-svc" value="① 检测认证" readonly></div>
+        <div class="field"><label>技术负责人</label><select class="select" id="acc-tech"><option>高翔</option><option>郑楠</option></select><div class="help">默认按服务类型带出（①②⑤ 高翔，③④ 郑楠），可调整。</div></div>
+        <div class="field"><label>计划完成日</label><input class="input" id="acc-plan" type="date" value="2027-01-10"></div>
         <div class="field span-all"><label>受理备注</label><textarea class="textarea" placeholder="选填"></textarea></div>
       </div>
     </div>
@@ -253,5 +522,39 @@
 
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+(function () {
+  /* 受理弹窗按所点行填充项目、服务类型、默认技术负责人与计划完成日 */
+  var DEF = { "③": "郑楠", "④": "郑楠" };
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-open='modal-accept'][data-ep]"); if (!t) return;
+    document.getElementById("acc-ep").value = t.getAttribute("data-ep");
+    var svc = t.getAttribute("data-svc"); document.getElementById("acc-svc").value = svc;
+    document.getElementById("acc-tech").value = DEF[svc.charAt(0)] || "高翔";
+    document.getElementById("acc-plan").value = t.getAttribute("data-plan");
+  });
+  /* 从项目详情取消项目后返回：?cancelled=EP-xxx 把该行改为「已取消」，并同步分段计数 */
+  var m = /[?&]cancelled=([^&#]+)/.exec(location.search);
+  if (m) {
+    var row = document.querySelector('tr[data-ep="' + decodeURIComponent(m[1]) + '"]');
+    if (row) {
+      var oldSeg = (/seg=all,([a-z]+)/.exec(row.getAttribute("data-show")) || [])[1];
+      row.setAttribute("data-show", "seg=all,cancelled");
+      var cells = row.children;
+      cells[9].innerHTML = '<span class="tag tag-gray">已取消</span><div class="sub">原因已留痕</div>';
+      cells[13].innerHTML = "—";
+      cells[12].innerHTML = cells[12].textContent;
+      var act = cells[14].querySelector("[data-open]"); if (act) act.remove();
+      function bump(key, d) {
+        var el = document.querySelector('[data-seg-key="' + key + '"]'); if (!el) return;
+        el.textContent = el.textContent.replace(/(\d+)\s*$/, function (x) { return String(Number(x) + d); });
+      }
+      if (oldSeg) bump(oldSeg, -1);
+      bump("cancelled", 1);
+      var empty = document.getElementById("row-cancelled-empty"); if (empty) empty.remove();
+    }
+  }
+})();
+</script>
 </body>
 </html>

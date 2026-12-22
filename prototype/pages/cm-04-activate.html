@@ -6,8 +6,8 @@
 <title>CM-04 账号激活</title>
 <link rel="stylesheet" href="../css/styles.css">
 </head>
-<!-- 公共页面：企业联系人通过激活链接或短信验证码设置密码，激活企业端账号（S-01）。激活链接 7 天有效，可重发。 -->
-<body data-page="CM-04" data-default-state="act=form">
+<!-- 公共页面：企业 / 保险机构联系人通过激活链接或短信验证码设置密码，激活账号。激活链接 7 天有效，可重发。 -->
+<body data-page="CM-04" data-default-state="act=form;portal=enterprise">
 <div id="app-content" class="public-page">
   <div class="public-header">
     <div class="flex gap-8"><img src="../img/logo.svg" alt="" class="brand-mark"><img src="../img/logo-text.svg" alt="紫深智测" class="brand-word"><span class="text-3">账号激活</span></div>
@@ -30,45 +30,46 @@
     <div data-hide="act=success">
       <div class="page-header">
         <div>
-          <h1>激活企业端账号</h1>
-          <div class="desc">浙江云翼航空科技有限公司 · 主联系人 陈立。设置密码后账号即可使用。</div>
+          <h1 data-show="portal=enterprise">激活企业端账号</h1>
+          <h1 data-show="portal=insurance">激活保险端账号</h1>
+          <div class="desc"><span data-show="portal=enterprise">浙江云翼航空科技有限公司 · 主联系人 陈立。</span><span data-show="portal=insurance">太平科技保险股份有限公司 · 主联系人 周敏。</span>设置密码后账号即可使用。</div>
         </div>
       </div>
 
       <div class="card">
         <div class="banner banner-info">
           <i data-icon="info" class="b-icon"></i>
-          <div class="b-body">激活链接 7 天内有效，可重发。也可以通过短信验证码完成激活；一个企业档案对应一个企业租户。</div>
+          <div class="b-body">激活链接 7 天内有效，可重发。也可以通过短信验证码完成激活；一个 USCC 对应一个租户。</div>
         </div>
         <div class="banner banner-error" data-show="act=expired">
           <i data-icon="x-circle" class="b-icon"></i>
-          <div class="b-body"><div class="b-title">激活链接已失效</div>链接超过 7 天或已被使用。请点击下方“重发激活短信”，或联系负责销售重新开通。</div>
+          <div class="b-body"><div class="b-title">激活链接已失效</div>链接超过 7 天或已被使用，下方表单已锁定。请点击右侧“重发激活短信”，或联系负责销售重新开通。</div>
           <span class="b-action"><button class="btn btn-sm" data-set-state="act=form" data-toast="激活短信已重新发送，7 天内有效">重发激活短信</button></span>
         </div>
 
-        <div class="form-grid">
-          <div class="field span-all"><label>企业名称</label><input class="input" value="浙江云翼航空科技有限公司" readonly></div>
-          <div class="field"><label>统一社会信用代码</label><input class="input mono" value="91330106MA2H8X3K7Q" readonly></div>
-          <div class="field"><label>联系人手机号</label><input class="input" value="138****2046" readonly></div>
-          <div class="field"><label>登录账号</label><input class="input" value="chenli@yunyi-uas.cn"></div>
+        <div class="form-grid" data-lock-when="act=expired">
+          <div class="field span-all"><label>机构名称</label><input class="input" value="浙江云翼航空科技有限公司" readonly data-show="portal=enterprise"><input class="input" value="太平科技保险股份有限公司" readonly data-show="portal=insurance"></div>
+          <div class="field"><label>统一社会信用代码</label><input class="input mono" value="91330106MA2B7X3K7Q" readonly data-show="portal=enterprise"><input class="input mono" value="91330100MA27XK9Q3B" readonly data-show="portal=insurance"></div>
+          <div class="field"><label>联系人手机号</label><input class="input" value="138****2046" readonly data-show="portal=enterprise"><input class="input" value="138****6672" readonly data-show="portal=insurance"></div>
+          <div class="field"><label>登录账号</label><input class="input" value="chenli@yunyi-uas.com" readonly data-show="portal=enterprise"><input class="input" value="zhoumin@taiping.com" readonly data-show="portal=insurance"></div>
           <div class="field">
-            <label>短信验证码</label>
+            <label>短信验证码（6 位）</label>
             <div class="input-group">
-              <input class="input mono" placeholder="6 位验证码">
-              <span class="addon" data-toast="验证码已发送至 138****2046，5 分钟内有效"><span class="link-actions">获取验证码</span></span>
+              <input class="input mono" id="act-code" maxlength="6" placeholder="6 位数字验证码">
+              <span class="addon" data-toast="验证码已发送至联系人手机号，5 分钟内有效"><span class="link-actions">获取验证码</span></span>
             </div>
           </div>
-          <div class="field"><label>设置密码</label><input class="input" type="password" placeholder="8～20 位，含大小写字母与数字"></div>
-          <div class="field"><label>确认密码</label><input class="input" type="password" placeholder="请再次输入密码"></div>
+          <div class="field"><label>设置密码</label><input class="input" id="act-pwd" type="password" placeholder="8～20 位，含大小写字母与数字"></div>
+          <div class="field"><label>确认密码</label><input class="input" id="act-pwd2" type="password" placeholder="请再次输入密码"></div>
           <div class="field span-all">
-            <label class="checkbox"><input type="checkbox">我已阅读并同意《平台服务协议》与《数据保密协议》</label>
+            <label class="checkbox"><input type="checkbox" id="act-agree">我已阅读并同意《平台服务协议》与《数据保密协议》</label>
           </div>
         </div>
 
         <div class="footer-bar">
-          <span class="left">激活后您将成为该企业的管理员，可创建子账号并分配权限。</span>
+          <span class="left">激活后您将成为该机构的管理员，可创建子账号并分配权限。</span>
           <a class="btn" href="cm-02-tenant-login.html">返回登录</a>
-          <button class="btn btn-primary" data-set-state="act=success" data-toast="账号已激活，请使用新密码登录">完成激活</button>
+          <button class="btn btn-primary" id="act-submit" data-enable-when="act=form">完成激活</button>
         </div>
       </div>
     </div>
@@ -78,17 +79,18 @@
         <div class="result-page">
           <div class="r-icon">✓</div>
           <h1>账号已激活</h1>
-          <div class="text-2">密码设置成功，您已成为浙江云翼航空科技有限公司的企业管理员。</div>
+          <div class="text-2" data-show="portal=enterprise">密码设置成功，您已成为浙江云翼航空科技有限公司的企业管理员。</div>
+          <div class="text-2" data-show="portal=insurance">密码设置成功，您已成为太平科技保险股份有限公司的保险管理员。</div>
           <div class="desc-list cols-2 mt-24 text-2">
-            <div class="desc-item"><span class="k">登录账号</span><span class="v">chenli@yunyi-uas.cn</span></div>
-            <div class="desc-item"><span class="k">统一社会信用代码</span><span class="v mono">91330106MA2H8X3K7Q</span></div>
-            <div class="desc-item"><span class="k">角色</span><span class="v">企业管理员</span></div>
-            <div class="desc-item"><span class="k">激活时间</span><span class="v">2026-12-04 10:30</span></div>
+            <div class="desc-item"><span class="k">登录账号</span><span class="v"><span data-show="portal=enterprise">chenli@yunyi-uas.com</span><span data-show="portal=insurance">zhoumin@taiping.com</span></span></div>
+            <div class="desc-item"><span class="k">统一社会信用代码</span><span class="v mono"><span data-show="portal=enterprise">91330106MA2B7X3K7Q</span><span data-show="portal=insurance">91330100MA27XK9Q3B</span></span></div>
+            <div class="desc-item"><span class="k">角色</span><span class="v"><span data-show="portal=enterprise">企业管理员</span><span data-show="portal=insurance">保险管理员</span></span></div>
+            <div class="desc-item"><span class="k">激活时间</span><span class="v">2026-12-08 10:30</span></div>
           </div>
-          <div class="banner banner-info mt-24"><i data-icon="info" class="b-icon"></i><div class="b-body">登录后可先在“企业设置”完善企业资料与复用许可，再新建项目。</div></div>
+          <div class="banner banner-info mt-24"><i data-icon="info" class="b-icon"></i><div class="b-body"><span data-show="portal=enterprise">登录后可先在“企业设置”完善企业资料与复用许可，再新建项目。</span><span data-show="portal=insurance">登录后可先在“机构设置”完善机构资料，再新建评估。</span></div></div>
           <div class="flex gap-8 mt-24 justify-center">
             <a class="btn btn-primary" href="cm-02-tenant-login.html">去登录</a>
-            <a class="btn" data-set-state="act=form">重新演示</a>
+            <a class="btn" data-set-state="act=form" data-clear-form>重新演示</a>
           </div>
         </div>
       </div>
@@ -97,5 +99,27 @@
 </div>
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+/* 激活前校验：验证码 6 位、密码 8～20 位含大小写字母与数字、两次一致、已勾选协议；链接失效时表单锁定、按钮禁用 */
+(function () {
+  function el(id) { return document.getElementById(id); }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-clear-form]")) {
+      ["act-code", "act-pwd", "act-pwd2"].forEach(function (i) { el(i).value = ""; el(i).classList.remove("error"); });
+      el("act-agree").checked = false;
+    }
+    if (!e.target.closest("#act-submit") || e.target.closest(".disabled")) return;
+    var pwd = el("act-pwd").value, bad = "";
+    if (!/^\d{6}$/.test(el("act-code").value)) { bad = "act-code"; Proto.toast("请输入 6 位数字短信验证码"); }
+    else if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,20}$/.test(pwd)) { bad = "act-pwd"; Proto.toast("密码需 8～20 位，且含大小写字母与数字"); }
+    else if (pwd !== el("act-pwd2").value) { bad = "act-pwd2"; Proto.toast("两次输入的密码不一致"); }
+    else if (!el("act-agree").checked) { Proto.toast("请先勾选并同意《平台服务协议》与《数据保密协议》"); }
+    ["act-code", "act-pwd", "act-pwd2"].forEach(function (i) { el(i).classList.toggle("error", i === bad); });
+    if (bad || !el("act-agree").checked) return;
+    Proto.setState("act", "success");
+    Proto.toast("账号已激活，请使用新密码登录");
+  });
+})();
+</script>
 </body>
 </html>
