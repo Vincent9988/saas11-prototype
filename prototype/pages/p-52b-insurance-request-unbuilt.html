@@ -22,6 +22,8 @@
     <div class="actions">
       <a class="btn" href="p-08-insurance-projects.html?state=tab=requests">返回需求列表</a>
       <button class="btn" data-toast="编辑需求（示意）"><i data-icon="edit"></i>编辑需求</button>
+      <button class="btn btn-danger" data-open="modal-act" data-act="close">关闭需求</button>
+      <a class="btn btn-primary" href="p-29-insurance-new.html?state=request=IR-20261207-0012"><i data-icon="plus"></i>新建项目</a>
     </div>
   </div>
 
@@ -43,35 +45,29 @@
     <div class="tabs">
       <span class="tab active" data-set-state="tab=info">需求信息</span>
       <span class="tab" data-set-state="tab=projects">关联项目</span>
-      <span class="tab" data-set-state="tab=materials">资料</span>
-      <span class="tab" data-set-state="tab=contacts">联系记录</span>
-      <span class="tab" data-set-state="tab=progress">进展汇总</span>
+      <span class="tab" data-set-state="tab=materials">附件清单</span>
+      <span class="tab" data-set-state="tab=contacts">跟进记录</span>
+      <span class="tab" data-set-state="tab=logs">操作日志</span>
     </div>
 
     <div data-show="tab=info">
       <div class="form-section">
-        <div class="form-section-title">需求信息</div>
+        <div class="flex-between mb-8">
+          <div class="form-section-title" style="margin:0">需求信息</div>
+          <button class="btn" data-open="modal-edit-info"><i data-icon="edit"></i>编辑信息</button>
+        </div>
         <div class="desc-list cols-3">
           <div class="desc-item"><span class="k">意向服务</span><span class="v">⑤ 综合风险分析</span></div>
-          <div class="desc-item"><span class="k">被保企业</span><span class="v">湖州经纬物流有限公司</span></div>
-          <div class="desc-item"><span class="k">机队规模</span><span class="v">TX-25 / C2 · 3 架</span></div>
-          <div class="desc-item"><span class="k">作业场景</span><span class="v">城际物流运输</span></div>
-          <div class="desc-item"><span class="k">作业区域 / 航线</span><span class="v">湖州—杭州城际干线</span></div>
-          <div class="desc-item"><span class="k">作业高度</span><span class="v">80 ~ 120 m</span></div>
-          <div class="desc-item"><span class="k">作业时段</span><span class="v">08:00 ~ 18:00</span></div>
-          <div class="desc-item"><span class="k">需求说明</span><span class="v">2027 年度货运无人机保险定价评估，需补充机队清单与运行数据。</span></div>
-          <div class="desc-item"><span class="k">附件</span><span class="v"><a data-toast="附件预览（示意）">机队清单.xlsx</a></span></div>
+          <div class="desc-item"><span class="k">被保企业</span><span class="v" id="v-insured">湖州经纬物流有限公司</span></div>
+          <div class="desc-item"><span class="k">机队规模</span><span class="v" id="v-fleet">TX-25 / C2 · 3 架</span></div>
+          <div class="desc-item"><span class="k">作业场景</span><span class="v" id="v-scene">城际物流运输</span></div>
+          <div class="desc-item"><span class="k">作业区域 / 航线</span><span class="v" id="v-route">湖州—杭州城际干线</span></div>
+          <div class="desc-item"><span class="k">作业高度</span><span class="v" id="v-height">80 ~ 120 m</span></div>
+          <div class="desc-item"><span class="k">作业时段</span><span class="v" id="v-time">08:00 ~ 18:00</span></div>
+          <div class="desc-item"><span class="k">需求说明</span><span class="v" id="v-desc">2027 年度货运无人机保险定价评估，需补充机队清单与运行数据。</span></div>
         </div>
       </div>
 
-      <div class="form-section">
-        <div class="form-section-title">操作</div>
-        <div class="flex gap-8 flex-wrap">
-          <a class="btn btn-primary" href="p-29-insurance-new.html?state=request=IR-20261207-0012"><i data-icon="plus"></i>新建项目</a>
-          <button class="btn" data-open="modal-contact"><i data-icon="plus"></i>登记联系记录</button>
-          <button class="btn btn-danger" data-open="modal-act" data-act="close">关闭需求</button>
-        </div>
-      </div>
     </div>
 
     <div data-show="tab=projects">
@@ -84,13 +80,17 @@
 
     <div data-show="tab=materials">
       <div class="form-section">
-        <div class="form-section-title">需求资料</div>
+        <div class="form-section-title">附件清单</div>
+        <div class="flex-between mb-8">
+          <span class="text-3 fs-12">支持 PDF / Excel / 图片，单个不超过 50 MB</span>
+          <label class="btn btn-primary" style="cursor:pointer"><i data-icon="upload"></i>上传附件<input type="file" id="att-file" multiple hidden></label>
+        </div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>资料项</th><th>是否必需</th><th>状态</th><th>文件 / 说明</th><th>更新时间</th></tr></thead>
+            <thead><tr><th>文件名</th><th>类型</th><th class="col-num">大小</th><th>上传人</th><th>上传时间</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td>机队清单与序列号</td><td>必需</td><td><span class="tag tag-orange">待补齐</span></td><td>已提供 1 架，缺 2 架序列号</td><td class="nowrap">2026-12-08 09:30</td></tr>
-              <tr><td>运行场景说明</td><td>必需</td><td><span class="tag tag-green">已收齐</span></td><td>城际物流运输 · 湖州—杭州干线</td><td class="nowrap">2026-12-07 16:10</td></tr>
+              <tr><td>机队清单.xlsx</td><td>机队清单</td><td class="col-num">28 KB</td><td>陈可</td><td class="nowrap">2026-12-08 09:30</td><td><a data-toast="附件预览（示意）">预览</a></td></tr>
+              <tr><td>运行场景说明.pdf</td><td>运行场景说明</td><td class="col-num">1.2 MB</td><td>陈可</td><td class="nowrap">2026-12-07 16:10</td><td><a data-toast="附件预览（示意）">预览</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -99,7 +99,10 @@
 
     <div data-show="tab=contacts">
       <div class="form-section">
-        <div class="form-section-title">联系记录</div>
+        <div class="flex-between mb-8">
+          <div class="form-section-title" style="margin:0">跟进记录</div>
+          <button class="btn btn-primary" style="margin-right:24px" data-open="modal-contact"><i data-icon="plus"></i>新增记录</button>
+        </div>
         <div class="table-wrap">
           <table class="table">
             <thead><tr><th>时间</th><th>方式</th><th>联系人</th><th>内容</th><th>下次跟进日</th><th>登记人</th></tr></thead>
@@ -113,22 +116,48 @@
       </div>
     </div>
 
-    <div data-show="tab=progress">
+    <div data-show="tab=logs">
       <div class="form-section">
-        <div class="form-section-title">项目进展汇总</div>
-        <div class="empty">暂无项目进展，建立项目后显示。</div>
+        <div class="form-section-title">操作日志</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td class="nowrap">2026-12-08 09:30</td><td>陈可</td><td>登记联系记录</td><td>下次跟进 2026-12-15</td></tr>
+              <tr><td class="nowrap">2026-12-07 16:10</td><td>陈可</td><td>登记联系记录</td><td>下次跟进 2026-12-08</td></tr>
+              <tr><td class="nowrap">2026-12-07 09:00</td><td>陈可</td><td>登记需求</td><td>IR-20261207-0012</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
-
-    <!-- 操作日志暂不展示 -->
   </div>
 </div>
 
 <script src="../js/config.js"></script>
+<!-- 编辑需求信息 -->
+<div class="mask" id="modal-edit-info">
+  <div class="modal">
+    <div class="modal-header"><h2>编辑信息 · IR-20261207-0012</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid cols-2">
+        <div class="field"><label>被保企业</label><input class="input" id="ei-insured" value="湖州经纬物流有限公司"></div>
+        <div class="field"><label>机队规模</label><input class="input" id="ei-fleet" value="TX-25 / C2 · 3 架"></div>
+        <div class="field"><label>作业场景</label><input class="input" id="ei-scene" value="城际物流运输"></div>
+        <div class="field"><label>作业区域 / 航线</label><input class="input" id="ei-route" value="湖州—杭州城际干线"></div>
+        <div class="field"><label>作业高度</label><input class="input" id="ei-height" value="80 ~ 120 m"></div>
+        <div class="field"><label>作业时段</label><input class="input" id="ei-time" value="08:00 ~ 18:00"></div>
+        <div class="field span-all"><label>需求说明</label><textarea class="textarea" id="ei-desc">2027 年度货运无人机保险定价评估，需补充机队清单与运行数据。</textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" id="ei-save">保存</button></div>
+  </div>
+</div>
+
 <!-- 登记联系记录 -->
 <div class="mask" id="modal-contact">
   <div class="modal">
-    <div class="modal-header"><h2>登记联系记录 · IR-20261207-0012</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2>添加跟进记录 · IR-20261207-0012</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="form-grid cols-2">
         <div class="field"><label><span class="req">*</span>联系时间</label><input class="input" id="c52-time" value="2026-12-08 10:30"></div>
@@ -172,6 +201,12 @@
       if (!$("act-reason").value.trim()) { window.Proto.toast("请填写原因"); return; }
       window.Proto.toast(ACT[cur].ok); $("modal-act").classList.remove("open"); return;
     }
+    if (e.target.closest("#ei-save")) {
+      [["ei-insured", "v-insured"], ["ei-fleet", "v-fleet"], ["ei-scene", "v-scene"], ["ei-route", "v-route"], ["ei-height", "v-height"], ["ei-time", "v-time"], ["ei-desc", "v-desc"]].forEach(function (p) {
+        $(p[1]).textContent = $(p[0]).value;
+      });
+      $("modal-edit-info").classList.remove("open"); window.Proto.toast("需求信息已保存"); return;
+    }
     if (e.target.closest("#c52-save")) {
       if (!$("c52-text").value.trim() || !$("c52-who").value.trim()) { window.Proto.toast("请填写联系人和联系内容"); return; }
       var tr = document.createElement("tr");
@@ -179,8 +214,34 @@
         var td = document.createElement("td"); if (i === 0 || i === 4) td.className = "nowrap"; td.textContent = v; tr.appendChild(td);
       });
       var body = document.querySelector('[data-show="tab=contacts"] tbody'); body.insertBefore(tr, body.firstChild);
-      $("c52-text").value = ""; $("modal-contact").classList.remove("open"); window.Proto.toast("联系记录已登记，可在「联系记录」页签查看");
+      $("c52-text").value = ""; $("modal-contact").classList.remove("open"); window.Proto.toast("跟进记录已添加，可在「跟进记录」页签查看");
     }
+  });
+  /* 上传附件：选择文件后在附件清单表格中新增一行（示意） */
+  var attFile = $("att-file");
+  if (attFile) attFile.addEventListener("change", function () {
+    var body = document.querySelector('[data-show="tab=materials"] tbody');
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    Array.prototype.forEach.call(attFile.files, function (f) {
+      var d = new Date();
+      var time = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      var size = f.size >= 1048576 ? (f.size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(f.size / 1024)) + " KB";
+      var type = /\.(xlsx?|csv)$/i.test(f.name) ? "Excel" : /\.pdf$/i.test(f.name) ? "PDF" : /\.(png|jpe?g|gif|webp)$/i.test(f.name) ? "图片" : "附件";
+      var tr = document.createElement("tr");
+      [f.name, type, size, "陈可", time].forEach(function (v, i) {
+        var td = document.createElement("td");
+        if (i === 2) td.className = "col-num";
+        if (i === 4) td.className = "nowrap";
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      var act = document.createElement("td");
+      act.innerHTML = '<a data-toast="附件预览（示意）">预览</a> <a data-toast="附件已删除（示意）">删除</a>';
+      tr.appendChild(act);
+      body.insertBefore(tr, body.firstChild);
+    });
+    window.Proto.toast("附件已上传（示意）");
+    attFile.value = "";
   });
 })();
 </script>

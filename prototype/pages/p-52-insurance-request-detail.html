@@ -43,9 +43,9 @@
     <div class="tabs">
       <span class="tab active" data-set-state="tab=info">需求信息</span>
       <span class="tab" data-set-state="tab=projects">关联项目</span>
-      <span class="tab" data-set-state="tab=materials">资料</span>
-      <span class="tab" data-set-state="tab=contacts">联系记录</span>
-      <span class="tab" data-set-state="tab=progress">进展汇总</span>
+      <span class="tab" data-set-state="tab=materials">附件清单</span>
+      <span class="tab" data-set-state="tab=contacts">跟进记录</span>
+      <span class="tab" data-set-state="tab=logs">操作日志</span>
     </div>
 
     <div data-show="tab=info">
@@ -60,14 +60,12 @@
           <div class="desc-item"><span class="k">作业高度</span><span class="v">3 ~ 8 m</span></div>
           <div class="desc-item"><span class="k">作业时段</span><span class="v">06:00 ~ 18:00</span></div>
           <div class="desc-item"><span class="k">需求说明</span><span class="v">2027 年度承保定价，需 12 月中旬前出具报告。</span></div>
-          <div class="desc-item"><span class="k">附件</span><span class="v"><a data-toast="附件预览（示意）">机队清单.xlsx</a></span></div>
         </div>
       </div>
 
       <div class="form-section">
         <div class="form-section-title">操作</div>
         <div class="flex gap-8 flex-wrap">
-          <button class="btn" data-open="modal-contact"><i data-icon="plus"></i>登记联系记录</button>
           <button class="btn" data-open="modal-act" data-act="built">标记全部项目已建</button>
           <button class="btn btn-danger" data-open="modal-act" data-act="close">关闭需求</button>
         </div>
@@ -110,13 +108,17 @@
 
     <div data-show="tab=materials">
       <div class="form-section">
-        <div class="form-section-title">需求资料</div>
+        <div class="form-section-title">附件清单</div>
+        <div class="flex-between mb-8">
+          <span class="text-3 fs-12">支持 PDF / Excel / 图片，单个不超过 50 MB</span>
+          <label class="btn btn-primary" style="cursor:pointer"><i data-icon="upload"></i>上传附件<input type="file" id="att-file" multiple hidden></label>
+        </div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>资料项</th><th>是否必需</th><th>状态</th><th>文件 / 说明</th><th>更新时间</th></tr></thead>
+            <thead><tr><th>文件名</th><th>类型</th><th class="col-num">大小</th><th>上传人</th><th>上传时间</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td>机队清单与序列号</td><td>必需</td><td><span class="tag tag-orange">待补齐</span></td><td>已提供 2 架，缺 1 架序列号</td><td class="nowrap">2026-12-04 10:20</td></tr>
-              <tr><td>运行场景说明</td><td>必需</td><td><span class="tag tag-green">已收齐</span></td><td>植保作业 · 农田与城郊</td><td class="nowrap">2026-12-03 15:40</td></tr>
+              <tr><td>机队清单.xlsx</td><td>机队清单</td><td class="col-num">32 KB</td><td>陈可</td><td class="nowrap">2026-12-04 10:20</td><td><a data-toast="附件预览（示意）">预览</a></td></tr>
+              <tr><td>运行场景说明.pdf</td><td>运行场景说明</td><td class="col-num">1.1 MB</td><td>陈可</td><td class="nowrap">2026-12-03 15:40</td><td><a data-toast="附件预览（示意）">预览</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -125,7 +127,10 @@
 
     <div data-show="tab=contacts">
       <div class="form-section">
-        <div class="form-section-title">联系记录</div>
+        <div class="flex-between mb-8">
+          <div class="form-section-title" style="margin:0">跟进记录</div>
+          <button class="btn btn-primary" style="margin-right:24px" data-open="modal-contact"><i data-icon="plus"></i>新增记录</button>
+        </div>
         <div class="table-wrap">
           <table class="table">
             <thead><tr><th>时间</th><th>方式</th><th>联系人</th><th>内容</th><th>下次跟进日</th><th>登记人</th></tr></thead>
@@ -137,33 +142,6 @@
           </table>
         </div>
         <div class="help mt-8">被保企业联系不上或拒绝提供时，由销售向保险机构索取（R-23）。</div>
-      </div>
-    </div>
-
-    <div data-show="tab=progress">
-      <div class="form-section">
-        <div class="form-section-title">项目进展汇总</div>
-        <div class="table-wrap">
-          <table class="table">
-            <thead><tr><th>项目号</th><th>机型 / 配置</th><th>工作项</th><th class="col-num">已完成 / 计划</th><th>状态</th><th>最后更新</th></tr></thead>
-            <tbody>
-              <tr><td class="mono">IP-20261201-0008</td><td class="mono">FW-30 / C1</td><td>综合风险分析</td><td class="col-num">11 / 12</td><td><span class="tag tag-purple">报告审核中</span></td><td class="nowrap">2026-12-08 09:00</td></tr>
-              <tr><td class="mono">IP-20261201-0009</td><td class="mono">FW-30 / C2</td><td>综合风险分析</td><td class="col-num">6 / 12</td><td><span class="tag tag-blue">进行中</span></td><td class="nowrap">2026-12-07 17:30</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="form-section">
-        <div class="form-section-title">工作动态</div>
-        <div class="card mb-8">
-          <div class="flex-between mb-8"><span class="tag tag-green">客户可见</span><span class="text-3 fs-12">2026-12-08 09:00</span></div>
-          <div class="text-2">FW-30 / C1 项目已完成 11 / 12 个工作项，报告已提交审核。</div>
-        </div>
-        <div class="card">
-          <div class="flex-between mb-8"><span class="tag tag-orange">待审核</span><span class="text-3 fs-12">2026-12-07 16:20</span></div>
-          <div class="text-2">FW-30 / C2 样机外观检查与资料核对已完成，现场照片已提交。</div>
-        </div>
       </div>
     </div>
 
@@ -190,7 +168,7 @@
 <!-- 登记联系记录 -->
 <div class="mask" id="modal-contact">
   <div class="modal">
-    <div class="modal-header"><h2>登记联系记录 · IR-20261125-0009</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2>添加跟进记录 · IR-20261125-0009</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="form-grid cols-2">
         <div class="field"><label><span class="req">*</span>联系时间</label><input class="input" id="c52-time" value="2026-12-08 10:30"></div>
@@ -241,8 +219,34 @@
         var td = document.createElement("td"); if (i === 0 || i === 4) td.className = "nowrap"; td.textContent = v; tr.appendChild(td);
       });
       var body = document.querySelector('[data-show="tab=contacts"] tbody'); body.insertBefore(tr, body.firstChild);
-      $("c52-text").value = ""; $("modal-contact").classList.remove("open"); window.Proto.toast("联系记录已登记，可在「联系记录」页签查看");
+      $("c52-text").value = ""; $("modal-contact").classList.remove("open"); window.Proto.toast("跟进记录已添加，可在「跟进记录」页签查看");
     }
+  });
+  /* 上传附件：选择文件后在附件清单表格中新增一行（示意） */
+  var attFile = $("att-file");
+  if (attFile) attFile.addEventListener("change", function () {
+    var body = document.querySelector('[data-show="tab=materials"] tbody');
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    Array.prototype.forEach.call(attFile.files, function (f) {
+      var d = new Date();
+      var time = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      var size = f.size >= 1048576 ? (f.size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(f.size / 1024)) + " KB";
+      var type = /\.(xlsx?|csv)$/i.test(f.name) ? "Excel" : /\.pdf$/i.test(f.name) ? "PDF" : /\.(png|jpe?g|gif|webp)$/i.test(f.name) ? "图片" : "附件";
+      var tr = document.createElement("tr");
+      [f.name, type, size, "陈可", time].forEach(function (v, i) {
+        var td = document.createElement("td");
+        if (i === 2) td.className = "col-num";
+        if (i === 4) td.className = "nowrap";
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      var act = document.createElement("td");
+      act.innerHTML = '<a data-toast="附件预览（示意）">预览</a> <a data-toast="附件已删除（示意）">删除</a>';
+      tr.appendChild(act);
+      body.insertBefore(tr, body.firstChild);
+    });
+    window.Proto.toast("附件已上传（示意）");
+    attFile.value = "";
   });
 })();
 </script>

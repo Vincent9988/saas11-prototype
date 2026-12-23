@@ -27,7 +27,7 @@
 
   <div class="steps" data-wizard="insreq">
     <div class="step" data-wizard-goto="insreq:1"><span class="circle">1</span><span class="s-title">保险机构与来源</span></div>
-    <div class="step" data-wizard-goto="insreq:2"><span class="circle">2</span><span class="s-title">被保企业与需求</span></div>
+    <div class="step" data-wizard-goto="insreq:2"><span class="circle">2</span><span class="s-title">被保机型与配置</span></div>
     <div class="step" data-wizard-goto="insreq:3"><span class="circle">3</span><span class="s-title">资料与提交</span></div>
   </div>
 
@@ -37,12 +37,10 @@
       <div class="form-section">
         <div class="form-section-title">保险机构与来源</div>
         <div class="form-grid cols-2">
-          <div class="field"><label><span class="req">*</span>保险机构</label><select class="select"><option>太平科技保险股份有限公司</option><option>平安财产保险浙江分公司</option><option>人保财产保险浙江分公司</option><option>国寿财险杭州中心支公司</option></select><div class="help">仅可选择本人负责的保险机构；状态须为「正常」。</div></div>
-          <div class="field"><label>负责销售</label><input class="input" value="陈可（本人）" readonly></div>
-          <div class="field"><label><span class="req">*</span>需求来源渠道</label><select class="select"><option>电话</option><option>微信</option><option>邮件</option><option>面谈</option><option>其他</option></select></div>
-          <div class="field"><label>需求日期</label><input class="input" type="date" value="2026-12-08"></div>
-          <div class="field"><label>保险机构联系人</label><select class="select"><option>周敏 · 核保经理 · 138****6672</option><option>新增联系人…</option></select></div>
-          <div class="field"><label>下次跟进日</label><input class="input" type="date" value="2026-12-10"></div>
+          <div class="field"><label><span class="req">*</span>保险机构</label><input class="input" value="太平科技保险股份有限公司" placeholder="请输入保险机构全称"><div class="help">仅可填写本人负责的保险机构；状态须为「正常」。</div></div>
+          <div class="field"><label>保险机构 USCC</label><input class="input mono" value="91330000MA27XK7Y8Q"></div>
+          <div class="field"><label>保险机构联系人</label><input class="input" value="周敏（核保经理）"></div>
+          <div class="field"><label>联系电话</label><input class="input" value="138****6672"></div>
         </div>
       </div>
       <div class="footer-bar">
@@ -63,13 +61,37 @@
           <div class="field"><label><span class="req">*</span>统一社会信用代码（USCC）</label><input class="input mono" placeholder="18 位"></div>
           <div class="field"><label>被保企业联系人</label><input class="input" placeholder="姓名"></div>
           <div class="field"><label>联系电话</label><input class="input" placeholder="手机号"></div>
-          <div class="field span-all"><label><span class="req">*</span>需求说明（机型、数量、用途等）</label><textarea class="textarea minh-88" placeholder="例如：FW-30 / C1，2 架，植保作业；项目用于 2027 年度承保定价"></textarea></div>
-          <div class="field span-all"><label>备注</label><input class="input" placeholder="选填"></div>
         </div>
-        <div class="help mt-8">被保企业不是平台客户，不建客户档案、不向其交付报告（R-25）。</div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">机型与配置</div>
+        <div class="banner banner-info mb-16"><i data-icon="info" class="b-icon"></i><div class="b-body" id="model-banner">可添加多个机型配置；平台按“一个机型配置一个项目”拆分，本单 1 个机型配置将建立 1 个项目。</div></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>机型 / 配置</th>
+                <th>厂商</th>
+                <th class="col-num">数量（台）</th>
+                <th>备注</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="model-rows">
+              <tr>
+                <td><input class="input" placeholder="如 FW-30/C1"></td>
+                <td><input class="input" placeholder="请输入厂商全称"></td>
+                <td><input class="input num" placeholder="台数"></td>
+                <td><input class="input wide" placeholder="配置说明（选填）"></td>
+                <td><a class="text-red" data-del-model>删除</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn mt-16" id="btn-add-model"><i data-icon="plus"></i>添加机型</button>
       </div>
       <div class="footer-bar">
-        <span class="left">步骤 2 / 3</span>
+        <span class="left" id="model-summary">已录入 1 个机型配置，合计 0 台</span>
         <button class="btn" data-wizard-prev="insreq">上一步</button>
         <button class="btn btn-primary" data-wizard-next="insreq">下一步</button>
       </div>
@@ -80,8 +102,13 @@
   <div class="hidden" data-wizard-panel="insreq" data-step="3">
     <div class="card">
       <div class="form-section">
-        <div class="form-section-title">资料与说明</div>
-        <div class="upload-zone" data-toast="已选择文件（示意）"><i data-icon="upload"></i> 上传保单信息、机型资料等，单个不超过 50 MB</div>
+        <div class="form-section-title">评估说明</div>
+        <textarea class="textarea" id="f-desc" placeholder="请说明使用场景、运行环境、期望交付时间等">用于城郊固定航线物流配送，需评估检测、可靠性、UQ 与 SORA 综合风险，并出具可用于投保的综合报告。</textarea>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">附件</div>
+        <div class="upload-zone" data-toast="已选择文件（示意）"><i data-icon="upload"></i> 点击或拖拽上传技术参数表、配置清单、运行数据等，单个不超过 50 MB</div>
+        <div class="text-3 fs-12 mt-8">补充资料请求将在评估详情中按需发起。</div>
       </div>
 
       <div class="footer-bar">
@@ -94,6 +121,51 @@
   </div>
 </div>
 
+<div class="mask" id="modal-del-model">
+  <div class="modal">
+    <div class="modal-header"><h2>删除机型配置</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">确认删除这一行机型配置吗？删除后该配置不再纳入本次需求，需要时可重新添加。</div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" data-close>取消</button>
+      <button class="btn btn-danger-solid" id="btn-del-confirm" data-close>确认删除</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 机型与配置：添加 / 删除（二次确认）/ 数量汇总 */
+(function () {
+  var rows = document.getElementById("model-rows");
+  var pendingRow = null;
+  function tip(msg) { if (window.Proto) Proto.toast(msg); }
+  function refresh() {
+    var n = rows.querySelectorAll("tr").length, total = 0;
+    rows.querySelectorAll("tr").forEach(function (tr) { total += Number(tr.querySelectorAll("input")[2].value) || 0; });
+    document.getElementById("model-summary").textContent = "已录入 " + n + " 个机型配置，合计 " + total + " 台";
+    document.getElementById("model-banner").textContent = "可添加多个机型配置；平台按“一个机型配置一个项目”拆分，本单 " + n + " 个机型配置将建立 " + n + " 个项目。";
+  }
+  document.getElementById("btn-add-model").addEventListener("click", function () {
+    var tr = rows.querySelector("tr").cloneNode(true);
+    tr.querySelectorAll("input").forEach(function (i) { i.value = ""; });
+    rows.appendChild(tr);
+    refresh();
+    tip("已添加一行机型配置");
+  });
+  rows.addEventListener("input", refresh);
+  rows.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-del-model]");
+    if (!a) return;
+    if (rows.querySelectorAll("tr").length < 2) { tip("至少保留一个机型配置"); return; }
+    pendingRow = a.closest("tr");
+    document.getElementById("modal-del-model").classList.add("open");
+  });
+  document.getElementById("btn-del-confirm").addEventListener("click", function () {
+    if (pendingRow) { pendingRow.remove(); pendingRow = null; refresh(); tip("已删除机型配置"); }
+  });
+})();
+</script>
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
 </body>

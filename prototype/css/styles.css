@@ -423,6 +423,11 @@ body[data-page="PL-11"] .card > div[data-show] .table tbody tr:hover td:last-chi
 .tabs.page-tabs { margin: 0 0 16px; padding: 0 4px; border-bottom-color: var(--border); }
 .tabs.page-tabs .tab { padding: 0 16px; font-size: 13px; }
 .tabs.page-tabs .tab.active::after { left: 10px; right: 10px; height: 2.5px; }
+.tabs.tabs-strong { gap: 8px; }
+.tabs.tabs-strong .tab { height: 46px; padding: 0 20px; font-size: 15px; font-weight: 600; color: var(--text-2); background: var(--bg-sub); border-radius: 8px 8px 0 0; }
+.tabs.tabs-strong .tab:hover { color: var(--primary); }
+.tabs.tabs-strong .tab.active { color: #fff; background: var(--primary); }
+.tabs.tabs-strong .tab.active::after { display: none; }
 
 /* 分段切换 */
 .segmented { display: inline-flex; background: #eef2f7; border-radius: 7px; padding: 2.5px; gap: 2px; }

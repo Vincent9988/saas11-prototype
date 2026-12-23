@@ -73,8 +73,9 @@
     <div class="tabs">
       <span class="tab active" data-set-state="tab=overview">概览</span>
       <span class="tab" data-set-state="tab=materials">资料与补充</span>
-      <span class="tab" data-set-state="tab=progress">进展</span>
-      <span class="tab" data-set-state="tab=reports">报告与日志</span>
+      <span class="tab" data-set-state="tab=progress">项目进展</span>
+      <span class="tab" data-set-state="tab=reports">项目报告</span>
+      <span class="tab" data-set-state="tab=logs">操作日志</span>
     </div>
 
     <!-- 概览 -->
@@ -283,17 +284,20 @@
       </div>
     </div>
 
-    <!-- 报告与日志 -->
+    <!-- 项目报告 -->
     <div data-show="tab=reports">
       <div class="form-section">
-        <div class="form-section-title">报告</div>
+        <div class="form-section-title">项目报告</div>
         <div class="empty"><div class="e-icon"><i data-icon="file"></i></div><div class="e-title">暂无报告</div><div>该项目尚未上传报告。技术负责人上传后，将在此显示版本、审核与交付状态。</div></div>
         <div class="flex gap-8 mt-16">
           <a class="btn btn-primary" href="p-20-reports.html?state=tab=ent;seg=pending" data-show="status=accepted,materials,doing,review"><i data-icon="upload"></i>上传报告</a>
           <span class="text-3 fs-12">上传人为技术负责人；保险项目须另填关键指标（R-40、R-41）。</span>
         </div>
       </div>
+    </div>
 
+    <!-- 操作日志 -->
+    <div data-show="tab=logs">
       <div class="form-section">
         <div class="form-section-title">操作日志</div>
         <div class="table-wrap">

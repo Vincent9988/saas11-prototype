@@ -22,6 +22,8 @@
     <div class="actions">
       <a class="btn" href="p-25-requests.html">返回需求列表</a>
       <button class="btn" data-toast="编辑需求（示意）"><i data-icon="edit"></i>编辑需求</button>
+      <button class="btn" data-open="modal-allbuilt">标记全部项目已建</button>
+      <button class="btn btn-danger" data-open="modal-close-er">关闭需求</button>
       <a class="btn btn-primary" href="p-27-project-new.html"><i data-icon="plus"></i>新建项目</a>
     </div>
   </div>
@@ -44,22 +46,26 @@
     <div class="tabs">
       <span class="tab active" data-set-state="tab=info">需求信息</span>
       <span class="tab" data-set-state="tab=projects">关联项目</span>
-      <span class="tab" data-set-state="tab=contacts">联系记录</span>
-      <span class="tab" data-set-state="tab=progress">进展汇总</span>
+      <span class="tab" data-set-state="tab=attachments">附件清单</span>
+      <span class="tab" data-set-state="tab=contact-info">联系方式</span>
+      <span class="tab" data-set-state="tab=contacts">跟进记录</span>
       <span class="tab" data-set-state="tab=logs">操作日志</span>
     </div>
 
     <div data-show="tab=info">
       <div class="form-section">
-        <div class="form-section-title">需求信息</div>
+        <div class="flex-between mb-8">
+          <div class="form-section-title" style="margin:0">需求信息</div>
+          <button class="btn" data-open="modal-edit-info"><i data-icon="edit"></i>编辑信息</button>
+        </div>
         <div class="desc-list cols-3">
-          <div class="desc-item"><span class="k">意向服务</span><span class="v">⑤ 综合风险分析</span></div>
-          <div class="desc-item"><span class="k">用途 / 作业场景</span><span class="v">城郊物流航线</span></div>
-          <div class="desc-item"><span class="k">期望交付</span><span class="v">2026-12-31 前</span></div>
-          <div class="desc-item span-all"><span class="k">需求说明</span><span class="v">城郊物流航线使用 YF-8X 两种配置，需综合风险分析用于运行许可与保险沟通；C3 配置 2 架已先行建项目，C2 配置 1 架待客户确认资料后建项目。</span></div>
+          <div class="desc-item"><span class="k">意向服务</span><span class="v" id="v-svc">⑤ 综合风险分析</span></div>
+          <div class="desc-item"><span class="k">用途 / 作业场景</span><span class="v" id="v-scene">城郊物流航线</span></div>
+          <div class="desc-item"><span class="k">期望交付</span><span class="v" id="v-due">2026-12-31 前</span></div>
+          <div class="desc-item span-all"><span class="k">需求说明</span><span class="v" id="v-desc">城郊物流航线使用 YF-8X 两种配置，需综合风险分析用于运行许可与保险沟通；C3 配置 2 架已先行建项目，C2 配置 1 架待客户确认资料后建项目。</span></div>
           <div class="desc-item"><span class="k">附件</span><span class="v"><a data-toast="附件预览（示意）">机队清单.xlsx</a></span></div>
-          <div class="desc-item"><span class="k">来源渠道</span><span class="v">微信</span></div>
-          <div class="desc-item"><span class="k">负责销售</span><span class="v">陆晨</span></div>
+          <div class="desc-item"><span class="k">来源渠道</span><span class="v" id="v-source">微信</span></div>
+          <div class="desc-item"><span class="k">负责销售</span><span class="v" id="v-sales">陆晨</span></div>
         </div>
       </div>
 
@@ -76,16 +82,6 @@
         </div>
       </div>
 
-      <div class="form-section">
-        <div class="form-section-title">操作</div>
-        <div class="flex gap-8 flex-wrap">
-          <a class="btn" href="p-27-project-new.html"><i data-icon="plus"></i>新建项目</a>
-          <button class="btn" data-toast="已打开登记联系记录（示意）"><i data-icon="plus"></i>登记联系记录</button>
-          <button class="btn" data-open="modal-allbuilt">标记全部项目已建</button>
-          <button class="btn btn-danger" data-open="modal-close-er">关闭需求</button>
-        </div>
-        <div class="help mt-8">已建项目数小于配置数时为「部分已建项目」；受理、确认交付在各项目内逐个操作。</div>
-      </div>
     </div>
 
     <div data-show="tab=projects">
@@ -112,9 +108,43 @@
       </div>
     </div>
 
+    <div data-show="tab=attachments">
+      <div class="form-section">
+        <div class="form-section-title">附件清单</div>
+        <div class="flex-between mb-8">
+          <span class="text-3 fs-12">支持 PDF / Excel / 图片，单个不超过 50 MB</span>
+          <label class="btn btn-primary" style="cursor:pointer"><i data-icon="upload"></i>上传附件<input type="file" id="att-file" multiple hidden></label>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>文件名</th><th>类型</th><th class="col-num">大小</th><th>上传人</th><th>上传时间</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td>机队清单.xlsx</td><td>机队清单</td><td class="col-num">36 KB</td><td>陆晨</td><td class="nowrap">2026-11-28 14:20</td><td><a data-toast="附件预览（示意）">预览</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div data-show="tab=contact-info">
+      <div class="form-section">
+        <div class="form-section-title">联系方式</div>
+        <div class="desc-list cols-3">
+          <div class="desc-item"><span class="k">联系人</span><span class="v">陈立</span></div>
+          <div class="desc-item"><span class="k">职务</span><span class="v">运行负责人</span></div>
+          <div class="desc-item"><span class="k">联系电话</span><span class="v mono">138****2046</span></div>
+          <div class="desc-item"><span class="k">电子邮箱</span><span class="v mono">chenli@yunyi-aviation.cn</span></div>
+          <div class="desc-item span-all"><span class="k">联系地址</span><span class="v">浙江省杭州市余杭区云翼航空产业园 A 座</span></div>
+        </div>
+      </div>
+    </div>
+
     <div data-show="tab=contacts">
       <div class="form-section">
-        <div class="form-section-title">联系记录</div>
+        <div class="flex-between mb-8">
+          <div class="form-section-title" style="margin:0">跟进记录</div>
+          <button class="btn btn-primary" style="margin-right:24px" data-open="modal-contact"><i data-icon="plus"></i>新增记录</button>
+        </div>
         <div class="table-wrap">
           <table class="table">
             <thead><tr><th>时间</th><th>方式</th><th>联系人</th><th>内容</th><th>下次跟进日</th><th>登记人</th></tr></thead>
@@ -124,32 +154,6 @@
               <tr><td class="nowrap">2026-11-28 14:20</td><td>微信</td><td>陈立</td><td>客户提交需求，约定电话沟通</td><td class="nowrap">2026-12-01</td><td>陆晨</td></tr>
             </tbody>
           </table>
-        </div>
-      </div>
-    </div>
-
-    <div data-show="tab=progress">
-      <div class="form-section">
-        <div class="form-section-title">项目进展汇总</div>
-        <div class="table-wrap">
-          <table class="table">
-            <thead><tr><th>项目号</th><th>机型 / 配置</th><th>服务</th><th class="col-num">已完成 / 总数</th><th>状态</th><th>最后更新</th></tr></thead>
-            <tbody>
-              <tr><td class="mono">EP-20261201-0007</td><td class="mono">YF-8X / C3</td><td>⑤ 综合风险分析</td><td class="col-num">5 / 12</td><td><span class="tag tag-blue">进行中</span></td><td class="nowrap">2026-12-08 10:12</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="form-section">
-        <div class="form-section-title">工作动态</div>
-        <div class="card mb-8">
-          <div class="flex-between mb-8"><span class="tag tag-orange">待审核</span><span class="text-3 fs-12">2026-12-08 10:12</span></div>
-          <div class="text-2">EP-20261201-0007 已完成资料核对与首轮外观检查，进入综合风险分析阶段。（高翔）</div>
-        </div>
-        <div class="card">
-          <div class="flex-between mb-8"><span class="tag tag-green">已通过 · 客户可见</span><span class="text-3 fs-12">2026-12-05 15:40</span></div>
-          <div class="text-2">完成样机接收与序列号登记，现场照片已提交。</div>
         </div>
       </div>
     </div>
@@ -170,6 +174,42 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- 编辑需求信息 -->
+<div class="mask" id="modal-edit-info">
+  <div class="modal">
+    <div class="modal-header"><h2>编辑信息 · ER-20261128-0009</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid cols-2">
+        <div class="field"><label>意向服务</label><input class="input" id="ei-svc" value="⑤ 综合风险分析"></div>
+        <div class="field"><label>用途 / 作业场景</label><input class="input" id="ei-scene" value="城郊物流航线"></div>
+        <div class="field"><label>期望交付</label><input class="input" id="ei-due" value="2026-12-31 前"></div>
+        <div class="field"><label>来源渠道</label><input class="input" id="ei-source" value="微信"></div>
+        <div class="field"><label>负责销售</label><input class="input" id="ei-sales" value="陆晨"></div>
+        <div class="field span-all"><label>需求说明</label><textarea class="textarea" id="ei-desc">城郊物流航线使用 YF-8X 两种配置，需综合风险分析用于运行许可与保险沟通；C3 配置 2 架已先行建项目，C2 配置 1 架待客户确认资料后建项目。</textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" id="ei-save">保存</button></div>
+  </div>
+</div>
+
+<!-- 新增跟进记录 -->
+<div class="mask" id="modal-contact">
+  <div class="modal">
+    <div class="modal-header"><h2>新增跟进记录 · ER-20261128-0009</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid cols-2">
+        <div class="field"><label><span class="req">*</span>联系时间</label><input class="input" id="c51-time" value="2026-12-08 10:30"></div>
+        <div class="field"><label><span class="req">*</span>方式</label><select class="select" id="c51-way"><option>电话</option><option>微信</option><option>邮件</option><option>面谈</option></select></div>
+        <div class="field"><label><span class="req">*</span>联系人</label><input class="input" id="c51-who" value="陈立"></div>
+        <div class="field"><label>下次跟进日</label><input class="input" type="date" id="c51-next" value="2026-12-15"></div>
+        <div class="field span-all"><label><span class="req">*</span>内容</label><textarea class="textarea" id="c51-text" placeholder="本次联系的内容"></textarea></div>
+      </div>
+      <div class="help mt-8">每次联系须登记时间、方式、联系人、内容与下次跟进日（R-23）。</div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" id="c51-save">保存记录</button></div>
   </div>
 </div>
 
@@ -242,8 +282,52 @@
     fill(rec);
     document.title = "PL-51 需求详情（企业）· " + id;
     var detail = document.getElementById("er-detail");
-    detail.querySelector(".tabs").insertAdjacentHTML("afterend", '<div class="banner banner-info"><div class="b-body">头部摘要已按 ' + id + ' 切换；下方需求信息、关联项目、联系记录等为 <a href="p-51-request-detail.html?id=' + DEMO + '">' + DEMO + '</a> 的示例详情数据。</div></div>');
+    detail.querySelector(".tabs").insertAdjacentHTML("afterend", '<div class="banner banner-info"><div class="b-body">头部摘要已按 ' + id + ' 切换；下方需求信息、关联项目、跟进记录等为 <a href="p-51-request-detail.html?id=' + DEMO + '">' + DEMO + '</a> 的示例详情数据。</div></div>');
   }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#ei-save")) {
+      [["ei-svc", "v-svc"], ["ei-scene", "v-scene"], ["ei-due", "v-due"], ["ei-source", "v-source"], ["ei-sales", "v-sales"], ["ei-desc", "v-desc"]].forEach(function (p) {
+        document.getElementById(p[1]).textContent = document.getElementById(p[0]).value;
+      });
+      document.getElementById("modal-edit-info").classList.remove("open"); window.Proto.toast("需求信息已保存"); return;
+    }
+    if (e.target.closest("#c51-save")) {
+      var text = document.getElementById("c51-text"), who = document.getElementById("c51-who");
+      if (!text.value.trim() || !who.value.trim()) { window.Proto.toast("请填写联系人和联系内容"); return; }
+      var tr = document.createElement("tr");
+      [document.getElementById("c51-time").value, document.getElementById("c51-way").value, who.value, text.value.trim(), document.getElementById("c51-next").value || "—", "陆晨"].forEach(function (v, i) {
+        var td = document.createElement("td"); if (i === 0 || i === 4) td.className = "nowrap"; td.textContent = v; tr.appendChild(td);
+      });
+      var body = document.querySelector('[data-show="tab=contacts"] tbody'); body.insertBefore(tr, body.firstChild);
+      text.value = ""; document.getElementById("modal-contact").classList.remove("open"); window.Proto.toast("跟进记录已添加，可在「跟进记录」页签查看");
+    }
+  });
+  var attFile = document.getElementById("att-file");
+  if (attFile) attFile.addEventListener("change", function () {
+    var body = document.querySelector('[data-show="tab=attachments"] tbody');
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    Array.prototype.forEach.call(attFile.files, function (f) {
+      var d = new Date();
+      var time = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      var size = f.size >= 1048576 ? (f.size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(f.size / 1024)) + " KB";
+      var type = /\.(xlsx?|csv)$/i.test(f.name) ? "Excel" : /\.pdf$/i.test(f.name) ? "PDF" : /\.(png|jpe?g|gif|webp)$/i.test(f.name) ? "图片" : "附件";
+      var tr = document.createElement("tr");
+      [f.name, type, size, "陆晨", time].forEach(function (v, i) {
+        var td = document.createElement("td");
+        if (i === 2) td.className = "col-num";
+        if (i === 4) td.className = "nowrap";
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      var act = document.createElement("td");
+      act.innerHTML = '<a data-toast="附件预览（示意）">预览</a> <a data-toast="附件已删除（示意）">删除</a>';
+      tr.appendChild(act);
+      body.insertBefore(tr, body.firstChild);
+    });
+    window.Proto.toast("附件已上传（示意）");
+    attFile.value = "";
+  });
 
   function bindConfirm(okId, reasonId, errId, modalId, status, msg) {
     document.getElementById(okId).addEventListener("click", function () {
