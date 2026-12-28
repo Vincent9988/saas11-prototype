@@ -323,9 +323,13 @@ body[data-page^="PL-"] .sider .menu:not([data-platform-menu]) { visibility: hidd
 /* 筛选区 */
 .filter-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px 16px; align-items: end; }
 .filter-bar.with-actions { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
+.filter-bar.cols-2 { grid-template-columns: minmax(0, 240px) minmax(0, 280px) 1fr; }
+.filter-bar.cols-3-actions { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
 .filter-bar .field label { font-size: 11.5px; margin-bottom: 5px; }
 .filter-actions { display: flex; gap: 8px; justify-content: flex-end; }
-body[data-page="PL-43"] .filter-actions .btn { border-color: #c5d0df; flex: 1; }
+body[data-page="IN-03"] .filter-bar { grid-template-columns: minmax(0, 1fr) auto; }
+body[data-page="IN-03"] .filter-bar .field { max-width: 300px; }
+body[data-page="PL-43"] .filter-actions .btn { border-color: #c5d0df; }
 body[data-page="PL-43"] .filter-actions .btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
 
 /* ---------- 7. 表格 ---------- */
@@ -335,7 +339,8 @@ body[data-page="PL-43"] .filter-actions .btn:hover { background: var(--primary);
 .table th { background: #f8fafc; color: var(--text-2); font-weight: 600; font-size: 12.5px; letter-spacing: .02em; text-align: left; padding: 9px 12px; white-space: nowrap; border-bottom: 1px solid var(--border); }
 .table td { padding: 10px 12px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
 body[data-page="PL-43"] .table td,
-body[data-page="PL-20"] .table td { padding-top: 19px; padding-bottom: 19px; }
+body[data-page="PL-20"] .table td,
+body[data-page="IN-03"] .table td { padding-top: 19px; padding-bottom: 19px; }
 .table th:first-child, .table td:first-child { padding-left: 16px; }
 .table th:last-child, .table td:last-child { padding-right: 16px; }
 .table tbody tr { transition: background .1s; }
@@ -347,6 +352,10 @@ body[data-page="PL-20"] .table td { padding-top: 19px; padding-bottom: 19px; }
 .table tr.row-warning { background: #fffbf5; }
 .table tr.row-warning:hover { background: #fff7ec; }
 .table .col-num { text-align: right; font-variant-numeric: tabular-nums; }
+.table .col-num.text-center { text-align: center; }
+body[data-page="IN-04"] .table .col-num { width: 150px; }
+body[data-page="IN-04"] .table th,
+body[data-page="IN-04"] .table td { padding-left: 16px; padding-right: 16px; }
 .table .col-center { width: 64px; text-align: center; }
 .table .col-center-num { text-align: center; }
 .table .col-center-num .input { text-align: center; }
@@ -360,10 +369,6 @@ body[data-page="PL-20"] .table td { padding-top: 19px; padding-bottom: 19px; }
 body[data-page="PL-11"] .card > div[data-show] .table { min-width: 1320px; }
 body[data-page="PL-11"] .card > div[data-show] .table th,
 body[data-page="PL-11"] .card > div[data-show] .table td { white-space: nowrap; }
-body[data-page="PL-11"] .card > div[data-show] .table th:last-child,
-body[data-page="PL-11"] .card > div[data-show] .table td:last-child { position: sticky; right: 0; background: #fff; box-shadow: -6px 0 8px -6px rgba(13,28,50,.12); z-index: 1; }
-body[data-page="PL-11"] .card > div[data-show] .table th:last-child { background: #f8fafc; z-index: 2; }
-body[data-page="PL-11"] .card > div[data-show] .table tbody tr:hover td:last-child { background: #f8fbff; }
 .table-scroll-full th, .table-scroll-full td { white-space: nowrap; }
 .table-scroll-full th:last-child, .table-scroll-full td:last-child { position: sticky; right: 0; background: #fff; box-shadow: -6px 0 8px -6px rgba(13,28,50,.12); z-index: 1; }
 .table-scroll-full th:last-child { background: #f8fafc; z-index: 2; }
@@ -423,11 +428,6 @@ body[data-page="PL-11"] .card > div[data-show] .table tbody tr:hover td:last-chi
 .tabs.page-tabs { margin: 0 0 16px; padding: 0 4px; border-bottom-color: var(--border); }
 .tabs.page-tabs .tab { padding: 0 16px; font-size: 13px; }
 .tabs.page-tabs .tab.active::after { left: 10px; right: 10px; height: 2.5px; }
-.tabs.tabs-strong { gap: 8px; }
-.tabs.tabs-strong .tab { height: 46px; padding: 0 20px; font-size: 15px; font-weight: 600; color: var(--text-2); background: var(--bg-sub); border-radius: 8px 8px 0 0; }
-.tabs.tabs-strong .tab:hover { color: var(--primary); }
-.tabs.tabs-strong .tab.active { color: #fff; background: var(--primary); }
-.tabs.tabs-strong .tab.active::after { display: none; }
 
 /* 分段切换 */
 .segmented { display: inline-flex; background: #eef2f7; border-radius: 7px; padding: 2.5px; gap: 2px; }

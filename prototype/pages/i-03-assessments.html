@@ -21,36 +21,10 @@
   <div class="card mb-16">
     <div class="filter-bar">
       <div class="field">
-        <label>当前进度</label>
-        <select class="select">
-          <option>全部进度</option>
-          <option>待处理</option>
-          <option>资料收集中</option>
-          <option>资料复核与补充中</option>
-          <option>履约中</option>
-          <option>报告审核中</option>
-          <option>待完成</option>
-          <option>已完成</option>
-          <option>已暂停</option>
-          <option>已取消</option>
-        </select>
+        <label>关键字</label>
+        <input class="input" placeholder="评估编号 / 被保企业 / 机型">
       </div>
-      <div class="field">
-        <label>是否逾期</label>
-        <select class="select">
-          <option>全部</option>
-          <option>正常</option>
-          <option>已逾期</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>提交时间</label>
-        <input class="input num" value="2026-10-01 ~ 2026-12-08">
-      </div>
-      <div class="filter-actions">
-        <button class="btn" id="btn-reset">重置</button>
-        <button class="btn btn-primary" id="btn-query">查询</button>
-      </div>
+      <div class="filter-actions"><button class="btn" id="btn-query"><i data-icon="search"></i>查询</button><button class="btn" id="btn-reset" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
     </div>
   </div>
 
@@ -63,92 +37,102 @@
         <span class="seg" data-set-state="seg=delivered">已完成 1</span>
         <span class="seg" data-set-state="seg=closed">已关闭 2</span>
       </div>
-      <span class="fs-12 text-3"><span id="list-count">共 7 条</span> · 快照 2026-12-08 10:00</span>
+      <span class="text-3 fs-13"><span id="list-count">共 7 条</span> · 快照 2026-12-08 10:00</span>
     </div>
     <div class="table-wrap">
-      <table class="table">
+      <table class="table table-sticky-ops table-scroll-full">
         <thead>
           <tr>
             <th>评估编号</th>
             <th>被保企业</th>
-            <th>机型 / 配置</th>
-            <th class="text-center">数量</th>
+            <th>机型 / 配置 × 数量</th>
+            <th>评估进度</th>
             <th>提交时间</th>
+            <th>计划交付</th>
             <th>报告状态</th>
             <th>操作</th>
           </tr>
         </thead>
         <tbody>
           <tr data-show="seg=all,pending" data-ra data-status="待处理" data-submit="2026-12-07" data-overdue="0">
-            <td><a class="mono" href="i-04-assessment-detail.html?state=status=auth">IR-20261207-0012</a><div class="sub">湖州经纬城际物流风险评估</div></td>
+            <td><a class="mono" href="i-04-assessment-detail.html?state=status=auth">IR-20261207-0012</a></td>
             <td>湖州经纬物流有限公司</td>
-            <td>TX-25 / C2</td>
-            <td class="text-center num">3</td>
+            <td class="mono">TX-25 / C2 × 3</td>
+            <td class="nowrap"><span class="tag tag-orange">待处理</span></td>
             <td class="nowrap">2026-12-07</td>
+            <td class="nowrap text-3">—</td>
             <td class="text-3">未出具</td>
             <td><a href="i-04-assessment-detail.html?state=status=auth">查看</a></td>
           </tr>
-          <tr data-show="seg=all,pending" data-ra data-status="资料收集中" data-submit="2026-12-02" data-overdue="0">
-            <td><a class="mono" href="i-04-assessment-detail.html?state=status=collect">IR-20261202-0010</a><div class="sub">宁波天巡巡检风险评估</div></td>
+          <tr data-show="seg=all,pending" data-ra data-status="待处理" data-submit="2026-12-02" data-overdue="0">
+            <td><a class="mono" href="i-04-assessment-detail.html?state=status=collect">IR-20261202-0010</a></td>
             <td>宁波天巡无人机有限公司</td>
-            <td>FH-25 / C2；FH-16 / C1</td>
-            <td class="text-center num">3</td>
+            <td class="mono">FH-25 / C2；FH-16 / C1 × 3</td>
+            <td class="nowrap"><span class="tag tag-orange">待处理</span></td>
             <td class="nowrap">2026-12-02</td>
+            <td class="nowrap">2027-01-06</td>
             <td class="text-3">未出具</td>
             <td><a href="i-04-assessment-detail.html?state=status=collect">查看</a></td>
           </tr>
-          <tr data-show="seg=all,doing" data-ra data-status="履约中" data-submit="2026-11-25" data-overdue="0">
-            <td><a class="mono" href="i-04-assessment-detail.html">IR-20261125-0009</a><div class="sub">嘉兴丰禾植保作业风险评估</div></td>
+          <tr data-show="seg=all,doing" data-ra data-status="进行中" data-submit="2026-11-25" data-overdue="0">
+            <td><a class="mono" href="i-04-assessment-detail.html">IR-20261125-0009</a></td>
             <td>嘉兴丰禾农业服务有限公司</td>
-            <td>FW-30 / C1；FW-30 / C2</td>
-            <td class="text-center num">3</td>
+            <td class="mono">FW-30 / C1；FW-30 / C2 × 3</td>
+            <td class="nowrap"><span class="tag tag-blue">进行中</span></td>
             <td class="nowrap">2026-11-25</td>
+            <td class="nowrap">2026-12-18</td>
             <td><span class="tag tag-orange">待签发</span></td>
             <td><a href="i-04-assessment-detail.html">查看</a></td>
           </tr>
-          <tr data-show="seg=all,closed" data-ra data-status="已暂停" data-submit="2026-11-25" data-overdue="0">
-            <td><a class="mono" data-toast="该评估暂无详情演示，请查看「嘉兴丰禾植保作业风险评估」">IR-20261125-0008</a><div class="sub">台州农联植保作业风险评估</div></td>
+          <tr data-show="seg=all,closed" data-ra data-status="已关闭" data-submit="2026-11-25" data-overdue="0">
+            <td><a class="mono" data-toast="该评估暂无详情演示，请查看「嘉兴丰禾植保作业风险评估」">IR-20261125-0008</a></td>
             <td>台州农联植保服务有限公司</td>
-            <td>ZN-9 / C1</td>
-            <td class="text-center num">1</td>
+            <td class="mono">ZN-9 / C1 × 1</td>
+            <td class="nowrap"><span class="tag tag-gray">已关闭</span></td>
             <td class="nowrap">2026-11-25</td>
+            <td class="nowrap">2026-12-24</td>
             <td class="text-3">未出具</td>
             <td><a data-toast="该评估暂无详情演示，请查看「嘉兴丰禾植保作业风险评估」">查看</a></td>
           </tr>
-          <tr data-show="seg=all,doing" data-ra data-status="报告审核中" data-submit="2026-10-30" data-overdue="0">
-            <td><a class="mono" data-toast="该评估暂无详情演示，请查看「嘉兴丰禾植保作业风险评估」">IR-20261030-0003</a><div class="sub">绍兴电力电力巡检风险评估</div></td>
+          <tr data-show="seg=all,doing" data-ra data-status="进行中" data-submit="2026-10-30" data-overdue="0">
+            <td><a class="mono" data-toast="该评估暂无详情演示，请查看「嘉兴丰禾植保作业风险评估」">IR-20261030-0003</a></td>
             <td>绍兴电力巡检服务有限公司</td>
-            <td>DL-8 / C1</td>
-            <td class="text-center num">1</td>
+            <td class="mono">DL-8 / C1 × 1</td>
+            <td class="nowrap"><span class="tag tag-blue">进行中</span></td>
             <td class="nowrap">2026-10-30</td>
+            <td class="nowrap">2026-12-15</td>
             <td><span class="tag tag-orange">待签发</span></td>
             <td><a data-toast="该评估暂无详情演示，请查看「嘉兴丰禾植保作业风险评估」">查看</a></td>
           </tr>
           <tr data-show="seg=all,delivered" data-ra data-status="已完成" data-submit="2026-10-22" data-overdue="0">
-            <td><a class="mono" href="i-04-assessment-detail.html?state=status=done">IR-20261022-0002</a><div class="sub">舟山蓝海海洋巡检风险评估</div></td>
+            <td><a class="mono" href="i-04-assessment-detail.html?state=status=done">IR-20261022-0002</a></td>
             <td>舟山蓝海海洋科技有限公司</td>
-            <td>HY-4 / C1</td>
-            <td class="text-center num">1</td>
+            <td class="mono">HY-4 / C1 × 1</td>
+            <td class="nowrap"><span class="tag tag-green">已完成</span></td>
             <td class="nowrap">2026-10-22</td>
+            <td class="nowrap text-3">—</td>
             <td><span class="tag tag-green">已签发</span></td>
             <td><a href="i-04-assessment-detail.html?state=status=done">查看</a></td>
           </tr>
-          <tr data-show="seg=all,closed" data-ra data-status="已取消" data-submit="2026-10-22" data-overdue="0">
-            <td><a class="mono" href="i-04-assessment-detail.html?state=status=cancel">IR-20261022-0001</a><div class="sub">衢州电力电力巡检风险评估</div></td>
+          <tr data-show="seg=all,closed" data-ra data-status="已关闭" data-submit="2026-10-22" data-overdue="0">
+            <td><a class="mono" href="i-04-assessment-detail.html?state=status=cancel">IR-20261022-0001</a></td>
             <td>衢州电力巡检有限公司</td>
-            <td>DL-6 / C1</td>
-            <td class="text-center num">1</td>
+            <td class="mono">DL-6 / C1 × 1</td>
+            <td class="nowrap"><span class="tag tag-gray">已关闭</span></td>
             <td class="nowrap">2026-10-22</td>
+            <td class="nowrap text-3">—</td>
             <td class="text-3">未出具</td>
             <td><a href="i-04-assessment-detail.html?state=status=cancel">查看</a></td>
           </tr>
-          <tr id="filter-empty" style="display:none"><td colspan="7" class="text-center text-3">没有符合条件的评估，请调整筛选条件</td></tr>
+          <tr id="filter-empty" style="display:none"><td colspan="8" class="text-center text-3">没有符合条件的评估，请调整筛选条件</td></tr>
         </tbody>
       </table>
     </div>
     <div class="pagination">
       <span id="page-count">共 7 条</span>
+      <span class="page">‹</span>
       <span class="page active">1</span>
+      <span class="page">›</span>
     </div>
   </div>
 
@@ -171,19 +155,17 @@
   </div>
 </div>
 <script>
-/* 筛选与重置（示意）：按当前进度、是否逾期、提交时间过滤表格行；重置清空条件并显示全部 */
+/* 筛选与重置（示意）：按关键字过滤表格行；重置清空条件并显示全部 */
 (function () {
   var bar = document.querySelector(".filter-bar");
-  var sels = bar.querySelectorAll("select"), date = bar.querySelector("input");
+  var kwInput = bar.querySelector("input");
   var rows = document.querySelectorAll("tr[data-ra]");
   var empty = document.getElementById("filter-empty");
-  function range() { var m = /(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})/.exec(date.value); return m ? [m[1], m[2]] : null; }
   function apply() {
-    var st = sels[0].selectedIndex > 0 ? sels[0].value : "", od = sels[1].value, r = range(), n = 0;
+    var kw = kwInput.value.trim().toLowerCase();
+    var n = 0;
     rows.forEach(function (tr) {
-      var ok = (!st || tr.getAttribute("data-status") === st) &&
-        (od === "全部" || (od === "已逾期") === (tr.getAttribute("data-overdue") === "1")) &&
-        (!r || (tr.getAttribute("data-submit") >= r[0] && tr.getAttribute("data-submit") <= r[1]));
+      var ok = !kw || tr.textContent.toLowerCase().indexOf(kw) > -1;
       tr.style.display = ok ? "" : "none";
       if (ok) n++;
     });
@@ -193,8 +175,7 @@
   }
   document.getElementById("btn-query").addEventListener("click", function () { apply(); if (window.Proto) Proto.toast("筛选已应用"); });
   document.getElementById("btn-reset").addEventListener("click", function () {
-    sels.forEach(function (s) { s.selectedIndex = 0; });
-    date.value = "";
+    kwInput.value = "";
     apply();
   });
 })();

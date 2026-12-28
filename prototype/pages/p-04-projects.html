@@ -14,37 +14,24 @@
     <div>
       <h1 data-show="biz=ent">企业项目</h1>
       <h1 data-show="biz=ins">保险项目</h1>
-      <div class="desc" data-show="biz=ent">企业项目存于企业库，编号前缀 EP-；一张服务单对应一项服务、一个机型配置、一份报告。</div>
-      <div class="desc hidden" data-show="biz=ins">保险项目存于保险库，编号前缀 IP-；被保企业不是平台客户，不建客户档案（R-60）。</div>
     </div>
     <div class="actions">
-      <button class="btn" data-open="modal-export"><i data-icon="download"></i>导出</button>
       <a class="btn btn-primary" data-show="biz=ent" href="p-27-project-new.html"><i data-icon="plus"></i>新建企业项目</a>
       <a class="btn btn-primary hidden" data-show="biz=ins" href="p-29-insurance-new.html"><i data-icon="plus"></i>新建保险项目</a>
     </div>
   </div>
 
   <div data-show="biz=ent">
-  <div class="banner banner-info mb-16">
-    <i data-icon="info" class="b-icon"></i>
-    <div class="b-body">项目提交后为「待受理」，运营在线下确认价格与合同后受理（R-14）；受理时按服务类型生成工作项，并指定技术负责人（R-70）。</div>
-  </div>
-
   <div class="card mb-16">
     <div class="tabs">
       <span class="tab active" data-set-state="biz=ent">企业项目 6</span>
       <span class="tab" data-set-state="biz=ins">保险项目 10</span>
     </div>
     <div class="filter-bar">
-      <div class="field"><label>企业客户</label><select class="select"><option>全部</option><option>浙江云翼</option><option>宁波天巡</option><option>杭州澜天</option><option>苏州星图</option><option>无锡云帆</option></select></div>
       <div class="field"><label>服务类型</label><select class="select"><option>全部</option><option>① 检测认证</option><option>② 可靠性分析</option><option>③ UQ 复合风险分析</option><option>④ SORA 风险分析</option><option>⑤ 综合风险分析</option></select></div>
-      <div class="field"><label>负责销售</label><select class="select"><option>全部</option><option>陆晨</option><option>沈悦</option><option>陈可</option></select></div>
-      <div class="field"><label>技术负责人</label><select class="select"><option>全部</option><option>高翔</option><option>郑楠</option></select></div>
-      <div class="field"><label>是否逾期</label><select class="select"><option>全部</option><option>已逾期</option><option>未逾期</option></select></div>
-      <div class="field"><label>建立时间</label><input class="input" value="2026-10-01 ~ 2026-12-08"></div>
-      <div class="field"><label>计划完成日</label><input class="input" value="2026-11-01 ~ 2027-01-31"></div>
+      <div class="field"><label>创建时间</label><input class="input" value="2026-10-01 ~ 2026-12-08"></div>
       <div class="field"><label>关键字</label><input class="input" placeholder="项目号 / 需求编号 / 客户 / 机型"></div>
-      <div class="filter-actions"><button class="btn">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
+      <div class="filter-actions"><button class="btn" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button><button class="btn" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
     </div>
   </div>
 
@@ -61,15 +48,14 @@
     </div>
     <div class="table-wrap">
       <table class="table table-sticky-ops table-scroll-full">
-        <thead><tr><th>项目编号</th><th>项目名称</th><th>企业客户</th><th>服务类型</th><th>机型 / 配置</th><th class="col-num">单机数</th><th>来源需求</th><th>负责销售</th><th>状态</th><th>资料齐备</th><th>建立时间</th><th>计划完成日</th><th>逾期</th><th>操作</th></tr></thead>
+        <thead><tr><th>项目编号</th><th>项目名称</th><th>企业客户</th><th>服务类型</th><th>机型 / 配置 × 数量</th><th>来源需求</th><th>负责销售</th><th>状态</th><th>资料齐备</th><th>建立时间</th><th>计划完成日</th><th>逾期</th><th>操作</th></tr></thead>
         <tbody>
           <tr data-ep="EP-20261207-0012" data-show="seg=all,pending">
             <td><a class="mono" href="p-05-project-detail.html?ep=EP-20261207-0012&amp;state=status=pending">EP-20261207-0012</a></td>
             <td><a href="p-05-project-detail.html?ep=EP-20261207-0012&amp;state=status=pending">XT-12 SORA 风险分析</a></td>
             <td>苏州星图航空科技有限公司</td>
             <td><span class="tag plain tag-purple">④ SORA 风险分析</span></td>
-            <td class="mono">XT-12 / C1</td>
-            <td class="col-num">1</td>
+            <td class="mono">XT-12 / C1 × 1</td>
             <td><span class="mono fs-12">ER-20261203-0015</span></td>
             <td>沈悦</td>
             <td><span class="tag tag-orange">待受理</span></td>
@@ -84,8 +70,7 @@
             <td><a href="p-05-project-detail.html?ep=EP-20261205-0011&amp;state=status=pending">FH-25 检测认证</a></td>
             <td>宁波天巡无人机有限公司</td>
             <td><span class="tag plain tag-orange">① 检测认证</span></td>
-            <td class="mono">FH-25 / C2</td>
-            <td class="col-num">1</td>
+            <td class="mono">FH-25 / C2 × 1</td>
             <td><span class="mono fs-12">ER-20261201-0013</span></td>
             <td>沈悦</td>
             <td><span class="tag tag-orange">待受理</span><div class="sub">等待线下确认合同</div></td>
@@ -100,8 +85,7 @@
             <td><a href="p-05-project-detail.html?ep=EP-20261203-0010&amp;state=status=materials">FH-25 可靠性分析</a></td>
             <td>宁波天巡无人机有限公司</td>
             <td><span class="tag plain tag-green">② 可靠性分析</span></td>
-            <td class="mono">FH-25 / C2</td>
-            <td class="col-num">1</td>
+            <td class="mono">FH-25 / C2 × 1</td>
             <td><span class="mono fs-12">ER-20261130-0011</span></td>
             <td>沈悦</td>
             <td><span class="tag tag-blue">资料复核与补充中</span><div class="sub">工作项 0 / 6</div></td>
@@ -116,8 +100,7 @@
             <td><a href="p-05-project-detail.html?ep=EP-20261202-0009&amp;state=status=review">LT-4 可靠性分析</a></td>
             <td>杭州澜天智能科技有限公司</td>
             <td><span class="tag plain tag-green">② 可靠性分析</span></td>
-            <td class="mono">LT-4 / C1</td>
-            <td class="col-num">1</td>
+            <td class="mono">LT-4 / C1 × 1</td>
             <td><span class="mono fs-12">ER-20261201-0012</span></td>
             <td>陈可</td>
             <td><span class="tag tag-purple">报告审核中</span><div class="sub">工作项 5 / 6</div></td>
@@ -132,8 +115,7 @@
             <td><a href="p-05-project-detail.html?ep=EP-20261202-0008&amp;state=status=accepted">YF-8X 检测认证</a></td>
             <td>浙江云翼航空科技有限公司</td>
             <td><span class="tag plain tag-orange">① 检测认证</span></td>
-            <td class="mono">YF-8X / C3</td>
-            <td class="col-num">1</td>
+            <td class="mono">YF-8X / C3 × 1</td>
             <td><span class="mono fs-12">ER-20261118-0006</span></td>
             <td>陆晨</td>
             <td><span class="tag tag-blue">已受理</span><div class="sub">已生成工作项 0 / 8</div></td>
@@ -148,8 +130,7 @@
             <td><a href="p-05-project-detail.html?ep=EP-20261201-0007&amp;state=status=doing">YF-8X 综合风险分析</a></td>
             <td>浙江云翼航空科技有限公司</td>
             <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
-            <td class="mono">YF-8X / C3</td>
-            <td class="col-num">2</td>
+            <td class="mono">YF-8X / C3 × 2</td>
             <td><span class="mono fs-12">ER-20261128-0009</span></td>
             <td>陆晨</td>
             <td><span class="tag tag-blue">进行中</span><div class="sub">工作项 5 / 12</div></td>
@@ -164,8 +145,7 @@
             <td><a href="p-05-project-detail.html?ep=EP-20261126-0006&amp;state=status=doing">TX-25 UQ 复合风险分析</a></td>
             <td>宁波天巡无人机有限公司</td>
             <td><span class="tag plain tag-purple">③ UQ 复合风险分析</span></td>
-            <td class="mono">TX-25 / C2</td>
-            <td class="col-num">1</td>
+            <td class="mono">TX-25 / C2 × 1</td>
             <td><span class="mono fs-12">ER-20261126-0008</span></td>
             <td>沈悦</td>
             <td><span class="tag tag-blue">进行中</span><div class="sub">工作项 6 / 7</div></td>
@@ -180,8 +160,7 @@
             <td><a href="p-05-project-detail.html?ep=EP-20261120-0005&amp;state=status=done">LT-4 检测认证</a></td>
             <td>杭州澜天智能科技有限公司</td>
             <td><span class="tag plain tag-orange">① 检测认证</span></td>
-            <td class="mono">LT-4 / C1</td>
-            <td class="col-num">1</td>
+            <td class="mono">LT-4 / C1 × 1</td>
             <td><span class="mono fs-12">ER-20261115-0005</span></td>
             <td>陈可</td>
             <td><span class="tag tag-green">已完成</span><div class="sub">报告待登记交付</div></td>
@@ -196,8 +175,7 @@
             <td><a href="p-05-project-detail.html?ep=EP-20261117-0004&amp;state=status=confirm">WF-30 综合风险分析</a></td>
             <td>无锡云帆科技有限公司</td>
             <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
-            <td class="mono">WF-30 / C1</td>
-            <td class="col-num">1</td>
+            <td class="mono">WF-30 / C1 × 1</td>
             <td><span class="mono fs-12">ER-20261115-0004</span></td>
             <td>陈可</td>
             <td><span class="tag tag-orange">待确认交付</span><div class="sub">报告已审核通过</div></td>
@@ -212,8 +190,7 @@
             <td><a href="p-05-project-detail.html?ep=EP-20261114-0003&amp;state=status=done">XT-12 可靠性分析</a></td>
             <td>苏州星图航空科技有限公司</td>
             <td><span class="tag plain tag-green">② 可靠性分析</span></td>
-            <td class="mono">XT-12 / C1</td>
-            <td class="col-num">1</td>
+            <td class="mono">XT-12 / C1 × 1</td>
             <td><span class="mono fs-12">ER-20261112-0003</span></td>
             <td>沈悦</td>
             <td><span class="tag tag-green">已完成</span><div class="sub">报告已交付</div></td>
@@ -228,8 +205,7 @@
             <td><a href="p-05-project-detail.html?ep=EP-20261112-0002&amp;state=status=paused">YF-8X 可靠性分析</a></td>
             <td>浙江云翼航空科技有限公司</td>
             <td><span class="tag plain tag-green">② 可靠性分析</span></td>
-            <td class="mono">YF-8X / C2</td>
-            <td class="col-num">1</td>
+            <td class="mono">YF-8X / C2 × 1</td>
             <td><span class="mono fs-12">ER-20261108-0002</span></td>
             <td>陆晨</td>
             <td><span class="tag tag-gray">已暂停</span><div class="sub">原因：等待客户送样</div></td>
@@ -244,8 +220,7 @@
             <td><a href="p-05-project-detail.html?ep=EP-20261026-0001&amp;state=status=done">NY-06 综合风险分析</a></td>
             <td>浙江云翼航空科技有限公司</td>
             <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
-            <td class="mono">NY-06 / C1</td>
-            <td class="col-num">1</td>
+            <td class="mono">NY-06 / C1 × 1</td>
             <td><span class="mono fs-12">ER-20261022-0001</span></td>
             <td>陆晨</td>
             <td><span class="tag tag-green">已完成</span><div class="sub">报告已交付</div></td>
@@ -267,11 +242,6 @@
 
   <!-- 保险项目 -->
   <div data-show="biz=ins" class="hidden">
-    <div class="banner banner-warning mb-16">
-      <i data-icon="alert" class="b-icon"></i>
-      <div class="b-body"><b>保险库（服务器 B）：</b>与企业库不做关联。每个机型配置对应一个项目、一份报告；被保企业不是平台客户（R-60）。</div>
-    </div>
-
     <div class="card mb-16">
       <div class="tabs">
         <span class="tab" data-set-state="biz=ent">企业项目 6</span>
@@ -279,12 +249,9 @@
       </div>
       <div class="filter-bar">
         <div class="field"><label>保险机构</label><select class="select"><option>全部</option><option>太平科技保险</option><option>平安产险浙江</option><option>人保财险浙江</option><option>国寿财险杭州</option></select></div>
-        <div class="field"><label>被保企业</label><input class="input" placeholder="名称 / USCC"></div>
-        <div class="field"><label>技术负责人</label><select class="select"><option>全部</option><option>郑楠</option><option>高翔</option></select></div>
-        <div class="field"><label>是否逾期</label><select class="select"><option>全部</option><option>已逾期</option><option>未逾期</option></select></div>
         <div class="field"><label>状态</label><select class="select"><option>全部</option><option>待受理</option><option>资料复核与补充中</option><option>进行中</option><option>报告审核中</option><option>待确认交付</option><option>已完成</option><option>已暂停</option></select></div>
         <div class="field"><label>关键字</label><input class="input" placeholder="项目编号 / 项目名称 / 需求编号"></div>
-        <div class="filter-actions"><button class="btn">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
+        <div class="filter-actions"><button class="btn" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button><button class="btn" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
       </div>
     </div>
 
@@ -301,15 +268,14 @@
       </div>
       <div class="table-wrap">
         <table class="table table-sticky-ops table-scroll-full">
-          <thead><tr><th>项目编号</th><th>项目名称</th><th>保险机构</th><th>被保企业</th><th>机型 / 配置</th><th class="col-num">单机数</th><th>来源需求</th><th>负责销售</th><th>技术负责人</th><th>状态</th><th>建立时间</th><th>计划完成日</th><th>逾期</th><th>报告状态</th><th>操作</th></tr></thead>
+          <thead><tr><th>项目编号</th><th>项目名称</th><th>保险机构</th><th>被保企业</th><th>机型 / 配置 × 数量</th><th>来源需求</th><th>负责销售</th><th>技术负责人</th><th>状态</th><th>建立时间</th><th>计划完成日</th><th>逾期</th><th>报告状态</th><th>操作</th></tr></thead>
           <tbody>
             <tr>
               <td><a class="mono" href="p-09-insurance-detail.html?id=IP-20261202-0010">IP-20261202-0010</a></td>
               <td><a href="p-09-insurance-detail.html?id=IP-20261202-0010">宁波天巡 FH-25 / C2 项目</a></td>
               <td>太平科技保险</td>
               <td>宁波天巡无人机有限公司</td>
-              <td class="mono">FH-25 / C2</td>
-              <td class="col-num">2</td>
+              <td class="mono">FH-25 / C2 × 2</td>
               <td><span class="mono fs-12">IR-20261202-0010</span></td>
               <td>陈可</td>
               <td>—</td>
@@ -325,8 +291,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261201-0008">嘉兴丰禾 FW-30 / C1 项目</a></td>
               <td>太平科技保险</td>
               <td>嘉兴丰禾农业服务有限公司</td>
-              <td class="mono">FW-30 / C1</td>
-              <td class="col-num">2</td>
+              <td class="mono">FW-30 / C1 × 2</td>
               <td><a class="mono fs-12" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></td>
               <td>陈可</td>
               <td>郑楠</td>
@@ -342,8 +307,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261201-0009">嘉兴丰禾 FW-30 / C2 项目</a></td>
               <td>太平科技保险</td>
               <td>嘉兴丰禾农业服务有限公司</td>
-              <td class="mono">FW-30 / C2</td>
-              <td class="col-num">1</td>
+              <td class="mono">FW-30 / C2 × 1</td>
               <td><a class="mono fs-12" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></td>
               <td>陈可</td>
               <td>郑楠</td>
@@ -359,8 +323,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261130-0007">台州农联 ZN-9 / C1 项目</a></td>
               <td>太平科技保险</td>
               <td>台州农联植保服务有限公司</td>
-              <td class="mono">ZN-9 / C1</td>
-              <td class="col-num">1</td>
+              <td class="mono">ZN-9 / C1 × 1</td>
               <td><span class="mono fs-12">IR-20261125-0008</span></td>
               <td>陈可</td>
               <td>高翔</td>
@@ -376,8 +339,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261125-0006">绍兴越飞 YF-8X / C2 项目</a></td>
               <td>人保财险浙江</td>
               <td>绍兴越飞农业科技有限公司</td>
-              <td class="mono">YF-8X / C2</td>
-              <td class="col-num">2</td>
+              <td class="mono">YF-8X / C2 × 2</td>
               <td><span class="mono fs-12">IR-20261120-0007</span></td>
               <td>陆晨</td>
               <td>高翔</td>
@@ -393,8 +355,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261118-0005">金华云途 LT-4 / C1 项目</a></td>
               <td>国寿财险杭州</td>
               <td>金华云途通航有限公司</td>
-              <td class="mono">LT-4 / C1</td>
-              <td class="col-num">1</td>
+              <td class="mono">LT-4 / C1 × 1</td>
               <td><span class="mono fs-12">IR-20261118-0006</span></td>
               <td>沈悦</td>
               <td>郑楠</td>
@@ -410,8 +371,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261116-0004">台州翔宇 WF-30 / C1 项目</a></td>
               <td>平安产险浙江</td>
               <td>台州翔宇无人机有限公司</td>
-              <td class="mono">WF-30 / C1</td>
-              <td class="col-num">1</td>
+              <td class="mono">WF-30 / C1 × 1</td>
               <td><span class="mono fs-12">IR-20261112-0005</span></td>
               <td>沈悦</td>
               <td>郑楠</td>
@@ -427,8 +387,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261105-0003">杭州启航 TX-25 / C2 项目</a></td>
               <td>平安产险浙江</td>
               <td>杭州启航航空服务有限公司</td>
-              <td class="mono">TX-25 / C2</td>
-              <td class="col-num">1</td>
+              <td class="mono">TX-25 / C2 × 1</td>
               <td><span class="mono fs-12">IR-20261102-0004</span></td>
               <td>沈悦</td>
               <td>高翔</td>
@@ -444,8 +403,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261102-0002">绍兴电力 DL-8 / C1 项目</a></td>
               <td>太平科技保险</td>
               <td>绍兴电力巡检服务有限公司</td>
-              <td class="mono">DL-8 / C1</td>
-              <td class="col-num">1</td>
+              <td class="mono">DL-8 / C1 × 1</td>
               <td><span class="mono fs-12">IR-20261030-0003</span></td>
               <td>陈可</td>
               <td>高翔</td>
@@ -461,8 +419,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261026-0001">舟山蓝海 HY-4 / C1 项目</a></td>
               <td>太平科技保险</td>
               <td>舟山蓝海海洋科技有限公司</td>
-              <td class="mono">HY-4 / C1</td>
-              <td class="col-num">1</td>
+              <td class="mono">HY-4 / C1 × 1</td>
               <td><span class="mono fs-12">IR-20261022-0002</span></td>
               <td>陈可</td>
               <td>郑楠</td>

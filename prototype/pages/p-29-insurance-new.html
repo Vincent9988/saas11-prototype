@@ -13,7 +13,7 @@
   <div class="state-switcher">
     <span class="ss-label">步骤演示：</span>
     <span class="ss-btn" data-wizard-goto="insproj:1">① 被保企业与运行信息</span>
-    <span class="ss-btn" data-wizard-goto="insproj:2">② 机型配置</span>
+    <span class="ss-btn" data-wizard-goto="insproj:2">② 单机清单</span>
     <span class="ss-btn" data-wizard-goto="insproj:3">③ 资料与说明</span>
     <span class="ss-btn" data-wizard-goto="insproj:4">④ 提交</span>
   </div>
@@ -33,7 +33,7 @@
 
   <div class="steps" data-wizard="insproj">
     <div class="step" data-wizard-goto="insproj:1"><span class="circle">1</span><span class="s-title">被保企业与运行信息</span></div>
-    <div class="step" data-wizard-goto="insproj:2"><span class="circle">2</span><span class="s-title">机型配置</span></div>
+    <div class="step" data-wizard-goto="insproj:2"><span class="circle">2</span><span class="s-title">单机清单</span></div>
     <div class="step" data-wizard-goto="insproj:3"><span class="circle">3</span><span class="s-title">资料与说明</span></div>
     <div class="step" data-wizard-goto="insproj:4"><span class="circle">4</span><span class="s-title">提交</span></div>
   </div>
@@ -50,7 +50,6 @@
           <div class="field"><label>被保企业</label><input class="input" value="宁波天巡无人机有限公司" readonly></div>
           <div class="field"><label>被保企业 USCC</label><input class="input mono" value="91330212MA2C9Y****" readonly></div>
           <div class="field"><label>计划完成日</label><input class="input" type="date" value="2027-01-06"></div>
-          <div class="field span-all"><label>备注</label><textarea class="textarea" placeholder="选填"></textarea></div>
         </div>
       </div>
       <div class="footer-bar">
@@ -64,23 +63,19 @@
   <!-- 步骤 2 -->
   <div class="hidden" data-wizard-panel="insproj" data-step="2">
     <div class="card">
-      <div class="banner banner-info mb-16"><i data-icon="info" class="b-icon"></i><div class="b-body">每个机型配置生成一个⑤项目、一份报告；同一配置的多架单机共用一张服务单。单机序列号可在报告审核前补齐（R-13、R-20）。</div></div>
+      <div class="banner banner-info mb-16"><i data-icon="info" class="b-icon"></i><div class="b-body">同一配置的多架单机共用一张服务单、一份报告。建项目时可先填数量，序列号在报告上传前补齐；保险项目在报告审核前必须补齐（R-13）。</div></div>
       <div class="form-section">
-        <div class="form-section-title">机型配置</div>
-        <div class="config-list">
-          <div class="config-item">
-            <div class="config-grid">
-              <div class="field"><label>机型 / 配置</label><input class="input" value="FH-16 / C1"></div>
-              <div class="field"><label>单机数</label><input class="input" value="1"></div>
-              <div class="field"><label>用途 / 运行场景</label><input class="input" value="巡检"></div>
-              <div class="field"><label>生成项目</label>
-                <select class="select"><option selected>1 个⑤项目</option><option>暂不生成</option></select>
-              </div>
-            </div>
-          </div>
+        <div class="form-section-title">单机清单</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th class="col-center">序号</th><th>样品号</th><th>出厂日期</th><th class="col-num col-left-num">累计飞行小时</th><th>维护状态</th><th>备注</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td class="col-center">1</td><td><input class="input mono" placeholder="请输入样品号"></td><td><input class="input" type="date"></td><td class="col-num col-left-num"><input class="input w-100" placeholder="0"></td><td><select class="select"><option>正常</option><option>待维护</option><option>已维护</option></select></td><td><input class="input" placeholder="选填"></td><td><a class="text-3" data-toast="已移除该单机（示意）">移除</a></td></tr>
+            </tbody>
+          </table>
         </div>
-        <button class="btn mt-16" data-toast="已增加一行配置"><i data-icon="plus"></i>添加配置</button>
-        <div class="help mt-8">合计 1 个配置、1 架单机；本次将生成 1 个项目（FH-16 / C1）。</div>
+        <button class="btn mt-16" data-toast="已增加一行单机"><i data-icon="plus"></i>添加单机</button>
+        <div class="help mt-8">序列号可稍后补录；保险项目在报告审核前必须补齐（R-13）。</div>
       </div>
       <div class="footer-bar">
         <span class="left">步骤 2 / 4</span>
@@ -130,7 +125,7 @@
           <div class="desc-item"><span class="k">来源需求</span><span class="v mono">IR-20261202-0010</span></div>
           <div class="desc-item"><span class="k">保险机构</span><span class="v">太平科技保险股份有限公司</span></div>
           <div class="desc-item"><span class="k">被保企业</span><span class="v">宁波天巡无人机有限公司</span></div>
-          <div class="desc-item"><span class="k">配置 / 单机</span><span class="v">1 个 / 1 架（FH-16 / C1）</span></div>
+          <div class="desc-item"><span class="k">单机数量</span><span class="v">1 架（序列号待补）</span></div>
           <div class="desc-item"><span class="k">用途 / 运行场景</span><span class="v">巡检</span></div>
           <div class="desc-item"><span class="k">服务</span><span class="v">综合风险分析（固定）</span></div>
           <div class="desc-item"><span class="k">交付报告名称</span><span class="v">FH-16 综合风险分析报告</span></div>

@@ -41,16 +41,15 @@
         <div class="field"><label>负责销售</label><select class="select"><option>全部</option><option>陈可</option><option>沈悦</option><option>陆晨</option></select></div>
         <div class="field"><label>状态</label><select class="select"><option>全部</option><option>待处理</option><option>资料收集中</option><option>部分已建项目</option><option>已建项目</option><option>已关闭</option></select></div>
         <div class="field"><label>关键字</label><input class="input" placeholder="需求编号 / 被保企业 / 机型"></div>
-        <div class="filter-actions"><button class="btn">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
+        <div class="filter-actions"><button class="btn" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button><button class="btn" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
       </div>
 
       <div class="table-toolbar">
         <div class="segmented">
           <span class="seg active" data-set-state="rseg=all">全部 12</span>
           <span class="seg" data-set-state="rseg=pending">待处理 1</span>
-          <span class="seg" data-set-state="rseg=collecting">资料收集中 1</span>
-          <span class="seg" data-set-state="rseg=partial">部分已建项目 1</span>
-          <span class="seg" data-set-state="rseg=created">已建项目 8</span>
+          <span class="seg" data-set-state="rseg=doing">进行中 2</span>
+          <span class="seg" data-set-state="rseg=done">已完成 8</span>
           <span class="seg" data-set-state="rseg=closed">已关闭 1</span>
         </div>
         <span class="text-3 fs-13">保险库 · 最近更新 2026-12-08 09:10</span>
@@ -58,135 +57,124 @@
 
       <div class="table-wrap">
         <table class="table table-sticky-ops table-scroll-full">
-          <thead><tr><th>需求编号</th><th>保险机构</th><th>被保企业</th><th>需求说明</th><th>来源</th><th>负责销售</th><th>登记时间</th><th>下次跟进</th><th class="col-num">已建项目</th><th>操作</th></tr></thead>
+          <thead><tr><th>需求编号</th><th>保险机构</th><th>被保企业</th><th>需求说明</th><th>需求来源</th><th>登记时间</th><th>下次跟进</th><th class="col-num">已建项目</th><th>操作</th></tr></thead>
           <tbody>
             <tr class="row-warning" data-show="rseg=all,pending">
               <td><a class="mono" href="p-52b-insurance-request-unbuilt.html">IR-20261207-0012</a></td>
               <td>太平科技保险</td>
-              <td>湖州经纬物流有限公司<div class="sub mono">91330502MA2B1X****</div></td>
+              <td>湖州经纬物流有限公司</td>
               <td>TX-25 / C2 · 3 架</td>
-              <td>电话</td>
-              <td>陈可</td>
+              <td>保险提交</td>
               <td class="nowrap">2026-12-07 15:40</td>
               <td class="nowrap">2026-12-09</td>
               <td class="col-num">—</td>
               <td><span class="link-actions"><a href="p-52b-insurance-request-unbuilt.html">查看</a></span></td>
             </tr>
-            <tr data-show="rseg=all,collecting">
+            <tr data-show="rseg=all,doing">
               <td><a class="mono" data-toast="示例仅提供 IR-20261125-0009 的需求详情">IR-20261206-0011</a></td>
               <td>平安产险浙江</td>
-              <td>湖州经纬物流有限公司<div class="sub mono">91330502MA2B1X****</div></td>
+              <td>湖州经纬物流有限公司</td>
               <td>TX-25 / C2 · 3 架</td>
-              <td>邮件</td>
-              <td>沈悦</td>
+              <td>保险提交</td>
               <td class="nowrap">2026-12-06 11:20</td>
               <td class="nowrap">2026-12-08</td>
               <td class="col-num">—</td>
               <td><span class="link-actions"><a data-toast="示例仅提供 IR-20261125-0009 的需求详情">查看</a></span></td>
             </tr>
-            <tr data-show="rseg=all,partial">
+            <tr data-show="rseg=all,doing">
               <td><a class="mono" data-toast="示例仅提供 IR-20261125-0009 的需求详情">IR-20261202-0010</a></td>
               <td>太平科技保险</td>
-              <td>宁波天巡无人机有限公司<div class="sub mono">91330212MA2C9Y****</div></td>
+              <td>宁波天巡无人机有限公司</td>
               <td>FH-25 / C2 · 2 架；FH-16 / C1 · 1 架</td>
-              <td>面谈</td>
-              <td>陈可</td>
+              <td>平台新建</td>
               <td class="nowrap">2026-12-02 10:05</td>
               <td class="nowrap">2026-12-11</td>
               <td class="col-num">1 / 2</td>
               <td><span class="link-actions"><a href="p-52-insurance-request-detail.html">查看</a></span></td>
             </tr>
-            <tr data-show="rseg=all,created">
+            <tr data-show="rseg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></td>
               <td>太平科技保险</td>
-              <td>嘉兴丰禾农业服务有限公司<div class="sub mono">91330402MA2D3W****</div></td>
+              <td>嘉兴丰禾农业服务有限公司</td>
               <td>FW-30 / C1 · 2 架；FW-30 / C2 · 1 架</td>
-              <td>电话</td>
-              <td>陈可</td>
+              <td>保险提交</td>
               <td class="nowrap">2026-11-25 15:30</td>
               <td class="nowrap">2026-12-11</td>
               <td class="col-num"><a href="p-52-insurance-request-detail.html">2 / 2</a></td>
               <td><span class="link-actions"><a href="p-52-insurance-request-detail.html">查看</a></span></td>
             </tr>
-            <tr data-show="rseg=all,created">
+            <tr data-show="rseg=all,done">
               <td><a class="mono" data-toast="示例仅提供 IR-20261125-0009 的需求详情">IR-20261125-0008</a></td>
               <td>太平科技保险</td>
-              <td>台州农联植保服务有限公司<div class="sub mono">91331004MA2K1Z****</div></td>
+              <td>台州农联植保服务有限公司</td>
               <td>ZN-9 / C1 · 1 架</td>
-              <td>电话</td>
-              <td>陈可</td>
+              <td>平台新建</td>
               <td class="nowrap">2026-11-25 10:30</td>
               <td class="nowrap">—</td>
               <td class="col-num">1 / 1</td>
               <td><span class="link-actions"><a data-toast="示例仅提供 IR-20261125-0009 的需求详情">查看</a></span></td>
             </tr>
-            <tr data-show="rseg=all,created">
+            <tr data-show="rseg=all,done">
               <td><a class="mono" data-toast="示例仅提供 IR-20261125-0009 的需求详情">IR-20261120-0007</a></td>
               <td>人保财险浙江</td>
-              <td>绍兴越飞农业科技有限公司<div class="sub mono">91330602MA2F6V****</div></td>
+              <td>绍兴越飞农业科技有限公司</td>
               <td>YF-8X / C2 · 2 架</td>
-              <td>电话</td>
-              <td>陆晨</td>
+              <td>保险提交</td>
               <td class="nowrap">2026-11-20 10:10</td>
               <td class="nowrap">—</td>
               <td class="col-num">1 / 1</td>
               <td><span class="link-actions"><a data-toast="示例仅提供 IR-20261125-0009 的需求详情">查看</a></span></td>
             </tr>
-            <tr data-show="rseg=all,created">
+            <tr data-show="rseg=all,done">
               <td><a class="mono" data-toast="示例仅提供 IR-20261125-0009 的需求详情">IR-20261118-0006</a></td>
               <td>国寿财险杭州</td>
-              <td>金华云途通航有限公司<div class="sub mono">91330702MA2E4W****</div></td>
+              <td>金华云途通航有限公司</td>
               <td>LT-4 / C1 · 1 架</td>
-              <td>电话</td>
-              <td>沈悦</td>
+              <td>平台新建</td>
               <td class="nowrap">2026-11-18 09:30</td>
               <td class="nowrap">—</td>
               <td class="col-num">1 / 1</td>
               <td><span class="link-actions"><a data-toast="示例仅提供 IR-20261125-0009 的需求详情">查看</a></span></td>
             </tr>
-            <tr data-show="rseg=all,created">
+            <tr data-show="rseg=all,done">
               <td><a class="mono" data-toast="示例仅提供 IR-20261125-0009 的需求详情">IR-20261112-0005</a></td>
               <td>平安产险浙江</td>
-              <td>台州翔宇无人机有限公司<div class="sub mono">91331002MA2C5Y****</div></td>
+              <td>台州翔宇无人机有限公司</td>
               <td>WF-30 / C1 · 1 架</td>
-              <td>邮件</td>
-              <td>沈悦</td>
+              <td>保险提交</td>
               <td class="nowrap">2026-11-12 16:50</td>
               <td class="nowrap">—</td>
               <td class="col-num">1 / 1</td>
               <td><span class="link-actions"><a data-toast="示例仅提供 IR-20261125-0009 的需求详情">查看</a></span></td>
             </tr>
-            <tr data-show="rseg=all,created">
+            <tr data-show="rseg=all,done">
               <td><a class="mono" data-toast="示例仅提供 IR-20261125-0009 的需求详情">IR-20261102-0004</a></td>
               <td>平安产险浙江</td>
-              <td>杭州启航航空服务有限公司<div class="sub mono">91330110MA2G7W****</div></td>
+              <td>杭州启航航空服务有限公司</td>
               <td>TX-25 / C2 · 1 架</td>
-              <td>邮件</td>
-              <td>沈悦</td>
+              <td>保险提交</td>
               <td class="nowrap">2026-11-02 11:00</td>
               <td class="nowrap">—</td>
               <td class="col-num">1 / 1</td>
               <td><span class="link-actions"><a data-toast="示例仅提供 IR-20261125-0009 的需求详情">查看</a></span></td>
             </tr>
-            <tr data-show="rseg=all,created">
+            <tr data-show="rseg=all,done">
               <td><a class="mono" data-toast="示例仅提供 IR-20261125-0009 的需求详情">IR-20261030-0003</a></td>
               <td>太平科技保险</td>
-              <td>绍兴电力巡检服务有限公司<div class="sub mono">91330603MA2J9Y****</div></td>
+              <td>绍兴电力巡检服务有限公司</td>
               <td>DL-8 / C1 · 1 架</td>
-              <td>邮件</td>
-              <td>陈可</td>
+              <td>平台新建</td>
               <td class="nowrap">2026-10-30 09:50</td>
               <td class="nowrap">—</td>
               <td class="col-num">1 / 1</td>
               <td><span class="link-actions"><a data-toast="示例仅提供 IR-20261125-0009 的需求详情">查看</a></span></td>
             </tr>
-            <tr data-show="rseg=all,created">
+            <tr data-show="rseg=all,done">
               <td><a class="mono" data-toast="示例仅提供 IR-20261125-0009 的需求详情">IR-20261022-0002</a></td>
               <td>太平科技保险</td>
-              <td>舟山蓝海海洋科技有限公司<div class="sub mono">91330901MA2H8X****</div></td>
+              <td>舟山蓝海海洋科技有限公司</td>
               <td>HY-4 / C1 · 1 架</td>
-              <td>电话</td>
-              <td>陈可</td>
+              <td>保险提交</td>
               <td class="nowrap">2026-10-22 14:30</td>
               <td class="nowrap">—</td>
               <td class="col-num">1 / 1</td>
@@ -195,10 +183,9 @@
             <tr data-show="rseg=all,closed">
               <td><a class="mono" data-toast="示例仅提供 IR-20261125-0009 的需求详情">IR-20261022-0001</a></td>
               <td>太平科技保险</td>
-              <td>衢州电力巡检有限公司<div class="sub mono">91330802MA2L2A****</div></td>
+              <td>衢州电力巡检有限公司</td>
               <td>DL-6 / C1 · 1 架</td>
-              <td>电话</td>
-              <td>陈可</td>
+              <td>平台新建</td>
               <td class="nowrap">2026-10-22 10:20</td>
               <td class="nowrap">—</td>
               <td class="col-num">0 / 1</td>
@@ -227,7 +214,7 @@
         <div class="field"><label>建立时间</label><input class="input" value="2026-10-01 ~ 2026-12-08"></div>
         <div class="field"><label>报告状态</label><select class="select"><option>全部</option><option>未上传</option><option>待审核</option><option>已退回</option><option>待确认交付</option><option>已交付</option></select></div>
         <div class="field"><label>关键字</label><input class="input" placeholder="项目号 / 需求编号 / 被保企业 / 机型"></div>
-        <div class="filter-actions"><button class="btn">重置</button><button class="btn btn-primary" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button></div>
+        <div class="filter-actions"><button class="btn" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button><button class="btn" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
       </div>
 
       <div class="flex-between mb-8">
@@ -239,15 +226,14 @@
       </div>
       <div class="table-wrap">
         <table class="table table-sticky-ops table-scroll-full">
-          <thead><tr><th>项目编号</th><th>项目名称</th><th>保险机构</th><th>被保企业</th><th>机型 / 配置</th><th class="col-num">单机数</th><th>来源需求</th><th>负责销售</th><th>技术负责人</th><th>状态</th><th>建立时间</th><th>计划完成日</th><th>逾期</th><th>报告状态</th><th>操作</th></tr></thead>
+          <thead><tr><th>项目编号</th><th>项目名称</th><th>保险机构</th><th>被保企业</th><th>机型 / 配置 × 数量</th><th>来源需求</th><th>负责销售</th><th>技术负责人</th><th>状态</th><th>建立时间</th><th>计划完成日</th><th>逾期</th><th>报告状态</th><th>操作</th></tr></thead>
           <tbody>
             <tr>
               <td><a class="mono" href="p-09-insurance-detail.html?id=IP-20261202-0010">IP-20261202-0010</a></td>
               <td><a href="p-09-insurance-detail.html?id=IP-20261202-0010">宁波天巡 FH-25 / C2 项目</a></td>
               <td>太平科技保险</td>
               <td>宁波天巡无人机有限公司</td>
-              <td class="mono">FH-25 / C2</td>
-              <td class="col-num">2</td>
+              <td class="mono">FH-25 / C2 × 2</td>
               <td><span class="mono fs-12">IR-20261202-0010</span></td>
               <td>陈可</td>
               <td>—</td>
@@ -263,8 +249,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261201-0008">嘉兴丰禾 FW-30 / C1 项目</a></td>
               <td>太平科技保险</td>
               <td>嘉兴丰禾农业服务有限公司</td>
-              <td class="mono">FW-30 / C1</td>
-              <td class="col-num">2</td>
+              <td class="mono">FW-30 / C1 × 2</td>
               <td><a class="mono fs-12" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></td>
               <td>陈可</td>
               <td>郑楠</td>
@@ -280,8 +265,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261201-0009">嘉兴丰禾 FW-30 / C2 项目</a></td>
               <td>太平科技保险</td>
               <td>嘉兴丰禾农业服务有限公司</td>
-              <td class="mono">FW-30 / C2</td>
-              <td class="col-num">1</td>
+              <td class="mono">FW-30 / C2 × 1</td>
               <td><a class="mono fs-12" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></td>
               <td>陈可</td>
               <td>郑楠</td>
@@ -297,8 +281,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261130-0007">台州农联 ZN-9 / C1 项目</a></td>
               <td>太平科技保险</td>
               <td>台州农联植保服务有限公司</td>
-              <td class="mono">ZN-9 / C1</td>
-              <td class="col-num">1</td>
+              <td class="mono">ZN-9 / C1 × 1</td>
               <td><span class="mono fs-12">IR-20261125-0008</span></td>
               <td>陈可</td>
               <td>高翔</td>
@@ -314,8 +297,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261125-0006">绍兴越飞 YF-8X / C2 项目</a></td>
               <td>人保财险浙江</td>
               <td>绍兴越飞农业科技有限公司</td>
-              <td class="mono">YF-8X / C2</td>
-              <td class="col-num">2</td>
+              <td class="mono">YF-8X / C2 × 2</td>
               <td><span class="mono fs-12">IR-20261120-0007</span></td>
               <td>陆晨</td>
               <td>高翔</td>
@@ -331,8 +313,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261118-0005">金华云途 LT-4 / C1 项目</a></td>
               <td>国寿财险杭州</td>
               <td>金华云途通航有限公司</td>
-              <td class="mono">LT-4 / C1</td>
-              <td class="col-num">1</td>
+              <td class="mono">LT-4 / C1 × 1</td>
               <td><span class="mono fs-12">IR-20261118-0006</span></td>
               <td>沈悦</td>
               <td>郑楠</td>
@@ -348,8 +329,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261116-0004">台州翔宇 WF-30 / C1 项目</a></td>
               <td>平安产险浙江</td>
               <td>台州翔宇无人机有限公司</td>
-              <td class="mono">WF-30 / C1</td>
-              <td class="col-num">1</td>
+              <td class="mono">WF-30 / C1 × 1</td>
               <td><span class="mono fs-12">IR-20261112-0005</span></td>
               <td>沈悦</td>
               <td>郑楠</td>
@@ -365,8 +345,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261105-0003">杭州启航 TX-25 / C2 项目</a></td>
               <td>平安产险浙江</td>
               <td>杭州启航航空服务有限公司</td>
-              <td class="mono">TX-25 / C2</td>
-              <td class="col-num">1</td>
+              <td class="mono">TX-25 / C2 × 1</td>
               <td><span class="mono fs-12">IR-20261102-0004</span></td>
               <td>沈悦</td>
               <td>高翔</td>
@@ -382,8 +361,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261102-0002">绍兴电力 DL-8 / C1 项目</a></td>
               <td>太平科技保险</td>
               <td>绍兴电力巡检服务有限公司</td>
-              <td class="mono">DL-8 / C1</td>
-              <td class="col-num">1</td>
+              <td class="mono">DL-8 / C1 × 1</td>
               <td><span class="mono fs-12">IR-20261030-0003</span></td>
               <td>陈可</td>
               <td>高翔</td>
@@ -399,8 +377,7 @@
               <td><a href="p-09-insurance-detail.html?id=IP-20261026-0001">舟山蓝海 HY-4 / C1 项目</a></td>
               <td>太平科技保险</td>
               <td>舟山蓝海海洋科技有限公司</td>
-              <td class="mono">HY-4 / C1</td>
-              <td class="col-num">1</td>
+              <td class="mono">HY-4 / C1 × 1</td>
               <td><span class="mono fs-12">IR-20261022-0002</span></td>
               <td>陈可</td>
               <td>郑楠</td>
