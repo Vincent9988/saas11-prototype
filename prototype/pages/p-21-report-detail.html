@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-21 报告详情</title>
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<!-- 平台端报告详情（A-17 详情）：报告信息、PDF 预览、版本记录、交付记录与操作日志。示例 ZS-EP-2026-0008 V2，数据以 master-data.md 第 7 节为准 -->
+<body data-page="PL-21" data-default-state="tab=info">
+<div id="app-content">
+
+  <div class="page-header">
+    <div>
+      <h1>ZS-EP-2026-0008 <span class="tag tag-green">已交付</span></h1>
+      <div class="desc">
+        <span class="tag plain tag-blue">企业报告</span>
+        <span class="tag plain tag-purple">综合风险分析</span>
+        <span class="text-3">浙江云翼航空科技有限公司 · 当前版本 V2</span>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="p-20-reports.html?state=tab=ent;seg=done"><i data-icon="list"></i>返回报告中心</a>
+      <button class="btn btn-primary" data-open="modal-review"><i data-icon="check-square"></i>审核</button>
+    </div>
+  </div>
+
+  <div class="summary-card mb-16">
+    <div class="s-head">
+      <span class="mono fw-600">ZS-EP-2026-0008 · V2</span>
+      <span class="text-3">报告日期 2026-11-28 · 交付时间 2026-11-30</span>
+    </div>
+    <div class="desc-list cols-4">
+      <div class="desc-item"><span class="k">报告类型</span><span class="v">综合风险分析</span></div>
+      <div class="desc-item"><span class="k">所属项目</span><span class="v"><a class="mono" href="p-05-project-detail.html?state=tab=reports">EP-20261026-0001</a></span></div>
+      <div class="desc-item"><span class="k">企业客户</span><span class="v">浙江云翼航空科技有限公司</span></div>
+      <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono">NY-06 / C1</span></div>
+      <div class="desc-item"><span class="k">上传人</span><span class="v">高翔</span></div>
+      <div class="desc-item"><span class="k">审核人</span><span class="v">郑楠</span></div>
+      <div class="desc-item"><span class="k">交付方式</span><span class="v">平台交付</span></div>
+      <div class="desc-item"><span class="k">接收人</span><span class="v">陈立</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <span class="tab active" data-set-state="tab=info">报告信息</span>
+      <span class="tab" data-set-state="tab=versions">版本记录</span>
+      <span class="tab" data-set-state="tab=logs">操作日志</span>
+    </div>
+
+    <!-- 报告信息 -->
+    <div data-show="tab=info">
+      <div class="form-section">
+        <div class="form-section-title">基本信息</div>
+        <div class="desc-list cols-3">
+          <div class="desc-item"><span class="k">报告编号</span><span class="v mono">ZS-EP-2026-0008</span></div>
+          <div class="desc-item"><span class="k">当前版本</span><span class="v">V2</span></div>
+          <div class="desc-item"><span class="k">报告类型</span><span class="v">综合风险分析</span></div>
+          <div class="desc-item"><span class="k">所属项目</span><span class="v"><a class="mono" href="p-05-project-detail.html?state=tab=reports">EP-20261026-0001</a></span></div>
+          <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono">NY-06 / C1</span></div>
+          <div class="desc-item"><span class="k">企业客户</span><span class="v">浙江云翼航空科技有限公司</span></div>
+          <div class="desc-item"><span class="k">上传人</span><span class="v">高翔 · 2026-11-28 11:10</span></div>
+          <div class="desc-item"><span class="k">审核人</span><span class="v">郑楠 · 2026-11-29</span></div>
+          <div class="desc-item"><span class="k">报告日期</span><span class="v num">2026-11-28</span></div>
+          <div class="desc-item"><span class="k">状态</span><span class="v"><span class="tag tag-green">已交付</span></span></div>
+          <div class="desc-item"><span class="k">交付方式</span><span class="v">平台交付</span></div>
+          <div class="desc-item"><span class="k">交付时间</span><span class="v num">2026-11-30</span></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">报告文件</div>
+        <div class="flex-between mb-8">
+          <span class="fs-12 text-2">ZS-EP-2026-0008_综合风险分析报告_V2.pdf · 3.2 MB</span>
+          <div class="flex gap-8">
+            <button class="btn" data-toast="报告预览（示意）：PDF 阅读器"><i data-icon="file"></i>预览</button>
+            <button class="btn" data-toast="报告 PDF 下载已开始（示意）"><i data-icon="download"></i>下载 PDF</button>
+          </div>
+        </div>
+        <div class="upload-zone pdf-preview"><i data-icon="file"></i> PDF 预览区域（示意）</div>
+        <div class="banner banner-lock mt-16"><i data-icon="lock" class="b-icon"></i><div class="b-body">报告须包含「数据效力以报告为准；平台不参与费率厘定与承保决策」声明（R-46）。</div></div>
+      </div>
+    </div>
+
+    <!-- 版本记录 -->
+    <div class="hidden" data-show="tab=versions">
+      <div class="form-section">
+        <div class="form-section-title">版本记录</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>版本</th><th>报告日期</th><th>上传人</th><th>审核人</th><th>状态</th><th>说明</th><th class="text-center">操作</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>V2</td>
+                <td class="nowrap">2026-11-28</td>
+                <td>高翔</td>
+                <td>郑楠</td>
+                <td><span class="tag tag-green">已交付</span></td>
+                <td>更新环境分布与 UQ 结果</td>
+                <td class="text-center"><a data-toast="报告预览（示意）：PDF 阅读器">预览</a> <a data-toast="报告 PDF 下载已开始（示意）" style="margin-left:12px">下载</a></td>
+              </tr>
+              <tr>
+                <td>V1</td>
+                <td class="nowrap">2026-11-20</td>
+                <td>高翔</td>
+                <td>郑楠</td>
+                <td><span class="tag tag-gray">已换版</span></td>
+                <td>旧版保留，不删除（R-45）</td>
+                <td class="text-center"><a data-toast="报告预览（示意）：PDF 阅读器">预览</a> <a data-toast="报告 PDF 下载已开始（示意）" style="margin-left:12px">下载</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 操作日志 -->
+    <div class="hidden" data-show="tab=logs">
+      <div class="form-section">
+        <div class="form-section-title">操作日志</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td class="nowrap">2026-11-30 10:20</td><td>运营 · 林岚</td><td>登记交付记录</td><td>交付方式：平台交付；接收人：陈立；报告状态变为已交付</td></tr>
+              <tr><td class="nowrap">2026-11-29 15:00</td><td>郑楠</td><td>审核通过</td><td>报告审核通过，进入待交付</td></tr>
+              <tr><td class="nowrap">2026-11-28 11:10</td><td>高翔</td><td>上传报告 V2</td><td>更新环境分布与 UQ 结果；V1 保留为已换版</td></tr>
+              <tr><td class="nowrap">2026-11-21 10:00</td><td>郑楠</td><td>审核通过</td><td>V1 审核通过</td></tr>
+              <tr><td class="nowrap">2026-11-20 11:00</td><td>高翔</td><td>上传报告 V1</td><td>首版</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 审核报告 -->
+<div class="mask" id="modal-review">
+  <div class="modal">
+    <div class="modal-header"><h2>审核报告 · ZS-EP-2026-0008 V2</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="field"><label>审核结论</label>
+        <div class="flex gap-16">
+          <label class="checkbox"><input type="radio" name="rv-result" checked> 通过</label>
+          <label class="checkbox"><input type="radio" name="rv-result"> 退回</label>
+        </div>
+      </div>
+      <div class="field mt-16"><label>审核意见</label><textarea class="textarea minh-96" placeholder="退回时必填退回原因"></textarea></div>
+      <div class="help mt-8">审核通过后报告进入「待交付」；退回后由上传人修改并重新上传新版本。</div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="审核已提交（示意）">提交审核</button></div>
+  </div>
+</div>
+<script src="../js/config.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

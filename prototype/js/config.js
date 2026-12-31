@@ -16,13 +16,13 @@ window.PROTO_CONFIG = {
     date: "2026-12-16",
     basis: "《平台端一期需求文档 V1.6》",
     canvas: "PC Web 1440px · 三端浏览器演示",
-    description: "一期只建设平台端：销售建档与登记需求、运营受理与复核、技术负责人上传与审核报告、线下交付登记；企业业务与保险业务分库管理。企业端、保险端按二期文档演示。"
+    description: "一期只建设平台端：销售建档与登记需求、运营受理与复核、报告上传与审核、线下交付登记；企业业务与保险业务分库管理。企业端、保险端按二期文档演示。"
   },
 
   ends: {
     admin: {
       name: "平台端", theme: "purple", layout: "admin", tenant: "杭州紫深智测技术有限公司",
-      user: "林岚", role: "销售", users: "销售、技术负责人、超管", home: "PL-01",
+      user: "赵启明", role: "超管", users: "销售、技术人员、超管", home: "PL-01",
       searchPlaceholder: "搜索项目号 / 报告编号 / 客户", noticeCount: 5
     },
     enterprise: {
@@ -47,7 +47,7 @@ window.PROTO_CONFIG = {
     { id: "CM-04", end: "public", name: "账号激活", file: "cm-04-activate.html", p: "P0", desc: "企业联系人通过激活链接或短信验证码设置密码，激活企业端账号" },
     { id: "CM-05", end: "public", name: "报告验真", file: "cm-05-verify.html", p: "P1", desc: "输入报告编号与校验码，查询报告基本信息和有效状态" },
 
-    { id: "PL-01", end: "admin", name: "工作台", file: "p-01-dashboard.html", p: "P0", desc: "按角色显示待办、统计与预警；待办标注企业 / 保险业务线" },
+    { id: "PL-01", end: "admin", name: "工作台", file: "p-01-dashboard.html", p: "P0", desc: "所有内部角色共用同一工作台；待办与统计合并企业库、保险库显示" },
     { id: "PL-02", end: "admin", name: "客户", file: "p-02-customers.html", p: "P0", menu: "PL-02", desc: "企业客户与保险机构档案：列表、新建、详情、负责销售调整与停用；业务线通过页签筛选" },
     { id: "PL-43", end: "admin", name: "需求列表", file: "p-25-requests.html", p: "P0", desc: "企业需求与保险需求统一列表：业务线页签、状态、已建项目数、下次跟进日与登记入口" },
     { id: "PL-44", end: "admin", name: "企业·新建需求", file: "p-26-request-new.html", p: "P0", parent: "PL-43", desc: "选择企业客户，填写意向服务（含待定）、多机型、用途与来源渠道" },
@@ -61,7 +61,8 @@ window.PROTO_CONFIG = {
     { id: "PL-09", end: "admin", name: "保险·项目详情", file: "p-09-insurance-detail.html", p: "P0", parent: "PL-08", desc: "项目概况、单机清单、联系记录、资料、进展、报告与操作日志" },
     { id: "PL-52", end: "admin", name: "保险·需求详情", file: "p-52-insurance-request-detail.html", p: "P0", parent: "PL-08", desc: "保险需求信息、关联项目、资料、联系记录、进展汇总与操作日志" },
     { id: "PL-11", end: "admin", name: "机型管理", file: "p-11-aircraft.html", p: "P0", desc: "企业 / 保险两个页签；机型、配置版本、单机与关联项目" },
-    { id: "PL-20", end: "admin", name: "报告中心", file: "p-20-reports.html", p: "P0", desc: "企业 / 保险两个页签；上传、审核、确认交付、交付登记与换版" },
+    { id: "PL-20", end: "admin", name: "报告中心", file: "p-20-reports.html", p: "P0", desc: "企业 / 保险两个页签；上传、审核、登记交付与换版" },
+    { id: "PL-21", end: "admin", name: "报告详情", file: "p-21-report-detail.html", p: "P0", parent: "PL-20", desc: "报告信息、PDF 预览、版本记录、交付记录与操作日志" },
     { id: "PL-03", end: "admin", name: "系统设置", file: "p-03-settings.html", p: "P1", desc: "服务目录（含工作项模板）、通知设置" },
     { id: "PL-62", end: "admin", name: "订阅", file: "p-33-subscription.html", p: "P1", desc: "套餐与配额、到期与续费提醒（建议新增，用于承载 SaaS 商业层）" },
     { id: "PL-24", end: "admin", name: "账号与审计", file: "p-24-accounts.html", p: "P1", desc: "内部账号与预置角色；系统审计日志与两条业务线审计日志" },
@@ -103,6 +104,7 @@ window.PROTO_CONFIG = {
       { group: "系统设置" },
       { page: "PL-03", icon: "settings", label: "服务目录", query: "state=tab=services" },
       { page: "PL-03", icon: "bell", label: "通知设置", query: "state=tab=notices" },
+      { page: "PL-03", icon: "info", label: "公告管理", query: "state=tab=announcements" },
       { page: "PL-24", icon: "users", label: "账号与角色", query: "state=tab=accounts" },
       { page: "PL-24", icon: "scroll", label: "审计日志", query: "state=tab=audit-sys" }
     ],
@@ -143,6 +145,7 @@ window.PROTO_CONFIG = {
     { type: "folder", label: "系统设置", icon: "settings", children: [
       { page: "PL-03", query: "state=tab=services", label: "服务目录" },
       { page: "PL-03", query: "state=tab=notices", label: "通知设置" },
+      { page: "PL-03", query: "state=tab=announcements", label: "公告管理" },
       { page: "PL-24", query: "state=tab=accounts", label: "账号与角色" },
       { page: "PL-24", query: "state=tab=audit-sys", label: "审计日志" }
     ]}
@@ -153,9 +156,9 @@ window.PROTO_CONFIG = {
       ["PL-02", "销售建企业客户"],
       ["PL-44", "登记企业需求"],
       ["PL-45", "按机型配置建项目"],
-      ["PL-05", "技术负责人受理、资料复核"],
+      ["PL-05", "受理与资料复核"],
       ["PL-20", "上传报告并审核"],
-      ["PL-20", "确认交付、登记交付"]
+      ["PL-20", "登记交付"]
     ]},
     { title: "保险项目：需求受理后建⑤项目", steps: [
       ["PL-02", "建保险机构档案"],
@@ -173,13 +176,12 @@ window.PROTO_CONFIG = {
     ]},
     { title: "报告上传、审核与线下交付", steps: [
       ["PL-05", "项目详情进入报告"],
-      ["PL-20", "技术负责人上传 PDF 与工作量"],
-      ["PL-20", "另一名技术负责人审核"],
-      ["PL-20", "超管确认交付条件"],
-      ["PL-20", "线下交付并登记回执"]
+      ["PL-20", "上传 PDF 与工作量"],
+      ["PL-20", "另一名人员审核"],
+      ["PL-20", "登记交付并回执"]
     ]},
     { title: "项目进展记录（客户可见内容）", steps: [
-      ["PL-05", "技术负责人更新工作项与工作量"],
+      ["PL-05", "更新工作项与工作量"],
       ["PL-05", "发布工作动态"],
       ["PL-50", "超管审核动态"],
       ["PL-05", "客户视角预览"]
@@ -189,7 +191,7 @@ window.PROTO_CONFIG = {
   legend: [
     ["orange", "待受理 / 待审核 / 待补充"],
     ["blue", "已受理 / 履约中 / 资料复核"],
-    ["purple", "报告审核中 / 待确认交付"],
+    ["purple", "报告审核中 / 待交付"],
     ["green", "已完成 / 已交付 / 客户可见"],
     ["red", "已退回 / 逾期 / 已关闭"],
     ["gray", "草稿 / 已暂停 / 已关闭 / 已换版"]
@@ -232,13 +234,14 @@ window.PROTO_CONFIG = {
   function enhanceTopbar() {
     var bar = document.querySelector(".topbar");
     if (!bar || !window.Proto) return;
+    var isPL = /^PL-/.test(pageId());
     var bell = bar.querySelector(".icon-btn");
-    if (bell && window.Proto.byId("PL-48")) {
-      bell.outerHTML = '<a class="icon-btn" href="' + window.Proto.href("PL-48") + '" title="消息中心">' +
-        window.Proto.icon("bell") + '<span class="dot">5</span></a>';
+    if (isPL && bell && window.Proto.byId("PL-48")) {
+      bell.outerHTML = '<a class="btn" href="' + window.Proto.href("PL-48") + '" title="消息中心">' +
+        window.Proto.icon("bell") + '<span>消息中心</span><span class="dot">5</span></a>';
     }
     var user = bar.querySelector(".user-box");
-    if (user && window.Proto.byId("PL-49")) {
+    if (isPL && user && window.Proto.byId("PL-49")) {
       user.title = "个人中心";
       user.addEventListener("click", function () { location.href = window.Proto.href("PL-49"); });
     }
@@ -250,15 +253,18 @@ window.PROTO_CONFIG = {
       out.innerHTML = window.Proto.icon("logout") + "<span>退出</span>";
       out.addEventListener("click", function (e) {
         e.preventDefault();
-        if (window.Proto.toast) window.Proto.toast("已退出登录（示意）");
+        var id = pageId();
+        var target = /^PL-/.test(id) ? window.Proto.href("CM-01")
+          : /^IN-/.test(id) ? window.Proto.href("CM-02", "state=portal=insurance")
+          : window.Proto.href("CM-02");
+        if (window.Proto.toast) window.Proto.toast("已退出登录");
+        setTimeout(function () { location.href = target; }, 300);
       });
       bar.appendChild(out);
     }
   }
 
-  function build() {
-    if (!/^PL-/.test(pageId())) return;
-    if (!window.Proto || !window.Proto.config) return;
+  function buildPlatformMenu() {
     var menu = document.querySelector(".sider .menu");
     var tree = window.Proto.config.platformMenuTree;
     if (!menu || !tree) return;
@@ -294,6 +300,11 @@ window.PROTO_CONFIG = {
         li.classList.toggle("collapsed");
       });
     });
+  }
+
+  function build() {
+    if (!window.Proto || !window.Proto.config) return;
+    if (/^PL-/.test(pageId())) buildPlatformMenu();
     enhanceTopbar();
   }
 
@@ -303,8 +314,14 @@ window.PROTO_CONFIG = {
      用 MutationObserver 在布局重建的同一轮任务里立即增强，
      避免浏览器先绘制旧菜单造成“跳一下”；marker 防止重复执行。 */
   function needsBuild() {
-    var menu = document.querySelector(".sider .menu");
-    return /^PL-/.test(pageId()) && menu && !menu.hasAttribute("data-platform-menu");
+    var bar = document.querySelector(".topbar");
+    if (!bar) return false;
+    var id = pageId();
+    if (/^PL-/.test(id)) {
+      var menu = document.querySelector(".sider .menu");
+      return !!(menu && !menu.hasAttribute("data-platform-menu")) || !bar.querySelector("[data-logout]");
+    }
+    return /^(EN|IN)-/.test(id) && !bar.querySelector("[data-logout]");
   }
 
   function watch() {

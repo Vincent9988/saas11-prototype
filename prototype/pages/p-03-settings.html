@@ -13,7 +13,7 @@
   <div class="page-header">
     <div>
       <h1>系统设置</h1>
-      <div class="desc">维护五项服务的说明、资料清单模板、默认工期、默认技术负责人与工作项模板，以及内部通知场景；本期不配置价格。</div>
+      <div class="desc">维护五项服务的说明、资料清单模板、默认工期与工作项模板，以及内部通知场景；本期不配置价格。</div>
     </div>
     <div class="actions">
       <button class="btn" data-toast="设置变更记录：最近一次 2026-12-05 由超管 赵启明修改工作项模板"><i data-icon="scroll"></i>变更记录</button>
@@ -25,6 +25,7 @@
     <div class="tabs">
       <span class="tab active" data-set-state="tab=services">服务目录</span>
       <span class="tab" data-set-state="tab=notices">通知设置</span>
+      <span class="tab" data-set-state="tab=announcements">公告管理</span>
     </div>
 
     <!-- ================= 服务目录 ================= -->
@@ -43,7 +44,7 @@
               <th>交付报告名称</th>
               <th>资料清单模板</th>
               <th>默认工期</th>
-              <th>默认技术负责人</th>
+              
               <th>工作项模板</th>
               <th>状态</th>
               <th>操作</th>
@@ -57,7 +58,6 @@
               <td>① 检测认证报告</td>
               <td>附录 A-1（6 项）</td>
               <td class="nowrap">10 个工作日</td>
-              <td>高翔</td>
               <td><span class="tag tag-outline">8 项 · V2</span></td>
               <td><span class="tag tag-green">启用</span></td>
               <td><span class="link-actions"><a data-open="modal-service">编辑</a></span></td>
@@ -69,7 +69,6 @@
               <td>② 可靠性分析报告</td>
               <td>附录 A-2（5 项）</td>
               <td class="nowrap">7 个工作日</td>
-              <td>高翔</td>
               <td><span class="tag tag-outline">6 项 · V3</span></td>
               <td><span class="tag tag-green">启用</span></td>
               <td><span class="link-actions"><a data-open="modal-service">编辑</a></span></td>
@@ -81,7 +80,6 @@
               <td>③ UQ 复合风险分析报告</td>
               <td>附录 A-3（6 项）</td>
               <td class="nowrap">5 个工作日</td>
-              <td>郑楠</td>
               <td><span class="tag tag-outline">7 项 · V2</span></td>
               <td><span class="tag tag-green">启用</span></td>
               <td><span class="link-actions"><a data-open="modal-service">编辑</a></span></td>
@@ -93,19 +91,17 @@
               <td>④ SORA 风险分析报告</td>
               <td>附录 A-4（5 项）</td>
               <td class="nowrap">3 个工作日</td>
-              <td>郑楠</td>
               <td><span class="tag tag-outline">5 项 · V2</span></td>
               <td><span class="tag tag-green">启用</span></td>
               <td><span class="link-actions"><a data-open="modal-service">编辑</a></span></td>
             </tr>
             <tr>
               <td class="mono">S-05</td>
-              <td><b>⑤ 综合风险分析</b></td>
+              <td><b>综合风险分析</b></td>
               <td>①～④ 模块汇总，出具综合风险等级、限制条件与建议</td>
-              <td>⑤ 综合风险分析报告</td>
+              <td>综合风险分析报告</td>
               <td>附录 A-5（7 项）</td>
               <td class="text-3">工期在受理时确认</td>
-              <td>高翔</td>
               <td><span class="tag tag-outline">12 项 · V4</span></td>
               <td><span class="tag tag-green">启用</span></td>
               <td><span class="link-actions"><a data-open="modal-service">编辑</a></span></td>
@@ -116,7 +112,7 @@
       <div class="fs-12 text-3 mt-8">默认工期为受理时的建议值；留空时项目与需求页面显示「工期在受理时确认」。停用服务不影响已受理项目。</div>
 
       <div class="card outline mt-16">
-        <div class="card-header"><h2>S-05 ⑤ 综合风险分析 · 工作项模板 V4</h2><span class="text-3 fs-12">共 12 项 · 生效 2026-12-05 · 可增删改，按版本保存</span></div>
+        <div class="card-header"><h2>S-05 综合风险分析 · 工作项模板 V4</h2><span class="text-3 fs-12">共 12 项 · 生效 2026-12-05 · 可增删改，按版本保存</span></div>
         <div class="table-wrap">
           <table class="table">
             <thead><tr><th>序号</th><th>工作项名称</th><th>所属模块</th><th>是否计数</th><th>单位</th><th>默认计划数量</th><th>操作</th></tr></thead>
@@ -157,20 +153,91 @@
             <tr><td>需求登记</td><td>销售</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-20</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
             <tr><td>保险需求待处理提醒</td><td>销售</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-28</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
             <tr><td>项目待受理</td><td>销售</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-20</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
-            <tr><td>项目受理</td><td>销售、技术负责人</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-20</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>项目受理</td><td>销售、技术人员</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-20</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
             <tr><td>资料退回</td><td>销售</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-20</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
-            <tr><td>补充资料待办指派与逾期</td><td>销售、技术负责人</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-28</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>补充资料待办指派与逾期</td><td>销售、技术人员</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-28</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
             <tr><td>动态待审核</td><td>超管</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
-            <tr><td>报告待审核</td><td>技术负责人</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
-            <tr><td>报告退回</td><td>上传人（技术负责人）</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
-            <tr><td>报告待确认交付</td><td>超管</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
-            <tr><td>待登记交付</td><td>销售</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
-            <tr><td>项目临近到期与逾期</td><td>技术负责人、销售</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-05</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>报告待审核</td><td>技术人员</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>报告退回</td><td>上传人</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>报告待交付</td><td>超管</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>待交付</td><td>销售</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-01</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
+            <tr><td>项目临近到期与逾期</td><td>技术人员、销售</td><td><span class="tag plain tag-blue">站内消息</span> <span class="tag plain tag-outline">短信</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-12-05</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
             <tr><td>负责销售调整</td><td>原销售、新销售</td><td><span class="tag plain tag-blue">站内消息</span></td><td><span class="tag tag-green">启用</span></td><td class="nowrap">2026-11-20</td><td><span class="link-actions"><a data-open="modal-notice">编辑</a></span></td></tr>
           </tbody>
         </table>
       </div>
       <div class="banner banner-warning mt-16"><i data-icon="alert" class="b-icon"></i><div class="b-body">短信仅发送关键节点与截止时间，正文不含内部技术参数与客户资料；站内消息不可关闭。</div></div>
+    </div>
+
+    <!-- ================= 公告管理 ================= -->
+    <div class="hidden" data-show="tab=announcements">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">平台公告由平台运营在系统设置中发布；已发布公告展示在平台端工作台「平台公告」卡片（仅内部人员可见，客户不登录平台）。</div></div>
+      <div class="table-toolbar">
+        <span class="fs-13 text-2">共 6 条公告 · 已发布 5 条 · 草稿 1 条</span>
+        <button class="btn btn-sm btn-primary" data-open="modal-announce" data-new><i data-icon="plus"></i>新建公告</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>公告标题</th><th>类型</th><th>状态</th><th>置顶</th><th>发布时间</th><th>发布人</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>服务目录工作项模板更新（S-05 V5）</b></td>
+              <td><span class="tag plain tag-orange">产品更新</span></td>
+              <td><span class="tag tag-green">已发布</span></td>
+              <td>—</td>
+              <td class="nowrap">2026-12-08 10:00</td>
+              <td>赵启明</td>
+              <td><span class="link-actions"><a data-open="modal-announce">编辑</a><a data-toast="公告已下线">下线</a></span></td>
+            </tr>
+            <tr>
+              <td><b>平台账号安全提醒：超管与审计员账号强制开启二次验证</b></td>
+              <td><span class="tag plain tag-gray">其他</span></td>
+              <td><span class="tag tag-green">已发布</span></td>
+              <td>—</td>
+              <td class="nowrap">2026-12-06 10:30</td>
+              <td>赵启明</td>
+              <td><span class="link-actions"><a data-open="modal-announce">编辑</a><a data-toast="公告已下线">下线</a></span></td>
+            </tr>
+            <tr>
+              <td><b>报告交付方式统一为「平台交付」</b></td>
+              <td><span class="tag plain tag-orange">产品更新</span></td>
+              <td><span class="tag tag-green">已发布</span></td>
+              <td>—</td>
+              <td class="nowrap">2026-12-05 10:00</td>
+              <td>林岚</td>
+              <td><span class="link-actions"><a data-open="modal-announce">编辑</a><a data-toast="公告已下线">下线</a></span></td>
+            </tr>
+            <tr>
+              <td><b>保险端评估资料清单更新说明</b></td>
+              <td><span class="tag plain tag-green">资料说明</span></td>
+              <td><span class="tag tag-green">已发布</span></td>
+              <td>—</td>
+              <td class="nowrap">2026-12-03 14:20</td>
+              <td>林岚</td>
+              <td><span class="link-actions"><a data-open="modal-announce">编辑</a><a data-toast="公告已下线">下线</a></span></td>
+            </tr>
+            <tr>
+              <td><b>平台例行维护（12 月 12 日 22:00 - 23:00）</b></td>
+              <td><span class="tag plain tag-gray">维护通知</span></td>
+              <td><span class="tag tag-green">已发布</span></td>
+              <td>—</td>
+              <td class="nowrap">2026-12-01 09:00</td>
+              <td>林岚</td>
+              <td><span class="link-actions"><a data-open="modal-announce">编辑</a><a data-toast="公告已下线">下线</a></span></td>
+            </tr>
+            <tr>
+              <td><b>新版报告模板上线预告</b></td>
+              <td><span class="tag plain tag-orange">产品更新</span></td>
+              <td><span class="tag tag-gray">草稿</span></td>
+              <td>—</td>
+              <td class="nowrap text-3">—</td>
+              <td>林岚</td>
+              <td><span class="link-actions"><a data-open="modal-announce">编辑</a><a data-toast="公告已发布">发布</a><a data-toast="公告已删除">删除</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="banner banner-warning mt-16"><i data-icon="alert" class="b-icon"></i><div class="b-body">公告正文仅限内部说明，不含客户敏感资料与技术参数；下线后不再展示在工作台，历史公告保留可查。</div></div>
     </div>
   </div>
 </div>
@@ -178,20 +245,19 @@
 <!-- 编辑服务 -->
 <div class="mask" id="modal-service">
   <div class="modal wide">
-    <div class="modal-header"><h2>编辑服务 · S-05 ⑤ 综合风险分析</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2>编辑服务 · S-05 综合风险分析</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="banner banner-lock"><i data-icon="lock" class="b-icon"></i><div class="b-body"><b>本期不做价格配置。</b>服务目录不包含价格、折扣与计费规则字段，报价与结算在线下完成。</div></div>
       <div class="form-grid">
         <div class="field"><label>服务编号</label><input class="input mono" value="S-05" readonly></div>
-        <div class="field"><label><span class="req">*</span>服务名称</label><input class="input" value="⑤ 综合风险分析"></div>
+        <div class="field"><label><span class="req">*</span>服务名称</label><input class="input" value="综合风险分析"></div>
         <div class="field span-all"><label>服务说明</label><textarea class="textarea">①～④ 模块汇总，出具综合风险等级、限制条件与建议</textarea></div>
-        <div class="field"><label><span class="req">*</span>交付报告名称</label><input class="input" value="⑤ 综合风险分析报告"></div>
+        <div class="field"><label><span class="req">*</span>交付报告名称</label><input class="input" value="综合风险分析报告"></div>
         <div class="field"><label>资料清单模板</label><select class="select"><option>附录 A-5（7 项）</option><option>附录 A-1（6 项）</option><option>附录 A-2（5 项）</option><option>附录 A-3（6 项）</option><option>附录 A-4（5 项）</option></select></div>
         <div class="field"><label>默认工期</label><input class="input" value=""><div class="help">留空则页面显示「工期在受理时确认」</div></div>
-        <div class="field"><label>默认技术负责人</label><select class="select"><option>高翔</option><option>郑楠</option></select></div>
         <div class="field"><label>状态</label><select class="select"><option>启用</option><option>停用</option></select></div>
       </div>
-      <div class="banner banner-info mt-16"><i data-icon="info" class="b-icon"></i><div class="b-body">修改名称、工期或技术负责人不影响已受理项目；停用后不可再登记该服务的需求。</div></div>
+      <div class="banner banner-info mt-16"><i data-icon="info" class="b-icon"></i><div class="b-body">修改名称或工期不影响已受理项目；停用后不可再登记该服务的需求。</div></div>
     </div>
     <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="服务设置已保存"><i data-icon="check-square"></i>保存服务</button></div>
   </div>
@@ -207,7 +273,7 @@
         <div class="field"><label><span class="req">*</span>所属模块</label><select class="select"><option>① 检测认证</option><option>② 可靠性</option><option>③ UQ</option><option>④ SORA</option><option>综合</option></select></div>
         <div class="field"><label>是否计数</label><select class="select"><option>是</option><option>否</option></select></div>
         <div class="field"><label>单位</label><input class="input" value="项"></div>
-        <div class="field"><label>默认计划数量</label><input class="input" value="12"><div class="help">项目受理时可调整；工作项完成由技术负责人登记</div></div>
+        <div class="field"><label>默认计划数量</label><input class="input" value="12"><div class="help">项目受理时可调整；工作项完成由技术人员登记</div></div>
       </div>
       <div class="banner banner-info mt-16"><i data-icon="info" class="b-icon"></i><div class="b-body">修改后将生成新的模板版本；进行中的项目继续使用受理时的工作项。</div></div>
     </div>
@@ -215,17 +281,34 @@
   </div>
 </div>
 
+<!-- 新建 / 编辑公告 -->
+<div class="mask" id="modal-announce">
+  <div class="modal">
+    <div class="modal-header"><h2>新建公告</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field span-all"><label><span class="req">*</span>公告标题</label><input class="input" id="an-title" placeholder="请输入公告标题"></div>
+        <div class="field"><label><span class="req">*</span>公告类型</label><select class="select" id="an-type"><option>产品更新</option><option>资料说明</option><option>维护通知</option><option>其他</option></select></div>
+        <div class="field"><label>展示位置</label><select class="select"><option>平台端工作台 · 平台公告</option><option>平台端工作台 + 消息中心</option></select></div>
+        <div class="field span-all"><label><span class="req">*</span>公告正文</label><textarea class="textarea" id="an-body" placeholder="请输入公告正文（仅内部人员可见）"></textarea></div>
+        <div class="field span-all"><label class="checkbox"><input type="checkbox" id="an-top">置顶展示（排在公告卡片最前）</label></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn" data-close data-toast="公告已保存为草稿">存为草稿</button><button class="btn btn-primary" data-close data-toast="公告已发布，工作台将展示"><i data-icon="check-square"></i>发布公告</button></div>
+  </div>
+</div>
+
 <!-- 编辑通知场景 -->
 <div class="mask" id="modal-notice">
   <div class="modal">
-    <div class="modal-header"><h2>编辑通知 · 报告待确认交付</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2>编辑通知 · 报告待交付</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="form-grid">
-        <div class="field"><label>通知场景</label><input class="input" value="报告待确认交付" readonly></div>
+        <div class="field"><label>通知场景</label><input class="input" value="报告待交付" readonly></div>
         <div class="field"><label>启用状态</label><select class="select"><option>启用</option><option>停用</option></select></div>
-        <div class="field span-all"><label>接收角色</label><div class="flex gap-16 flex-wrap"><label class="checkbox"><input type="checkbox" checked>销售</label><label class="checkbox"><input type="checkbox">技术负责人</label><label class="checkbox"><input type="checkbox" checked>超管</label></div><div class="help">可多选；实际接收人按角色落到具体账号，仅内部人员</div></div>
+        <div class="field span-all"><label>接收角色</label><div class="flex gap-16 flex-wrap"><label class="checkbox"><input type="checkbox" checked>销售</label><label class="checkbox"><input type="checkbox">技术人员</label><label class="checkbox"><input type="checkbox" checked>超管</label></div><div class="help">可多选；实际接收人按角色落到具体账号，仅内部人员</div></div>
         <div class="field span-all"><label>渠道</label><div class="flex gap-16"><label class="checkbox"><input type="checkbox" checked>站内消息</label><label class="checkbox"><input type="checkbox">短信</label></div><div class="help">短信仅发送关键节点；站内消息不可关闭</div></div>
-        <div class="field span-all"><label>通知内容示例</label><textarea class="textarea">报告 {{reportNo}} 已审核通过，请确认交付条件。</textarea></div>
+        <div class="field span-all"><label>通知内容示例</label><textarea class="textarea">报告 {{reportNo}} 已审核通过，请登记交付。</textarea></div>
       </div>
     </div>
     <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn" data-toast="已发送测试通知（示意）">发送测试</button><button class="btn btn-primary" data-close data-toast="通知设置已保存">保存</button></div>
@@ -243,14 +326,14 @@
     '需求登记': '有新的需求 {{requestNo}} 已登记，请跟进。',
     '保险需求待处理提醒': '保险需求 {{requestNo}} 状态更新：{{result}}。',
     '项目待受理': '项目 {{projectNo}} 待受理，请销售跟进受理。',
-    '项目受理': '项目 {{projectNo}} 已受理，技术负责人为 {{techLead}}。',
+    '项目受理': '项目 {{projectNo}} 已受理。',
     '资料退回': '项目 {{projectNo}} 的资料「{{item}}」已退回，请联系客户重新提交。',
     '补充资料待办指派与逾期': '补充请求 {{supNo}} 已指派或已逾期 {{days}} 天，请跟进。',
     '动态待审核': '动态 {{postNo}} 待审核，请超管审核后发布给客户。',
-    '报告待审核': '报告 {{reportNo}} 待审核，请技术负责人审核（不得审核本人上传）。',
+    '报告待审核': '报告 {{reportNo}} 待审核，请审核（不得审核本人上传）。',
     '报告退回': '报告 {{reportNo}} 已被退回，请修改后重新上传。',
-    '报告待确认交付': '报告 {{reportNo}} 已审核通过，请确认交付条件。',
-    '待登记交付': '报告 {{reportNo}} 已确认交付条件，请登记线下交付记录。',
+    '报告待交付': '报告 {{reportNo}} 已审核通过，请登记交付。',
+    '待交付': '报告 {{reportNo}} 已进入待交付，请运营登记交付记录。',
     '项目临近到期与逾期': '项目 {{projectNo}} 临近或超过计划完成日，请跟进。',
     '负责销售调整': '客户 {{customer}} 的负责销售已由 {{from}} 调整为 {{to}}。'
   };
@@ -258,10 +341,20 @@
     var a = e.target.closest ? e.target.closest('[data-open]') : null;
     if (!a) return;
     var id = a.getAttribute('data-open');
+    var m = document.getElementById(id);
+    if (!m) return;
+    if (id === 'modal-announce') {
+      var isNew = a.hasAttribute('data-new');
+      m.querySelector('.modal-header h2').textContent = isNew ? '新建公告' : '编辑公告';
+      m.querySelector('#an-title').value = isNew ? '' : txt(a.closest('tr').children[0]);
+      setSel(m.querySelector('#an-type'), isNew ? '产品更新' : txt(a.closest('tr').children[1]));
+      m.querySelector('#an-body').value = '';
+      m.querySelector('#an-top').checked = false;
+      return;
+    }
     var tr = a.closest('tr');
     if (!tr) return;
-    var c = tr.children, m = document.getElementById(id);
-    if (!m) return;
+    var c = tr.children;
     var f = m.querySelectorAll('.field');
     if (id === 'modal-service') {
       m.querySelector('.modal-header h2').textContent = '编辑服务 · ' + txt(c[0]) + ' ' + txt(c[1]);
@@ -271,8 +364,7 @@
       f[3].querySelector('input').value = txt(c[3]);
       setSel(f[4].querySelector('select'), txt(c[4]));
       var d = txt(c[5]); f[5].querySelector('input').value = d === '工期在受理时确认' ? '' : d;
-      setSel(f[6].querySelector('select'), txt(c[6]));
-      setSel(f[7].querySelector('select'), txt(c[8]));
+      setSel(f[6].querySelector('select'), txt(c[7]));
     } else if (id === 'modal-item') {
       var dash = function (s) { return s === '—' ? '' : s; };
       f[0].querySelector('input').value = txt(c[1]);
@@ -289,7 +381,7 @@
       var rb = f[2].querySelectorAll('input[type=checkbox]');
       for (var i = 0; i < rb.length; i++) {
         var lab = rb[i].parentNode.textContent.trim();
-        rb[i].checked = roles.indexOf(lab) > -1 || (lab === '技术负责人' && roles.indexOf('技术负责人') > -1);
+        rb[i].checked = roles.indexOf(lab) > -1 || (lab === '技术人员' && roles.indexOf('技术人员') > -1);
       }
       var ch = f[3].querySelectorAll('input[type=checkbox]');
       ch[0].checked = true;

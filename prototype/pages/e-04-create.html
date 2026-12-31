@@ -45,7 +45,7 @@
       <div class="desc-list cols-4">
         <div class="desc-item"><span class="k">需求编号</span><span class="v mono">ER-20261208-0018</span></div>
         <div class="desc-item"><span class="k">需求名称</span><span class="v" id="ok-name">YF-8X 综合风险分析</span></div>
-        <div class="desc-item"><span class="k">意向服务</span><span class="v" id="ok-svc">⑤ 综合风险分析</span></div>
+        <div class="desc-item"><span class="k">意向服务</span><span class="v" id="ok-svc">综合风险分析</span></div>
         <div class="desc-item"><span class="k">提交时间</span><span class="v">2026-12-08 10:20</span></div>
         <div class="desc-item"><span class="k">机型数</span><span class="v" id="ok-count">2</span></div>
         <div class="desc-item"><span class="k">子项数</span><span class="v">0</span></div>
@@ -74,7 +74,7 @@
       <div class="card">
         <div class="banner banner-info">
           <i data-icon="info" class="b-icon"></i>
-          <div class="b-body">已默认选择「⑤ 综合风险分析」；不确定服务时可改选「不确定，请销售推荐」，提交后由负责销售与您确认服务范围。</div>
+          <div class="b-body">已默认选择「综合风险分析」；不确定服务时可改选「不确定，请销售推荐」，提交后由负责销售与您确认服务范围。</div>
         </div>
         <div class="card-header"><h2>意向服务</h2><span class="text-3 fs-12">不确定时由销售推荐</span></div>
         <div class="radio-cards cols-2">
@@ -82,7 +82,7 @@
           <label class="radio-card" data-tip="基于多工况试验与运行数据做统计评估，输出整机可靠度、平均无故障时间（MTBF）、主要故障模式与薄弱环节，并给出改进建议，适合量产定型与售后质量评估。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">② 可靠性分析</span><span class="rc-desc">评估无人机在各种工况下有多可靠。</span></span></label>
           <label class="radio-card" data-tip="在检测与可靠性结果基础上，结合温度、湿度、气压、风等环境因素与使用不确定性建立代理模型，量化失效概率、可靠度与安全包线，反映真实运营条件下的综合风险。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">③ UQ 复合风险分析</span><span class="rc-desc">评估在实际环境下出事的概率。</span></span></label>
           <label class="radio-card" data-tip="按 SORA 方法逐航段评估对地面与空中人员的风险，计算地面与空中风险等级及安全目标，输出风险等级判定和缓解措施建议，适合航线申请与运行许可。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">④ SORA 风险分析</span><span class="rc-desc">按航线评估对地面人员的风险等级。</span></span></label>
-          <label class="radio-card selected" data-tip="检测认证、可靠性分析、UQ 复合风险与 SORA 风险四项全做，形成一份综合风险报告，结论可直接用于投保、适航沟通与客户尽调，是保险端常用的服务组合。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">⑤ 综合风险分析</span><span class="rc-desc">以上四项全做，出一份综合报告，常用于投保。</span></span></label>
+          <label class="radio-card selected" data-tip="检测认证、可靠性分析、UQ 复合风险与 SORA 风险四项全做，形成一份综合风险报告，结论可直接用于投保、适航沟通与客户尽调，是保险端常用的服务组合。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">综合风险分析</span><span class="rc-desc">以上四项全做，出一份综合报告，常用于投保。</span></span></label>
           <label class="radio-card" data-tip="尚未确定服务范围或资料不齐时选此项：先提交基本信息，负责销售会与您电话确认使用场景、机型与交付要求，再推荐合适的服务组合，不影响本次提交。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">不确定，请销售推荐</span><span class="rc-desc">先提交基本信息，由负责销售与您确认服务范围。</span></span></label>
         </div>
       </div>
@@ -186,7 +186,7 @@
       var svc = card ? card.textContent : "不确定，请销售推荐";
       var first = rows()[0].querySelector("input").value.trim();
       document.getElementById("ok-svc").textContent = svc;
-      document.getElementById("ok-name").textContent = first + " " + (/^[①-⑤]/.test(svc) ? svc.replace(/^[①-⑤]\s*/, "") : "服务待确认");
+      document.getElementById("ok-name").textContent = first + " " + (svc === "不确定，请销售推荐" ? "服务待确认" : svc.replace(/^[①-⑤]\s*/, ""));
       document.getElementById("ok-count").textContent = rows().length;
       Proto.setState("sent", "1");
       window.scrollTo(0, 0);

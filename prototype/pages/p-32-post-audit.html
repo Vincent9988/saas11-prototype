@@ -13,7 +13,7 @@
   <div class="page-header">
     <div>
       <h1>动态审核</h1>
-      <div class="desc">技术负责人发布的工作动态须经运营审核后对客户可见；自动生成的动态按免审设置处理。</div>
+      <div class="desc">发布的工作动态须经运营审核后对客户可见；自动生成的动态按免审设置处理。</div>
     </div>
     <div class="actions">
       <button class="btn" data-open="modal-exempt"><i data-icon="settings"></i>免审设置</button>
@@ -54,7 +54,7 @@
             <tr>
               <td><span class="tag plain tag-cyan">保险</span></td>
               <td class="mono">IP-20261201-0008</td>
-              <td>FW-30 / C1 报告初稿已上传并进入内部审核，关键指标已与 PDF 核对一致。<br><span class="text-3 fs-12">审核通过后进入待确认交付。</span></td>
+              <td>FW-30 / C1 报告初稿已上传并进入内部审核，关键指标已与 PDF 核对一致。<br><span class="text-3 fs-12">审核通过后进入待交付。</span></td>
               <td><span class="tag tag-outline">1 张</span></td>
               <td>郑楠</td>
               <td><span class="tag plain tag-gray">手动</span></td>
@@ -145,8 +145,8 @@
     <div class="modal-body">
       <div class="desc-list cols-2 mb-16">
         <div class="desc-item"><span class="k">业务线</span><span class="v" id="au-line">企业</span></div>
-        <div class="desc-item"><span class="k">项目</span><span class="v mono" id="au-proj">EP-20261201-0007 · YF-8X / C3 · ⑤ 综合风险分析</span></div>
-        <div class="desc-item"><span class="k">发布人</span><span class="v" id="au-who">高翔 · 技术负责人</span></div>
+        <div class="desc-item"><span class="k">项目</span><span class="v mono" id="au-proj">EP-20261201-0007 · YF-8X / C3 · 综合风险分析</span></div>
+        <div class="desc-item"><span class="k">发布人</span><span class="v" id="au-who">高翔</span></div>
         <div class="desc-item"><span class="k">提交时间</span><span class="v" id="au-at">2026-12-08 10:12</span></div>
       </div>
       <div class="form-section">
@@ -192,7 +192,7 @@
           </tbody>
         </table>
       </div>
-      <div class="field mt-16"><label>指定免审人员</label><select class="select"><option>高翔（技术负责人）</option><option>郑楠（技术负责人）</option><option>不指定</option></select><div class="help">免审人员的动态发布后直接对客户可见，仍会进入已通过列表</div></div>
+      <div class="field mt-16"><label>指定免审人员</label><select class="select"><option>高翔</option><option>郑楠</option><option>不指定</option></select><div class="help">免审人员的动态发布后直接对客户可见，仍会进入已通过列表</div></div>
     </div>
     <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-close data-toast="免审设置已保存">保存设置</button></div>
   </div>
@@ -204,10 +204,10 @@
 (function () {
   /* 审核弹窗按所点行填充（数据取自 master-data 9.2：PT-20261208-0031 企业 / PT-20261208-0032 保险） */
   var D = {
-    "PT-20261208-0031": { line: "企业", proj: "EP-20261201-0007 · YF-8X / C3 · ⑤ 综合风险分析", who: "高翔 · 技术负责人", at: "2026-12-08 10:12",
+    "PT-20261208-0031": { line: "企业", proj: "EP-20261201-0007 · YF-8X / C3 · 综合风险分析", who: "高翔", at: "2026-12-08 10:12",
       body: "完成 YF-8X / C3 运行环境与载荷数据整理，工作项已完成 5 项，开始可靠性数据分析。", note: "明天起进入故障模式梳理。", photos: ["检测现场", "数据录入", "样机全景"] },
-    "PT-20261208-0032": { line: "保险", proj: "IP-20261201-0008 · FW-30 / C1 · ⑤ 综合风险分析", who: "郑楠 · 技术负责人", at: "2026-12-08 09:26",
-      body: "FW-30 / C1 报告初稿已上传并进入内部审核，关键指标已与 PDF 核对一致。", note: "审核通过后进入待确认交付。", photos: ["报告核对截图"] }
+    "PT-20261208-0032": { line: "保险", proj: "IP-20261201-0008 · FW-30 / C1 · 综合风险分析", who: "郑楠", at: "2026-12-08 09:26",
+      body: "FW-30 / C1 报告初稿已上传并进入内部审核，关键指标已与 PDF 核对一致。", note: "审核通过后进入待交付。", photos: ["报告核对截图"] }
   };
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-pt]"); if (!t) return;

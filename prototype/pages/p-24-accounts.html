@@ -34,7 +34,7 @@
       <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">账号由超管创建，须使用白名单域名下的企业邮箱激活；每个账号只有一个预置角色，一期不支持自定义角色。</div></div>
       <div class="filter-bar">
         <div class="field"><label>关键字</label><input class="input" placeholder="姓名 / 企业邮箱 / 手机号"></div>
-        <div class="field"><label>角色</label><select class="select"><option>全部角色</option><option>超管</option><option>销售</option><option>技术负责人</option></select></div>
+        <div class="field"><label>角色</label><select class="select"><option>全部角色</option><option>超管</option><option>销售</option><option>技术人员</option></select></div>
         <div class="field"><label>状态</label><select class="select"><option>全部状态</option><option>正常</option><option>待激活</option><option>已停用</option></select></div>
         <div class="filter-actions"><button class="btn" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button><button class="btn" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
       </div>
@@ -52,8 +52,8 @@
             <tr><td>陈可</td><td class="mono">chenke@zishen.cn</td><td class="mono">139****5530</td><td><span class="tag plain tag-orange">销售</span></td><td><span class="tag plain tag-blue">企业 + 保险</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-08 08:46</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
             <tr><td>沈悦</td><td class="mono">shenyue@zishen.cn</td><td class="mono">136****7732</td><td><span class="tag plain tag-orange">销售</span></td><td><span class="tag plain tag-blue">企业 + 保险</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-08 08:12</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
             <tr><td>钱伟</td><td class="mono">qianwei@zishen.cn</td><td class="mono">134****6620</td><td><span class="tag plain tag-orange">销售</span></td><td>—</td><td><span class="tag tag-gray">已停用</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-11-02 11:05</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-toast="已向该账号发送激活邮件">启用</a></span></td></tr>
-            <tr><td>高翔</td><td class="mono">gaoxiang@zishen.cn</td><td class="mono">131****5077</td><td><span class="tag plain tag-green">技术负责人</span></td><td><span class="tag plain tag-blue">企业 + 保险</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-08 09:05</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
-            <tr><td>郑楠</td><td class="mono">zhengnan@zishen.cn</td><td class="mono">133****6108</td><td><span class="tag plain tag-green">技术负责人</span></td><td><span class="tag plain tag-blue">企业 + 保险</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-08 08:50</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
+            <tr><td>高翔</td><td class="mono">gaoxiang@zishen.cn</td><td class="mono">131****5077</td><td><span class="tag plain tag-green">技术人员</span></td><td><span class="tag plain tag-blue">企业 + 保险</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-08 09:05</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
+            <tr><td>郑楠</td><td class="mono">zhengnan@zishen.cn</td><td class="mono">133****6108</td><td><span class="tag plain tag-green">技术人员</span></td><td><span class="tag plain tag-blue">企业 + 保险</span></td><td><span class="tag tag-green">正常</span></td><td class="nowrap">2026-10-18</td><td class="nowrap">2026-12-08 08:50</td><td><span class="link-actions"><a data-open="modal-edit">编辑</a><a data-open="modal-reset">重置密码</a><a data-open="modal-disable">停用</a></span></td></tr>
           </tbody>
         </table>
       </div>
@@ -67,7 +67,7 @@
             <tbody>
               <tr><td><span class="tag plain tag-purple">超管</span></td><td>账号与角色、系统设置、全部数据权限；查看系统审计日志；兜底全平台待办</td><td class="col-num">1</td><td>全部</td></tr>
               <tr><td><span class="tag plain tag-orange">销售</span></td><td>客户建档与维护、需求登记、项目跟进、资料收集、报告下载</td><td class="col-num">5</td><td>本人负责客户（含已停用 1）</td></tr>
-              <tr><td><span class="tag plain tag-green">技术负责人</span></td><td>被指定项目的工作项、进展与动态、资料复核、报告上传与审核</td><td class="col-num">2</td><td>被指定项目</td></tr>
+              <tr><td><span class="tag plain tag-green">技术人员</span></td><td>被指定项目的工作项、进展与动态、资料复核、报告上传与审核</td><td class="col-num">2</td><td>被指定项目</td></tr>
             </tbody>
           </table>
         </div>
@@ -98,11 +98,11 @@
           <thead><tr><th>时间</th><th>操作人</th><th>操作类型</th><th>操作对象</th><th>IP</th><th>结果</th></tr></thead>
           <tbody>
             <tr><td class="nowrap">2026-12-08 09:58</td><td>赵启明</td><td>服务目录修改</td><td>S-05 工作项模板 V4 → V5</td><td class="mono">10.12.7.2</td><td><span class="tag plain tag-green">成功</span></td></tr>
-            <tr><td class="nowrap">2026-12-07 18:22</td><td>赵启明</td><td>通知设置修改</td><td>报告待确认交付 · 接收角色</td><td class="mono">10.12.7.2</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-07 18:22</td><td>赵启明</td><td>通知设置修改</td><td>报告待交付 · 接收角色</td><td class="mono">10.12.7.2</td><td><span class="tag plain tag-green">成功</span></td></tr>
             <tr><td class="nowrap">2026-12-07 10:05</td><td>林岚</td><td>数据导出</td><td>企业客户列表（6 条）</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-green">成功</span></td></tr>
             <tr><td class="nowrap">2026-12-06 16:48</td><td>赵启明</td><td>登录</td><td>Web 管理端</td><td class="mono">10.12.7.2</td><td><span class="tag plain tag-green">成功</span></td></tr>
             <tr class="row-warning"><td class="nowrap">2026-12-06 14:03</td><td>钱伟</td><td>登录</td><td>账号已停用</td><td class="mono">10.12.8.44</td><td><span class="tag plain tag-red">失败</span></td></tr>
-            <tr><td class="nowrap">2026-12-05 09:30</td><td>赵启明</td><td>服务目录修改</td><td>S-02 默认技术负责人 高翔</td><td class="mono">10.12.7.2</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-05 09:30</td><td>赵启明</td><td>服务目录修改</td><td>S-02 默认工期调整</td><td class="mono">10.12.7.2</td><td><span class="tag plain tag-green">成功</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -115,7 +115,7 @@
       <div class="filter-bar">
         <div class="field"><label>时间</label><input class="input" value="2026-12-01 ~ 2026-12-08"></div>
         <div class="field"><label>操作人</label><select class="select"><option>全部</option><option>林岚</option><option>陆晨</option><option>沈悦</option><option>高翔</option><option>郑楠</option></select></div>
-        <div class="field"><label>操作类型</label><select class="select"><option>全部</option><option>客户建档</option><option>需求登记</option><option>项目受理</option><option>资料复核</option><option>报告审核</option><option>确认交付</option><option>交付登记</option></select></div>
+        <div class="field"><label>操作类型</label><select class="select"><option>全部</option><option>客户建档</option><option>需求登记</option><option>项目受理</option><option>资料复核</option><option>报告审核</option><option>登记交付</option></select></div>
         <div class="filter-actions"><button class="btn" data-toast="已按条件筛选（示例数据）"><i data-icon="search"></i>查询</button><button class="btn" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
       </div>
       <div class="table-toolbar">
@@ -126,12 +126,12 @@
         <table class="table">
           <thead><tr><th>时间</th><th>操作人</th><th>操作类型</th><th>操作对象</th><th>IP</th><th>结果</th></tr></thead>
           <tbody>
-            <tr class="row-warning"><td class="nowrap">2026-12-08 08:55</td><td>林岚</td><td>确认交付</td><td>ZS-EP-2026-0010 V1（条件未勾选）</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-red">失败</span></td></tr>
+            <tr class="row-warning"><td class="nowrap">2026-12-08 08:55</td><td>林岚</td><td>登记交付</td><td>ZS-EP-2026-0010 V1（缺少接收人）</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-red">失败</span></td></tr>
             <tr><td class="nowrap">2026-12-07 16:40</td><td>高翔</td><td>资料复核</td><td>EP-20261201-0007 资料齐备</td><td class="mono">10.12.9.14</td><td><span class="tag plain tag-green">成功</span></td></tr>
             <tr><td class="nowrap">2026-12-07 10:05</td><td>郑楠</td><td>报告审核</td><td>ZS-EP-2026-0010 V1 通过</td><td class="mono">10.12.9.18</td><td><span class="tag plain tag-green">成功</span></td></tr>
             <tr><td class="nowrap">2026-12-05 11:18</td><td>沈悦</td><td>需求登记</td><td>ER-20261205-0017</td><td class="mono">10.12.8.47</td><td><span class="tag plain tag-green">成功</span></td></tr>
             <tr><td class="nowrap">2026-12-04 14:30</td><td>陆晨</td><td>需求登记</td><td>ER-20261204-0016</td><td class="mono">10.12.8.52</td><td><span class="tag plain tag-green">成功</span></td></tr>
-            <tr><td class="nowrap">2026-12-03 16:20</td><td>林岚</td><td>确认交付</td><td>ZS-EP-2026-0009 V1（EP-20261120-0005）</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-green">成功</span></td></tr>
+            <tr><td class="nowrap">2026-12-03 16:20</td><td>林岚</td><td>登记交付</td><td>ZS-EP-2026-0009 V1（EP-20261120-0005）</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-green">成功</span></td></tr>
             <tr><td class="nowrap">2026-12-03 09:20</td><td>高翔</td><td>报告审核</td><td>ZS-EP-2026-0009 V1 通过</td><td class="mono">10.12.9.14</td><td><span class="tag plain tag-green">成功</span></td></tr>
             <tr><td class="nowrap">2026-12-02 10:05</td><td>林岚</td><td>项目受理</td><td>EP-20261201-0007</td><td class="mono">10.12.8.31</td><td><span class="tag plain tag-green">成功</span></td></tr>
           </tbody>
@@ -146,7 +146,7 @@
       <div class="filter-bar">
         <div class="field"><label>时间</label><input class="input" value="2026-12-01 ~ 2026-12-08"></div>
         <div class="field"><label>操作人</label><select class="select"><option>全部</option><option>林岚</option><option>陈可</option><option>沈悦</option><option>高翔</option><option>郑楠</option></select></div>
-        <div class="field"><label>操作类型</label><select class="select"><option>全部</option><option>需求登记</option><option>需求受理</option><option>项目受理</option><option>报告审核</option><option>确认交付</option></select></div>
+        <div class="field"><label>操作类型</label><select class="select"><option>全部</option><option>需求登记</option><option>需求受理</option><option>项目受理</option><option>报告审核</option><option>登记交付</option></select></div>
         <div class="filter-actions"><button class="btn" data-toast="已按条件筛选（示例数据）"><i data-icon="search"></i>查询</button><button class="btn" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
       </div>
       <div class="table-toolbar">
@@ -182,7 +182,7 @@
         <div class="field"><label><span class="req">*</span>企业邮箱</label><input class="input" placeholder="name@zishen.cn"><div class="help">须为白名单域名下的企业邮箱</div></div>
         <div class="field"><label><span class="req">*</span>手机号</label><input class="input" placeholder="请输入 11 位手机号"><div class="help">用于短信验证与密码重置，列表中脱敏展示</div></div>
         <div class="field"><label>状态</label><input class="input" value="待激活" readonly></div>
-        <div class="field span-all"><label><span class="req">*</span>角色（单选）</label><div class="flex gap-16 flex-wrap"><label class="checkbox"><input type="radio" name="new-role">超管</label><label class="checkbox"><input type="radio" name="new-role" checked>销售</label><label class="checkbox"><input type="radio" name="new-role">技术负责人</label></div><div class="help">每个账号只有一个预置角色，一期不支持新建自定义角色</div></div>
+        <div class="field span-all"><label><span class="req">*</span>角色（单选）</label><div class="flex gap-16 flex-wrap"><label class="checkbox"><input type="radio" name="new-role">超管</label><label class="checkbox"><input type="radio" name="new-role" checked>销售</label><label class="checkbox"><input type="radio" name="new-role">技术人员</label></div><div class="help">每个账号只有一个预置角色，一期不支持新建自定义角色</div></div>
       </div>
       <div class="banner banner-info mt-16"><i data-icon="message" class="b-icon"></i><div class="b-body">创建后系统向企业邮箱发送激活链接，24 小时有效；首次登录须设置密码并绑定手机。</div></div>
     </div>
@@ -200,7 +200,7 @@
         <div class="field"><label><span class="req">*</span>企业邮箱</label><input class="input mono" id="ed-mail" value="linlan@zishen.cn"></div>
         <div class="field"><label><span class="req">*</span>手机号</label><input class="input mono" id="ed-phone" value="138****2210"></div>
         <div class="field"><label>状态</label><select class="select" id="ed-status"><option>正常</option><option>已停用</option></select></div>
-        <div class="field span-all"><label><span class="req">*</span>角色（单选）</label><div class="flex gap-16 flex-wrap"><label class="checkbox"><input type="radio" name="edit-role">超管</label><label class="checkbox"><input type="radio" name="edit-role" checked>销售</label><label class="checkbox"><input type="radio" name="edit-role">技术负责人</label></div></div>
+        <div class="field span-all"><label><span class="req">*</span>角色（单选）</label><div class="flex gap-16 flex-wrap"><label class="checkbox"><input type="radio" name="edit-role">超管</label><label class="checkbox"><input type="radio" name="edit-role" checked>销售</label><label class="checkbox"><input type="radio" name="edit-role">技术人员</label></div></div>
       </div>
       <div class="banner banner-info mt-16"><i data-icon="info" class="b-icon"></i><div class="b-body">角色变更即时生效；修改邮箱须重新激活。</div></div>
     </div>

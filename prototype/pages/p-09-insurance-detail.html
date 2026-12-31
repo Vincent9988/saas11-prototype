@@ -21,27 +21,29 @@
     </div>
     <div class="actions">
       <a class="btn" href="p-08-insurance-projects.html?state=tab=orders">返回项目列表</a>
-      <button class="btn" data-open="drawer-ins-preview"><i data-icon="eye"></i>保险视角预览</button>
-      <button class="btn" data-open="modal-contact"><i data-icon="plus"></i>登记联系记录</button>
-      <a class="btn btn-primary" href="p-20-reports.html?state=tab=ins"><i data-icon="file"></i>报告中心</a>
+      <button class="btn btn-primary" data-open="modal-accept-ins" data-show="status=pending"><i data-icon="check-circle"></i>受理项目</button>
+      <a class="btn btn-primary" href="p-20-reports.html?state=tab=ins;seg=deliver" data-show="status=deliver"><i data-icon="check-square"></i>去登记交付</a>
+      <a class="btn" href="p-20-reports.html?state=tab=ins" data-show="status=materials,doing,review,done"><i data-icon="file"></i>报告中心</a>
+      <details class="more">
+        <summary class="btn">更多</summary>
+        <div class="more-menu">
+          <a data-open="drawer-ins-preview">保险视角预览</a>
+          <a data-open="modal-contact">登记联系记录</a>
+          <a data-open="modal-pause-ins" data-show="status=materials,doing">暂停项目</a>
+          <a data-resume data-show="status=paused">恢复项目</a>
+          <a class="danger" data-open="modal-cancel-ins" data-show="status=pending,materials,doing,paused">取消项目</a>
+        </div>
+      </details>
     </div>
   </div>
 
-  <div class="banner banner-warning mb-16">
-    <i data-icon="alert" class="b-icon"></i>
-    <div class="b-body"><b>保险库数据：</b>本项目对应一个机型配置与一份报告；被保企业不是平台客户；单机序列号在报告审核前必须补齐（R-13、R-25）。</div>
-  </div>
-
   <div class="summary-card mb-16">
-    <div class="s-head"><span class="mono fw-600" id="ins-no">IP-20261201-0008</span><span class="tag plain tag-orange">⑤ 综合风险分析</span><span class="text-3" id="ins-dates">创建 2026-12-01 · 计划完成 2026-12-15</span></div>
+    <div class="s-head"><span class="mono fw-600" id="ins-no">IP-20261201-0008</span><span class="tag plain tag-orange">综合风险分析</span><span class="text-3" id="ins-dates">创建 2026-12-01 · 计划完成 2026-12-15</span></div>
     <div class="desc-list cols-4">
       <div class="desc-item"><span class="k">保险机构</span><span class="v" id="ins-insurer">太平科技保险股份有限公司</span></div>
       <div class="desc-item"><span class="k">被保企业</span><span class="v" id="ins-insured">嘉兴丰禾农业服务有限公司</span></div>
       <div class="desc-item"><span class="k">来源需求</span><span class="v" id="ins-req"><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></span></div>
       <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono" id="ins-model">FW-30 / C1</span></div>
-      <div class="desc-item"><span class="k">单机数</span><span class="v" id="ins-count">2 架</span></div>
-      <div class="desc-item"><span class="k">技术负责人</span><span class="v" id="ins-tech">郑楠</span></div>
-      <div class="desc-item"><span class="k">报告状态</span><span class="v" id="ins-report"><span class="tag tag-orange">待审核</span></span></div>
     </div>
   </div>
 
@@ -49,7 +51,7 @@
     <div class="tabs">
       <span class="tab active" data-set-state="tab=overview">项目概况</span>
       <span class="tab" data-set-state="tab=contacts">联系记录</span>
-      <span class="tab" data-set-state="tab=materials">资料与补充</span>
+      <span class="tab" data-set-state="tab=materials">项目资料</span>
       <span class="tab" data-set-state="tab=progress">项目进展</span>
       <span class="tab" data-set-state="tab=reports">报告</span>
     </div>
@@ -63,10 +65,9 @@
           <div class="desc-item"><span class="k">被保企业</span><span class="v" id="pi-insured">嘉兴丰禾农业服务有限公司</span></div>
           <div class="desc-item"><span class="k">来源需求</span><span class="v" id="pi-req"><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></span></div>
           <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono" id="pi-model">FW-30 / C1</span></div>
-          <div class="desc-item"><span class="k">服务</span><span class="v">⑤ 综合风险分析（固定）</span></div>
+          <div class="desc-item"><span class="k">服务</span><span class="v">综合风险分析（固定）</span></div>
           <div class="desc-item"><span class="k">作业场景</span><span class="v" id="pi-scene">植保作业 · 嘉兴市南湖区农田与城郊</span></div>
           <div class="desc-item"><span class="k">作业高度 / 时段</span><span class="v" id="pi-alt">3 ~ 8 m · 06:00 ~ 18:00</span></div>
-          <div class="desc-item"><span class="k">技术负责人</span><span class="v" id="pi-tech">郑楠</span></div>
           <div class="desc-item"><span class="k">计划完成日</span><span class="v" id="pi-plan">2026-12-15</span></div>
           <div class="desc-item"><span class="k">备注</span><span class="v" id="pi-note">服务保险机构 2027 年度承保定价。</span></div>
         </div>
@@ -76,7 +77,7 @@
         <div class="form-section-title">单机清单</div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>序号</th><th>单机序列号</th><th>状态</th><th>备注</th></tr></thead>
+            <thead><tr><th>序号</th><th>样品号</th><th>状态</th><th>备注</th></tr></thead>
             <tbody id="ins-units">
               <tr><td>1</td><td class="mono">FW30-C1-2026-0031</td><td><span class="tag tag-green">已收样</span></td><td>整机 1 架 · 2026-12-05 收样</td></tr>
               <tr><td>2</td><td class="mono">FW30-C1-2026-0032</td><td><span class="tag tag-green">已收样</span></td><td>整机 1 架 · 2026-12-05 收样</td></tr>
@@ -84,15 +85,6 @@
           </table>
         </div>
         <div class="help mt-8">单机序列号在报告审核前必须补齐，否则不可上传报告（R-13）。</div>
-      </div>
-
-      <div class="form-section">
-        <div class="form-section-title">操作</div>
-        <div class="flex gap-8 flex-wrap">
-          <button class="btn" data-open="modal-pause-ins"><i data-icon="alert"></i>暂停项目</button>
-          <button class="btn" data-open="modal-cancel-ins">取消项目</button>
-          <a class="btn btn-primary" href="p-20-reports.html?state=tab=ins"><i data-icon="upload"></i>上传报告</a>
-        </div>
       </div>
     </div>
 
@@ -233,9 +225,9 @@
         <div class="form-section-title">报告</div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>报告编号</th><th>对应项目</th><th>版本</th><th>上传人</th><th>审核人</th><th>状态</th><th>交付</th><th>操作</th></tr></thead>
+            <thead><tr><th>报告编号</th><th>对应项目</th><th>版本</th><th>上传人</th><th>审核人</th><th>状态</th><th>交付</th><th class="text-center">操作</th></tr></thead>
             <tbody>
-              <tr><td class="mono">ZS-IP-2026-0009</td><td class="mono">IP-20261201-0008</td><td>V1</td><td>郑楠</td><td>高翔（待审）</td><td><span class="tag tag-orange">待审核</span></td><td>—</td><td><a href="p-20-reports.html?state=tab=ins;seg=pending">查看</a></td></tr>
+              <tr><td class="mono">ZS-IP-2026-0009</td><td class="mono">IP-20261201-0008</td><td>V1</td><td>郑楠</td><td>高翔（待审）</td><td><span class="tag tag-orange">待审核</span></td><td>—</td><td class="text-center"><a href="p-21-report-detail.html">查看</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -338,8 +330,8 @@
           <table class="table">
             <thead><tr><th>配置</th><th>服务内容</th><th class="col-num">完成</th><th>状态</th></tr></thead>
             <tbody>
-              <tr><td>FW-30 / C1（IP-20261201-0008）</td><td>⑤ 综合风险分析</td><td class="col-num">11 / 12</td><td><span class="tag tag-purple">报告审核中</span></td></tr>
-              <tr><td>FW-30 / C2（IP-20261201-0009）</td><td>⑤ 综合风险分析</td><td class="col-num">6 / 12</td><td><span class="tag tag-blue">进行中</span></td></tr>
+              <tr><td>FW-30 / C1（IP-20261201-0008）</td><td>综合风险分析</td><td class="col-num">11 / 12</td><td><span class="tag tag-purple">报告审核中</span></td></tr>
+              <tr><td>FW-30 / C2（IP-20261201-0009）</td><td>综合风险分析</td><td class="col-num">6 / 12</td><td><span class="tag tag-blue">进行中</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -408,24 +400,39 @@
   </div>
 </div>
 
+<!-- 受理 -->
+<div class="mask" id="modal-accept-ins">
+  <div class="modal">
+    <div class="modal-header"><h2>受理保险项目 · <span id="ac-ip">IP-20261201-0008</span></h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-body">
+      <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">受理前确认价格与合同；受理后按综合风险分析模板生成 12 个工作项（R-14、R-70）。</div></div>
+      <div class="form-grid cols-2 mt-16">
+        <div class="field span-all"><label>项目</label><input class="input" id="ac-name" value="" readonly></div>
+        <div class="field"><label>计划完成日</label><input class="input" type="date" id="ac-due" value=""></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" id="ac-ok">确认受理</button></div>
+  </div>
+</div>
+
 <!-- 暂停 -->
 <div class="mask" id="modal-pause-ins">
   <div class="modal">
-    <div class="modal-header"><h2>暂停项目 · IP-20261201-0008</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2>暂停项目 · <span id="pause-ip">IP-20261201-0008</span></h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body"><div class="field"><label><span class="req">*</span>暂停原因</label><textarea class="textarea" id="pause-reason" placeholder="必填"></textarea></div></div>
-    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-need="pause-reason" data-ok="项目已暂停" data-warn="请填写暂停原因">确认暂停</button></div>
+    <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" data-need="pause-reason" data-ok="项目已暂停" data-warn="请填写暂停原因" id="pause-ok">确认暂停</button></div>
   </div>
 </div>
 
 <!-- 取消项目 -->
 <div class="mask" id="modal-cancel-ins">
   <div class="modal">
-    <div class="modal-header"><h2>取消项目 · IP-20261201-0008</h2><span class="modal-close" data-close>×</span></div>
+    <div class="modal-header"><h2>取消项目 · <span id="cancel-ip">IP-20261201-0008</span></h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
-      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">取消后项目状态变为「已取消」，工作项与进行中的补充资料请求同时关闭；此操作不可撤销，需运营确认。</div></div>
+      <div class="banner banner-warning"><i data-icon="alert" class="b-icon"></i><div class="b-body">取消后项目状态变为「已取消」，工作项与进行中的补充资料请求同时关闭；此操作不可撤销。</div></div>
       <div class="field mt-16"><label><span class="req">*</span>取消原因</label><textarea class="textarea" id="cancel-reason" placeholder="必填，将写入操作日志"></textarea></div>
     </div>
-    <div class="modal-footer"><button class="btn" data-close>返回</button><button class="btn btn-danger" data-need="cancel-reason" data-ok="取消申请已提交，待运营确认" data-warn="请填写取消原因">确认取消项目</button></div>
+    <div class="modal-footer"><button class="btn" data-close>返回</button><button class="btn btn-danger" data-need="cancel-reason" data-ok="项目已取消" data-warn="请填写取消原因" id="cancel-ok">确认取消项目</button></div>
   </div>
 </div>
 
@@ -436,23 +443,40 @@
   function $(i) { return document.getElementById(i); }
   /* 保险项目数据（与 p-04 / p-08 列表一致）；?id= 切换项目信息 */
   var INS = {
-    "IP-20261202-0010": { name: "宁波天巡 FH-25 / C2 项目", insurerShort: "太平科技保险", insurer: "太平科技保险股份有限公司", insured: "宁波天巡无人机有限公司", short: "宁波天巡", model: "FH-25 / C2", count: 2, req: "IR-20261202-0010", sales: "陈可", tech: "—", status: "待受理", created: "2026-12-02", plan: "2027-01-06", report: "未上传", scene: "城际物流运输", alt: "80 ~ 120 m · 08:00 ~ 18:00", note: "待运营受理后生成工作项。", reqPage: "p-52b-insurance-request-unbuilt.html" },
+    "IP-20261202-0010": { name: "宁波天巡 FH-25 / C2 项目", insurerShort: "太平科技保险", insurer: "太平科技保险股份有限公司", insured: "宁波天巡无人机有限公司", short: "宁波天巡", model: "FH-25 / C2", count: 2, req: "IR-20261202-0010", sales: "陈可", tech: "—", status: "待受理", created: "2026-12-02", plan: "2027-01-06", report: "未上传", scene: "城际物流运输", alt: "80 ~ 120 m · 08:00 ~ 18:00", note: "待运营受理后生成工作项。", reqPage: "p-52-insurance-request-detail.html" },
+    "IP-20261208-0011": { name: "宁波天巡 FH-16 / C1 项目", insurerShort: "太平科技保险", insurer: "太平科技保险股份有限公司", insured: "宁波天巡无人机有限公司", short: "宁波天巡", model: "FH-16 / C1", count: 1, req: "IR-20261202-0010", sales: "陈可", tech: "—", status: "待受理", created: "2026-12-08", plan: "2027-01-06", report: "未上传", scene: "城郊固定航线物流配送", alt: "80 ~ 120 m · 08:00 ~ 18:00", note: "待运营受理后生成工作项。", reqPage: "p-52-insurance-request-detail.html" },
     "IP-20261201-0008": { name: "嘉兴丰禾 FW-30 / C1 项目", insurerShort: "太平科技保险", insurer: "太平科技保险股份有限公司", insured: "嘉兴丰禾农业服务有限公司", short: "嘉兴丰禾", model: "FW-30 / C1", count: 2, req: "IR-20261125-0009", sales: "陈可", tech: "郑楠", status: "报告审核中", created: "2026-12-01", plan: "2026-12-15", report: "待审核", scene: "植保作业 · 嘉兴市南湖区农田与城郊", alt: "3 ~ 8 m · 06:00 ~ 18:00", note: "服务保险机构 2027 年度承保定价。", reqPage: "p-52-insurance-request-detail.html" },
     "IP-20261201-0009": { name: "嘉兴丰禾 FW-30 / C2 项目", insurerShort: "太平科技保险", insurer: "太平科技保险股份有限公司", insured: "嘉兴丰禾农业服务有限公司", short: "嘉兴丰禾", model: "FW-30 / C2", count: 1, req: "IR-20261125-0009", sales: "陈可", tech: "郑楠", status: "进行中", created: "2026-12-01", plan: "2026-12-18", report: "未上传", scene: "植保作业 · 嘉兴市南湖区农田与城郊", alt: "3 ~ 8 m · 06:00 ~ 18:00", note: "与 C1 配置同属 IR-20261125-0009，分别建立项目。", reqPage: "p-52-insurance-request-detail.html" },
     "IP-20261130-0007": { name: "台州农联 ZN-9 / C1 项目", insurerShort: "太平科技保险", insurer: "太平科技保险股份有限公司", insured: "台州农联植保服务有限公司", short: "台州农联", model: "ZN-9 / C1", count: 1, req: "IR-20261125-0008", sales: "陈可", tech: "高翔", status: "已暂停", created: "2026-11-30", plan: "2026-12-24", report: "未上传", scene: "植保作业 · 台州临海农田", alt: "3 ~ 8 m · 06:00 ~ 18:00", note: "项目已暂停，原因：等待客户补充资料。", reqPage: "p-52-insurance-request-detail.html" },
     "IP-20261125-0006": { name: "绍兴越飞 YF-8X / C2 项目", insurerShort: "人保财险浙江", insurer: "中国人民财产保险股份有限公司浙江省分公司", insured: "绍兴越飞农业科技有限公司", short: "绍兴越飞", model: "YF-8X / C2", count: 2, req: "IR-20261120-0007", sales: "陆晨", tech: "高翔", status: "资料复核与补充中", created: "2026-11-25", plan: "2026-12-28", report: "未上传", scene: "农林巡检 · 绍兴上虞", alt: "20 ~ 60 m · 07:00 ~ 17:00", note: "资料复核与补充中。", reqPage: "p-52-insurance-request-detail.html" },
     "IP-20261118-0005": { name: "金华云途 LT-4 / C1 项目", insurerShort: "国寿财险杭州", insurer: "中国人寿财产保险股份有限公司杭州市中心支公司", insured: "金华云途通航有限公司", short: "金华云途", model: "LT-4 / C1", count: 1, req: "IR-20261118-0006", sales: "沈悦", tech: "郑楠", status: "已完成", created: "2026-11-18", plan: "2026-12-05", report: "已交付", scene: "电力巡检 · 金华义乌", alt: "30 ~ 80 m · 08:00 ~ 17:00", note: "报告已交付。", reqPage: "p-52-insurance-request-detail.html" },
     "IP-20261116-0004": { name: "台州翔宇 WF-30 / C1 项目", insurerShort: "平安产险浙江", insurer: "中国平安财产保险股份有限公司浙江分公司", insured: "台州翔宇无人机有限公司", short: "台州翔宇", model: "WF-30 / C1", count: 1, req: "IR-20261112-0005", sales: "沈悦", tech: "郑楠", status: "进行中", created: "2026-11-16", plan: "2026-12-20", report: "已退回", scene: "物流运输 · 台州椒江", alt: "60 ~ 100 m · 08:00 ~ 18:00", note: "报告已退回，待重新上传。", reqPage: "p-52-insurance-request-detail.html" },
-    "IP-20261105-0003": { name: "杭州启航 TX-25 / C2 项目", insurerShort: "平安产险浙江", insurer: "中国平安财产保险股份有限公司浙江分公司", insured: "杭州启航航空服务有限公司", short: "杭州启航", model: "TX-25 / C2", count: 1, req: "IR-20261102-0004", sales: "沈悦", tech: "高翔", status: "待确认交付", created: "2026-11-05", plan: "2026-12-02", report: "待确认交付", scene: "城市巡检 · 杭州萧山", alt: "50 ~ 90 m · 08:00 ~ 18:00", note: "已逾期 6 天，待确认交付。", reqPage: "p-52-insurance-request-detail.html" },
+    "IP-20261105-0003": { name: "杭州启航 TX-25 / C2 项目", insurerShort: "平安产险浙江", insurer: "中国平安财产保险股份有限公司浙江分公司", insured: "杭州启航航空服务有限公司", short: "杭州启航", model: "TX-25 / C2", count: 1, req: "IR-20261102-0004", sales: "沈悦", tech: "高翔", status: "待交付", created: "2026-11-05", plan: "2026-12-02", report: "待交付", scene: "城市巡检 · 杭州萧山", alt: "50 ~ 90 m · 08:00 ~ 18:00", note: "已逾期 6 天，待交付。", reqPage: "p-52-insurance-request-detail.html" },
     "IP-20261102-0002": { name: "绍兴电力 DL-8 / C1 项目", insurerShort: "太平科技保险", insurer: "太平科技保险股份有限公司", insured: "绍兴电力巡检服务有限公司", short: "绍兴电力", model: "DL-8 / C1", count: 1, req: "IR-20261030-0003", sales: "陈可", tech: "高翔", status: "报告审核中", created: "2026-11-02", plan: "2026-12-15", report: "待审核", scene: "电力巡检 · 绍兴柯桥", alt: "30 ~ 70 m · 08:00 ~ 17:00", note: "报告待审核。", reqPage: "p-52-insurance-request-detail.html" },
     "IP-20261026-0001": { name: "舟山蓝海 HY-4 / C1 项目", insurerShort: "太平科技保险", insurer: "太平科技保险股份有限公司", insured: "舟山蓝海海洋科技有限公司", short: "舟山蓝海", model: "HY-4 / C1", count: 1, req: "IR-20261022-0002", sales: "陈可", tech: "郑楠", status: "已完成", created: "2026-10-26", plan: "2026-11-30", report: "已交付", scene: "海上巡检 · 舟山普陀", alt: "20 ~ 50 m · 07:00 ~ 17:00", note: "报告已交付。", reqPage: "p-52-insurance-request-detail.html" }
   };
-  var ST = { "待受理": "tag-orange", "资料复核与补充中": "tag-blue", "进行中": "tag-blue", "报告审核中": "tag-purple", "待确认交付": "tag-orange", "已完成": "tag-green", "已暂停": "tag-gray" };
-  var RT = { "未上传": "tag-gray", "待审核": "tag-orange", "已退回": "tag-red", "已交付": "tag-green", "待确认交付": "tag-orange" };
+  var ST = { "待受理": "tag-orange", "资料复核与补充中": "tag-blue", "进行中": "tag-blue", "报告审核中": "tag-purple", "待交付": "tag-orange", "已完成": "tag-green", "已暂停": "tag-gray", "已取消": "tag-gray" };
+  var RT = { "未上传": "tag-gray", "待审核": "tag-orange", "已退回": "tag-red", "已交付": "tag-green", "待交付": "tag-orange" };
+  var ST_KEY = { "待受理": "pending", "资料复核与补充中": "materials", "进行中": "doing", "报告审核中": "review", "待交付": "deliver", "已完成": "done", "已暂停": "paused", "已取消": "cancelled" };
+  /* 各项目的报告（与 p-20 报告中心一致） */
+  var REP = {
+    "IP-20261201-0008": { no: "ZS-IP-2026-0009", ver: "V1", st: "待审核", cls: "tag-orange", up: "郑楠", rv: "高翔（待审）", dl: "—" },
+    "IP-20261118-0005": { no: "ZS-IP-2026-0007", ver: "V1", st: "已交付", cls: "tag-green", up: "郑楠", rv: "高翔", dl: "平台交付 · 2026-11-30" },
+    "IP-20261116-0004": { no: "ZS-IP-2026-0006", ver: "V1", st: "已退回", cls: "tag-red", up: "郑楠", rv: "高翔（已退回）", dl: "—" },
+    "IP-20261105-0003": { no: "ZS-IP-2026-0011", ver: "V1", st: "待交付", cls: "tag-orange", up: "高翔", rv: "郑楠", dl: "—" },
+    "IP-20261102-0002": { no: "ZS-IP-2026-0002", ver: "V2", st: "待审核", cls: "tag-orange", up: "高翔", rv: "郑楠（待审）", dl: "—" },
+    "IP-20261026-0001": { no: "ZS-IP-2026-0003", ver: "V1", st: "已交付", cls: "tag-green", up: "郑楠", rv: "高翔", dl: "平台交付 · 2026-11-20" }
+  };
   var DEMO_IP = "IP-20261201-0008";
   var qm = /[?&]id=([^&#]*)/.exec(location.search), pid = qm ? decodeURIComponent(qm[1]) : DEMO_IP;
   var rec = INS[pid];
-  if (rec) {
+
+  function emptyPanel(title, text) {
+    return '<div class="form-section"><div class="form-section-title">' + title + '</div><div class="empty"><div class="e-title">' + text + '</div></div></div>';
+  }
+
+  function paint() {
+    if (!rec) return;
     $("ins-title").textContent = rec.name + " · 综合风险分析";
     $("ins-status").textContent = rec.status;
     $("ins-status").className = "tag " + (ST[rec.status] || "tag-gray");
@@ -463,9 +487,6 @@
     $("ins-insured").textContent = rec.insured;
     $("ins-req").innerHTML = '<a class="mono" href="' + rec.reqPage + '">' + rec.req + '</a>';
     $("ins-model").textContent = rec.model;
-    $("ins-count").textContent = rec.count + " 架";
-    $("ins-tech").textContent = rec.tech;
-    $("ins-report").innerHTML = '<span class="tag ' + (RT[rec.report] || "tag-gray") + '">' + rec.report + '</span>';
     $("pi-name").textContent = rec.model + " 综合风险分析";
     $("pi-insurer").textContent = rec.insurer;
     $("pi-insured").textContent = rec.insured;
@@ -473,9 +494,14 @@
     $("pi-model").textContent = rec.model;
     $("pi-scene").textContent = rec.scene;
     $("pi-alt").textContent = rec.alt;
-    $("pi-tech").textContent = rec.tech;
     $("pi-plan").textContent = rec.plan;
     $("pi-note").textContent = rec.note;
+    $("ac-ip").textContent = pid;
+    $("ac-name").value = rec.name;
+    $("ac-due").value = rec.plan;
+    $("pause-ip").textContent = pid;
+    $("cancel-ip").textContent = pid;
+    if (window.Proto) window.Proto.setState("status", ST_KEY[rec.status] || "pending");
     if (pid !== DEMO_IP) {
       document.title = "PL-09 保险项目详情 · " + pid;
       var units = $("ins-units");
@@ -485,13 +511,49 @@
         if (rec.status === "待受理") {
           tr.innerHTML = "<td>" + i + '</td><td class="mono">—</td><td><span class="tag tag-gray">未登记</span></td><td>待受理后收样登记</td>';
         } else {
-          var sn = rec.model.replace(/[^A-Z0-9]/g, "") + "-2026-" + String(30 + i).padStart(4, "0");
+          var sn = rec.model.replace(/\s*\/\s*/g, "-").replace(/\s+/g, "") + "-2026-" + ("000" + (30 + i)).slice(-4);
           tr.innerHTML = "<td>" + i + '</td><td class="mono">' + sn + '</td><td><span class="tag tag-green">已收样</span></td><td>整机 1 架 · 已收样</td>';
         }
         units.appendChild(tr);
       }
-      document.querySelector(".tabs").insertAdjacentHTML("afterend", '<div class="banner banner-info"><div class="b-body">已按 ' + pid + ' 展示项目信息；联系记录、资料补充、项目进展、报告等为示例数据（<a href="p-09-insurance-detail.html?id=' + DEMO_IP + '">' + DEMO_IP + '</a>）。</div></div>');
     }
+  }
+
+  function paintTabs() {
+    if (!rec || pid === DEMO_IP) return;
+    var cp = document.querySelector('[data-show="tab=contacts"]');
+    cp.innerHTML = '<div class="form-section"><div class="form-section-title">被保企业联系记录</div><div class="table-wrap"><table class="table"><thead><tr><th>时间</th><th>方式</th><th>联系人</th><th>内容</th><th>下次跟进日</th><th>登记人</th></tr></thead><tbody><tr class="empty-row"><td colspan="6"><div class="empty"><div class="e-title">暂无联系记录</div></div></td></tr></tbody></table></div><button class="btn mt-16" data-open="modal-contact">' + window.Proto.icon("plus") + '登记联系记录</button><div class="help mt-8">被保企业联系不上或拒绝提供时，由销售向保险机构索取（R-23）。</div></div>';
+    var mp = document.querySelector('[data-show="tab=materials"]');
+    mp.innerHTML = emptyPanel("项目资料", rec.status === "待受理" ? "受理后生成资料清单与补充资料请求" : "该项目暂无资料记录");
+    var pp = document.querySelector('[data-show="tab=progress"]');
+    pp.innerHTML = emptyPanel("项目进展", rec.status === "待受理" ? "受理后按综合风险分析模板生成 12 个工作项" : (rec.status === "已完成" ? "项目已完成，工作项全部关闭" : "暂无工作项与工作动态"));
+    var rp = document.querySelector('[data-show="tab=reports"]');
+    var r = REP[pid];
+    if (r) {
+      rp.innerHTML = '<div class="form-section"><div class="form-section-title">报告</div><div class="table-wrap"><table class="table"><thead><tr><th>报告编号</th><th>对应项目</th><th>版本</th><th>上传人</th><th>审核人</th><th>状态</th><th>交付</th><th class="text-center">操作</th></tr></thead><tbody><tr><td class="mono">' + r.no + '</td><td class="mono">' + pid + '</td><td>' + r.ver + '</td><td>' + r.up + '</td><td>' + r.rv + '</td><td><span class="tag ' + r.cls + '">' + r.st + '</span></td><td>' + r.dl + '</td><td class="text-center"><a href="p-21-report-detail.html">查看</a></td></tr></tbody></table></div></div>';
+    } else {
+      rp.innerHTML = emptyPanel("报告", "报告尚未上传");
+    }
+    var lp = document.querySelector('[data-show="tab=logs"]');
+    lp.innerHTML = '<div class="form-section"><div class="form-section-title">操作日志</div><div class="table-wrap"><table class="table"><thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>说明</th></tr></thead><tbody><tr><td class="nowrap">' + rec.created + ' 09:40</td><td>' + rec.sales + '</td><td>新建项目</td><td>' + rec.req + ' 生成 ' + pid + '</td></tr></tbody></table></div></div>';
+    var db = document.querySelector("#drawer-ins-preview .modal-body");
+    db.innerHTML = '<div class="banner banner-info mb-16"><div class="b-body">只读预览：与保险机构登录后看到的项目详情一致，仅显示客户可见内容（S-50、S-56）。</div></div>' +
+      '<div class="summary-card mb-16"><div class="s-head"><span class="mono fw-600">' + rec.req + '</span><span class="tag tag-blue">' + rec.status + '</span></div><div class="desc-list cols-4 mt-8">' +
+      '<div class="desc-item"><span class="k">评估名称</span><span class="v">' + rec.model + ' 综合风险分析</span></div>' +
+      '<div class="desc-item"><span class="k">被保企业</span><span class="v">' + rec.insured + '</span></div>' +
+      '<div class="desc-item"><span class="k">配置 / 单机</span><span class="v">' + rec.model + ' · ' + rec.count + ' 台</span></div>' +
+      '<div class="desc-item"><span class="k">报告状态</span><span class="v">' + rec.report + '</span></div></div></div>' +
+      '<div class="form-section"><div class="form-section-title">当前进度</div><div class="desc-list cols-3">' +
+      '<div class="desc-item"><span class="k">项目状态</span><span class="v">' + rec.status + '</span></div>' +
+      '<div class="desc-item"><span class="k">计划完成日</span><span class="v">' + rec.plan + '</span></div>' +
+      '<div class="desc-item"><span class="k">负责销售</span><span class="v">' + rec.sales + '</span></div></div></div>' +
+      '<div class="result-note">不显示原始数据、仿真或计算结果、中间指标数值与分包方信息；只显示团队名称与负责销售（S-56）。</div>';
+  }
+
+  paint();
+  if (rec && pid !== DEMO_IP) {
+    paintTabs();
+    document.querySelector(".tabs").insertAdjacentHTML("afterend", '<div class="banner banner-info"><div class="b-body">已按 ' + pid + ' 展示项目信息；联系记录、资料、进展、报告与日志按该项目实际状态展示，完整示例见 <a href="p-09-insurance-detail.html?id=' + DEMO_IP + '">' + DEMO_IP + '</a>。</div></div>');
   }
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-need]");
@@ -499,8 +561,35 @@
       /* 必填原因校验：为空不关闭弹窗，填写后关闭并提示 */
       var f = $(t.getAttribute("data-need"));
       if (!f.value.trim()) { window.Proto.toast(t.getAttribute("data-warn")); return; }
+      var reason = f.value.trim();
       window.Proto.toast(t.getAttribute("data-ok")); f.value = "";
       t.closest(".mask").classList.remove("open");
+      if (t.id === "pause-ok" && rec) {
+        rec.status = "已暂停"; rec.note = "项目已暂停，原因：" + reason;
+        paint(); paintTabs();
+      }
+      if (t.id === "cancel-ok" && rec) {
+        rec.status = "已取消"; rec.note = "项目已取消，原因：" + reason;
+        paint(); paintTabs();
+      }
+      return;
+    }
+    if (e.target.closest("#ac-ok")) {
+      if (!rec) return;
+      rec.status = "资料复核与补充中";
+      if ($("ac-due").value) rec.plan = $("ac-due").value;
+      rec.note = "已受理，按综合风险分析模板生成 12 个工作项。";
+      $("modal-accept-ins").classList.remove("open");
+      paint(); paintTabs();
+      window.Proto.toast("保险项目已受理，状态：资料复核与补充中");
+      return;
+    }
+    if (e.target.closest("[data-resume]")) {
+      if (rec) {
+        rec.status = "进行中"; rec.note = "项目已恢复，继续进行。";
+        paint(); paintTabs();
+      }
+      window.Proto.toast("项目已恢复为进行中");
       return;
     }
     if (e.target.closest("#c09-save")) {
@@ -509,9 +598,16 @@
       [$("c09-time").value.replace("T", " "), $("c09-way").value, $("c09-who").value, $("c09-text").value.trim(), $("c09-next").value || "—", "陈可"].forEach(function (v, i) {
         var td = document.createElement("td"); if (i === 0 || i === 4) td.className = "nowrap"; td.textContent = v; tr.appendChild(td);
       });
-      var body = document.querySelector('[data-show="tab=contacts"] tbody'); body.insertBefore(tr, body.firstChild);
+      var body = document.querySelector('[data-show="tab=contacts"] tbody');
+      var er = body.querySelector(".empty-row"); if (er) body.removeChild(er);
+      body.insertBefore(tr, body.firstChild);
       $("c09-text").value = ""; $("modal-contact").classList.remove("open"); window.Proto.toast("联系记录已登记，可在「联系记录」页签查看");
     }
+  });
+  /* 页头「更多」下拉：点击菜单项或空白处收起 */
+  document.addEventListener("click", function (e) {
+    var more = document.querySelector(".more");
+    if (more && more.open && (e.target.closest(".more-menu a") || !e.target.closest(".more"))) more.open = false;
   });
 })();
 </script>

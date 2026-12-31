@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -12,33 +12,25 @@
 
   <div class="page-header">
     <div>
-      <h1 id="er-title">ER-20261128-0009 · 浙江云翼 YF-8X 综合风险分析需求</h1>
-      <div class="desc">
-        <span class="tag plain tag-green">企业需求</span>
-        <span class="tag tag-blue" id="er-status">部分已建项目</span>
-        <span class="text-3" id="er-cust-line">企业库 · 浙江云翼航空科技有限公司</span>
-      </div>
+      <h1 id="er-title">ER-20261128-0009 · YF-8X 综合风险分析需求</h1>
     </div>
     <div class="actions">
       <a class="btn" href="p-25-requests.html">返回需求列表</a>
-      <button class="btn" data-toast="编辑需求（示意）"><i data-icon="edit"></i>编辑需求</button>
-      <button class="btn" data-open="modal-allbuilt">标记全部项目已建</button>
-      <button class="btn btn-danger" data-open="modal-close-er">关闭需求</button>
       <a class="btn btn-primary" href="p-27-project-new.html"><i data-icon="plus"></i>新建项目</a>
     </div>
   </div>
 
   <div class="summary-card mb-16">
-    <div class="s-head"><span class="mono fw-600" data-f="id">ER-20261128-0009</span><span class="tag plain tag-green">企业需求</span><span class="text-3">登记 <span data-f="regdate">2026-11-28</span> · 下次跟进 <span data-f="follow">2026-12-12</span></span></div>
+    <div class="desc" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--text-2);font-size:12.5px;margin:0 0 12px;">
+      <span class="tag plain tag-green">企业需求</span>
+      <span class="tag tag-blue" id="er-status">进行中</span>
+      <span class="text-3" id="er-cust-line">企业库 · 浙江云翼航空科技有限公司</span>
+    </div>
     <div class="desc-list cols-4">
       <div class="desc-item"><span class="k">企业客户</span><span class="v" data-f="cust">浙江云翼航空科技有限公司</span></div>
-      <div class="desc-item"><span class="k">意向服务</span><span class="v" data-f="svc">⑤ 综合风险分析</span></div>
-      <div class="desc-item"><span class="k">机型 / 配置 × 数量</span><span class="v" data-f="machine">YF-8X / C3 × 2；YF-8X / C2 × 1</span></div>
-      <div class="desc-item"><span class="k">负责销售</span><span class="v" data-f="sales">陆晨</span></div>
-      <div class="desc-item"><span class="k">来源渠道</span><span class="v" data-f="source">微信</span></div>
-      <div class="desc-item"><span class="k">联系人</span><span class="v" data-f="contact">陈立 · 138****2046</span></div>
-      <div class="desc-item"><span class="k">登记时间</span><span class="v" data-f="regtime">2026-11-28 14:20</span></div>
-      <div class="desc-item"><span class="k">已建项目 / 配置数</span><span class="v" data-f="built">1 / 2</span></div>
+      <div class="desc-item"><span class="k">企业统一社会信用代码</span><span class="v mono" data-f="uscc">91330106MA2B7K1P4X</span></div>
+      <div class="desc-item"><span class="k">客户联系人</span><span class="v" data-f="contact">陈立</span></div>
+      <div class="desc-item"><span class="k">联系电话</span><span class="v" data-f="phone">138****2046</span></div>
     </div>
   </div>
 
@@ -47,7 +39,6 @@
       <span class="tab active" data-set-state="tab=info">需求信息</span>
       <span class="tab" data-set-state="tab=projects">关联项目</span>
       <span class="tab" data-set-state="tab=attachments">附件清单</span>
-      <span class="tab" data-set-state="tab=contact-info">联系方式</span>
       <span class="tab" data-set-state="tab=contacts">跟进记录</span>
       <span class="tab" data-set-state="tab=logs">操作日志</span>
     </div>
@@ -59,26 +50,35 @@
           <button class="btn" data-open="modal-edit-info"><i data-icon="edit"></i>编辑信息</button>
         </div>
         <div class="desc-list cols-3">
-          <div class="desc-item"><span class="k">意向服务</span><span class="v" id="v-svc">⑤ 综合风险分析</span></div>
-          <div class="desc-item"><span class="k">用途 / 作业场景</span><span class="v" id="v-scene">城郊物流航线</span></div>
-          <div class="desc-item"><span class="k">期望交付</span><span class="v" id="v-due">2026-12-31 前</span></div>
-          <div class="desc-item span-all"><span class="k">需求说明</span><span class="v" id="v-desc">城郊物流航线使用 YF-8X 两种配置，需综合风险分析用于运行许可与保险沟通；C3 配置 2 架已先行建项目，C2 配置 1 架待客户确认资料后建项目。</span></div>
-          <div class="desc-item"><span class="k">附件</span><span class="v"><a data-toast="附件预览（示意）">机队清单.xlsx</a></span></div>
-          <div class="desc-item"><span class="k">来源渠道</span><span class="v" id="v-source">微信</span></div>
+          <div class="desc-item"><span class="k">意向服务</span><span class="v" id="v-svc">综合风险分析</span></div>
           <div class="desc-item"><span class="k">负责销售</span><span class="v" id="v-sales">陆晨</span></div>
+          <div class="desc-item"><span class="k">提交时间</span><span class="v" id="v-due">2026-11-28 14:20:00</span></div>
+          <div class="desc-item span-all"><span class="k">需求说明</span><span class="v" id="v-desc">城郊物流航线使用 YF-8X 两种配置，需综合风险分析用于运行许可与保险沟通；C3 配置 2 架已先行建项目，C2 配置 1 架待客户确认资料后建项目。</span></div>
         </div>
       </div>
 
       <div class="form-section">
-        <div class="form-section-title">机型清单</div>
-        <div class="table-wrap">
-          <table class="table">
-            <thead><tr><th>机型</th><th>配置</th><th class="col-num">数量</th><th>用途</th><th>项目</th><th>备注</th></tr></thead>
-            <tbody>
-              <tr><td class="mono">YF-8X</td><td class="mono">C3</td><td class="col-num">2</td><td>城郊物流航线</td><td><a class="mono" href="p-05-project-detail.html">EP-20261201-0007</a></td><td>整机送样</td></tr>
-              <tr><td class="mono">YF-8X</td><td class="mono">C2</td><td class="col-num">1</td><td>城郊物流航线</td><td><span class="tag tag-orange">待建项目</span></td><td>等待客户补充配置资料</td></tr>
-            </tbody>
-          </table>
+        <div class="flex-between mb-8">
+          <div class="form-section-title" style="margin:0">机型清单</div>
+          <button class="btn" id="cfg-edit"><i data-icon="edit"></i>编辑</button>
+        </div>
+        <div class="config-list" id="er-cfg-list">
+          <div class="config-item" style="background:#fff">
+            <div class="config-grid" style="grid-template-columns:1.1fr 110px 1.1fr 1.6fr;">
+              <div class="field"><label>机型 / 配置</label><input class="input" value="YF-8X / C3" readonly style="background:#fff;color:var(--text-1);cursor:default"></div>
+              <div class="field"><label>单机数</label><input class="input" value="2" readonly style="background:#fff;color:var(--text-1);cursor:default"></div>
+              <div class="field"><label>用途 / 运行场景</label><input class="input" value="城郊物流航线" readonly style="background:#fff;color:var(--text-1);cursor:default"></div>
+              <div class="field"><label>备注</label><input class="input" value="整机送样" readonly style="background:#fff;color:var(--text-1);cursor:default"></div>
+            </div>
+          </div>
+          <div class="config-item" style="background:#fff">
+            <div class="config-grid" style="grid-template-columns:1.1fr 110px 1.1fr 1.6fr;">
+              <div class="field"><label>机型 / 配置</label><input class="input" value="YF-8X / C2" readonly style="background:#fff;color:var(--text-1);cursor:default"></div>
+              <div class="field"><label>单机数</label><input class="input" value="1" readonly style="background:#fff;color:var(--text-1);cursor:default"></div>
+              <div class="field"><label>用途 / 运行场景</label><input class="input" value="城郊物流航线" readonly style="background:#fff;color:var(--text-1);cursor:default"></div>
+              <div class="field"><label>备注</label><input class="input" value="等待客户补充配置资料" readonly style="background:#fff;color:var(--text-1);cursor:default"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -89,13 +89,12 @@
         <div class="form-section-title">关联项目</div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>项目号</th><th>机型 / 配置</th><th class="col-num">单机数</th><th>技术负责人</th><th>状态</th><th>计划完成日</th><th>报告状态</th><th>操作</th></tr></thead>
+            <thead><tr><th>项目号</th><th>机型 / 配置</th><th class="col-num col-left-num">单机数</th><th>状态</th><th>计划完成日</th><th>报告状态</th><th>操作</th></tr></thead>
             <tbody>
               <tr>
                 <td><a class="mono" href="p-05-project-detail.html">EP-20261201-0007</a></td>
                 <td class="mono">YF-8X / C3</td>
-                <td class="col-num">2</td>
-                <td>高翔</td>
+                <td class="col-num col-left-num">2</td>
                 <td><span class="tag tag-blue">进行中</span></td>
                 <td class="nowrap">2026-12-25</td>
                 <td><span class="tag tag-gray">未上传</span></td>
@@ -104,7 +103,6 @@
             </tbody>
           </table>
         </div>
-        <div class="help mt-8">YF-8X / C2 × 1 尚未建项目。需求可拆成多个项目，也可直接建项目；直接建项目时自动生成一条“直接建项目”需求（A-07/A-08）。</div>
       </div>
     </div>
 
@@ -117,24 +115,11 @@
         </div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>文件名</th><th>类型</th><th class="col-num">大小</th><th>上传人</th><th>上传时间</th><th>操作</th></tr></thead>
+            <thead><tr><th>文件名</th><th>文件类型</th><th class="col-num col-left-num">大小</th><th>上传人</th><th>上传时间</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td>机队清单.xlsx</td><td>机队清单</td><td class="col-num">36 KB</td><td>陆晨</td><td class="nowrap">2026-11-28 14:20</td><td><a data-toast="附件预览（示意）">预览</a></td></tr>
+              <tr><td>机队清单</td><td>xlsx</td><td class="col-num col-left-num">36 KB</td><td>陆晨</td><td class="nowrap">2026-11-28 14:20</td><td><a data-toast="附件预览（示意）">预览</a></td></tr>
             </tbody>
           </table>
-        </div>
-      </div>
-    </div>
-
-    <div data-show="tab=contact-info">
-      <div class="form-section">
-        <div class="form-section-title">联系方式</div>
-        <div class="desc-list cols-3">
-          <div class="desc-item"><span class="k">联系人</span><span class="v">陈立</span></div>
-          <div class="desc-item"><span class="k">职务</span><span class="v">运行负责人</span></div>
-          <div class="desc-item"><span class="k">联系电话</span><span class="v mono">138****2046</span></div>
-          <div class="desc-item"><span class="k">电子邮箱</span><span class="v mono">chenli@yunyi-aviation.cn</span></div>
-          <div class="desc-item span-all"><span class="k">联系地址</span><span class="v">浙江省杭州市余杭区云翼航空产业园 A 座</span></div>
         </div>
       </div>
     </div>
@@ -166,7 +151,7 @@
             <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>说明</th></tr></thead>
             <tbody>
               <tr><td class="nowrap">2026-12-04 16:30</td><td>陆晨</td><td>登记联系记录</td><td>下次跟进 2026-12-12</td></tr>
-              <tr><td class="nowrap">2026-12-02 10:05</td><td>林岚</td><td>受理项目</td><td>EP-20261201-0007，指派技术负责人 高翔</td></tr>
+              <tr><td class="nowrap">2026-12-02 10:05</td><td>林岚</td><td>受理项目</td><td>EP-20261201-0007</td></tr>
               <tr><td class="nowrap">2026-12-01 11:00</td><td>陆晨</td><td>新建项目</td><td>YF-8X / C3 × 2 · 生成 EP-20261201-0007</td></tr>
               <tr><td class="nowrap">2026-11-28 14:20</td><td>陆晨</td><td>登记需求</td><td>ER-20261128-0009</td></tr>
             </tbody>
@@ -183,10 +168,7 @@
     <div class="modal-header"><h2>编辑信息 · ER-20261128-0009</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="form-grid cols-2">
-        <div class="field"><label>意向服务</label><input class="input" id="ei-svc" value="⑤ 综合风险分析"></div>
-        <div class="field"><label>用途 / 作业场景</label><input class="input" id="ei-scene" value="城郊物流航线"></div>
-        <div class="field"><label>期望交付</label><input class="input" id="ei-due" value="2026-12-31 前"></div>
-        <div class="field"><label>来源渠道</label><input class="input" id="ei-source" value="微信"></div>
+        <div class="field"><label>意向服务</label><input class="input" id="ei-svc" value="综合风险分析"></div>
         <div class="field"><label>负责销售</label><input class="input" id="ei-sales" value="陆晨"></div>
         <div class="field span-all"><label>需求说明</label><textarea class="textarea" id="ei-desc">城郊物流航线使用 YF-8X 两种配置，需综合风险分析用于运行许可与保险沟通；C3 配置 2 架已先行建项目，C2 配置 1 架待客户确认资料后建项目。</textarea></div>
       </div>
@@ -241,26 +223,36 @@
 (function () {
   /* 需求头部数据，与 master-data 5.1 一致：[编号, 客户全称, 简称, 机型, 服务, 状态, 来源, 销售, 登记日, 下次跟进, 已建/配置数] */
   var ER = [
-    ["ER-20261205-0017","苏州星图航空科技有限公司","苏州星图","XT-12 / C1 × 1","⑤ 综合风险分析","资料收集中","微信","沈悦","2026-12-05","2026-12-09","0 / 1"],
-    ["ER-20261204-0016","浙江云翼航空科技有限公司","浙江云翼","YF-8X / C3 × 1","② 可靠性分析","资料收集中","电话","陆晨","2026-12-04","2026-12-10","0 / 1"],
-    ["ER-20261203-0015","苏州星图航空科技有限公司","苏州星图","XT-12 / C1 × 1","④ SORA 风险分析","已建项目","邮件","沈悦","2026-12-03","—","1 / 1"],
-    ["ER-20261202-0014","无锡云帆科技有限公司","无锡云帆","WF-30 / C1 × 1","① 检测认证","资料收集中","邮件","陈可","2026-12-02","2026-12-11","0 / 1"],
-    ["ER-20261201-0013","宁波天巡无人机有限公司","宁波天巡","FH-25 / C2 × 1","① 检测认证","已建项目","邮件","沈悦","2026-12-01","—","1 / 1"],
-    ["ER-20261201-0012","杭州澜天智能科技有限公司","杭州澜天","LT-4 / C1 × 1","② 可靠性分析","已建项目","官网表单","陈可","2026-12-01","2026-12-10","1 / 1"],
-    ["ER-20261130-0011","宁波天巡无人机有限公司","宁波天巡","FH-25 / C2 × 1","② 可靠性分析","已建项目","电话","沈悦","2026-11-30","—","1 / 1"],
-    ["ER-20261129-0010","苏州星图航空科技有限公司","苏州星图","待定","待定","资料收集中","电话","沈悦","2026-11-29","2026-12-06","0 / 1"],
-    ["ER-20261128-0009","浙江云翼航空科技有限公司","浙江云翼","YF-8X / C3 × 2；YF-8X / C2 × 1","⑤ 综合风险分析","部分已建项目","微信","陆晨","2026-11-28","2026-12-12","1 / 2"],
-    ["ER-20261126-0008","宁波天巡无人机有限公司","宁波天巡","TX-25 / C2 × 1","③ UQ 复合风险分析","已建项目","微信","沈悦","2026-11-26","—","1 / 1"],
-    ["ER-20261120-0007","无锡云帆科技有限公司","无锡云帆","WF-30 / C1 × 1","⑤ 综合风险分析","已关闭","邮件","陈可","2026-11-20","—","0 / 0"],
-    ["ER-20261118-0006","浙江云翼航空科技有限公司","浙江云翼","YF-8X / C3 × 1","① 检测认证","已建项目","电话","陆晨","2026-11-18","2026-12-13","1 / 1"],
-    ["ER-20261115-0005","杭州澜天智能科技有限公司","杭州澜天","LT-4 / C1 × 1","① 检测认证","已建项目","电话","陈可","2026-11-15","—","1 / 1"],
-    ["ER-20261115-0004","无锡云帆科技有限公司","无锡云帆","WF-30 / C1 × 1","⑤ 综合风险分析","已建项目","电话","陈可","2026-11-15","—","1 / 1"],
-    ["ER-20261112-0003","苏州星图航空科技有限公司","苏州星图","XT-12 / C1 × 1","② 可靠性分析","已建项目","微信","沈悦","2026-11-12","—","1 / 1"],
-    ["ER-20261108-0002","浙江云翼航空科技有限公司","浙江云翼","YF-8X / C2 × 1","② 可靠性分析","已建项目","电话","陆晨","2026-11-08","—","1 / 1"],
-    ["ER-20261022-0001","浙江云翼航空科技有限公司","浙江云翼","NY-06 / C1 × 1","⑤ 综合风险分析","已建项目","电话","陆晨","2026-10-22","—","1 / 1"]
+    ["ER-20261205-0017","苏州星图航空科技有限公司","苏州星图","XT-12 / C1 × 1","综合风险分析","待处理","微信","沈悦","2026-12-05","2026-12-09","0 / 1"],
+    ["ER-20261204-0016","浙江云翼航空科技有限公司","浙江云翼","YF-8X / C3 × 1","② 可靠性分析","待处理","电话","陆晨","2026-12-04","2026-12-10","0 / 1"],
+    ["ER-20261203-0015","苏州星图航空科技有限公司","苏州星图","XT-12 / C1 × 1","④ SORA 风险分析","已完成","邮件","沈悦","2026-12-03","—","1 / 1"],
+    ["ER-20261202-0014","无锡云帆科技有限公司","无锡云帆","WF-30 / C1 × 1","① 检测认证","待处理","邮件","陈可","2026-12-02","2026-12-11","0 / 1"],
+    ["ER-20261201-0013","宁波天巡无人机有限公司","宁波天巡","FH-25 / C2 × 1","① 检测认证","已完成","邮件","沈悦","2026-12-01","—","1 / 1"],
+    ["ER-20261201-0012","杭州澜天智能科技有限公司","杭州澜天","LT-4 / C1 × 1","② 可靠性分析","已完成","官网表单","陈可","2026-12-01","2026-12-10","1 / 1"],
+    ["ER-20261130-0011","宁波天巡无人机有限公司","宁波天巡","FH-25 / C2 × 1","② 可靠性分析","已完成","电话","沈悦","2026-11-30","—","1 / 1"],
+    ["ER-20261129-0010","苏州星图航空科技有限公司","苏州星图","待定","待定","待处理","电话","沈悦","2026-11-29","2026-12-06","0 / 1"],
+    ["ER-20261128-0009","浙江云翼航空科技有限公司","浙江云翼","YF-8X / C3 × 2；YF-8X / C2 × 1","综合风险分析","进行中","微信","陆晨","2026-11-28","2026-12-12","1 / 2"],
+    ["ER-20261126-0008","宁波天巡无人机有限公司","宁波天巡","TX-25 / C2 × 1","③ UQ 复合风险分析","已完成","微信","沈悦","2026-11-26","—","1 / 1"],
+    ["ER-20261120-0007","无锡云帆科技有限公司","无锡云帆","WF-30 / C1 × 1","综合风险分析","已关闭","邮件","陈可","2026-11-20","—","0 / 0"],
+    ["ER-20261118-0006","浙江云翼航空科技有限公司","浙江云翼","YF-8X / C3 × 1","① 检测认证","已完成","电话","陆晨","2026-11-18","2026-12-13","1 / 1"],
+    ["ER-20261115-0005","杭州澜天智能科技有限公司","杭州澜天","LT-4 / C1 × 1","① 检测认证","已完成","电话","陈可","2026-11-15","—","1 / 1"],
+    ["ER-20261115-0004","无锡云帆科技有限公司","无锡云帆","WF-30 / C1 × 1","综合风险分析","已完成","电话","陈可","2026-11-15","—","1 / 1"],
+    ["ER-20261112-0003","苏州星图航空科技有限公司","苏州星图","XT-12 / C1 × 1","② 可靠性分析","已完成","微信","沈悦","2026-11-12","—","1 / 1"],
+    ["ER-20261108-0002","浙江云翼航空科技有限公司","浙江云翼","YF-8X / C2 × 1","② 可靠性分析","已完成","电话","陆晨","2026-11-08","—","1 / 1"],
+    ["ER-20261022-0001","浙江云翼航空科技有限公司","浙江云翼","NY-06 / C1 × 1","综合风险分析","已完成","电话","陆晨","2026-10-22","—","1 / 1"]
   ];
   var CONTACT = { "浙江云翼":"陈立 · 138****2046", "宁波天巡":"周航 · 137****5521", "杭州澜天":"汪启航 · 139****8830", "苏州星图":"许文 · 136****1177", "无锡云帆":"孙倩 · 135****4420" };
-  var STC = { "资料收集中":"tag-orange", "部分已建项目":"tag-blue", "已建项目":"tag-green", "已关闭":"tag-gray" };
+  var USCC = { "浙江云翼航空科技有限公司": "91330106MA2B7K1P4X", "宁波天巡无人机有限公司": "91330212MA2C9Y4L8R", "杭州澜天智能科技有限公司": "91330108MA2C1R6T7M", "苏州星图航空科技有限公司": "91320505MA1W8X5N3T", "无锡云帆科技有限公司": "91320214MA1N9Q2W5E" };
+  var STC = { "待处理":"tag-orange", "进行中":"tag-blue", "已完成":"tag-green", "已关闭":"tag-gray" };
+  /* 提交时间（精确到秒），与 p-25 需求列表一致 */
+  var SUBMIT = {
+    "ER-20261205-0017":"2026-12-05 09:42:18", "ER-20261204-0016":"2026-12-04 16:05:27", "ER-20261203-0015":"2026-12-03 11:18:43",
+    "ER-20261202-0014":"2026-12-02 14:36:09", "ER-20261201-0013":"2026-12-01 09:12:55", "ER-20261201-0012":"2026-12-01 15:48:21",
+    "ER-20261130-0011":"2026-11-30 10:27:34", "ER-20261129-0010":"2026-11-29 17:03:46", "ER-20261128-0009":"2026-11-28 14:20:00",
+    "ER-20261126-0008":"2026-11-26 13:51:12", "ER-20261120-0007":"2026-11-20 10:08:39", "ER-20261118-0006":"2026-11-18 16:44:05",
+    "ER-20261115-0005":"2026-11-15 09:56:28", "ER-20261115-0004":"2026-11-15 14:12:51", "ER-20261112-0003":"2026-11-12 11:31:07",
+    "ER-20261108-0002":"2026-11-08 15:22:44", "ER-20261022-0001":"2026-10-22 10:47:16"
+  };
   var DEMO = "ER-20261128-0009";
 
   function setStatus(s) {
@@ -269,25 +261,101 @@
     el.className = "tag " + (STC[s] || "tag-gray");
   }
   function fill(r) {
-    var map = { id: r[0], cust: r[1], machine: r[3], svc: r[4], source: r[6], sales: r[7], regdate: r[8], regtime: r[8], follow: r[9], built: r[10], contact: CONTACT[r[2]] || "—" };
+    var ct = (CONTACT[r[2]] || "— · —").split(" · ");
+    var map = { id: r[0], cust: r[1], machine: r[3], svc: r[4], source: r[6], sales: r[7], regdate: r[8], regtime: r[8], follow: r[9], built: r[10], uscc: r[11] || USCC[r[1]] || "—", contact: r[12] || ct[0] || "—", phone: r[13] || ct[1] || "—" };
     document.querySelectorAll("[data-f]").forEach(function (el) { var k = el.getAttribute("data-f"); if (map[k] !== undefined) el.textContent = map[k]; });
-    document.getElementById("er-title").textContent = r[0] + " · " + r[2] + " " + r[3].split(" ")[0] + " " + r[4].replace(/^\S+\s*/, "") + "需求";
+    document.getElementById("er-title").textContent = r[0] + " · " + r[3].split(" ")[0] + " " + r[4].replace(/^[①-⑤]\s*/, "") + "需求";
     document.getElementById("er-cust-line").textContent = "企业库 · " + r[1];
+    document.getElementById("v-due").textContent = SUBMIT[r[0]] || (r[8] ? r[8] + " 09:00:00" : "—");
     setStatus(r[5]);
   }
 
+  /* 机型清单：与新建需求「服务内容」的机型配置字段、样式一致；默认只读，点「编辑」后可修改并删除 */
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  var cfgEditing = false, cfgData = [];
+  function cfgField(label, val, ro) {
+    return '<div class="field"><label>' + label + '</label><input class="input" value="' + esc(val) + '"' + ro + '></div>';
+  }
+  function renderCfg(list) {
+    var box = document.getElementById("er-cfg-list");
+    var ro = cfgEditing ? "" : ' readonly style="background:#fff;color:var(--text-1);cursor:default"';
+    box.innerHTML = list.map(function (c) {
+      return '<div class="config-item" style="background:#fff"><div class="config-grid" style="grid-template-columns:' + (cfgEditing ? "1.1fr 110px 1.1fr 1.6fr auto" : "1.1fr 110px 1.1fr 1.6fr") + ';">' +
+        cfgField("机型 / 配置", c.model, ro) + cfgField("单机数", c.n, ro) + cfgField("用途 / 运行场景", c.scene, ro) + cfgField("备注", c.note, ro) +
+        (cfgEditing ? '<a class="btn-text danger" data-cfg-del style="align-self:end;padding-bottom:8px;">删除</a>' : '') +
+        '</div></div>';
+    }).join("");
+  }
+  function syncCfg() {
+    cfgData = [];
+    document.querySelectorAll("#er-cfg-list .config-grid").forEach(function (g) {
+      var ins = g.querySelectorAll("input");
+      cfgData.push({ model: ins[0].value.trim(), n: ins[1].value.trim(), scene: ins[2].value.trim(), note: ins[3].value.trim() });
+    });
+  }
+  var cfgBtn = document.getElementById("cfg-edit");
+  cfgBtn.addEventListener("click", function () {
+    if (!cfgEditing) {
+      cfgEditing = true;
+      cfgBtn.innerHTML = window.Proto.icon("check-square") + "保存";
+      cfgBtn.className = "btn btn-primary";
+      renderCfg(cfgData);
+      window.Proto.toast("编辑机型清单：可修改内容，或删除机型配置");
+    } else {
+      syncCfg();
+      if (cfgData.some(function (c) { return !c.model; })) { window.Proto.toast("请填写机型 / 配置"); return; }
+      cfgEditing = false;
+      cfgBtn.innerHTML = window.Proto.icon("edit") + "编辑";
+      cfgBtn.className = "btn";
+      renderCfg(cfgData);
+      window.Proto.toast("机型清单已保存");
+    }
+  });
+  document.addEventListener("click", function (e) {
+    var del = e.target.closest("[data-cfg-del]"); if (!del) return;
+    syncCfg();
+    if (cfgData.length <= 1) { window.Proto.toast("至少保留一个机型配置"); return; }
+    var idx = Array.prototype.indexOf.call(document.querySelectorAll("#er-cfg-list .config-grid"), del.closest(".config-grid"));
+    cfgData.splice(idx, 1);
+    renderCfg(cfgData);
+    window.Proto.toast("已删除该机型配置");
+  });
   var m = /[?&]id=([^&#]*)/.exec(location.search), id = m ? decodeURIComponent(m[1]) : DEMO;
   var rec = null; ER.forEach(function (r) { if (r[0] === id) rec = r; });
-  if (rec && id !== DEMO) {
+  var NEWR = null;
+  if (id === "NEW") { try { NEWR = JSON.parse(localStorage.getItem("saas12_new_request") || "null"); } catch (e) { NEWR = null; } }
+  if (NEWR) {
+    rec = [NEWR.no, NEWR.cust, "", NEWR.machine || "—", NEWR.svc || "综合风险分析", "待处理", "—", NEWR.sales || "林岚", NEWR.regdate || "", "—", "0 / " + (NEWR.configs || 1), NEWR.uscc || "—", NEWR.contact || "—", NEWR.phone || "—"];
+    fill(rec);
+    document.getElementById("er-title").textContent = NEWR.no + " · " + (NEWR.svc || "综合风险分析") + "需求";
+    document.title = "PL-51 需求详情（企业）· " + NEWR.no;
+    document.getElementById("v-due").textContent = NEWR.subtime || ((NEWR.regdate || "") + " 09:00:00");
+    document.getElementById("v-desc").textContent = NEWR.desc || "—";
+    document.getElementById("ei-desc").value = NEWR.desc || "";
+    cfgData = (NEWR.cfgList && NEWR.cfgList.length ? NEWR.cfgList : [{ model: NEWR.machine || "—", n: "—", scene: "", note: "" }]).map(function (c) {
+      return { model: c.model, n: c.n, scene: c.scene || "—", note: c.note || "—" };
+    });
+    renderCfg(cfgData);
+  } else if (rec && id !== DEMO) {
     fill(rec);
     document.title = "PL-51 需求详情（企业）· " + id;
-    var detail = document.getElementById("er-detail");
-    detail.querySelector(".tabs").insertAdjacentHTML("afterend", '<div class="banner banner-info"><div class="b-body">头部摘要已按 ' + id + ' 切换；下方需求信息、关联项目、跟进记录等为 <a href="p-51-request-detail.html?id=' + DEMO + '">' + DEMO + '</a> 的示例详情数据。</div></div>');
+    var parts = rec[3] === "待定" ? [] : rec[3].split("；");
+    cfgData = parts.length ? parts.map(function (p) {
+      var mm = /^(.+?)\s*×\s*(\d+)$/.exec(p.trim());
+      return { model: mm ? mm[1] : p.trim(), n: mm ? mm[2] : "—", scene: "—", note: "—" };
+    }) : [{ model: "待定", n: "—", scene: "—", note: "—" }];
+    renderCfg(cfgData);
+  } else {
+    /* 示例需求：以页面静态展示的机型清单为初始数据 */
+    syncCfg();
   }
 
   document.addEventListener("click", function (e) {
+    document.querySelectorAll("details.more[open]").forEach(function (d) {
+      if (!d.contains(e.target) || e.target.closest(".more-menu a")) d.removeAttribute("open");
+    });
     if (e.target.closest("#ei-save")) {
-      [["ei-svc", "v-svc"], ["ei-scene", "v-scene"], ["ei-due", "v-due"], ["ei-source", "v-source"], ["ei-sales", "v-sales"], ["ei-desc", "v-desc"]].forEach(function (p) {
+      [["ei-svc", "v-svc"], ["ei-sales", "v-sales"], ["ei-desc", "v-desc"]].forEach(function (p) {
         document.getElementById(p[1]).textContent = document.getElementById(p[0]).value;
       });
       document.getElementById("modal-edit-info").classList.remove("open"); window.Proto.toast("需求信息已保存"); return;
@@ -315,7 +383,7 @@
       var tr = document.createElement("tr");
       [f.name, type, size, "陆晨", time].forEach(function (v, i) {
         var td = document.createElement("td");
-        if (i === 2) td.className = "col-num";
+        if (i === 2) td.className = "col-num col-left-num";
         if (i === 4) td.className = "nowrap";
         td.textContent = v;
         tr.appendChild(td);

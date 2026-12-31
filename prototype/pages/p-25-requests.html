@@ -14,7 +14,6 @@
     <div>
       <h1 data-show="biz=ent">企业需求</h1>
       <h1 data-show="biz=ins">保险需求</h1>
-      <div class="desc hidden" data-show="biz=ins">保险需求统一登记与追踪；被保企业不建客户档案，由销售跟进资料收集与项目建立。</div>
     </div>
     <div class="actions">
       <a class="btn btn-primary" data-show="biz=ent" href="p-26-request-new.html"><i data-icon="plus"></i>新建企业需求</a>
@@ -29,10 +28,10 @@
       <span class="tab" data-set-state="biz=ins">保险需求 12</span>
     </div>
     <div class="filter-bar with-actions">
-      <div class="field"><label>意向服务</label><select class="select"><option>全部</option><option>① 检测认证</option><option>② 可靠性分析</option><option>③ UQ 复合风险分析</option><option>④ SORA 风险分析</option><option>⑤ 综合风险分析</option><option>待定</option></select></div>
-      <div class="field"><label>登记时间</label><div class="flex gap-8"><input class="input flex-1" type="date" value="2026-10-01"><input class="input flex-1" type="date" value="2026-12-08"></div></div>
+      <div class="field"><label>意向服务</label><select class="select"><option>全部</option><option>① 检测认证</option><option>② 可靠性分析</option><option>③ UQ 复合风险分析</option><option>④ SORA 风险分析</option><option>综合风险分析</option><option>待定</option></select></div>
+      <div class="field"><label>提交时间</label><div class="flex gap-8"><input class="input flex-1" type="date" value="2026-10-01"><input class="input flex-1" type="date" value="2026-12-08"></div></div>
       <div class="field"><label>关键字</label><input class="input" placeholder="需求编号 / 企业 / 机型"></div>
-      <div class="filter-actions"><button class="btn" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button><button class="btn" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button><button class="btn" data-open="modal-export"><i data-icon="download"></i>导出</button></div>
+      <div class="filter-actions"><button class="btn" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button><button class="btn" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
     </div>
   </div>
 
@@ -40,167 +39,168 @@
     <div class="table-toolbar">
       <div class="segmented">
         <span class="seg active" data-set-state="seg=all">全部 17</span>
-        <span class="seg" data-set-state="seg=collecting">资料收集中 4</span>
-        <span class="seg" data-set-state="seg=converted">已建项目 12</span>
+        <span class="seg" data-set-state="seg=pending">待处理 4</span>
+        <span class="seg" data-set-state="seg=doing">进行中 1</span>
+        <span class="seg" data-set-state="seg=done">已完成 11</span>
         <span class="seg" data-set-state="seg=closed">已关闭 1</span>
       </div>
       <span class="text-3 fs-13">企业库 · 数据更新 2026-12-08 09:20</span>
     </div>
     <div class="table-wrap">
       <table class="table table-sticky-ops table-scroll-full">
-        <thead><tr><th>需求编号</th><th>企业客户</th><th>机型 / 配置 × 数量</th><th>意向服务</th><th>用途 / 场景</th><th>登记时间</th><th>操作</th></tr></thead>
+        <thead><tr><th>需求编号</th><th>企业客户</th><th>机型 / 配置 × 数量</th><th>用途 / 场景</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead>
         <tbody>
-          <tr data-show="seg=all,collecting">
+          <tr data-show="seg=all,pending">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261205-0017">ER-20261205-0017</a></td>
             <td>苏州星图航空科技有限公司</td>
             <td class="mono">XT-12 / C1 × 1</td>
-            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
             <td>城郊物流航线</td>
-            <td class="nowrap">2026-12-05</td>
+            <td><span class="tag tag-orange">待处理</span></td>
+            <td class="nowrap">2026-12-05 09:42:18</td>
             <td><a href="p-51-request-detail.html?id=ER-20261205-0017">查看</a></td>
           </tr>
-          <tr data-show="seg=all,collecting">
+          <tr data-show="seg=all,pending">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261204-0016">ER-20261204-0016</a></td>
             <td>浙江云翼航空科技有限公司</td>
             <td class="mono">YF-8X / C3 × 1</td>
-            <td><span class="tag plain tag-green">② 可靠性分析</span></td>
             <td>植保作业机队</td>
-            <td class="nowrap">2026-12-04</td>
+            <td><span class="tag tag-orange">待处理</span></td>
+            <td class="nowrap">2026-12-04 16:05:27</td>
             <td><a href="p-51-request-detail.html?id=ER-20261204-0016">查看</a></td>
           </tr>
-          <tr data-show="seg=all,converted">
+          <tr data-show="seg=all,done">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261203-0015">ER-20261203-0015</a></td>
             <td>苏州星图航空科技有限公司</td>
             <td class="mono">XT-12 / C1 × 1</td>
-            <td><span class="tag plain tag-cyan">④ SORA 风险分析</span></td>
             <td>固定航线运行</td>
-            <td class="nowrap">2026-12-03</td>
+            <td><span class="tag tag-green">已完成</span></td>
+            <td class="nowrap">2026-12-03 11:18:43</td>
             <td><a href="p-51-request-detail.html?id=ER-20261203-0015">查看</a></td>
           </tr>
-          <tr data-show="seg=all,collecting">
+          <tr data-show="seg=all,pending">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261202-0014">ER-20261202-0014</a></td>
             <td>无锡云帆科技有限公司</td>
             <td class="mono">WF-30 / C1 × 1</td>
-            <td><span class="tag plain tag-blue">① 检测认证</span></td>
             <td>整机性能检测</td>
-            <td class="nowrap">2026-12-02</td>
+            <td><span class="tag tag-orange">待处理</span></td>
+            <td class="nowrap">2026-12-02 14:36:09</td>
             <td><a href="p-51-request-detail.html?id=ER-20261202-0014">查看</a></td>
           </tr>
-          <tr data-show="seg=all,converted">
+          <tr data-show="seg=all,done">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261201-0013">ER-20261201-0013</a></td>
             <td>宁波天巡无人机有限公司</td>
             <td class="mono">FH-25 / C2 × 1</td>
-            <td><span class="tag plain tag-blue">① 检测认证</span></td>
             <td>整机性能检测</td>
-            <td class="nowrap">2026-12-01</td>
+            <td><span class="tag tag-green">已完成</span></td>
+            <td class="nowrap">2026-12-01 09:12:55</td>
             <td><a href="p-51-request-detail.html?id=ER-20261201-0013">查看</a></td>
           </tr>
-          <tr data-show="seg=all,converted">
+          <tr data-show="seg=all,done">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261201-0012">ER-20261201-0012</a></td>
             <td>杭州澜天智能科技有限公司</td>
             <td class="mono">LT-4 / C1 × 1</td>
-            <td><span class="tag plain tag-green">② 可靠性分析</span></td>
             <td>植保作业 · 可靠性验证</td>
-            <td class="nowrap">2026-12-01</td>
+            <td><span class="tag tag-green">已完成</span></td>
+            <td class="nowrap">2026-12-01 15:48:21</td>
             <td><a href="p-51-request-detail.html?id=ER-20261201-0012">查看</a></td>
           </tr>
-          <tr data-show="seg=all,converted">
+          <tr data-show="seg=all,done">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261130-0011">ER-20261130-0011</a></td>
             <td>宁波天巡无人机有限公司</td>
             <td class="mono">FH-25 / C2 × 1</td>
-            <td><span class="tag plain tag-green">② 可靠性分析</span></td>
             <td>植保作业机队</td>
-            <td class="nowrap">2026-11-30</td>
+            <td><span class="tag tag-green">已完成</span></td>
+            <td class="nowrap">2026-11-30 10:27:34</td>
             <td><a href="p-51-request-detail.html?id=ER-20261130-0011">查看</a></td>
           </tr>
-          <tr data-show="seg=all,collecting">
+          <tr data-show="seg=all,pending">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261129-0010">ER-20261129-0010</a></td>
             <td>苏州星图航空科技有限公司</td>
             <td class="mono">待定</td>
-            <td><span class="tag plain tag-gray">待定</span></td>
             <td>客户内部选型中</td>
-            <td class="nowrap">2026-11-29</td>
+            <td><span class="tag tag-orange">待处理</span></td>
+            <td class="nowrap">2026-11-29 17:03:46</td>
             <td><a href="p-51-request-detail.html?id=ER-20261129-0010">查看</a></td>
           </tr>
-          <tr data-show="seg=all,converted">
+          <tr data-show="seg=all,doing">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261128-0009">ER-20261128-0009</a></td>
             <td>浙江云翼航空科技有限公司</td>
             <td class="mono">YF-8X / C3 × 2<br>YF-8X / C2 × 1</td>
-            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
             <td>城郊物流航线</td>
-            <td class="nowrap">2026-11-28</td>
+            <td><span class="tag tag-blue">进行中</span></td>
+            <td class="nowrap">2026-11-28 14:20:00</td>
             <td><a href="p-51-request-detail.html?id=ER-20261128-0009">查看</a></td>
           </tr>
-          <tr data-show="seg=all,converted">
+          <tr data-show="seg=all,done">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261126-0008">ER-20261126-0008</a></td>
             <td>宁波天巡无人机有限公司</td>
             <td class="mono">TX-25 / C2 × 1</td>
-            <td><span class="tag plain tag-orange">③ UQ 复合风险分析</span></td>
             <td>固定航线运行</td>
-            <td class="nowrap">2026-11-26</td>
+            <td><span class="tag tag-green">已完成</span></td>
+            <td class="nowrap">2026-11-26 13:51:12</td>
             <td><a href="p-51-request-detail.html?id=ER-20261126-0008">查看</a></td>
           </tr>
           <tr data-show="seg=all,closed">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261120-0007">ER-20261120-0007</a></td>
             <td>无锡云帆科技有限公司</td>
             <td class="mono">WF-30 / C1 × 1</td>
-            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
             <td>客户取消采购</td>
-            <td class="nowrap">2026-11-20</td>
+            <td><span class="tag tag-gray">已关闭</span></td>
+            <td class="nowrap">2026-11-20 10:08:39</td>
             <td><a href="p-51-request-detail.html?id=ER-20261120-0007">查看</a></td>
           </tr>
-          <tr data-show="seg=all,converted">
+          <tr data-show="seg=all,done">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261118-0006">ER-20261118-0006</a></td>
             <td>浙江云翼航空科技有限公司</td>
             <td class="mono">YF-8X / C3 × 1</td>
-            <td><span class="tag plain tag-blue">① 检测认证</span></td>
             <td>新增机型检测</td>
-            <td class="nowrap">2026-11-18</td>
+            <td><span class="tag tag-green">已完成</span></td>
+            <td class="nowrap">2026-11-18 16:44:05</td>
             <td><a href="p-51-request-detail.html?id=ER-20261118-0006">查看</a></td>
           </tr>
-          <tr data-show="seg=all,converted">
+          <tr data-show="seg=all,done">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261115-0005">ER-20261115-0005</a></td>
             <td>杭州澜天智能科技有限公司</td>
             <td class="mono">LT-4 / C1 × 1</td>
-            <td><span class="tag plain tag-blue">① 检测认证</span></td>
             <td>整机性能检测</td>
-            <td class="nowrap">2026-11-15</td>
+            <td><span class="tag tag-green">已完成</span></td>
+            <td class="nowrap">2026-11-15 09:56:28</td>
             <td><a href="p-51-request-detail.html?id=ER-20261115-0005">查看</a></td>
           </tr>
-          <tr data-show="seg=all,converted">
+          <tr data-show="seg=all,done">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261115-0004">ER-20261115-0004</a></td>
             <td>无锡云帆科技有限公司</td>
             <td class="mono">WF-30 / C1 × 1</td>
-            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
             <td>多机型打包咨询</td>
-            <td class="nowrap">2026-11-15</td>
+            <td><span class="tag tag-green">已完成</span></td>
+            <td class="nowrap">2026-11-15 14:12:51</td>
             <td><a href="p-51-request-detail.html?id=ER-20261115-0004">查看</a></td>
           </tr>
-          <tr data-show="seg=all,converted">
+          <tr data-show="seg=all,done">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261112-0003">ER-20261112-0003</a></td>
             <td>苏州星图航空科技有限公司</td>
             <td class="mono">XT-12 / C1 × 1</td>
-            <td><span class="tag plain tag-green">② 可靠性分析</span></td>
             <td>性能可靠性验证</td>
-            <td class="nowrap">2026-11-12</td>
+            <td><span class="tag tag-green">已完成</span></td>
+            <td class="nowrap">2026-11-12 11:31:07</td>
             <td><a href="p-51-request-detail.html?id=ER-20261112-0003">查看</a></td>
           </tr>
-          <tr data-show="seg=all,converted">
+          <tr data-show="seg=all,done">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261108-0002">ER-20261108-0002</a></td>
             <td>浙江云翼航空科技有限公司</td>
             <td class="mono">YF-8X / C2 × 1</td>
-            <td><span class="tag plain tag-green">② 可靠性分析</span></td>
             <td>可靠性验证</td>
-            <td class="nowrap">2026-11-08</td>
+            <td><span class="tag tag-green">已完成</span></td>
+            <td class="nowrap">2026-11-08 15:22:44</td>
             <td><a href="p-51-request-detail.html?id=ER-20261108-0002">查看</a></td>
           </tr>
-          <tr data-show="seg=all,converted">
+          <tr data-show="seg=all,done">
             <td><a class="mono" href="p-51-request-detail.html?id=ER-20261022-0001">ER-20261022-0001</a></td>
             <td>浙江云翼航空科技有限公司</td>
             <td class="mono">NY-06 / C1 × 1</td>
-            <td><span class="tag plain tag-purple">⑤ 综合风险分析</span></td>
             <td>运行许可沟通</td>
-            <td class="nowrap">2026-10-22</td>
+            <td><span class="tag tag-green">已完成</span></td>
+            <td class="nowrap">2026-10-22 10:47:16</td>
             <td><a href="p-51-request-detail.html?id=ER-20261022-0001">查看</a></td>
           </tr>
         </tbody>
@@ -212,18 +212,14 @@
 
   <!-- 保险需求 -->
   <div data-show="biz=ins" class="hidden">
-    <div class="banner banner-warning mb-16">
-      <i data-icon="alert" class="b-icon"></i>
-      <div class="b-body"><b>保险库（服务器 B）：</b>与企业库不做关联。被保企业不是平台客户，不建客户档案；由销售按需求跟进资料收集与项目建立。</div>
-    </div>
-
     <div class="card mb-16">
       <div class="tabs">
         <span class="tab" data-set-state="biz=ent">企业需求 17</span>
         <span class="tab active" data-set-state="biz=ins">保险需求 12</span>
       </div>
-      <div class="filter-bar cols-2">
+      <div class="filter-bar cols-3-actions">
         <div class="field"><label>保险机构</label><select class="select"><option>全部</option><option>太平科技保险</option><option>平安产险浙江</option><option>人保财险浙江</option><option>国寿财险杭州</option></select></div>
+        <div class="field"><label>提交时间</label><div class="flex gap-8"><input class="input flex-1" type="date" value="2026-10-01"><input class="input flex-1" type="date" value="2026-12-08"></div></div>
         <div class="field"><label>关键字</label><input class="input" placeholder="需求编号 / 被保企业 / 机型"></div>
         <div class="filter-actions"><button class="btn" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button><button class="btn" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
       </div>
@@ -232,136 +228,124 @@
     <div class="card">
       <div class="table-toolbar">
         <div class="segmented">
-          <span class="seg active">全部 12</span>
-          <span class="seg">待处理 1</span>
-          <span class="seg">进行中 2</span>
-          <span class="seg">已完成 8</span>
-          <span class="seg">已关闭 1</span>
+          <span class="seg active" data-set-state="seg=all">全部 12</span>
+          <span class="seg" data-set-state="seg=pending">待处理 1</span>
+          <span class="seg" data-set-state="seg=doing">进行中 2</span>
+          <span class="seg" data-set-state="seg=done">已完成 8</span>
+          <span class="seg" data-set-state="seg=closed">已关闭 1</span>
         </div>
         <span class="text-3 fs-13">保险库 · 最近更新 2026-12-08 09:10</span>
       </div>
       <div class="table-wrap">
         <table class="table table-sticky-ops table-scroll-full">
-          <thead><tr><th>需求编号</th><th>保险机构</th><th>被保企业</th><th>需求说明</th><th>需求来源</th><th>状态</th><th>登记时间</th><th>操作</th></tr></thead>
+          <thead><tr><th>需求编号</th><th>保险机构</th><th>被保企业</th><th>需求说明</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead>
           <tbody>
-            <tr class="row-warning">
+            <tr class="row-warning" data-show="seg=all,pending">
               <td><a class="mono" href="p-52b-insurance-request-unbuilt.html">IR-20261207-0012</a></td>
               <td>太平科技保险</td>
               <td>湖州经纬物流有限公司</td>
               <td>TX-25 / C2 · 3 架</td>
-              <td>保险提交</td>
               <td><span class="tag tag-orange">待处理</span><div class="sub">已 1 个工作日</div></td>
-              <td class="nowrap">2026-12-07 15:40</td>
+              <td class="nowrap">2026-12-07 15:40:22</td>
               <td><a href="p-52b-insurance-request-unbuilt.html">查看</a></td>
             </tr>
-            <tr>
+            <tr data-show="seg=all,doing">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261206-0011</a></td>
               <td>平安产险浙江</td>
               <td>湖州经纬物流有限公司</td>
               <td>TX-25 / C2 · 3 架</td>
-              <td>保险提交</td>
               <td><span class="tag tag-blue">进行中</span></td>
-              <td class="nowrap">2026-12-06 11:20</td>
+              <td class="nowrap">2026-12-06 11:20:48</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
-            <tr>
+            <tr data-show="seg=all,doing">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261202-0010</a></td>
               <td>太平科技保险</td>
               <td>宁波天巡无人机有限公司</td>
               <td>FH-25 / C2 · 2 架；FH-16 / C1 · 1 架</td>
-              <td>平台新建</td>
               <td><span class="tag tag-blue">进行中</span></td>
-              <td class="nowrap">2026-12-02 10:05</td>
+              <td class="nowrap">2026-12-02 10:05:13</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
-            <tr>
+            <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></td>
               <td>太平科技保险</td>
               <td>嘉兴丰禾农业服务有限公司</td>
               <td>FW-30 / C1 · 2 架；FW-30 / C2 · 1 架</td>
-              <td>保险提交</td>
               <td><span class="tag tag-green">已完成</span></td>
-              <td class="nowrap">2026-11-25 15:30</td>
+              <td class="nowrap">2026-11-25 15:30:27</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
-            <tr>
+            <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0008</a></td>
               <td>太平科技保险</td>
               <td>台州农联植保服务有限公司</td>
               <td>ZN-9 / C1 · 1 架</td>
-              <td>平台新建</td>
               <td><span class="tag tag-green">已完成</span></td>
-              <td class="nowrap">2026-11-25 10:30</td>
+              <td class="nowrap">2026-11-25 10:30:51</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
-            <tr>
+            <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261120-0007</a></td>
               <td>人保财险浙江</td>
               <td>绍兴越飞农业科技有限公司</td>
               <td>YF-8X / C2 · 2 架</td>
-              <td>保险提交</td>
               <td><span class="tag tag-green">已完成</span></td>
-              <td class="nowrap">2026-11-20 10:10</td>
+              <td class="nowrap">2026-11-20 10:10:36</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
-            <tr>
+            <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261118-0006</a></td>
               <td>国寿财险杭州</td>
               <td>金华云途通航有限公司</td>
               <td>LT-4 / C1 · 1 架</td>
-              <td>平台新建</td>
               <td><span class="tag tag-green">已完成</span></td>
-              <td class="nowrap">2026-11-18 09:30</td>
+              <td class="nowrap">2026-11-18 09:30:14</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
-            <tr>
+            <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261112-0005</a></td>
               <td>平安产险浙江</td>
               <td>台州翔宇无人机有限公司</td>
               <td>WF-30 / C1 · 1 架</td>
-              <td>保险提交</td>
               <td><span class="tag tag-green">已完成</span></td>
-              <td class="nowrap">2026-11-12 16:50</td>
+              <td class="nowrap">2026-11-12 16:50:42</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
-            <tr>
+            <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261102-0004</a></td>
               <td>平安产险浙江</td>
               <td>杭州启航航空服务有限公司</td>
               <td>TX-25 / C2 · 1 架</td>
-              <td>保险提交</td>
               <td><span class="tag tag-green">已完成</span></td>
-              <td class="nowrap">2026-11-02 11:00</td>
+              <td class="nowrap">2026-11-02 11:00:19</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
-            <tr>
+            <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261030-0003</a></td>
               <td>太平科技保险</td>
               <td>绍兴电力巡检服务有限公司</td>
               <td>DL-8 / C1 · 1 架</td>
-              <td>平台新建</td>
               <td><span class="tag tag-green">已完成</span></td>
-              <td class="nowrap">2026-10-30 09:50</td>
+              <td class="nowrap">2026-10-30 09:50:08</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
-            <tr>
+            <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261022-0002</a></td>
               <td>太平科技保险</td>
               <td>舟山蓝海海洋科技有限公司</td>
               <td>HY-4 / C1 · 1 架</td>
-              <td>保险提交</td>
               <td><span class="tag tag-green">已完成</span></td>
-              <td class="nowrap">2026-10-22 14:30</td>
+              <td class="nowrap">2026-10-22 14:30:33</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
-            <tr>
+            <tr data-show="seg=all,closed">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261022-0001</a></td>
               <td>太平科技保险</td>
               <td>衢州电力巡检有限公司</td>
               <td>DL-6 / C1 · 1 架</td>
-              <td>平台新建</td>
               <td><span class="tag tag-gray">已关闭</span></td>
-              <td class="nowrap">2026-10-22 10:20</td>
+              <td class="nowrap">2026-10-22 10:20:45</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
           </tbody>

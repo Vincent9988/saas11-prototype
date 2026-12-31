@@ -2,7 +2,7 @@
    通用原型引擎 app.js（不要修改本文件，项目内容全部写在 config.js）
    1. 读取 window.PROTO_CONFIG，生成 PC 后台布局 / 手机框布局 / 无框架页面
    2. 主题色、菜单高亮、面包屑、移动端导航栏与标签栏
-   3. 通用交互：弹窗、抽屉、页签、步骤向导、状态切换、单选卡片、提示、批注开关
+   3. 通用交互：弹窗、抽屉、页签、步骤向导、状态切换、单选卡片、提示
    页面写法：<body data-page="编号"> + <div id="app-content">…</div>
    ========================================================= */
 (function () {
@@ -22,7 +22,7 @@
     indigo: { primary: "#5145cd", hover: "#4036a8", bg: "#efedfe", border: "#d1cbfa", sider: "#0f172a" },
     cyan:   { primary: "#0891b2", hover: "#0e7490", bg: "#ecfeff", border: "#a5f3fc", sider: "#0f172a" },
     green:  { primary: "#0d9468", hover: "#0a7553", bg: "#e8f8f1", border: "#b7ebd7", sider: "#0f172a" },
-    orange: { primary: "#b9740a", hover: "#945c06", bg: "#fff7e6", border: "#f6dfae", sider: "#0f172a" },
+    orange: { primary: "#b08a2e", hover: "#96731f", bg: "#fbf6e9", border: "#ead9b0", sider: "#0f172a" },
     red:    { primary: "#d92d20", hover: "#b42318", bg: "#fff0ee", border: "#f7cdc7", sider: "#0f172a" },
     purple: { primary: "#6748d8", hover: "#5335ba", bg: "#f1eeff", border: "#dcd4ff", sider: "#0f172a" },
     gray:   { primary: "#475569", hover: "#334155", bg: "#f1f4f8", border: "#d3dce8", sider: "#0f172a" }
@@ -94,7 +94,6 @@
   /* ---------- 路径工具 ---------- */
   var inPages = /\/pages\//.test(location.pathname);
   var PREFIX = inPages ? "" : "pages/";
-  var INDEX = inPages ? "../index.html" : "index.html";
   var ASSETS = inPages ? "../img/" : "img/";
   function byId(id) { for (var i = 0; i < PAGES.length; i++) if (PAGES[i].id === id) return PAGES[i]; return null; }
   function href(id, extraQuery) {
@@ -159,8 +158,6 @@
         '<div class="tenant"><span class="tag plain tag-blue">' + esc(info.name) + "</span>" + esc(info.tenant || "") + "</div>" +
         /* 顶栏搜索框、消息中心属于功能：需求不做时在 config.js 的端配置里写 search: false / notice: false */
         (info.search === false ? '<div class="search"></div>' : '<div class="search"><input class="input" placeholder="' + esc(info.searchPlaceholder || "全局搜索") + '"></div>') +
-        '<a class="btn btn-sm" href="' + INDEX + '">原型导航</a>' +
-        '<span class="btn btn-sm" data-toggle-notes>批注：<b data-notes-label>开</b></span>' +
         (info.notice === false ? "" : '<span class="icon-btn" title="消息" data-toast="消息中心（示意）">' + icon("bell") + (info.noticeCount ? '<span class="dot">' + esc(info.noticeCount) + "</span>" : "") + "</span>") +
         '<div class="user-box"><span class="avatar">' + esc(uName.charAt(0)) + "</span><div><div>" + esc(uName) + '</div><div class="role">' + esc(uRole) + "</div></div></div>" +
       '</header><main class="content"><div class="breadcrumb">' + crumbs.join('<span class="sep">/</span>') + "</div></main></div>";
@@ -194,7 +191,6 @@
       '<div class="m-aside"><div class="card">' +
         '<div class="m-page-id">' + esc((ENDS[endKey] || {}).name) + " · " + esc(page.id) + "</div><h2>" + esc(page.name) + '</h2><div class="m-page-desc">' + esc(page.desc || "") + "</div>" +
         '<div class="m-aside-slot"></div>' +
-        '<div class="m-links"><a href="' + INDEX + '">← 返回原型导航</a><span class="btn btn-sm" data-toggle-notes>批注：<b data-notes-label>开</b></span></div>' +
       "</div></div>" +
       '<div class="phone"><div class="m-statusbar"><span>9:41</span><span class="island"></span><span>5G ▮</span></div>' + navbar +
         '<div class="m-body"></div>' + tabbar + '<div class="m-home-indicator"></div></div>';
@@ -277,7 +273,6 @@
     renderIcons();
     applyStates(false);
     initWizardTabs(false);
-    syncNotesLabel();
     window.scrollTo(0, 0);
     if (pushUrl !== false) { try { history.pushState({ end: endKey, page: home }, "", href(home)); } catch (err) {} }
   }
@@ -300,7 +295,7 @@
     document.querySelectorAll("[data-lock-when]").forEach(function (el) { var r = match("data-lock-when", el); if (r !== null) lockFields(el, r); });
     document.querySelectorAll('[data-set-state^="' + group + '="]').forEach(function (el) {
       var v = el.getAttribute("data-set-state").split("=")[1];
-      if (el.matches(".ss-btn, .seg, .tab, .m-tab")) el.classList.toggle("active", v === value);
+      if (el.matches(".ss-btn, .seg, .tab, .m-tab, .stat-card")) el.classList.toggle("active", v === value);
     });
   }
   /* 锁定：除了样式，还给输入框加真正的只读 / 禁用，键盘也改不了；解锁时恢复原来的属性 */
@@ -389,19 +384,10 @@
       if ((t = e.target.closest("[data-wizard-goto]"))) { var kv2 = t.getAttribute("data-wizard-goto").split(":"); gotoStep(kv2[0], Number(kv2[1])); }
       if ((t = e.target.closest("[data-toast]"))) { e.preventDefault(); toast(t.getAttribute("data-toast")); }
       if ((t = e.target.closest("[data-go]"))) { var url = t.getAttribute("data-go"); setTimeout(function () { location.href = url; }, t.hasAttribute("data-toast") ? 700 : 0); }
-      if ((t = e.target.closest("[data-toggle-notes]"))) {
-        var hide = !document.body.classList.contains("hide-notes");
-        document.body.classList.toggle("hide-notes", hide);
-        try { localStorage.setItem("proto-hide-notes", hide ? "1" : "0"); } catch (err) {}
-        syncNotesLabel();
-      }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") document.querySelectorAll(".mask.open, .drawer-mask.open").forEach(function (m) { m.classList.remove("open"); });
     });
-  }
-  function syncNotesLabel() {
-    document.querySelectorAll("[data-notes-label]").forEach(function (l) { l.textContent = document.body.classList.contains("hide-notes") ? "关" : "开"; });
   }
   function renderIcons() {
     document.querySelectorAll("[data-icon]").forEach(function (el) { el.outerHTML = icon(el.getAttribute("data-icon"), el.getAttribute("class")); });
@@ -443,8 +429,6 @@
     renderLayout();
     bindEvents();
     renderIcons();
-    try { if (localStorage.getItem("proto-hide-notes") === "1") document.body.classList.add("hide-notes"); } catch (err) {}
-    syncNotesLabel();
     applyStates(true);
     initWizardTabs(true);
     window.addEventListener("popstate", function () { location.reload(); });

@@ -11,7 +11,7 @@
   <div class="page-header">
     <div>
       <h1>报告中心</h1>
-      <div class="desc">本机构已签发 2 份⑤综合风险分析报告，均已交付；报告仅供保险核保参考，不得外传。</div>
+      <div class="desc">本机构已签发 2 份综合风险分析报告，均已交付；报告仅供保险核保参考，不得外传。</div>
     </div>
     <div class="actions">
       <button class="btn" data-toast="导出完成后自动下载（示意）"><i data-icon="download"></i>导出清单</button>
@@ -21,24 +21,8 @@
   <div class="card mb-16">
     <div class="filter-bar">
       <div class="field">
-        <label>评估</label>
-        <select class="select">
-          <option>全部评估</option>
-          <option>绍兴电力电力巡检风险评估</option>
-          <option>舟山蓝海海洋巡检风险评估</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>被保企业</label>
-        <select class="select">
-          <option>全部被保企业</option>
-          <option>绍兴电力巡检服务有限公司</option>
-          <option>舟山蓝海海洋科技有限公司</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>签发时间</label>
-        <input class="input num" value="2026-10-01 ~ 2026-12-08">
+        <label>关键字</label>
+        <input class="input" placeholder="报告编号 / 评估名称 / 被保企业">
       </div>
       <div class="filter-actions"><button class="btn" id="btn-query"><i data-icon="search"></i>查询</button><button class="btn" id="btn-reset" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
     </div>
@@ -73,8 +57,9 @@
             <td>绍兴电力巡检服务有限公司</td>
             <td>DL-8/C1</td>
             <td class="nowrap num">2026-11-14</td>
-            <td><span class="tag tag-green">已交付</span><div class="sub">邮件 · 周敏 · 2026-11-18；V2 审核中</div></td>
+            <td><span class="tag tag-green">已交付</span><div class="sub">平台交付 · 周敏 · 2026-11-18；V2 审核中</div></td>
             <td>
+              <a data-open="drawer-report" data-no="ZS-IP-2026-0002" data-ver="V1" data-date="2026-11-14">查看</a>
               <a data-open="drawer-report" data-no="ZS-IP-2026-0002" data-ver="V1" data-date="2026-11-14">预览</a>
               <a data-toast="报告 PDF 下载已开始（示意）">下载</a>
             </td>
@@ -85,8 +70,9 @@
             <td>舟山蓝海海洋科技有限公司</td>
             <td>HY-4/C1</td>
             <td class="nowrap num">2026-11-12</td>
-            <td><span class="tag tag-green">已交付</span><div class="sub">邮件 · 周敏 · 2026-11-20</div></td>
+            <td><span class="tag tag-green">已交付</span><div class="sub">平台交付 · 周敏 · 2026-11-20</div></td>
             <td>
+              <a data-open="drawer-report" data-no="ZS-IP-2026-0003" data-ver="V1" data-date="2026-11-12">查看</a>
               <a data-open="drawer-report" data-no="ZS-IP-2026-0003" data-ver="V1" data-date="2026-11-12">预览</a>
               <a data-toast="报告 PDF 下载已开始（示意）">下载</a>
             </td>
@@ -151,14 +137,12 @@
     document.getElementById("drawer-docno").textContent = "报告编号 " + a.getAttribute("data-no") + " · 版本 " + a.getAttribute("data-ver") + " · 签发日期 " + a.getAttribute("data-date");
   });
   var bar = document.querySelector(".filter-bar");
-  var sels = bar.querySelectorAll("select"), date = bar.querySelector("input");
+  var kwInput = bar.querySelector("input");
   var rows = document.querySelectorAll("tr[data-rpt]"), empty = document.getElementById("filter-empty");
   function apply() {
-    var a = sels[0].selectedIndex > 0 ? sels[0].value : "", c = sels[1].selectedIndex > 0 ? sels[1].value : "";
-    var m = /(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})/.exec(date.value), n = 0;
+    var kw = kwInput.value.trim().toLowerCase(), n = 0;
     rows.forEach(function (tr) {
-      var d = tr.getAttribute("data-date");
-      var ok = (!a || tr.getAttribute("data-assess") === a) && (!c || tr.getAttribute("data-corp") === c) && (!m || (d >= m[1] && d <= m[2]));
+      var ok = !kw || tr.textContent.toLowerCase().indexOf(kw) > -1;
       tr.style.display = ok ? "" : "none";
       if (ok) n++;
     });
@@ -168,8 +152,7 @@
   }
   document.getElementById("btn-query").addEventListener("click", function () { apply(); if (window.Proto) Proto.toast("筛选已应用"); });
   document.getElementById("btn-reset").addEventListener("click", function () {
-    sels.forEach(function (s) { s.selectedIndex = 0; });
-    date.value = "";
+    kwInput.value = "";
     apply();
   });
 })();
