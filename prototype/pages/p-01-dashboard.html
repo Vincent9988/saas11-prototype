@@ -6,8 +6,9 @@
 <title>PL-01 工作台</title>
 <link rel="stylesheet" href="../css/styles.css">
 <style>
-.promo-banner { position: relative; overflow: hidden; border-radius: 12px; margin-bottom: 16px; min-height: 128px; background: #0a1b3d url("../img/promo-banner-2.jpg") center right / cover no-repeat; display: flex; align-items: center; padding: 18px 26px; color: #fff; }
-.promo-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,20,48,.9) 0%, rgba(6,20,48,.6) 38%, rgba(6,20,48,0) 64%); }
+.promo-banner { position: relative; overflow: hidden; border-radius: 12px; margin-bottom: 16px; min-height: 128px; background: #0a1b3d; display: flex; align-items: center; padding: 18px 26px; color: #fff; }
+.promo-banner::before { content: ""; position: absolute; inset: 0; background: url("../img/promo-banner-2.jpg") center right / cover no-repeat; filter: brightness(1.38) saturate(1.1); }
+.promo-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,20,48,.86) 0%, rgba(6,20,48,.58) 40%, rgba(6,20,48,0) 64%); }
 .promo-banner > * { position: relative; z-index: 1; }
 .promo-banner .pb-tag { display: inline-block; font-size: 11px; letter-spacing: .08em; padding: 2px 9px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; color: #cfe0ff; margin-bottom: 8px; }
 .promo-banner h2 { font-size: 18px; font-weight: 650; margin: 0 0 5px; letter-spacing: -.01em; }

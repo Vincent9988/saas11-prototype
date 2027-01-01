@@ -16,8 +16,8 @@
       <h1 data-show="biz=ins">保险需求</h1>
     </div>
     <div class="actions">
-      <a class="btn btn-primary" data-show="biz=ent" href="p-26-request-new.html"><i data-icon="plus"></i>新建企业需求</a>
-      <a class="btn btn-primary hidden" data-show="biz=ins" href="p-28-insurance-request-new.html"><i data-icon="plus"></i>新建保险需求</a>
+      <a class="btn btn-primary" href="p-26-request-new.html"><i data-icon="plus"></i>新建企业需求</a>
+      <a class="btn btn-primary" href="p-28-insurance-request-new.html"><i data-icon="plus"></i>新建保险需求</a>
     </div>
   </div>
 
@@ -28,7 +28,7 @@
       <span class="tab" data-set-state="biz=ins">保险需求 12</span>
     </div>
     <div class="filter-bar with-actions">
-      <div class="field"><label>意向服务</label><select class="select"><option>全部</option><option>① 检测认证</option><option>② 可靠性分析</option><option>③ UQ 复合风险分析</option><option>④ SORA 风险分析</option><option>综合风险分析</option><option>待定</option></select></div>
+      <div class="field"><label>意向服务</label><select class="select"><option>全部</option><option>检测认证</option><option>可靠性分析</option><option>UQ 复合风险分析</option><option>SORA 风险分析</option><option>综合风险分析</option><option>待定</option></select></div>
       <div class="field"><label>提交时间</label><div class="flex gap-8"><input class="input flex-1" type="date" value="2026-10-01"><input class="input flex-1" type="date" value="2026-12-08"></div></div>
       <div class="field"><label>关键字</label><input class="input" placeholder="需求编号 / 企业 / 机型"></div>
       <div class="filter-actions"><button class="btn" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button><button class="btn" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
@@ -218,7 +218,7 @@
         <span class="tab active" data-set-state="biz=ins">保险需求 12</span>
       </div>
       <div class="filter-bar cols-3-actions">
-        <div class="field"><label>保险机构</label><select class="select"><option>全部</option><option>太平科技保险</option><option>平安产险浙江</option><option>人保财险浙江</option><option>国寿财险杭州</option></select></div>
+        <div class="field"><label>保险机构</label><select class="select"><option>全部</option><option>太平科技保险股份有限公司</option><option>平安财产保险浙江分公司</option><option>人保财产保险浙江分公司</option><option>国寿财险杭州中心支公司</option></select></div>
         <div class="field"><label>提交时间</label><div class="flex gap-8"><input class="input flex-1" type="date" value="2026-10-01"><input class="input flex-1" type="date" value="2026-12-08"></div></div>
         <div class="field"><label>关键字</label><input class="input" placeholder="需求编号 / 被保企业 / 机型"></div>
         <div class="filter-actions"><button class="btn" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button><button class="btn" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
@@ -238,11 +238,11 @@
       </div>
       <div class="table-wrap">
         <table class="table table-sticky-ops table-scroll-full">
-          <thead><tr><th>需求编号</th><th>保险机构</th><th>被保企业</th><th>需求说明</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead>
+          <thead><tr><th>需求编号</th><th>保险机构</th><th>被保企业</th><th>机型 / 配置 × 数量</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead>
           <tbody>
             <tr class="row-warning" data-show="seg=all,pending">
               <td><a class="mono" href="p-52b-insurance-request-unbuilt.html">IR-20261207-0012</a></td>
-              <td>太平科技保险</td>
+              <td>太平科技保险股份有限公司</td>
               <td>湖州经纬物流有限公司</td>
               <td>TX-25 / C2 · 3 架</td>
               <td><span class="tag tag-orange">待处理</span><div class="sub">已 1 个工作日</div></td>
@@ -251,7 +251,7 @@
             </tr>
             <tr data-show="seg=all,doing">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261206-0011</a></td>
-              <td>平安产险浙江</td>
+              <td>平安财产保险浙江分公司</td>
               <td>湖州经纬物流有限公司</td>
               <td>TX-25 / C2 · 3 架</td>
               <td><span class="tag tag-blue">进行中</span></td>
@@ -260,25 +260,25 @@
             </tr>
             <tr data-show="seg=all,doing">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261202-0010</a></td>
-              <td>太平科技保险</td>
+              <td>太平科技保险股份有限公司</td>
               <td>宁波天巡无人机有限公司</td>
-              <td>FH-25 / C2 · 2 架；FH-16 / C1 · 1 架</td>
+              <td>FH-25 / C2 · 2 架<br>FH-16 / C1 · 1 架</td>
               <td><span class="tag tag-blue">进行中</span></td>
               <td class="nowrap">2026-12-02 10:05:13</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
             <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></td>
-              <td>太平科技保险</td>
+              <td>太平科技保险股份有限公司</td>
               <td>嘉兴丰禾农业服务有限公司</td>
-              <td>FW-30 / C1 · 2 架；FW-30 / C2 · 1 架</td>
+              <td>FW-30 / C1 · 2 架<br>FW-30 / C2 · 1 架</td>
               <td><span class="tag tag-green">已完成</span></td>
               <td class="nowrap">2026-11-25 15:30:27</td>
               <td><a href="p-52-insurance-request-detail.html">查看</a></td>
             </tr>
             <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0008</a></td>
-              <td>太平科技保险</td>
+              <td>太平科技保险股份有限公司</td>
               <td>台州农联植保服务有限公司</td>
               <td>ZN-9 / C1 · 1 架</td>
               <td><span class="tag tag-green">已完成</span></td>
@@ -287,7 +287,7 @@
             </tr>
             <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261120-0007</a></td>
-              <td>人保财险浙江</td>
+              <td>人保财产保险浙江分公司</td>
               <td>绍兴越飞农业科技有限公司</td>
               <td>YF-8X / C2 · 2 架</td>
               <td><span class="tag tag-green">已完成</span></td>
@@ -296,7 +296,7 @@
             </tr>
             <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261118-0006</a></td>
-              <td>国寿财险杭州</td>
+              <td>国寿财险杭州中心支公司</td>
               <td>金华云途通航有限公司</td>
               <td>LT-4 / C1 · 1 架</td>
               <td><span class="tag tag-green">已完成</span></td>
@@ -305,7 +305,7 @@
             </tr>
             <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261112-0005</a></td>
-              <td>平安产险浙江</td>
+              <td>平安财产保险浙江分公司</td>
               <td>台州翔宇无人机有限公司</td>
               <td>WF-30 / C1 · 1 架</td>
               <td><span class="tag tag-green">已完成</span></td>
@@ -314,7 +314,7 @@
             </tr>
             <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261102-0004</a></td>
-              <td>平安产险浙江</td>
+              <td>平安财产保险浙江分公司</td>
               <td>杭州启航航空服务有限公司</td>
               <td>TX-25 / C2 · 1 架</td>
               <td><span class="tag tag-green">已完成</span></td>
@@ -323,7 +323,7 @@
             </tr>
             <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261030-0003</a></td>
-              <td>太平科技保险</td>
+              <td>太平科技保险股份有限公司</td>
               <td>绍兴电力巡检服务有限公司</td>
               <td>DL-8 / C1 · 1 架</td>
               <td><span class="tag tag-green">已完成</span></td>
@@ -332,7 +332,7 @@
             </tr>
             <tr data-show="seg=all,done">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261022-0002</a></td>
-              <td>太平科技保险</td>
+              <td>太平科技保险股份有限公司</td>
               <td>舟山蓝海海洋科技有限公司</td>
               <td>HY-4 / C1 · 1 架</td>
               <td><span class="tag tag-green">已完成</span></td>
@@ -341,7 +341,7 @@
             </tr>
             <tr data-show="seg=all,closed">
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261022-0001</a></td>
-              <td>太平科技保险</td>
+              <td>太平科技保险股份有限公司</td>
               <td>衢州电力巡检有限公司</td>
               <td>DL-6 / C1 · 1 架</td>
               <td><span class="tag tag-gray">已关闭</span></td>
@@ -366,5 +366,36 @@
 
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+/* 平台确认需求后，需求列表状态同步为「进行中」 */
+(function () {
+  var done = [];
+  try { done = JSON.parse(localStorage.getItem("saas12_confirmed_reqs") || "[]"); } catch (e) {}
+  if (!done.length) return;
+  function sync(scope) {
+    var box = document.querySelector(scope); if (!box) return;
+    var rows = Array.prototype.slice.call(box.querySelectorAll("table tbody tr"));
+    rows.forEach(function (tr) {
+      var a = tr.querySelector("a.mono");
+      if (!a || done.indexOf(a.textContent.trim()) < 0) return;
+      var tag = tr.querySelector("td .tag.tag-orange");
+      if (!tag || tag.textContent.trim() !== "待处理") return;
+      tag.textContent = "进行中"; tag.className = "tag tag-blue";
+      var sub = tag.parentNode.querySelector(".sub"); if (sub) sub.remove();
+      tr.setAttribute("data-show", "seg=all,doing");
+    });
+    var count = {};
+    rows.forEach(function (tr) {
+      ((tr.getAttribute("data-show") || "").split("=")[1] || "").split(",").forEach(function (k) { count[k] = (count[k] || 0) + 1; });
+    });
+    box.querySelectorAll(".segmented .seg").forEach(function (s) {
+      var m = /seg=([a-z]+)/.exec(s.getAttribute("data-set-state") || "");
+      if (m && count[m[1]] !== undefined) s.textContent = s.textContent.replace(/\d+$/, count[m[1]]);
+    });
+  }
+  sync('div[data-show="biz=ent"]');
+  sync('div[data-show="biz=ins"]');
+})();
+</script>
 </body>
 </html>

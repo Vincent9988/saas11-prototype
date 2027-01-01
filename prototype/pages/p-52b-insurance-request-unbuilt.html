@@ -13,28 +13,28 @@
   <div class="page-header">
     <div>
       <h1>IR-20261207-0012 · TX-25 综合风险分析需求</h1>
-      <div class="desc">
-        <span class="tag plain tag-orange">保险需求</span>
-        <span class="tag tag-orange">待处理</span>
-        <span class="text-3">保险库 · 太平科技保险股份有限公司</span>
-      </div>
     </div>
     <div class="actions">
-      <a class="btn" href="p-08-insurance-projects.html?state=tab=requests">返回需求列表</a>
-      <a class="btn btn-primary" href="p-29-insurance-new.html?state=request=IR-20261207-0012"><i data-icon="plus"></i>新建项目</a>
+      <button class="btn" id="btn-confirm"><i data-icon="check-circle"></i>确认需求</button>
+      <a class="btn btn-primary" id="btn-newproj" href="p-29-insurance-new.html?state=request=IR-20261207-0012"><i data-icon="plus"></i>新建项目</a>
     </div>
   </div>
 
   <div class="summary-card mb-16">
+    <div class="desc" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--text-2);font-size:12.5px;margin:0 0 12px;">
+      <span class="tag plain tag-orange">保险需求</span>
+      <span class="tag tag-orange" id="ir-status">待处理</span>
+      <span class="text-3">保险库 · 太平科技保险股份有限公司</span>
+    </div>
     <div class="desc-list cols-4">
       <div class="desc-item"><span class="k">保险机构</span><span class="v">太平科技保险股份有限公司</span></div>
+      <div class="desc-item"><span class="k">保险机构 USCC</span><span class="v mono">91330000MA27XK7Y8Q</span></div>
+      <div class="desc-item"><span class="k">保险机构联系人</span><span class="v">周敏</span></div>
+      <div class="desc-item"><span class="k">联系电话</span><span class="v">138****6672</span></div>
       <div class="desc-item"><span class="k">被保企业</span><span class="v">湖州经纬物流有限公司</span></div>
       <div class="desc-item"><span class="k">统一社会信用代码</span><span class="v mono">91330502MA2B1X8Q2L</span></div>
-      <div class="desc-item"><span class="k">负责销售</span><span class="v">陈可</span></div>
-      <div class="desc-item"><span class="k">需求来源</span><span class="v">保险提交</span></div>
-      <div class="desc-item"><span class="k">登记时间</span><span class="v">2026-12-07 15:40</span></div>
-      <div class="desc-item"><span class="k">已建项目</span><span class="v">0 / 1</span></div>
-      <div class="desc-item"><span class="k">需求状态</span><span class="v"><span class="tag tag-orange">待处理</span></span></div>
+      <div class="desc-item"><span class="k">被保企业联系人</span><span class="v">吕强</span></div>
+      <div class="desc-item"><span class="k">联系电话</span><span class="v">137****2210</span></div>
     </div>
   </div>
 
@@ -55,13 +55,29 @@
         </div>
         <div class="desc-list cols-3">
           <div class="desc-item"><span class="k">意向服务</span><span class="v">综合风险分析</span></div>
-          <div class="desc-item"><span class="k">被保企业</span><span class="v" id="v-insured">湖州经纬物流有限公司</span></div>
-          <div class="desc-item"><span class="k">机队规模</span><span class="v" id="v-fleet">TX-25 / C2 · 3 架</span></div>
-          <div class="desc-item"><span class="k">作业场景</span><span class="v" id="v-scene">城际物流运输</span></div>
-          <div class="desc-item"><span class="k">作业区域 / 航线</span><span class="v" id="v-route">湖州—杭州城际干线</span></div>
-          <div class="desc-item"><span class="k">作业高度</span><span class="v" id="v-height">80 ~ 120 m</span></div>
-          <div class="desc-item"><span class="k">作业时段</span><span class="v" id="v-time">08:00 ~ 18:00</span></div>
-          <div class="desc-item"><span class="k">需求说明</span><span class="v" id="v-desc">2027 年度货运无人机保险定价评估，需补充机队清单与运行数据。</span></div>
+          <div class="desc-item"><span class="k">负责销售</span><span class="v">陈可</span></div>
+          <div class="desc-item"><span class="k">登记时间</span><span class="v">2026-12-07 15:40</span></div>
+          <div class="desc-item span-all"><span class="k">需求说明</span><span class="v" id="v-desc" style="white-space:nowrap;">用于城郊固定航线物流配送，需评估检测、可靠性、UQ 与 SORA 综合风险，并出具可用于投保的综合报告。</span></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="flex-between mb-8">
+          <div class="form-section-title" style="margin:0">机型清单</div>
+          <div class="flex gap-8">
+            <button class="btn" id="cfg-edit"><i data-icon="edit"></i>编辑</button>
+            <button class="btn" id="cfg-add"><i data-icon="plus"></i>添加</button>
+          </div>
+        </div>
+        <div class="config-list" id="ir-cfg-list">
+          <div class="config-item" style="background:#fff">
+            <div class="config-grid" style="grid-template-columns:1.1fr 110px 1.1fr 1.6fr;">
+              <div class="field"><label>机型 / 配置</label><input class="input" value="TX-25 / C2" readonly style="background:#fff;color:var(--text-1);cursor:default"></div>
+              <div class="field"><label>单机数</label><input class="input" value="3" readonly style="background:#fff;color:var(--text-1);cursor:default"></div>
+              <div class="field"><label>用途 / 运行场景</label><input class="input" value="城际物流运输" readonly style="background:#fff;color:var(--text-1);cursor:default"></div>
+              <div class="field"><label>备注</label><input class="input" value="待补充机队清单" readonly style="background:#fff;color:var(--text-1);cursor:default"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -70,8 +86,14 @@
     <div data-show="tab=projects">
       <div class="form-section">
         <div class="form-section-title">关联项目</div>
-        <div class="empty">尚未建立项目，点击上方「新建项目」按机型配置生成⑤项目。</div>
-        <div class="help mt-8">每个机型配置生成一个⑤项目，服务固定为综合风险分析；项目与报告均存于保险库（IP- 编号）。</div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>项目号</th><th>机型 / 配置</th><th class="col-num col-left-num">单机数</th><th>状态</th><th>计划完成日</th><th>报告状态</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td colspan="7" class="text-center text-3" style="padding:24px 0;">尚未建立项目，点击上方「新建项目」按机型配置生成⑤项目。</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -79,15 +101,15 @@
       <div class="form-section">
         <div class="form-section-title">附件清单</div>
         <div class="flex-between mb-8">
-          <span class="text-3 fs-12">支持 PDF / Excel / 图片，单个不超过 50 MB</span>
+          <span class="text-3 fs-12">支持 PDF / Word / Excel / PPT / 图片 / ZIP 压缩包，单个不超过 50 MB</span>
           <label class="btn btn-primary" style="cursor:pointer"><i data-icon="upload"></i>上传附件<input type="file" id="att-file" multiple hidden></label>
         </div>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>文件名</th><th>文件类型</th><th class="col-num">大小</th><th>上传人</th><th>上传时间</th><th>操作</th></tr></thead>
+            <thead><tr><th>文件名</th><th>文件类型</th><th class="col-num col-left-num">大小</th><th>上传人</th><th>上传时间</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td>机队清单</td><td>xlsx</td><td class="col-num">28 KB</td><td>陈可</td><td class="nowrap">2026-12-08 09:30</td><td><a data-toast="附件预览（示意）">预览</a></td></tr>
-              <tr><td>运行场景说明</td><td>pdf</td><td class="col-num">1.2 MB</td><td>陈可</td><td class="nowrap">2026-12-07 16:10</td><td><a data-toast="附件预览（示意）">预览</a></td></tr>
+              <tr><td>机队清单</td><td>xlsx</td><td class="col-num col-left-num">28 KB</td><td>陈可</td><td class="nowrap">2026-12-08 09:30</td><td><a data-toast="附件预览（示意）">预览</a></td></tr>
+              <tr><td>运行场景说明</td><td>pdf</td><td class="col-num col-left-num">1.2 MB</td><td>陈可</td><td class="nowrap">2026-12-07 16:10</td><td><a data-toast="附件预览（示意）">预览</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -109,7 +131,6 @@
             </tbody>
           </table>
         </div>
-        <div class="help mt-8">被保企业联系不上或拒绝提供时，由销售向保险机构索取（R-23）。</div>
       </div>
     </div>
 
@@ -138,13 +159,7 @@
     <div class="modal-header"><h2>编辑信息 · IR-20261207-0012</h2><span class="modal-close" data-close>×</span></div>
     <div class="modal-body">
       <div class="form-grid cols-2">
-        <div class="field"><label>被保企业</label><input class="input" id="ei-insured" value="湖州经纬物流有限公司"></div>
-        <div class="field"><label>机队规模</label><input class="input" id="ei-fleet" value="TX-25 / C2 · 3 架"></div>
-        <div class="field"><label>作业场景</label><input class="input" id="ei-scene" value="城际物流运输"></div>
-        <div class="field"><label>作业区域 / 航线</label><input class="input" id="ei-route" value="湖州—杭州城际干线"></div>
-        <div class="field"><label>作业高度</label><input class="input" id="ei-height" value="80 ~ 120 m"></div>
-        <div class="field"><label>作业时段</label><input class="input" id="ei-time" value="08:00 ~ 18:00"></div>
-        <div class="field span-all"><label>需求说明</label><textarea class="textarea" id="ei-desc">2027 年度货运无人机保险定价评估，需补充机队清单与运行数据。</textarea></div>
+        <div class="field span-all"><label>需求说明</label><textarea class="textarea" id="ei-desc">用于城郊固定航线物流配送，需评估检测、可靠性、UQ 与 SORA 综合风险，并出具可用于投保的综合报告。</textarea></div>
       </div>
     </div>
     <div class="modal-footer"><button class="btn" data-close>取消</button><button class="btn btn-primary" id="ei-save">保存</button></div>
@@ -186,6 +201,86 @@
 <script>
 (function () {
   function $(i) { return document.getElementById(i); }
+  /* 需求确认与新建项目门禁：待处理 → 确认需求 → 进行中 */
+  var CONF_KEY = "saas12_confirmed_reqs", REQ_NO = "IR-20261207-0012";
+  function confirmed() { try { return JSON.parse(localStorage.getItem(CONF_KEY) || "[]"); } catch (e) { return []; } }
+  function setIrStatus(s) {
+    ["ir-status", "ir-status-card"].forEach(function (k) {
+      var el = $(k); if (!el) return;
+      el.textContent = s; el.className = "tag " + (s === "进行中" ? "tag-blue" : "tag-orange");
+    });
+  }
+  if (confirmed().indexOf(REQ_NO) > -1) setIrStatus("进行中");
+  $("btn-confirm").addEventListener("click", function () {
+    if ($("ir-status").textContent.trim() !== "待处理") { window.Proto.toast("需求已确认，当前状态：" + $("ir-status").textContent.trim()); return; }
+    var a = confirmed();
+    if (a.indexOf(REQ_NO) < 0) { a.push(REQ_NO); try { localStorage.setItem(CONF_KEY, JSON.stringify(a)); } catch (e) {} }
+    setIrStatus("进行中");
+    window.Proto.toast("需求已确认，状态已更新为进行中，可新建项目");
+  });
+  $("btn-newproj").addEventListener("click", function (e) {
+    if ($("ir-status").textContent.trim() === "待处理") { e.preventDefault(); window.Proto.toast("请先确认需求，确认后才能新建项目"); }
+  });
+  /* 机型清单：默认只读，点「编辑」后可修改并删除 */
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  var cfgEditing = false, cfgData = [];
+  function cfgField(label, val, ro) {
+    return '<div class="field"><label>' + label + '</label><input class="input" value="' + esc(val) + '"' + ro + '></div>';
+  }
+  function renderCfg(list) {
+    var box = $("ir-cfg-list");
+    var ro = cfgEditing ? "" : ' readonly style="background:#fff;color:var(--text-1);cursor:default"';
+    box.innerHTML = list.map(function (c) {
+      return '<div class="config-item" style="background:#fff"><div class="config-grid" style="grid-template-columns:' + (cfgEditing ? "1.1fr 110px 1.1fr 1.6fr auto" : "1.1fr 110px 1.1fr 1.6fr") + ';">' +
+        cfgField("机型 / 配置", c.model, ro) + cfgField("单机数", c.n, ro) + cfgField("用途 / 运行场景", c.scene, ro) + cfgField("备注", c.note, ro) +
+        (cfgEditing ? '<a class="btn-text danger" data-cfg-del style="align-self:end;padding-bottom:8px;">删除</a>' : '') +
+        '</div></div>';
+    }).join("");
+  }
+  function syncCfg() {
+    cfgData = [];
+    document.querySelectorAll("#ir-cfg-list .config-grid").forEach(function (g) {
+      var ins = g.querySelectorAll("input");
+      cfgData.push({ model: ins[0].value.trim(), n: ins[1].value.trim(), scene: ins[2].value.trim(), note: ins[3].value.trim() });
+    });
+  }
+  syncCfg();
+  $("cfg-add").addEventListener("click", function () {
+    if (cfgEditing) syncCfg();
+    cfgData.push({ model: "", n: "1", scene: "", note: "" });
+    cfgEditing = true;
+    var btn = $("cfg-edit");
+    btn.innerHTML = window.Proto.icon("check-square") + "保存";
+    btn.className = "btn btn-primary";
+    renderCfg(cfgData);
+    window.Proto.toast("已添加一行机型配置，请填写后保存");
+  });
+  $("cfg-edit").addEventListener("click", function () {
+    if (!cfgEditing) {
+      cfgEditing = true;
+      this.innerHTML = window.Proto.icon("check-square") + "保存";
+      this.className = "btn btn-primary";
+      renderCfg(cfgData);
+      window.Proto.toast("编辑机型清单：可修改内容，或删除机型配置");
+    } else {
+      syncCfg();
+      if (cfgData.some(function (c) { return !c.model; })) { window.Proto.toast("请填写机型 / 配置"); return; }
+      cfgEditing = false;
+      this.innerHTML = window.Proto.icon("edit") + "编辑";
+      this.className = "btn";
+      renderCfg(cfgData);
+      window.Proto.toast("机型清单已保存");
+    }
+  });
+  document.addEventListener("click", function (e) {
+    var del = e.target.closest("[data-cfg-del]"); if (!del) return;
+    syncCfg();
+    if (cfgData.length <= 1) { window.Proto.toast("至少保留一个机型配置"); return; }
+    var idx = Array.prototype.indexOf.call(document.querySelectorAll("#ir-cfg-list .config-grid"), del.closest(".config-grid"));
+    cfgData.splice(idx, 1);
+    renderCfg(cfgData);
+    window.Proto.toast("已删除该机型配置");
+  });
   var ACT = {
     built: { t: "标记全部项目已建", m: "标记后该需求不再提示新建项目；仅在全部机型配置都已建项目时使用。", ok: "已标记全部项目已建，原因已记录" },
     close: { t: "关闭需求", m: "关闭后该需求不再跟进，已建项目不受影响；此操作不可撤销。", ok: "需求已关闭，原因已记录" }
@@ -199,7 +294,7 @@
       window.Proto.toast(ACT[cur].ok); $("modal-act").classList.remove("open"); return;
     }
     if (e.target.closest("#ei-save")) {
-      [["ei-insured", "v-insured"], ["ei-fleet", "v-fleet"], ["ei-scene", "v-scene"], ["ei-route", "v-route"], ["ei-height", "v-height"], ["ei-time", "v-time"], ["ei-desc", "v-desc"]].forEach(function (p) {
+      [["ei-desc", "v-desc"]].forEach(function (p) {
         $(p[1]).textContent = $(p[0]).value;
       });
       $("modal-edit-info").classList.remove("open"); window.Proto.toast("需求信息已保存"); return;
@@ -223,11 +318,11 @@
       var d = new Date();
       var time = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
       var size = f.size >= 1048576 ? (f.size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(f.size / 1024)) + " KB";
-      var type = /\.(xlsx?|csv)$/i.test(f.name) ? "Excel" : /\.pdf$/i.test(f.name) ? "PDF" : /\.(png|jpe?g|gif|webp)$/i.test(f.name) ? "图片" : "附件";
+      var type = /\.(xlsx?|csv)$/i.test(f.name) ? "Excel" : /\.pdf$/i.test(f.name) ? "PDF" : /\.docx?$/i.test(f.name) ? "Word" : /\.pptx?$/i.test(f.name) ? "PPT" : /\.(zip|rar|7z)$/i.test(f.name) ? "压缩包" : /\.(png|jpe?g|gif|webp)$/i.test(f.name) ? "图片" : "附件";
       var tr = document.createElement("tr");
       [f.name, type, size, "陈可", time].forEach(function (v, i) {
         var td = document.createElement("td");
-        if (i === 2) td.className = "col-num";
+        if (i === 2) td.className = "col-num col-left-num";
         if (i === 4) td.className = "nowrap";
         td.textContent = v;
         tr.appendChild(td);

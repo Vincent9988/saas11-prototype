@@ -15,17 +15,11 @@
     <div class="page-header">
       <div>
         <h1>企业客户</h1>
-        <div class="desc">企业客户档案存于企业库；一个 USCC 在本库内唯一。一期客户不开通登录账号，联系人信息用于二期开通。</div>
       </div>
       <div class="actions">
-        <button class="btn" data-open="modal-export"><i data-icon="download"></i>导出列表</button>
         <button class="btn btn-primary" data-set-state="tab=cust-ent-new"><i data-icon="plus"></i>新建企业客户</button>
+        <button class="btn btn-primary" data-set-state="tab=cust-ins-new"><i data-icon="plus"></i>新建保险机构</button>
       </div>
-    </div>
-
-    <div class="banner banner-info mb-16">
-      <i data-icon="info" class="b-icon"></i>
-      <div class="b-body">每个客户必须有一名负责销售（R-02）；销售只能看到本人负责的客户，调整负责销售后原销售不再可见（3.2）。</div>
     </div>
 
     <div class="card mb-16">
@@ -34,7 +28,7 @@
         <span class="tab" data-set-state="tab=cust-ins">保险机构 4</span>
       </div>
       <div class="filter-bar with-actions">
-        <div class="field"><label>负责销售</label><select class="select"><option>全部</option><option>陆晨</option><option>沈悦</option><option>陈可</option></select></div>
+        <div class="field"><label>建档人</label><select class="select"><option>全部</option><option>林岚</option><option>沈悦</option><option>陈可</option></select></div>
         <div class="field"><label>状态</label><select class="select"><option>全部</option><option>正常</option><option>停用</option></select></div>
         <div class="field"><label>建档时间</label><input class="input" value="2026-10-01 ~ 2026-12-08"></div>
         <div class="field"><label>关键字</label><input class="input" placeholder="客户名称 / USCC / 联系人"></div>
@@ -53,88 +47,76 @@
       </div>
       <div class="table-wrap">
         <table class="table table-center-num">
-          <thead><tr><th>客户名称</th><th>USCC</th><th>联系人</th><th>手机号</th><th>负责销售</th><th>状态</th><th class="col-num">在途需求</th><th class="col-num">在途项目</th><th>最近需求</th><th>建档时间</th><th>建档人</th><th>操作</th></tr></thead>
+          <thead><tr><th>客户编号</th><th>客户名称</th><th>USCC</th><th>联系人</th><th>职务</th><th>手机号</th><th>状态</th><th>建档时间</th><th>建档人</th><th>操作</th></tr></thead>
           <tbody>
             <tr data-show="seg=all,normal">
-              <td><a class="fw-600" data-set-state="tab=cust-ent-detail">浙江云翼航空科技有限公司</a><div class="sub mono">EC-2026-0001</div></td>
+              <td class="mono">EC-2026-0001</td>
+              <td><a data-set-state="tab=cust-ent-detail">浙江云翼航空科技有限公司</a></td>
               <td class="mono">91330106MA2B7X****</td>
-              <td>陈立<div class="sub">运营总监</div></td>
+              <td>陈立</td>
+              <td>运营总监</td>
               <td class="mono">138****2046</td>
-              <td>陆晨</td>
               <td><span class="tag tag-green">正常</span></td>
-              <td class="col-num">2</td>
-              <td class="col-num">3</td>
-              <td class="nowrap">2026-12-04</td>
               <td class="nowrap">2026-10-18</td>
               <td>林岚</td>
               <td><span class="link-actions"><a data-set-state="tab=cust-ent-detail">查看</a></span></td>
             </tr>
             <tr data-show="seg=all,normal">
-              <td><a class="fw-600" data-toast="示例仅提供浙江云翼的客户的详情">宁波天巡无人机有限公司</a><div class="sub mono">EC-2026-0002</div></td>
+              <td class="mono">EC-2026-0002</td>
+              <td><a data-toast="示例仅提供浙江云翼的客户的详情">宁波天巡无人机有限公司</a></td>
               <td class="mono">91330212MA2C9Y****</td>
-              <td>周航<div class="sub">技术经理</div></td>
+              <td>周航</td>
+              <td>技术经理</td>
               <td class="mono">137****5521</td>
-              <td>沈悦</td>
               <td><span class="tag tag-green">正常</span></td>
-              <td class="col-num">0</td>
-              <td class="col-num">3</td>
-              <td class="nowrap">2026-12-01</td>
               <td class="nowrap">2026-10-26</td>
               <td>沈悦</td>
               <td><span class="link-actions"><a data-toast="示例仅提供浙江云翼的客户的详情">查看</a></span></td>
             </tr>
             <tr data-show="seg=all,normal">
-              <td><a class="fw-600" data-toast="示例仅提供浙江云翼的客户的详情">杭州澜天智能科技有限公司</a><div class="sub mono">EC-2026-0003</div></td>
+              <td class="mono">EC-2026-0003</td>
+              <td><a data-toast="示例仅提供浙江云翼的客户的详情">杭州澜天智能科技有限公司</a></td>
               <td class="mono">91330108MA2H5Z****</td>
-              <td>汪启航<div class="sub">研发总监</div></td>
+              <td>汪启航</td>
+              <td>研发总监</td>
               <td class="mono">139****8830</td>
-              <td>陈可</td>
               <td><span class="tag tag-green">正常</span></td>
-              <td class="col-num">0</td>
-              <td class="col-num">1</td>
-              <td class="nowrap">2026-12-01</td>
               <td class="nowrap">2026-11-02</td>
               <td>陈可</td>
               <td><span class="link-actions"><a data-toast="示例仅提供浙江云翼的客户的详情">查看</a></span></td>
             </tr>
             <tr data-show="seg=all,normal">
-              <td><a class="fw-600" data-toast="示例仅提供浙江云翼的客户的详情">苏州星图航空科技有限公司</a><div class="sub mono">EC-2026-0004</div></td>
+              <td class="mono">EC-2026-0004</td>
+              <td><a data-toast="示例仅提供浙江云翼的客户的详情">苏州星图航空科技有限公司</a></td>
               <td class="mono">91320505MA1W8X****</td>
-              <td>许文<div class="sub">项目经理</div></td>
+              <td>许文</td>
+              <td>项目经理</td>
               <td class="mono">136****1177</td>
-              <td>沈悦</td>
               <td><span class="tag tag-green">正常</span></td>
-              <td class="col-num">2</td>
-              <td class="col-num">1</td>
-              <td class="nowrap">2026-12-05</td>
               <td class="nowrap">2026-11-12</td>
               <td>林岚</td>
               <td><span class="link-actions"><a data-toast="示例仅提供浙江云翼的客户的详情">查看</a></span></td>
             </tr>
             <tr data-show="seg=all,normal">
-              <td><a class="fw-600" data-toast="示例仅提供浙江云翼的客户的详情">无锡云帆科技有限公司</a><div class="sub mono">EC-2026-0005</div></td>
+              <td class="mono">EC-2026-0005</td>
+              <td><a data-toast="示例仅提供浙江云翼的客户的详情">无锡云帆科技有限公司</a></td>
               <td class="mono">91320214MA1N6Y****</td>
-              <td>孙倩<div class="sub">质量经理</div></td>
+              <td>孙倩</td>
+              <td>质量经理</td>
               <td class="mono">135****4420</td>
-              <td>陈可</td>
               <td><span class="tag tag-green">正常</span></td>
-              <td class="col-num">1</td>
-              <td class="col-num">1</td>
-              <td class="nowrap">2026-12-02</td>
               <td class="nowrap">2026-11-15</td>
               <td>林岚</td>
               <td><span class="link-actions"><a data-toast="示例仅提供浙江云翼的客户的详情">查看</a></span></td>
             </tr>
             <tr data-show="seg=all,disabled">
-              <td><a class="fw-600" data-toast="示例仅提供浙江云翼的客户的详情">嘉兴丰禾农业服务有限公司</a><div class="sub mono">EC-2026-0006</div></td>
+              <td class="mono">EC-2026-0006</td>
+              <td><a data-toast="示例仅提供浙江云翼的客户的详情">嘉兴丰禾农业服务有限公司</a></td>
               <td class="mono">91330402MA2D3W****</td>
-              <td>张岚<div class="sub">负责人</div></td>
+              <td>张岚</td>
+              <td>负责人</td>
               <td class="mono">133****0098</td>
-              <td>陆晨</td>
               <td><span class="tag tag-gray">停用</span></td>
-              <td class="col-num">0</td>
-              <td class="col-num">0</td>
-              <td class="nowrap">—</td>
               <td class="nowrap">2026-11-18</td>
               <td>林岚</td>
               <td><span class="link-actions"><a data-toast="示例仅提供浙江云翼的客户的详情">查看</a></span></td>
@@ -151,17 +133,11 @@
     <div class="page-header">
       <div>
         <h1>保险机构</h1>
-        <div class="desc">保险机构档案存于保险库，与同名的企业客户互不关联（R-25）。证照为经营许可证明。</div>
       </div>
       <div class="actions">
-        <button class="btn" data-open="modal-export"><i data-icon="download"></i>导出列表</button>
-        <button class="btn btn-primary" data-set-state="tab=cust-ins-new"><i data-icon="plus"></i>新建保险客户</button>
+        <button class="btn btn-primary" data-set-state="tab=cust-ent-new"><i data-icon="plus"></i>新建企业客户</button>
+        <button class="btn btn-primary" data-set-state="tab=cust-ins-new"><i data-icon="plus"></i>新建保险机构</button>
       </div>
-    </div>
-
-    <div class="banner banner-warning mb-16">
-      <i data-icon="alert" class="b-icon"></i>
-      <div class="b-body"><b>数据分库：</b>保险机构、保险需求、保险项目与报告均存于保险库（服务器 B），企业库与保险库之间不做关联（R-60、R-63）。</div>
     </div>
 
     <div class="card mb-16">
@@ -170,7 +146,7 @@
         <span class="tab active" data-set-state="tab=cust-ins">保险机构 4</span>
       </div>
       <div class="filter-bar with-actions">
-        <div class="field"><label>负责销售</label><select class="select"><option>全部</option><option>陆晨</option><option>沈悦</option><option>陈可</option></select></div>
+        <div class="field"><label>建档人</label><select class="select"><option>全部</option><option>林岚</option><option>沈悦</option><option>陈可</option></select></div>
         <div class="field"><label>状态</label><select class="select"><option>全部</option><option>正常</option><option>停用</option></select></div>
         <div class="field"><label>建档时间</label><input class="input" value="2026-10-01 ~ 2026-12-08"></div>
         <div class="field"><label>关键字</label><input class="input" placeholder="机构名称 / USCC / 联系人"></div>
@@ -189,60 +165,52 @@
       </div>
       <div class="table-wrap">
         <table class="table table-center-num">
-          <thead><tr><th>客户名称</th><th>USCC</th><th>联系人</th><th>手机号</th><th>负责销售</th><th>状态</th><th class="col-num">在途需求</th><th class="col-num">在途项目</th><th>最近需求</th><th>建档时间</th><th>建档人</th><th>操作</th></tr></thead>
+          <thead><tr><th>客户编号</th><th>客户名称</th><th>USCC</th><th>联系人</th><th>职务</th><th>手机号</th><th>状态</th><th>建档时间</th><th>建档人</th><th>操作</th></tr></thead>
           <tbody>
             <tr data-show="seg=all,normal">
-              <td><a class="fw-600" data-set-state="tab=cust-ins-detail">太平科技保险股份有限公司</a><div class="sub mono">IC-2026-0001</div></td>
+              <td class="mono">IC-2026-0001</td>
+              <td><a data-set-state="tab=cust-ins-detail">太平科技保险股份有限公司</a></td>
               <td class="mono">91330100MA27XK****</td>
-              <td>周敏<div class="sub">核保经理</div></td>
+              <td>周敏</td>
+              <td>核保经理</td>
               <td class="mono">138****6672</td>
-              <td>陈可</td>
               <td><span class="tag tag-green">正常</span></td>
-              <td class="col-num">2</td>
-              <td class="col-num">5</td>
-              <td class="nowrap">2026-12-07</td>
               <td class="nowrap">2026-10-18</td>
               <td>林岚</td>
               <td><span class="link-actions"><a data-set-state="tab=cust-ins-detail">查看</a></span></td>
             </tr>
             <tr data-show="seg=all,normal">
-              <td><a class="fw-600" data-toast="示例仅提供太平科技的机构的详情">平安财产保险浙江分公司</a><div class="sub mono">IC-2026-0002</div></td>
+              <td class="mono">IC-2026-0002</td>
+              <td><a data-toast="示例仅提供太平科技的机构的详情">平安财产保险浙江分公司</a></td>
               <td class="mono">91330100MA2P4R****</td>
-              <td>吴磊<div class="sub">创新业务负责人</div></td>
+              <td>吴磊</td>
+              <td>创新业务负责人</td>
               <td class="mono">137****3310</td>
-              <td>沈悦</td>
               <td><span class="tag tag-green">正常</span></td>
-              <td class="col-num">1</td>
-              <td class="col-num">2</td>
-              <td class="nowrap">2026-12-06</td>
               <td class="nowrap">2026-10-26</td>
               <td>林岚</td>
               <td><span class="link-actions"><a data-toast="示例仅提供太平科技的机构的详情">查看</a></span></td>
             </tr>
             <tr data-show="seg=all,normal">
-              <td><a class="fw-600" data-toast="示例仅提供太平科技的机构的详情">人保财产保险浙江分公司</a><div class="sub mono">IC-2026-0003</div></td>
+              <td class="mono">IC-2026-0003</td>
+              <td><a data-toast="示例仅提供太平科技的机构的详情">人保财产保险浙江分公司</a></td>
               <td class="mono">91330100MA2Q6S****</td>
-              <td>陈洁<div class="sub">农险部</div></td>
+              <td>陈洁</td>
+              <td>农险部</td>
               <td class="mono">136****7781</td>
-              <td>陆晨</td>
               <td><span class="tag tag-green">正常</span></td>
-              <td class="col-num">0</td>
-              <td class="col-num">1</td>
-              <td class="nowrap">2026-11-20</td>
               <td class="nowrap">2026-10-28</td>
               <td>林岚</td>
               <td><span class="link-actions"><a data-toast="示例仅提供太平科技的机构的详情">查看</a></span></td>
             </tr>
             <tr data-show="seg=all,normal">
-              <td><a class="fw-600" data-toast="示例仅提供太平科技的机构的详情">国寿财险杭州中心支公司</a><div class="sub mono">IC-2026-0004</div></td>
+              <td class="mono">IC-2026-0004</td>
+              <td><a data-toast="示例仅提供太平科技的机构的详情">国寿财险杭州中心支公司</a></td>
               <td class="mono">91330100MA2R3T****</td>
-              <td>李涛<div class="sub">财产险部</div></td>
+              <td>李涛</td>
+              <td>财产险部</td>
               <td class="mono">135****9902</td>
-              <td>沈悦</td>
               <td><span class="tag tag-green">正常</span></td>
-              <td class="col-num">0</td>
-              <td class="col-num">0</td>
-              <td class="nowrap">2026-11-18</td>
               <td class="nowrap">2026-11-06</td>
               <td>沈悦</td>
               <td><span class="link-actions"><a data-toast="示例仅提供太平科技的机构的详情">查看</a></span></td>
@@ -261,24 +229,32 @@
         <h1>新建企业客户</h1>
         <div class="desc">客户类型由业务线决定，不可修改；保存后状态为「正常」，负责销售为建档人（运营建档时须选择）。</div>
       </div>
-      <div class="actions"><button class="btn" data-set-state="tab=cust-ent">返回客户列表</button></div>
     </div>
 
     <div class="card">
       <div class="form-section">
         <div class="form-section-title">基本资料</div>
         <div class="form-grid cols-2">
-          <div class="field"><label>客户类型</label><input class="input" value="企业客户" readonly></div>
           <div class="field"><label><span class="req">*</span>客户名称</label><input class="input" placeholder="与营业执照一致"></div>
-          <div class="field"><label><span class="req">*</span>统一社会信用代码（USCC）</label><input class="input mono" placeholder="18 位，实时校验格式并在企业库查重"><div class="help">示例：91330106MA2B7X****；已存在时提示现有负责销售，不能重复建档（R-01）。</div></div>
-          <div class="field"><label>地址</label><input class="input" placeholder="省 / 市 / 区 / 详细地址"></div>
-          <div class="field"><label><span class="req">*</span>负责销售</label><select class="select"><option>请选择</option><option>陆晨</option><option>沈悦</option><option>陈可</option></select><div class="help">销售建档默认本人；运营建档时必选（R-02）。</div></div>
+          <div class="field"><label><span class="req">*</span>统一社会信用代码（USCC）</label><input class="input mono" placeholder="18 位，实时校验格式并在企业库查重"></div>
+          <div class="field span-all"><label>地址</label>
+            <div class="addr-row">
+              <select class="select js-prov"><option value="">省</option><option>浙江省</option><option>江苏省</option><option>上海市</option></select>
+              <select class="select js-city"><option value="">市</option></select>
+              <select class="select js-dist"><option value="">区</option></select>
+              <input class="input flex-1" placeholder="详细地址（街道 / 门牌号）">
+            </div>
+          </div>
+          <div class="field span-all"><label>证照</label>
+            <div class="upload-zone" data-toast="已选择营业执照（示意）"><i data-icon="upload"></i> 上传营业执照，支持拍照上传，单个不超过 20 MB</div>
+            <div class="text-3 fs-12 mt-8">营业执照必传（R-03）；文件按业务线存储在企业库所在服务器（R-62）。</div>
+          </div>
+          <div class="field"><label><span class="req">*</span>负责销售</label><select class="select"><option>请选择</option><option>陆晨</option><option>沈悦</option><option>陈可</option></select></div>
           <div class="field"><label>复用许可</label>
             <div class="flex gap-16 h-32c">
               <label class="radio"><input type="radio" name="reuse-ent" checked> 允许</label>
               <label class="radio"><input type="radio" name="reuse-ent"> 不允许</label>
             </div>
-            <div class="help">是否允许本企业样机形成的平台结果被其他客户复用，默认允许；一期只记录，不参与计算（R-04）。</div>
           </div>
           <div class="field span-all"><label>备注</label><textarea class="textarea" placeholder="选填"></textarea></div>
         </div>
@@ -290,19 +266,13 @@
           <table class="table">
             <thead><tr><th>姓名</th><th>职务</th><th>手机号</th><th>邮箱</th><th class="text-center">主联系人</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td><input class="input" placeholder="姓名"></td><td><input class="input" placeholder="职务"></td><td><input class="input" placeholder="手机号"></td><td><input class="input" placeholder="邮箱"></td><td class="text-center"><input type="radio" name="main-ent" checked></td><td><a class="text-3" data-toast="已移除该联系人（示意）">移除</a></td></tr>
-              <tr><td><input class="input" placeholder="姓名"></td><td><input class="input" placeholder="职务"></td><td><input class="input" placeholder="手机号"></td><td><input class="input" placeholder="邮箱"></td><td class="text-center"><input type="radio" name="main-ent"></td><td><a class="text-3" data-toast="已移除该联系人（示意）">移除</a></td></tr>
+              <tr><td><input class="input" placeholder="姓名"></td><td><input class="input" placeholder="职务"></td><td><input class="input" placeholder="手机号"></td><td><input class="input" placeholder="邮箱"></td><td class="text-center"><input type="radio" name="main-ent" checked></td><td><a class="text-red" data-toast="已移除该联系人（示意）">移除</a></td></tr>
             </tbody>
           </table>
         </div>
         <button class="btn mt-16" data-toast="已增加一名联系人"><i data-icon="plus"></i>添加联系人</button>
       </div>
 
-      <div class="form-section">
-        <div class="form-section-title">证照</div>
-        <div class="upload-zone" data-toast="已选择营业执照（示意）"><i data-icon="upload"></i> 上传营业执照，支持拍照上传，单个不超过 20 MB</div>
-        <div class="text-3 fs-12 mt-8">营业执照必传（R-03）；文件按业务线存储在企业库所在服务器（R-62）。</div>
-      </div>
 
       <div class="footer-bar">
         <span class="left">保存后客户状态为「正常」，负责销售为建档人</span>
@@ -319,17 +289,25 @@
         <h1>新建保险客户</h1>
         <div class="desc">保险机构建档存入保险库；证照为经营许可证明，无复用许可字段。</div>
       </div>
-      <div class="actions"><button class="btn" data-set-state="tab=cust-ins">返回客户列表</button></div>
     </div>
 
     <div class="card">
       <div class="form-section">
         <div class="form-section-title">基本资料</div>
         <div class="form-grid cols-2">
-          <div class="field"><label>客户类型</label><input class="input" value="保险机构" readonly></div>
           <div class="field"><label><span class="req">*</span>机构名称</label><input class="input" placeholder="与经营许可证明一致"></div>
-          <div class="field"><label><span class="req">*</span>统一社会信用代码（USCC）</label><input class="input mono" placeholder="18 位，实时校验格式并在保险库查重"><div class="help">在保险库内查重；与企业库中的同名公司互不关联（R-01、R-25）。</div></div>
-          <div class="field"><label>地址</label><input class="input" placeholder="省 / 市 / 区 / 详细地址"></div>
+          <div class="field"><label><span class="req">*</span>统一社会信用代码（USCC）</label><input class="input mono" placeholder="18 位，实时校验格式并在保险库查重"></div>
+          <div class="field span-all"><label>地址</label>
+            <div class="addr-row">
+              <select class="select js-prov"><option value="">省</option><option>浙江省</option><option>江苏省</option><option>上海市</option></select>
+              <select class="select js-city"><option value="">市</option></select>
+              <select class="select js-dist"><option value="">区</option></select>
+              <input class="input flex-1" placeholder="详细地址（街道 / 门牌号）">
+            </div>
+          </div>
+          <div class="field span-all"><label>证照</label>
+            <div class="upload-zone" data-toast="已选择经营许可证明（示意）"><i data-icon="upload"></i> 上传经营许可证明，支持拍照上传，单个不超过 20 MB</div>
+          </div>
           <div class="field"><label><span class="req">*</span>负责销售</label><select class="select"><option>请选择</option><option>陆晨</option><option>沈悦</option><option>陈可</option></select></div>
           <div class="field"><label>备注</label><input class="input" placeholder="选填"></div>
         </div>
@@ -341,17 +319,13 @@
           <table class="table">
             <thead><tr><th>姓名</th><th>职务</th><th>手机号</th><th>邮箱</th><th class="text-center">主联系人</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td><input class="input" placeholder="姓名"></td><td><input class="input" placeholder="职务"></td><td><input class="input" placeholder="手机号"></td><td><input class="input" placeholder="邮箱"></td><td class="text-center"><input type="radio" name="main-ins" checked></td><td><a class="text-3" data-toast="已移除该联系人（示意）">移除</a></td></tr>
+              <tr><td><input class="input" placeholder="姓名"></td><td><input class="input" placeholder="职务"></td><td><input class="input" placeholder="手机号"></td><td><input class="input" placeholder="邮箱"></td><td class="text-center"><input type="radio" name="main-ins" checked></td><td><a class="text-red" data-toast="已移除该联系人（示意）">移除</a></td></tr>
             </tbody>
           </table>
         </div>
         <button class="btn mt-16" data-toast="已增加一名联系人"><i data-icon="plus"></i>添加联系人</button>
       </div>
 
-      <div class="form-section">
-        <div class="form-section-title">证照</div>
-        <div class="upload-zone" data-toast="已选择经营许可证明（示意）"><i data-icon="upload"></i> 上传经营许可证明，支持拍照上传，单个不超过 20 MB</div>
-      </div>
 
       <div class="footer-bar">
         <span class="left">保存后机构状态为「正常」</span>
@@ -369,7 +343,6 @@
         <div class="desc">销售只能查看本人负责的客户。</div>
       </div>
       <div class="actions">
-        <button class="btn" data-set-state="tab=cust-ent">返回客户列表</button>
         <button class="btn" data-open="modal-transfer" data-cust="浙江云翼航空科技有限公司" data-sales="沈悦,陈可">调整销售</button>
         <button class="btn" data-open="modal-disable">停用客户</button>
       </div>
@@ -401,10 +374,13 @@
       <div data-show="detail=basic">
         <div class="desc-list cols-2 mb-16">
           <div class="desc-item"><span class="k">客户名称</span><span class="v">浙江云翼航空科技有限公司</span></div>
+          <div class="desc-item"><span class="k">统一社会信用代码（USCC）</span><span class="v mono">91330106MA2B7X****</span></div>
           <div class="desc-item"><span class="k">地址</span><span class="v">浙江省杭州市余杭区未来科技城 88 号</span></div>
+          <div class="desc-item"><span class="k">负责销售</span><span class="v">陆晨</span></div>
+          <div class="desc-item"><span class="k">备注</span><span class="v">—</span></div>
           <div class="desc-item"><span class="k">主联系人</span><span class="v">陈立 · 运营总监 · 138****2046</span></div>
           <div class="desc-item"><span class="k">邮箱</span><span class="v">chenli@yunyi-uas.com</span></div>
-          <div class="desc-item"><span class="k">复用其他客户成果</span><span class="v">允许</span></div>
+          <div class="desc-item"><span class="k">复用许可</span><span class="v">允许</span></div>
           <div class="desc-item"><span class="k">客户状态</span><span class="v">正常</span></div>
         </div>
         <div class="form-section">
@@ -430,10 +406,10 @@
           <table class="table">
             <thead><tr><th>需求编号</th><th>意向服务</th><th>机型数</th><th>来源渠道</th><th>状态</th><th>已建项目</th><th>登记时间</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td><a class="mono" href="p-25-requests.html">ER-20261204-0016</a></td><td>② 可靠性分析</td><td class="col-num">1</td><td>电话</td><td><span class="tag tag-blue">资料收集中</span></td><td>0 / 1</td><td class="nowrap">2026-12-04</td><td><a href="p-25-requests.html">查看</a></td></tr>
+              <tr><td><a class="mono" href="p-25-requests.html">ER-20261204-0016</a></td><td>可靠性分析</td><td class="col-num">1</td><td>电话</td><td><span class="tag tag-blue">资料收集中</span></td><td>0 / 1</td><td class="nowrap">2026-12-04</td><td><a href="p-25-requests.html">查看</a></td></tr>
               <tr><td><a class="mono" href="p-25-requests.html">ER-20261128-0009</a></td><td>综合风险分析</td><td class="col-num">2</td><td>微信</td><td><span class="tag tag-orange">部分已建项目</span></td><td>1 / 2</td><td class="nowrap">2026-11-28</td><td><a href="p-25-requests.html">查看</a></td></tr>
-              <tr><td><a class="mono" href="p-25-requests.html">ER-20261118-0006</a></td><td>① 检测认证</td><td class="col-num">1</td><td>电话</td><td><span class="tag tag-green">已建项目</span></td><td>1 / 1</td><td class="nowrap">2026-11-18</td><td><a href="p-25-requests.html">查看</a></td></tr>
-              <tr><td><a class="mono" href="p-25-requests.html">ER-20261108-0002</a></td><td>② 可靠性分析</td><td class="col-num">1</td><td>电话</td><td><span class="tag tag-green">已建项目</span></td><td>1 / 1</td><td class="nowrap">2026-11-08</td><td><a href="p-25-requests.html">查看</a></td></tr>
+              <tr><td><a class="mono" href="p-25-requests.html">ER-20261118-0006</a></td><td>检测认证</td><td class="col-num">1</td><td>电话</td><td><span class="tag tag-green">已建项目</span></td><td>1 / 1</td><td class="nowrap">2026-11-18</td><td><a href="p-25-requests.html">查看</a></td></tr>
+              <tr><td><a class="mono" href="p-25-requests.html">ER-20261108-0002</a></td><td>可靠性分析</td><td class="col-num">1</td><td>电话</td><td><span class="tag tag-green">已建项目</span></td><td>1 / 1</td><td class="nowrap">2026-11-08</td><td><a href="p-25-requests.html">查看</a></td></tr>
               <tr><td><a class="mono" href="p-25-requests.html">ER-20261022-0001</a></td><td>综合风险分析</td><td class="col-num">1</td><td>电话</td><td><span class="tag tag-green">已建项目</span></td><td>1 / 1</td><td class="nowrap">2026-10-22</td><td><a href="p-25-requests.html">查看</a></td></tr>
             </tbody>
           </table>
@@ -445,11 +421,11 @@
           <table class="table">
             <thead><tr><th>项目号</th><th>服务类型</th><th>机型 / 配置</th><th>单机数</th><th>状态</th><th>计划完成日</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td><a class="mono" href="p-05-project-detail.html?ep=EP-20261202-0008&amp;state=status=accepted">EP-20261202-0008</a></td><td><span class="tag plain tag-orange">① 检测认证</span></td><td class="mono">YF-8X / C3</td><td class="col-num">1</td><td><span class="tag tag-blue">已受理</span></td>
+              <tr><td><a class="mono" href="p-05-project-detail.html?ep=EP-20261202-0008&amp;state=status=accepted">EP-20261202-0008</a></td><td><span class="tag plain tag-orange">检测认证</span></td><td class="mono">YF-8X / C3</td><td class="col-num">1</td><td><span class="tag tag-blue">已受理</span></td>
               <td class="nowrap">2026-12-28</td><td><a href="p-05-project-detail.html?ep=EP-20261202-0008&amp;state=status=accepted">查看</a></td></tr>
               <tr><td><a class="mono" href="p-05-project-detail.html?ep=EP-20261201-0007&amp;state=status=doing">EP-20261201-0007</a></td><td><span class="tag plain tag-purple">综合风险分析</span></td><td class="mono">YF-8X / C3</td><td class="col-num">2</td><td><span class="tag tag-blue">进行中</span></td>
               <td class="nowrap">2026-12-25</td><td><a href="p-05-project-detail.html?ep=EP-20261201-0007&amp;state=status=doing">查看</a></td></tr>
-              <tr><td><a class="mono" href="p-05-project-detail.html?ep=EP-20261112-0002&amp;state=status=paused">EP-20261112-0002</a></td><td><span class="tag plain tag-green">② 可靠性分析</span></td><td class="mono">YF-8X / C2</td><td class="col-num">1</td><td><span class="tag tag-gray">已暂停</span></td>
+              <tr><td><a class="mono" href="p-05-project-detail.html?ep=EP-20261112-0002&amp;state=status=paused">EP-20261112-0002</a></td><td><span class="tag plain tag-green">可靠性分析</span></td><td class="mono">YF-8X / C2</td><td class="col-num">1</td><td><span class="tag tag-gray">已暂停</span></td>
               <td class="nowrap">2026-12-30</td><td><a href="p-05-project-detail.html?ep=EP-20261112-0002&amp;state=status=paused">查看</a></td></tr>
               <tr><td><a class="mono" href="p-05-project-detail.html?ep=EP-20261026-0001&amp;state=status=done">EP-20261026-0001</a></td><td><span class="tag plain tag-purple">综合风险分析</span></td><td class="mono">NY-06 / C1</td><td class="col-num">1</td><td><span class="tag tag-green">已完成</span></td>
               <td class="nowrap">2026-11-30</td><td><a href="p-05-project-detail.html?ep=EP-20261026-0001&amp;state=status=done">查看</a></td></tr>
@@ -493,7 +469,6 @@
         <div class="desc">保险机构详情：需求、项目与报告；被保企业不是平台客户，仅作为项目中的资料记录（R-25）。</div>
       </div>
       <div class="actions">
-        <button class="btn" data-set-state="tab=cust-ins">返回客户列表</button>
         <button class="btn" data-open="modal-transfer" data-cust="太平科技保险股份有限公司" data-sales="沈悦,陆晨">调整销售</button>
         <button class="btn" data-open="modal-disable">停用客户</button>
       </div>
@@ -525,11 +500,13 @@
       <div data-show="detail=basic">
         <div class="desc-list cols-2 mb-16">
           <div class="desc-item"><span class="k">机构名称</span><span class="v">太平科技保险股份有限公司</span></div>
+          <div class="desc-item"><span class="k">统一社会信用代码（USCC）</span><span class="v mono">91330100MA27XK****</span></div>
           <div class="desc-item"><span class="k">地址</span><span class="v">浙江省杭州市上城区钱江新城 66 号</span></div>
+          <div class="desc-item"><span class="k">负责销售</span><span class="v">陈可</span></div>
+          <div class="desc-item"><span class="k">备注</span><span class="v">—</span></div>
           <div class="desc-item"><span class="k">主联系人</span><span class="v">周敏 · 核保经理 · 138****6672</span></div>
           <div class="desc-item"><span class="k">邮箱</span><span class="v">zhoumin@taiping.com</span></div>
           <div class="desc-item"><span class="k">客户状态</span><span class="v">正常</span></div>
-          <div class="desc-item"><span class="k">登录账号</span><span class="v">一期不开放</span></div>
         </div>
         <div class="form-section">
           <div class="form-section-title">证照</div>
@@ -654,6 +631,48 @@
     var t = e.target.closest('[data-open="modal-transfer"]'); if (!t) return;
     document.getElementById("tr-cust").value = t.getAttribute("data-cust");
     document.getElementById("tr-sales").innerHTML = t.getAttribute("data-sales").split(",").map(function (n) { return "<option>" + n + "</option>"; }).join("");
+  });
+  /* 地址：省 / 市 / 区 三级联动（示意数据） */
+  var AREA = {
+    "浙江省": {
+      "杭州市": ["上城区", "拱墅区", "西湖区", "滨江区", "萧山区", "余杭区", "临平区", "钱塘区", "富阳区", "临安区", "桐庐县", "淳安县", "建德市"],
+      "宁波市": ["海曙区", "江北区", "北仑区", "镇海区", "鄞州区", "奉化区", "余姚市", "慈溪市", "象山县", "宁海县"],
+      "嘉兴市": ["南湖区", "秀洲区", "嘉善县", "海盐县", "海宁市", "平湖市", "桐乡市"],
+      "绍兴市": ["越城区", "柯桥区", "上虞区", "新昌县", "诸暨市", "嵊州市"],
+      "金华市": ["婺城区", "金东区", "武义县", "浦江县", "磐安县", "兰溪市", "义乌市", "东阳市", "永康市"],
+      "台州市": ["椒江区", "黄岩区", "路桥区", "三门县", "天台县", "仙居县", "温岭市", "临海市", "玉环市"],
+      "舟山市": ["定海区", "普陀区", "岱山县", "嵊泗县"],
+      "湖州市": ["吴兴区", "南浔区", "德清县", "长兴县", "安吉县"],
+      "温州市": ["鹿城区", "龙湾区", "瓯海区", "洞头区", "永嘉县", "平阳县", "苍南县", "文成县", "泰顺县", "瑞安市", "乐清市", "龙港市"]
+    },
+    "江苏省": {
+      "南京市": ["玄武区", "秦淮区", "建邺区", "鼓楼区", "浦口区", "栖霞区", "雨花台区", "江宁区", "六合区", "溧水区", "高淳区"],
+      "苏州市": ["虎丘区", "吴中区", "相城区", "姑苏区", "吴江区", "常熟市", "张家港市", "昆山市", "太仓市"],
+      "无锡市": ["锡山区", "惠山区", "滨湖区", "梁溪区", "新吴区", "江阴市", "宜兴市"],
+      "常州市": ["天宁区", "钟楼区", "新北区", "武进区", "金坛区", "溧阳市"],
+      "南通市": ["崇川区", "通州区", "海门区", "如东县", "启东市", "如皋市", "海安市"],
+      "扬州市": ["广陵区", "邗江区", "江都区", "宝应县", "仪征市", "高邮市"]
+    },
+    "上海市": {
+      "市辖区": ["黄浦区", "徐汇区", "长宁区", "静安区", "普陀区", "虹口区", "杨浦区", "闵行区", "宝山区", "嘉定区", "浦东新区", "金山区", "松江区", "青浦区", "奉贤区", "崇明区"]
+    }
+  };
+  function fillOpts(sel, list, placeholder) {
+    sel.innerHTML = '<option value="">' + placeholder + '</option>' + list.map(function (n) { return "<option>" + n + "</option>"; }).join("");
+  }
+  document.querySelectorAll(".js-prov").forEach(function (prov) {
+    var field = prov.closest(".field");
+    var city = field.querySelector(".js-city");
+    var dist = field.querySelector(".js-dist");
+    prov.addEventListener("change", function () {
+      var c = AREA[prov.value];
+      fillOpts(city, c ? Object.keys(c) : [], "市");
+      fillOpts(dist, [], "区");
+    });
+    city.addEventListener("change", function () {
+      var c = AREA[prov.value];
+      fillOpts(dist, c && c[city.value] ? c[city.value] : [], "区");
+    });
   });
 })();
 </script>

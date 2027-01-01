@@ -10,25 +10,10 @@
 <body data-page="PL-44">
 <div id="app-content">
 
-  <div class="state-switcher">
-    <span class="ss-label">步骤演示：</span>
-    <span class="ss-btn" data-wizard-goto="entreq:1">① 客户信息</span>
-    <span class="ss-btn" data-wizard-goto="entreq:2">② 服务类型</span>
-    <span class="ss-btn" data-wizard-goto="entreq:3">③ 服务内容</span>
-    <span class="ss-btn" data-wizard-goto="entreq:4">④ 需求说明</span>
-  </div>
-
   <div class="page-header">
     <div>
       <h1>新建需求</h1>
-      <div class="desc">记录销售接到的需求，便于从需求到项目、报告、交付统一追踪（R-10）。</div>
     </div>
-    <div class="actions"><a class="btn" href="p-25-requests.html">返回需求列表</a></div>
-  </div>
-
-  <div class="banner banner-info mb-16">
-    <i data-icon="info" class="b-icon"></i>
-    <div class="b-body">企业统一社会信用代码必填；一个需求可包含多个机型配置，建项目时按「配置 + 服务」分别建单（R-12）。服务类型为「待定」时，建项目须填写确定服务的原因。</div>
   </div>
 
   <div class="steps" data-wizard="entreq">
@@ -64,11 +49,11 @@
       <div class="form-section">
         <div class="form-section-title"><span class="req">*</span>意向服务（可多选）</div>
         <div class="radio-cards row" id="svc-cards">
-          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">① 检测认证</span><span class="rc-desc">性能、环境、可靠性检测</span></span></label>
-          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">② 可靠性分析</span><span class="rc-desc">失效模式与可靠度</span></span></label>
-          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">③ UQ 复合风险分析</span><span class="rc-desc">不确定量化与场景系数</span></span></label>
-          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">④ SORA 风险分析</span><span class="rc-desc">地面 / 空中风险与 T 来源</span></span></label>
-          <label class="radio-card selected"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">综合风险分析</span><span class="rc-desc">含①～④，常用于保险定价</span></span></label>
+          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">检测认证</span><span class="rc-desc">性能、环境、可靠性检测</span></span></label>
+          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">可靠性分析</span><span class="rc-desc">失效模式与可靠度</span></span></label>
+          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">UQ 复合风险分析</span><span class="rc-desc">不确定量化与场景系数</span></span></label>
+          <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">SORA 风险分析</span><span class="rc-desc">地面 / 空中风险与 T 来源</span></span></label>
+          <label class="radio-card selected"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">综合风险分析</span><span class="rc-desc">含检测认证、可靠性、UQ 与 SORA，常用于保险定价</span></span></label>
           <label class="radio-card"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">待定</span><span class="rc-desc">建项目时再确定服务</span></span></label>
         </div>
         <div class="field mt-16"><label>待定 / 与服务不一致的原因</label><input class="input" id="f-svc-reason" placeholder="若选择待定，请说明客户尚在确认的内容"></div>
@@ -127,7 +112,10 @@
       <div class="form-section">
         <div class="form-section-title">需求说明</div>
         <div class="field"><label>客户描述</label><textarea class="textarea minh-96" id="f-desc">客户计划在固定航线使用 TX-25，并对 FH-25 植保机队开展风险评估，需要综合风险分析用于运行许可与保险沟通。</textarea></div>
-        <div class="field mt-16"><label>客户提供的资料（选填）</label><div class="upload-zone" data-toast="已选择文件（示意）"><i data-icon="upload"></i> 上传需求说明、机型资料等，单个不超过 50 MB</div></div>
+        <div class="field mt-16"><label>客户提供的资料（选填）</label>
+          <label class="upload-zone" style="display:block"><i data-icon="upload"></i> 点击上传需求说明、机型资料等，支持多选，单个不超过 50 MB<input type="file" id="req-files" multiple hidden></label>
+          <ul class="file-list" id="req-file-list" style="display:none"></ul>
+        </div>
       </div>
       <div class="footer-bar">
         <span class="left">提交后需求状态为「待处理」，可在需求列表继续建项目</span>
@@ -191,6 +179,49 @@
   });
   document.addEventListener("input", function (e) { if (e.target.closest("#config-list")) sum(); e.target.classList.remove("error"); });
   document.addEventListener("change", function (e) { e.target.classList.remove("error"); });
+
+  /* 客户提供的资料：支持多选上传，逐个展示并支持移除 */
+  var reqFiles = [];
+  function fmtSize(n) { return n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1024 / 1024).toFixed(1) + " MB"; }
+  function renderReqFiles() {
+    var ul = $("req-file-list");
+    ul.innerHTML = "";
+    ul.style.display = reqFiles.length ? "" : "none";
+    reqFiles.forEach(function (f, idx) {
+      var li = document.createElement("li");
+      var ext = (f.name.split(".").pop() || "FILE").toUpperCase().slice(0, 4);
+      var icon = document.createElement("span");
+      icon.className = "f-icon" + (/^(XLS|XLSX|CSV)$/.test(ext) ? " xls" : "");
+      icon.textContent = ext;
+      var info = document.createElement("div");
+      info.textContent = f.name;
+      var meta = document.createElement("div");
+      meta.className = "f-meta";
+      meta.textContent = fmtSize(f.size);
+      info.appendChild(meta);
+      var acts = document.createElement("span");
+      acts.className = "f-actions";
+      var pv = document.createElement("a");
+      pv.textContent = "预览";
+      pv.addEventListener("click", function () { toast("附件预览（示意）"); });
+      var rm = document.createElement("a");
+      rm.className = "text-red";
+      rm.style.cursor = "pointer";
+      rm.textContent = "移除";
+      rm.addEventListener("click", function () { reqFiles.splice(idx, 1); renderReqFiles(); toast("已移除该附件"); });
+      acts.appendChild(pv); acts.appendChild(rm);
+      li.appendChild(icon); li.appendChild(info); li.appendChild(acts);
+      ul.appendChild(li);
+    });
+  }
+  $("req-files").addEventListener("change", function () {
+    var fs = Array.prototype.slice.call(this.files || []);
+    if (!fs.length) return;
+    fs.forEach(function (f) { reqFiles.push(f); });
+    this.value = "";
+    renderReqFiles();
+    toast("已选择 " + fs.length + " 个文件");
+  });
 
   /* 提交校验：统一社会信用代码、至少一项意向服务、每个机型配置名称 */
   function validate() {

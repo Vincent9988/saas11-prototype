@@ -21,8 +21,8 @@
   <div class="card mb-16">
     <div class="filter-bar">
       <div class="field"><label>关键字</label><input class="input" id="flt-kw" placeholder="需求编号 / 需求名称 / 机型"></div>
-      <div class="field"><label>意向服务</label><select class="select" id="flt-svc"><option>全部</option><option>① 检测认证</option><option>② 可靠性分析</option><option>③ UQ 复合风险分析</option><option>④ SORA 风险分析</option><option>综合风险分析</option><option>不确定，请销售推荐</option></select></div>
-      <div class="field"><label>状态</label><select class="select" id="flt-st"><option>全部</option><option>平台对接中</option><option>进行中</option><option>待确认</option><option>已完成</option><option>已关闭</option><option>草稿</option></select></div>
+      <div class="field"><label>意向服务</label><select class="select" id="flt-svc"><option>全部</option><option>检测认证</option><option>可靠性分析</option><option>UQ 复合风险分析</option><option>SORA 风险分析</option><option>综合风险分析</option><option>不确定，请销售推荐</option></select></div>
+      <div class="field"><label>状态</label><select class="select" id="flt-st"><option>全部</option><option>待处理</option><option>进行中</option><option>待确认</option><option>已完成</option><option>已关闭</option><option>草稿</option></select></div>
       <div class="field"><label>提交时间</label><input class="input" id="flt-date" value="2026-10-01 ~ 2026-12-08"></div>
       <div class="filter-actions"><button class="btn" id="flt-go" data-toast="筛选已应用（示意）"><i data-icon="search"></i>查询</button><button class="btn" id="flt-reset" data-toast="筛选条件已重置"><i data-icon="refresh"></i>重置</button></div>
     </div>
@@ -32,7 +32,7 @@
     <div class="table-toolbar">
       <div class="segmented">
         <span class="seg active" data-set-state="seg=all">全部 5</span>
-        <span class="seg" data-set-state="seg=platform">平台对接中 1</span>
+        <span class="seg" data-set-state="seg=pending">待处理 1</span>
         <span class="seg" data-set-state="seg=doing">进行中 3</span>
         <span class="seg" data-set-state="seg=confirm">待确认 0</span>
         <span class="seg" data-set-state="seg=done">已完成 1</span>
@@ -46,13 +46,13 @@
       <table class="table table-projects">
         <thead><tr><th>需求编号</th><th class="col-name">需求名称</th><th>意向服务</th><th class="col-num">机型数</th><th class="col-num">子项数</th><th>状态</th><th>提交方式</th><th>提交时间</th><th>最近更新</th><th>操作</th></tr></thead>
         <tbody>
-          <tr data-show="seg=all,platform">
+          <tr data-show="seg=all,pending">
             <td><a class="mono" href="e-09-project-detail.html?p=ER-20261204-0016">ER-20261204-0016</a></td>
             <td class="col-name"><a href="e-09-project-detail.html?p=ER-20261204-0016">YF-8X 可靠性分析</a><div class="sub">植保作业机队</div></td>
-            <td><span class="tag plain tag-blue">② 可靠性分析</span></td>
+            <td><span class="tag plain tag-blue">可靠性分析</span></td>
             <td class="col-num">1</td>
             <td class="col-num">0</td>
-            <td><span class="tag tag-orange">平台对接中</span><div class="sub">销售将与您联系</div></td>
+            <td><span class="tag tag-orange">待处理</span><div class="sub">销售将与您联系</div></td>
             <td>平台录入<div class="sub">陆晨</div></td>
             <td class="nowrap">2026-12-04 11:15</td>
             <td class="nowrap">2026-12-04 11:15</td>
@@ -73,7 +73,7 @@
           <tr data-show="seg=all,doing">
             <td><a class="mono" href="e-09-project-detail.html?p=ER-20261118-0006">ER-20261118-0006</a></td>
             <td class="col-name"><a href="e-09-project-detail.html?p=ER-20261118-0006">YF-8X 检测认证</a><div class="sub">新增机型检测</div></td>
-            <td><span class="tag plain tag-blue">① 检测认证</span></td>
+            <td><span class="tag plain tag-blue">检测认证</span></td>
             <td class="col-num">1</td>
             <td class="col-num">1</td>
             <td><span class="tag tag-blue">进行中</span><div class="sub">0 / 1 已完成</div></td>
@@ -85,7 +85,7 @@
           <tr data-show="seg=all,doing">
             <td><a class="mono" href="e-09-project-detail.html?p=ER-20261108-0002">ER-20261108-0002</a></td>
             <td class="col-name"><a href="e-09-project-detail.html?p=ER-20261108-0002">YF-8X 可靠性分析</a><div class="sub">可靠性验证</div></td>
-            <td><span class="tag plain tag-blue">② 可靠性分析</span></td>
+            <td><span class="tag plain tag-blue">可靠性分析</span></td>
             <td class="col-num">1</td>
             <td class="col-num">1</td>
             <td><span class="tag tag-blue">进行中</span><div class="sub">0 / 1 已完成</div></td>
@@ -160,6 +160,29 @@
     } else if (e.target.closest(".segmented .seg")) setTimeout(refresh, 0);
   });
   document.addEventListener("DOMContentLoaded", function () { setTimeout(refresh, 0); });
+})();
+/* 平台确认需求后，本企业对应需求状态同步为「进行中」 */
+(function () {
+  var done = [];
+  try { done = JSON.parse(localStorage.getItem("saas12_confirmed_reqs") || "[]"); } catch (e) {}
+  if (!done.length) return;
+  var rows = Array.prototype.slice.call(document.querySelectorAll(".table-projects tbody tr"));
+  rows.forEach(function (r) {
+    var a = r.querySelector("a.mono");
+    if (!a || done.indexOf(a.textContent.trim()) < 0) return;
+    var tag = (r.children[5] || {}).querySelector ? r.children[5].querySelector(".tag") : null;
+    if (!tag || tag.textContent.trim() !== "待处理") return;
+    tag.textContent = "进行中"; tag.className = "tag tag-blue";
+    r.setAttribute("data-show", "seg=all,doing");
+  });
+  var count = {};
+  rows.forEach(function (r) {
+    ((r.getAttribute("data-show") || "").split("=")[1] || "").split(",").forEach(function (k) { count[k] = (count[k] || 0) + 1; });
+  });
+  document.querySelectorAll(".segmented .seg").forEach(function (s) {
+    var m = /seg=([a-z]+)/.exec(s.getAttribute("data-set-state") || "");
+    if (m && count[m[1]] !== undefined) s.textContent = s.textContent.replace(/\d+$/, count[m[1]]);
+  });
 })();
 </script>
 </body>

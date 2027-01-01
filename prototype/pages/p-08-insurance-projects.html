@@ -85,7 +85,7 @@
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261202-0010</a></td>
               <td>太平科技保险</td>
               <td>宁波天巡无人机有限公司</td>
-              <td>FH-25 / C2 · 2 架；FH-16 / C1 · 1 架</td>
+              <td>FH-25 / C2 · 2 架<br>FH-16 / C1 · 1 架</td>
               <td><span class="tag tag-blue">进行中</span></td>
               <td class="nowrap">2026-12-02 10:05</td>
               <td class="nowrap">2026-12-11</td>
@@ -96,7 +96,7 @@
               <td><a class="mono" href="p-52-insurance-request-detail.html">IR-20261125-0009</a></td>
               <td>太平科技保险</td>
               <td>嘉兴丰禾农业服务有限公司</td>
-              <td>FW-30 / C1 · 2 架；FW-30 / C2 · 1 架</td>
+              <td>FW-30 / C1 · 2 架<br>FW-30 / C2 · 1 架</td>
               <td><span class="tag tag-green">已完成</span></td>
               <td class="nowrap">2026-11-25 15:30</td>
               <td class="nowrap">2026-12-11</td>
@@ -457,6 +457,33 @@
 
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+/* 平台确认需求后，保险需求列表状态同步为「进行中」 */
+(function () {
+  var done = [];
+  try { done = JSON.parse(localStorage.getItem("saas12_confirmed_reqs") || "[]"); } catch (e) {}
+  if (!done.length) return;
+  var box = document.querySelector('[data-show="tab=requests"]'); if (!box) return;
+  var rows = Array.prototype.slice.call(box.querySelectorAll("table tbody tr"));
+  rows.forEach(function (tr) {
+    var a = tr.querySelector("a.mono");
+    if (!a || done.indexOf(a.textContent.trim()) < 0) return;
+    var tag = tr.querySelector("td .tag.tag-orange");
+    if (!tag || tag.textContent.trim() !== "待处理") return;
+    tag.textContent = "进行中"; tag.className = "tag tag-blue";
+    tr.classList.remove("row-warning");
+    tr.setAttribute("data-show", "rseg=all,doing");
+  });
+  var count = {};
+  rows.forEach(function (tr) {
+    ((tr.getAttribute("data-show") || "").split("=")[1] || "").split(",").forEach(function (k) { count[k] = (count[k] || 0) + 1; });
+  });
+  box.querySelectorAll(".segmented .seg").forEach(function (s) {
+    var m = /rseg=([a-z]+)/.exec(s.getAttribute("data-set-state") || "");
+    if (m && count[m[1]] !== undefined) s.textContent = s.textContent.replace(/\d+$/, count[m[1]]);
+  });
+})();
+</script>
 <script>
 (function () {
   function $(i) { return document.getElementById(i); }

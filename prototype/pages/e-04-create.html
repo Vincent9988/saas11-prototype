@@ -22,9 +22,6 @@
       <h1>新建需求</h1>
       <div class="desc">提交后平台销售将与您联系，需求进展会显示在需求详情中；平台按机型建立的项目以“子项”呈现。</div>
     </div>
-    <div class="actions">
-      <a class="btn" href="e-08-projects.html">返回需求列表</a>
-    </div>
   </div>
 
   <!-- ================= 提交成功 ================= -->
@@ -32,7 +29,7 @@
     <div class="summary-card">
       <div class="s-head">
         <h1>提交成功</h1>
-        <span class="tag tag-orange">平台对接中</span>
+        <span class="tag tag-orange">待处理</span>
         <span class="tag plain tag-blue mono">ER-20261208-0018</span>
       </div>
       <div class="banner banner-success">
@@ -55,7 +52,6 @@
       <div class="flex gap-12 mt-16">
         <a class="btn btn-primary" href="e-09-project-detail.html?p=ER-20261208-0018">查看需求详情</a>
         <button class="btn" data-set-state="sent=0" data-wizard-goto="simple:1">再建一个需求</button>
-        <a class="btn" href="e-08-projects.html">返回需求列表</a>
       </div>
     </div>
   </div>
@@ -78,10 +74,10 @@
         </div>
         <div class="card-header"><h2>意向服务</h2><span class="text-3 fs-12">不确定时由销售推荐</span></div>
         <div class="radio-cards cols-2">
-          <label class="radio-card" data-tip="按 GB/T 等国家与行业标准开展整机及部件检测（飞行性能、抗风、电池与动力系统等），由具备资质的实验室出具带 CMA / CNAS 标识的检测报告，可用于产品备案、招投标与客户验收。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">① 检测认证</span><span class="rc-desc">按国家标准检测，出具带 CMA / CNAS 章的检测报告。</span></span></label>
-          <label class="radio-card" data-tip="基于多工况试验与运行数据做统计评估，输出整机可靠度、平均无故障时间（MTBF）、主要故障模式与薄弱环节，并给出改进建议，适合量产定型与售后质量评估。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">② 可靠性分析</span><span class="rc-desc">评估无人机在各种工况下有多可靠。</span></span></label>
-          <label class="radio-card" data-tip="在检测与可靠性结果基础上，结合温度、湿度、气压、风等环境因素与使用不确定性建立代理模型，量化失效概率、可靠度与安全包线，反映真实运营条件下的综合风险。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">③ UQ 复合风险分析</span><span class="rc-desc">评估在实际环境下出事的概率。</span></span></label>
-          <label class="radio-card" data-tip="按 SORA 方法逐航段评估对地面与空中人员的风险，计算地面与空中风险等级及安全目标，输出风险等级判定和缓解措施建议，适合航线申请与运行许可。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">④ SORA 风险分析</span><span class="rc-desc">按航线评估对地面人员的风险等级。</span></span></label>
+          <label class="radio-card" data-tip="按 GB/T 等国家与行业标准开展整机及部件检测（飞行性能、抗风、电池与动力系统等），由具备资质的实验室出具带 CMA / CNAS 标识的检测报告，可用于产品备案、招投标与客户验收。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">检测认证</span><span class="rc-desc">按国家标准检测，出具带 CMA / CNAS 章的检测报告。</span></span></label>
+          <label class="radio-card" data-tip="基于多工况试验与运行数据做统计评估，输出整机可靠度、平均无故障时间（MTBF）、主要故障模式与薄弱环节，并给出改进建议，适合量产定型与售后质量评估。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">可靠性分析</span><span class="rc-desc">评估无人机在各种工况下有多可靠。</span></span></label>
+          <label class="radio-card" data-tip="在检测与可靠性结果基础上，结合温度、湿度、气压、风等环境因素与使用不确定性建立代理模型，量化失效概率、可靠度与安全包线，反映真实运营条件下的综合风险。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">UQ 复合风险分析</span><span class="rc-desc">评估在实际环境下出事的概率。</span></span></label>
+          <label class="radio-card" data-tip="按 SORA 方法逐航段评估对地面与空中人员的风险，计算地面与空中风险等级及安全目标，输出风险等级判定和缓解措施建议，适合航线申请与运行许可。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">SORA 风险分析</span><span class="rc-desc">按航线评估对地面人员的风险等级。</span></span></label>
           <label class="radio-card selected" data-tip="检测认证、可靠性分析、UQ 复合风险与 SORA 风险四项全做，形成一份综合风险报告，结论可直接用于投保、适航沟通与客户尽调，是保险端常用的服务组合。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">综合风险分析</span><span class="rc-desc">以上四项全做，出一份综合报告，常用于投保。</span></span></label>
           <label class="radio-card" data-tip="尚未确定服务范围或资料不齐时选此项：先提交基本信息，负责销售会与您电话确认使用场景、机型与交付要求，再推荐合适的服务组合，不影响本次提交。"><span class="rc-dot"></span><span class="rc-body"><span class="rc-title">不确定，请销售推荐</span><span class="rc-desc">先提交基本信息，由负责销售与您确认服务范围。</span></span></label>
         </div>
@@ -141,7 +137,7 @@
         </div>
       </div>
       <div class="footer-bar">
-        <span class="left">提交人：陈立 · 2026-12-08 · 提交后状态为「平台对接中」</span>
+        <span class="left">提交人：陈立 · 2026-12-08 · 提交后状态为「待处理」</span>
         <button class="btn" data-wizard-prev="simple">上一步</button>
         <button class="btn" data-toast="草稿已保存，正在前往需求列表“草稿”继续填写" data-go="e-08-projects.html?state=seg=draft">保存草稿</button>
         <button class="btn btn-primary" id="f-submit">提交</button>
@@ -188,6 +184,18 @@
       document.getElementById("ok-svc").textContent = svc;
       document.getElementById("ok-name").textContent = first + " " + (svc === "不确定，请销售推荐" ? "服务待确认" : svc.replace(/^[①-⑤]\s*/, ""));
       document.getElementById("ok-count").textContent = rows().length;
+      /* 写入新建需求，供平台端需求详情确认（待处理 → 进行中） */
+      var cfgs = Array.prototype.map.call(rows(), function (r) {
+        var i = r.querySelectorAll("input");
+        return { model: i[0].value.trim() + " / " + i[1].value.trim(), n: i[2].value.trim(), scene: "", note: "" };
+      });
+      var NEWR = {
+        no: "ER-20261208-0018", cust: "浙江云翼航空科技有限公司", uscc: "91330106MA2B7K1P4X",
+        contact: val("f-contact"), phone: val("f-phone"), svc: svc, desc: val("f-desc"),
+        machine: cfgs.map(function (c) { return c.model + " × " + c.n; }).join("；"),
+        cfgList: cfgs, configs: cfgs.length, sales: "陆晨", subtime: "2026-12-08 10:20:00", regdate: "2026-12-08"
+      };
+      try { localStorage.setItem("saas12_new_request", JSON.stringify(NEWR)); } catch (e) {}
       Proto.setState("sent", "1");
       window.scrollTo(0, 0);
     }

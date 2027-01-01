@@ -14,10 +14,9 @@
   <div class="summary-card hidden" data-show="status=auth">
     <div class="s-head">
       <h1 class="mono">IR-20261207-0012
-        <span class="tag tag-orange">待处理</span>
+        <span class="tag tag-orange" id="ir-status">待处理</span>
       </h1>
       <div class="actions">
-        <a class="btn" href="i-03-assessments.html"><i data-icon="list"></i>返回评估列表</a>
         <a class="btn btn-primary" href="i-02-create.html"><i data-icon="plus"></i>新建评估</a>
       </div>
     </div>
@@ -36,7 +35,6 @@
         <span class="tag tag-blue">资料收集中</span>
       </h1>
       <div class="actions">
-        <a class="btn" href="i-03-assessments.html"><i data-icon="list"></i>返回评估列表</a>
         <a class="btn btn-primary" href="i-02-create.html"><i data-icon="plus"></i>新建评估</a>
       </div>
     </div>
@@ -56,7 +54,6 @@
         <span class="tag tag-orange hidden" data-show="status=confirm">待完成</span>
       </h1>
       <div class="actions">
-        <a class="btn" href="i-03-assessments.html"><i data-icon="list"></i>返回评估列表</a>
         <a class="btn btn-primary" href="i-02-create.html"><i data-icon="plus"></i>新建评估</a>
       </div>
     </div>
@@ -75,7 +72,6 @@
         <span class="tag tag-green">已完成</span>
       </h1>
       <div class="actions">
-        <a class="btn" href="i-03-assessments.html"><i data-icon="list"></i>返回评估列表</a>
         <a class="btn btn-primary" href="i-02-create.html"><i data-icon="plus"></i>新建评估</a>
       </div>
     </div>
@@ -94,7 +90,6 @@
         <span class="tag tag-gray">已关闭</span>
       </h1>
       <div class="actions">
-        <a class="btn" href="i-03-assessments.html"><i data-icon="list"></i>返回评估列表</a>
         <a class="btn btn-primary" href="i-02-create.html"><i data-icon="plus"></i>新建评估</a>
       </div>
     </div>
@@ -876,6 +871,15 @@
 </script>
 <script src="../js/config.js"></script>
 <script src="../js/app.js"></script>
+<script>
+/* 平台确认需求后，保险端对应评估状态同步为「进行中」 */
+(function () {
+  var done = [];
+  try { done = JSON.parse(localStorage.getItem("saas12_confirmed_reqs") || "[]"); } catch (e) {}
+  var el = document.getElementById("ir-status");
+  if (el && done.indexOf("IR-20261207-0012") > -1) { el.textContent = "进行中"; el.className = "tag tag-blue"; }
+})();
+</script>
 <script>
 /* 简化状态：资料收集中 / 待完成 归入「进行中」，进入这些子状态时高亮「进行中」 */
 (function () {

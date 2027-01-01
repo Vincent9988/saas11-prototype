@@ -10,19 +10,10 @@
 <body data-page="PL-45" data-default-state="svc=2">
 <div id="app-content">
 
-  <div class="state-switcher">
-    <span class="ss-label">步骤演示：</span>
-    <span class="ss-btn" data-wizard-goto="newproj:1">① 基本信息</span>
-    <span class="ss-btn" data-wizard-goto="newproj:2">② 单机</span>
-    <span class="ss-btn" data-wizard-goto="newproj:3">③ 资料与提交</span>
-  </div>
-
   <div class="page-header">
     <div>
       <h1>新建项目</h1>
-      <div class="desc">一张服务单 = 一项服务 + 一个机型配置 + 一份报告；提交后为「待受理」，运营线下确认价格与合同后受理（R-12、R-14）。</div>
     </div>
-    <div class="actions"><a class="btn" href="p-04-projects.html">返回项目列表</a></div>
   </div>
 
   <div class="steps" data-wizard="newproj">
@@ -37,15 +28,14 @@
       <div class="form-section">
         <div class="form-section-title">需求关联</div>
         <div class="form-grid cols-2">
+          <div class="field"><label><span class="req">*</span>项目名称</label><input class="input" id="f-name" value="YF-8X 可靠性分析"></div>
+          <div class="field"><label><span class="req">*</span>机型 / 配置</label><select class="select" id="f-model"><option>YF-8X / C3</option><option>YF-8X / C2</option><option>NY-06 / C1</option></select></div>
           <div class="field"><label>关联需求</label><select class="select" id="f-er"><option value="ER-20261204-0016">ER-20261204-0016 · 浙江云翼 · 可靠性分析 · YF-8X / C3 × 1</option><option value="">不关联需求（直接建项目）</option></select><div class="help">直接建项目时，系统自动补一条来源为「直接建项目」的需求记录（R-11）。</div></div>
-          <div class="field"><label>企业客户</label><input class="input" id="f-client" value="浙江云翼航空科技有限公司" readonly></div>
+          <div class="field"><label>企业客户</label><input class="input" id="f-client" value="浙江云翼航空科技有限公司" placeholder="请输入企业客户名称" readonly></div>
           <div class="field"><label><span class="req">*</span>服务类型</label><select class="select" id="f-svc"><option value="2">可靠性分析</option><option value="1">检测认证</option><option value="3">UQ 复合风险分析</option><option value="4">SORA 风险分析</option><option value="5">综合风险分析</option></select></div>
           <div class="field"><label>需求意向与最终服务不一致的原因</label><input class="input" placeholder="需求意向为可靠性分析，与本项目一致，可不填"></div>
-          <div class="field"><label><span class="req">*</span>项目名称</label><input class="input" id="f-name" value="YF-8X 可靠性分析"></div>
-          <div class="field"><label><span class="req">*</span>机型 / 配置</label><select class="select" id="f-model"><option>YF-8X / C3</option><option>YF-8X / C2</option><option>NY-06 / C1</option></select><div class="help mt-8"><a data-toast="已打开新增机型：型号、厂商、空机重量、最大起飞重量、构型（示意）">+ 新增机型</a>（新增后写入企业机型库）</div></div>
           <div class="field"><label>用途 / 运行场景</label><input class="input" id="f-scene" value="城郊物流航线"></div>
           <div class="field"><label>计划完成日</label><input class="input" id="f-plan" type="date" value="2027-01-15"></div>
-          <div class="field"><label>负责销售</label><input class="input" id="f-sales" value="陆晨" readonly></div>
         </div>
       </div>
       <div class="footer-bar">
@@ -66,12 +56,11 @@
           <table class="table">
             <thead><tr><th class="col-center">序号</th><th>机型 / 配置</th><th>样品号</th><th>出厂日期</th><th class="col-num col-left-num">累计飞行小时</th><th>维护状态</th><th>备注</th><th>操作</th></tr></thead>
             <tbody>
-              <tr><td class="col-center">1</td><td><select class="select js-model w-160"><option>YF-8X / C3</option><option>YF-8X / C2</option><option>NY-06 / C1</option></select></td><td><input class="input mono" placeholder="请输入样品号"></td><td><input class="input" type="date"></td><td class="col-num col-left-num"><input class="input w-100" placeholder="0"></td><td><select class="select"><option>正常</option><option>待维护</option><option>已维护</option></select></td><td><input class="input" placeholder="选填"></td><td><a class="text-3" data-toast="已移除该单机（示意）">移除</a></td></tr>
+              <tr><td class="col-center">1</td><td><select class="select js-model w-160"><option>YF-8X / C3</option><option>YF-8X / C2</option><option>NY-06 / C1</option></select></td><td><input class="input mono" placeholder="请输入样品号"></td><td><input class="input" type="date"></td><td class="col-num col-left-num"><input class="input w-100" placeholder="0"></td><td><select class="select"><option>正常</option><option>待维护</option><option>已维护</option></select></td><td><input class="input" placeholder="选填"></td><td><a class="text-red" data-remove-unit style="cursor:pointer">移除</a></td></tr>
             </tbody>
           </table>
         </div>
-        <button class="btn mt-16" data-toast="已增加一行单机"><i data-icon="plus"></i>添加单机</button>
-        <div class="help mt-8">序列号可稍后补录；报告上传前系统校验收齐。</div>
+        <button class="btn mt-16" id="btn-add-unit"><i data-icon="plus"></i>添加单机</button>
       </div>
       <div class="footer-bar">
         <span class="left">步骤 2 / 3</span>
@@ -84,21 +73,16 @@
   <!-- 步骤 3 -->
   <div class="hidden" data-wizard-panel="newproj" data-step="3">
     <div class="card">
-      <div class="form-section">
-        <div class="form-section-title">资料清单（按服务类型带出）</div>
-        <div class="table-wrap">
-          <table class="table">
-            <thead><tr><th>资料项</th><th>是否必需</th><th>来源</th><th>收集状态</th><th>收集日期</th><th>附件</th></tr></thead>
-            <tbody>
-              <tr><td>机型技术参数</td><td><span class="tag plain tag-red">必需</span></td><td><select class="select"><option>客户提供</option><option>平台已有</option></select></td><td><span class="tag tag-green">已收集</span></td><td class="nowrap">2026-12-06</td><td><a data-toast="附件预览（示意）">技术参数.pdf</a></td></tr>
-              <tr><td>设计文件与图纸</td><td><span class="tag plain tag-red">必需</span></td><td><select class="select"><option>客户提供</option><option>平台已有</option></select></td><td><span class="tag tag-orange">待收集</span></td><td>—</td><td>—</td></tr>
-              <tr><td>维护记录</td><td><span class="tag plain tag-red">必需</span></td><td><select class="select"><option>客户提供</option><option>平台已有</option></select></td><td><span class="tag tag-orange">待收集</span></td><td>—</td><td>—</td></tr>
-              <tr><td>历史故障与维修记录</td><td><span class="tag plain tag-gray">选填</span></td><td><select class="select"><option>客户提供</option><option>平台已有</option></select></td><td><span class="tag tag-gray">未开始</span></td><td>—</td><td>—</td></tr>
-              <tr><td>运行剖面 / 任务场景</td><td><span class="tag plain tag-red">必需</span></td><td><select class="select"><option>客户提供</option><option>平台已有</option></select></td><td><span class="tag tag-green">已收集</span></td><td class="nowrap">2026-12-06</td><td><a data-toast="附件预览（示意）">运行说明.docx</a></td></tr>
-            </tbody>
-          </table>
+      <div class="form-section" id="sec-reqdesc">
+        <div class="form-section-title">需求说明</div>
+        <div class="desc-list cols-3">
+          <div class="desc-item span-all"><span class="k">客户描述</span><span class="v" id="f-reqdesc">对植保作业机队中的 YF-8X（配置 C3）开展可靠性分析，评估整机可靠度与主要故障模式。</span></div>
         </div>
-        <div class="help mt-8">项目按服务类型带出资料清单（附录 A）；销售逐项登记收集情况，运营在项目中复核（R-15、R-30）。</div>
+      </div>
+      <div class="form-section">
+        <div class="form-section-title">上传附件</div>
+        <label class="upload-zone" style="display:block"><i data-icon="upload"></i> 上传部件说明书等资料，支持多选，单个不超过 50 MB<input type="file" id="proj-files" multiple hidden></label>
+        <ul class="file-list" id="proj-file-list" style="display:none"></ul>
       </div>
 
       <div class="form-section" data-show="svc=5">
@@ -117,30 +101,16 @@
       </div>
 
       <div class="form-section">
-        <div class="form-section-title">送样与其他</div>
-        <div class="flex gap-24 mb-16">
-          <label class="radio"><input type="checkbox"> 需要客户送样（受理后由运营登记收样）</label>
-          <label class="radio"><input type="checkbox" checked> 使用企业客户已有成果（显示为「已有成果核验」）</label>
-        </div>
-        <div class="field"><label>备注</label><textarea class="textarea" id="f-note" placeholder="选填"></textarea></div>
-      </div>
-
-      <div class="form-section">
         <div class="form-section-title">提交确认</div>
         <div class="desc-list cols-3">
-          <div class="desc-item"><span class="k">企业客户</span><span class="v">浙江云翼航空科技有限公司</span></div>
+          <div class="desc-item"><span class="k">企业客户</span><span class="v" id="c-client">浙江云翼航空科技有限公司</span></div>
           <div class="desc-item"><span class="k">服务类型</span><span class="v" id="c-svc">可靠性分析</span></div>
           <div class="desc-item"><span class="k">机型 / 配置</span><span class="v mono" id="c-model">YF-8X / C3</span></div>
-          <div class="desc-item"><span class="k">单机数量</span><span class="v" id="c-count">1 架（序列号待补）</span></div>
+          <div class="desc-item"><span class="k">单机数量</span><span class="v" id="c-count">1 架</span></div>
           <div class="desc-item"><span class="k">负责销售</span><span class="v">陆晨</span></div>
-          <div class="desc-item"><span class="k">资料清单</span><span class="v">5 项 · 已收集 2 项</span></div>
           <div class="desc-item"><span class="k">计划完成日</span><span class="v">2027-01-15</span></div>
-          <div class="desc-item"><span class="k">关联需求</span><span class="v">ER-20261204-0016</span></div>
-          <div class="desc-item"><span class="k">交付报告名称</span><span class="v" id="c-report">可靠性分析报告</span></div>
-          <div class="desc-item"><span class="k">默认工期</span><span class="v">20 个工作日</span></div>
         </div>
       </div>
-      <div class="banner banner-info mt-16 mb-16"><i data-icon="info" class="b-icon"></i><div class="b-body">提交后状态为「待受理」；受理时运营在线下确认价格与合同，系统不记录金额（R-14）。资料未齐可先提交，后续在项目详情中补录。</div></div>
       <div class="footer-bar">
         <span class="left">步骤 3 / 3</span>
         <button class="btn" data-wizard-prev="newproj">上一步</button>
@@ -165,7 +135,6 @@
     var v = $("f-svc").value;
     document.querySelectorAll('[data-show="svc=5"]').forEach(function (el) { el.classList.toggle("hidden", v !== "5"); });
     $("c-svc").textContent = NAME[v];
-    $("c-report").textContent = NAME[v] + "报告";
   }
   $("f-svc").addEventListener("change", syncSvc);
   function syncModel(v) {
@@ -173,16 +142,98 @@
     $("c-model").textContent = v;
     document.querySelectorAll(".js-model").forEach(function (s) { s.value = v; });
   }
+  /* 关联需求切换：不关联需求时企业客户可填写 */
+  function syncEr() {
+    var direct = !$("f-er").value;
+    var c = $("f-client");
+    c.readOnly = !direct;
+    c.value = direct ? "" : "浙江云翼航空科技有限公司";
+    c.classList.remove("error");
+    $("c-client").textContent = c.value || "—";
+    $("sec-reqdesc").classList.toggle("hidden", direct);
+  }
+  $("f-er").addEventListener("change", syncEr);
+  $("f-client").addEventListener("input", function () { $("c-client").textContent = this.value.trim() || "—"; });
   $("f-model").addEventListener("change", function () { syncModel(this.value); });
-  document.querySelectorAll(".js-model").forEach(function (s) {
-    s.addEventListener("change", function () { syncModel(this.value); });
+  /* 单机清单：添加 / 移除行、序号与数量同步 */
+  var unitBody = document.querySelector('[data-wizard-panel="newproj"][data-step="2"] tbody');
+  var unitTpl = unitBody.querySelector("tr").cloneNode(true);
+  function renumberUnits() {
+    var rows = unitBody.querySelectorAll("tr");
+    rows.forEach(function (tr, i) { tr.firstElementChild.textContent = i + 1; });
+    $("c-count").textContent = rows.length + " 架";
+  }
+  $("btn-add-unit").addEventListener("click", function () {
+    var row = unitTpl.cloneNode(true);
+    row.querySelectorAll("input").forEach(function (i) { i.value = ""; });
+    row.querySelector(".js-model").value = $("f-model").value;
+    unitBody.appendChild(row);
+    renumberUnits();
+    toast("已添加一行单机");
+  });
+  unitBody.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-remove-unit]");
+    if (!a) return;
+    a.closest("tr").remove();
+    renumberUnits();
+    toast("已移除该单机");
+  });
+  unitBody.addEventListener("change", function (e) {
+    if (e.target.classList.contains("js-model")) syncModel(e.target.value);
   });
   document.addEventListener("input", function (e) { e.target.classList.remove("error"); });
   document.addEventListener("change", function (e) { e.target.classList.remove("error"); });
 
+  /* 上传附件：支持多选，逐个展示并支持预览、移除 */
+  var projFiles = [];
+  function fmtSize(n) { return n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1024 / 1024).toFixed(1) + " MB"; }
+  function renderProjFiles() {
+    var ul = $("proj-file-list");
+    ul.innerHTML = "";
+    ul.style.display = projFiles.length ? "" : "none";
+    projFiles.forEach(function (f, idx) {
+      var li = document.createElement("li");
+      var ext = (f.name.split(".").pop() || "FILE").toUpperCase().slice(0, 4);
+      var icon = document.createElement("span");
+      icon.className = "f-icon" + (/^(XLS|XLSX|CSV)$/.test(ext) ? " xls" : "");
+      icon.textContent = ext;
+      var info = document.createElement("div");
+      info.textContent = f.name;
+      var meta = document.createElement("div");
+      meta.className = "f-meta";
+      meta.textContent = fmtSize(f.size);
+      info.appendChild(meta);
+      var acts = document.createElement("span");
+      acts.className = "f-actions";
+      var pv = document.createElement("a");
+      pv.textContent = "预览";
+      pv.addEventListener("click", function () { toast("附件预览（示意）"); });
+      var rm = document.createElement("a");
+      rm.className = "text-red";
+      rm.style.cursor = "pointer";
+      rm.textContent = "移除";
+      rm.addEventListener("click", function () { projFiles.splice(idx, 1); renderProjFiles(); toast("已移除该附件"); });
+      acts.appendChild(pv); acts.appendChild(rm);
+      li.appendChild(icon); li.appendChild(info); li.appendChild(acts);
+      ul.appendChild(li);
+    });
+  }
+  $("proj-files").addEventListener("change", function () {
+    var fs = Array.prototype.slice.call(this.files || []);
+    if (!fs.length) return;
+    fs.forEach(function (f) { projFiles.push(f); });
+    this.value = "";
+    renderProjFiles();
+    toast("已选择 " + fs.length + " 个文件");
+  });
+
   function validate() {
     var bad = !$("f-name").value.trim() ? $("f-name") : (!$("f-model").value ? $("f-model") : null);
     if (bad) { goStep(1); bad.classList.add("error"); toast("请填写项目名称并选择机型 / 配置"); return false; }
+    if (!$("f-er").value && !$("f-client").value.trim()) {
+      goStep(1); $("f-client").classList.add("error"); toast("不关联需求时请填写企业客户"); return false;
+    }
+    if (!unitBody.querySelector("tr")) { goStep(2); toast("请至少添加 1 架单机"); return false; }
     return true;
   }
   function go(msg, url, check) { if (check && !validate()) return; toast(msg); setTimeout(function () { location.href = url; }, 800); }
@@ -199,8 +250,9 @@
       name: $("f-name").value.trim(), er: $("f-er").value, client: $("f-client").value,
       svc: NAME[v], tag: ({ "1": "tag-orange", "2": "tag-green", "3": "tag-purple", "4": "tag-purple", "5": "tag-purple" })[v],
       model: $("f-model").value, units: units, scene: $("f-scene").value.trim() || "—",
-      plan: $("f-plan").value || "—", sales: $("f-sales").value,
-      note: $("f-note").value.trim() || "—", submit: submit
+      plan: $("f-plan").value || "—", sales: "陆晨",
+      note: "—", submit: submit,
+      files: projFiles.map(function (f) { return { name: f.name, size: f.size }; })
     };
     try { localStorage.setItem("saas12_new_project", JSON.stringify(proj)); } catch (e) {}
     go("项目已提交，状态：待受理", "p-05-project-detail.html?ep=NEW&state=status=pending", false);

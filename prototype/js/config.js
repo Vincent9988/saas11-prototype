@@ -23,7 +23,7 @@ window.PROTO_CONFIG = {
     admin: {
       name: "平台端", theme: "purple", layout: "admin", tenant: "杭州紫深智测技术有限公司",
       user: "赵启明", role: "超管", users: "销售、技术人员、超管", home: "PL-01",
-      searchPlaceholder: "搜索项目号 / 报告编号 / 客户", noticeCount: 5
+      search: false, noticeCount: 5
     },
     enterprise: {
       name: "企业端", theme: "blue", layout: "admin", tenant: "浙江云翼航空科技有限公司",
@@ -70,7 +70,7 @@ window.PROTO_CONFIG = {
     { id: "PL-48", end: "admin", name: "消息中心", file: "p-30-messages.html", p: "P1", desc: "待办、提醒与系统消息；按类型、业务线、已读状态筛选" },
     { id: "PL-49", end: "admin", name: "个人中心", file: "p-31-profile.html", p: "P1", desc: "基本信息、修改密码、二次验证与通知偏好" },
 
-    { id: "EN-01", end: "enterprise", name: "工作台", file: "e-01-dashboard.html", p: "P0", desc: "平台对接中、进行中、待补资料、待确认、本月已完成报告与待办" },
+    { id: "EN-01", end: "enterprise", name: "工作台", file: "e-01-dashboard.html", p: "P0", desc: "待处理、进行中、待补资料、待确认、本月已完成报告与待办" },
     { id: "EN-02", end: "enterprise", name: "机型管理", file: "e-02-aircraft.html", p: "P0", desc: "机型、配置版本、单机清单与资料附件" },
     { id: "EN-04", end: "enterprise", name: "新建需求", file: "e-04-create.html", p: "P0", desc: "三步填写意向服务、需求与机型、需求说明与附件；提交后由负责销售对接" },
     { id: "EN-08", end: "enterprise", name: "需求列表", file: "e-08-projects.html", p: "P0", desc: "需求编号、名称、意向服务、机型数、项目数、状态与提交方式" },
@@ -105,8 +105,8 @@ window.PROTO_CONFIG = {
       { page: "PL-03", icon: "settings", label: "服务目录", query: "state=tab=services" },
       { page: "PL-03", icon: "bell", label: "通知设置", query: "state=tab=notices" },
       { page: "PL-03", icon: "info", label: "公告管理", query: "state=tab=announcements" },
-      { page: "PL-24", icon: "users", label: "账号与角色", query: "state=tab=accounts" },
-      { page: "PL-24", icon: "scroll", label: "审计日志", query: "state=tab=audit-sys" }
+      { page: "PL-24", icon: "users", label: "组织权限", query: "state=tab=accounts" },
+      { page: "PL-24", icon: "scroll", label: "系统日志", query: "state=tab=audit-sys" }
     ],
     enterprise: [
       { page: "EN-01", icon: "dashboard", label: "工作台" },
@@ -146,8 +146,8 @@ window.PROTO_CONFIG = {
       { page: "PL-03", query: "state=tab=services", label: "服务目录" },
       { page: "PL-03", query: "state=tab=notices", label: "通知设置" },
       { page: "PL-03", query: "state=tab=announcements", label: "公告管理" },
-      { page: "PL-24", query: "state=tab=accounts", label: "账号与角色" },
-      { page: "PL-24", query: "state=tab=audit-sys", label: "审计日志" }
+      { page: "PL-24", query: "state=tab=accounts", label: "组织权限" },
+      { page: "PL-24", query: "state=tab=audit-sys", label: "系统日志", matchTabs: ["audit-sys", "audit-ent", "audit-ins"] }
     ]}
   ],
 
@@ -220,7 +220,9 @@ window.PROTO_CONFIG = {
   function isActive(item, id, tab) {
     if (item.page !== id) return false;
     var t = /(?:^|&)state=tab=([^&]+)/.exec(item.query || "");
-    return t ? t[1] === tab : true;
+    if (!t) return true;
+    if (item.matchTabs) return item.matchTabs.indexOf(tab) >= 0;
+    return t[1] === tab;
   }
 
   function linkHtml(item, id, tab, cls) {

@@ -22,13 +22,6 @@
   </div>
 
   <div class="card">
-    <div class="tabs">
-      <span class="tab active" data-set-state="tab=accounts">账号与角色</span>
-      <span class="tab" data-set-state="tab=audit-sys">系统审计日志</span>
-      <span class="tab" data-set-state="tab=audit-ent">企业业务日志</span>
-      <span class="tab" data-set-state="tab=audit-ins">保险业务日志</span>
-    </div>
-
     <!-- ================= 账号与角色 ================= -->
     <div data-show="tab=accounts">
       <div class="banner banner-info"><i data-icon="info" class="b-icon"></i><div class="b-body">账号由超管创建，须使用白名单域名下的企业邮箱激活；每个账号只有一个预置角色，一期不支持自定义角色。</div></div>
@@ -65,7 +58,7 @@
           <table class="table">
             <thead><tr><th>角色</th><th>说明</th><th class="col-num">账号数</th><th>数据范围</th></tr></thead>
             <tbody>
-              <tr><td><span class="tag plain tag-purple">超管</span></td><td>账号与角色、系统设置、全部数据权限；查看系统审计日志；兜底全平台待办</td><td class="col-num">1</td><td>全部</td></tr>
+              <tr><td><span class="tag plain tag-purple">超管</span></td><td>组织权限、系统设置、全部数据权限；查看系统审计日志；兜底全平台待办</td><td class="col-num">1</td><td>全部</td></tr>
               <tr><td><span class="tag plain tag-orange">销售</span></td><td>客户建档与维护、需求登记、项目跟进、资料收集、报告下载</td><td class="col-num">5</td><td>本人负责客户（含已停用 1）</td></tr>
               <tr><td><span class="tag plain tag-green">技术人员</span></td><td>被指定项目的工作项、进展与动态、资料复核、报告上传与审核</td><td class="col-num">2</td><td>被指定项目</td></tr>
             </tbody>
@@ -78,6 +71,12 @@
         </div>
         <div class="fs-12 text-3 mt-8">多个域名用英文逗号分隔；不在白名单内的邮箱无法激活账号。</div>
       </div>
+    </div>
+
+    <div class="tabs" data-show="tab=audit-sys,audit-ent,audit-ins">
+      <span class="tab" data-set-state="tab=audit-sys">系统审计日志</span>
+      <span class="tab" data-set-state="tab=audit-ent">企业业务日志</span>
+      <span class="tab" data-set-state="tab=audit-ins">保险业务日志</span>
     </div>
 
     <!-- ================= 系统审计日志 ================= -->

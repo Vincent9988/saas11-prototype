@@ -12,7 +12,7 @@
 
   <div class="state-switcher">
     <span class="ss-label">需求状态演示：</span>
-    <span class="ss-btn" data-proj="ER-20261204-0016">平台对接中</span>
+    <span class="ss-btn" data-proj="ER-20261204-0016">待处理</span>
     <span class="ss-btn" data-proj="ER-20261128-0009">进行中</span>
     <span class="ss-btn" data-proj="ER-20261022-0001">已完成</span>
   </div>
@@ -23,7 +23,6 @@
       <div class="desc">需求下的服务、机型与进度按平台建立的项目（子项）展示；在右侧下拉框切换本企业的其他需求。</div>
     </div>
     <div class="actions">
-      <a class="btn" href="e-08-projects.html"><i data-icon="folder"></i>返回需求列表</a>
       <select class="select" id="proj-select">
         <option value="ER-20261204-0016">ER-20261204-0016 · YF-8X 可靠性分析</option>
         <option value="ER-20261128-0009">ER-20261128-0009 · YF-8X 综合风险分析</option>
@@ -125,18 +124,18 @@
 /* 项目详情：按所选项目（企业端项目 = 平台企业需求 ER）渲染摘要、子项、补充资料请求与报告；子项编号 SO 与平台项目 EP 一一对应 */
 (function () {
   var STEPS = ["已提交", "已受理", "资料复核与补充中", "进行中", "报告审核中", "待确认", "已完成"];
-  var TAG = { "已完成": "tag-green", "进行中": "tag-blue", "已受理": "tag-blue", "已暂停": "tag-gray", "平台对接中": "tag-orange", "已交付": "tag-green", "已换版": "tag-gray" };
+  var TAG = { "已完成": "tag-green", "进行中": "tag-blue", "已受理": "tag-blue", "已暂停": "tag-gray", "待处理": "tag-orange", "已交付": "tag-green", "已换版": "tag-gray" };
   var ENT = { name: "浙江云翼航空科技有限公司", contact: "陈立 · 138****2046", sales: "陆晨 · 137****4482" };
   var PASS = '<span class="tag tag-green">已通过</span>';
   var NOREP = '<div class="text-3 fs-12">该子项报告尚未出具，完成后将显示在这里并同步到报告中心。</div>';
 
   var P = {
     "ER-20261204-0016": {
-      name: "YF-8X 可靠性分析", st: "平台对接中", svc: "② 可靠性分析", submit: "2026-12-04 11:15", by: "平台录入", upd: "2026-12-04 11:15",
+      name: "YF-8X 可靠性分析", st: "待处理", svc: "可靠性分析", submit: "2026-12-04 11:15", by: "平台录入", upd: "2026-12-04 11:15",
       models: "YF-8X / C3", purpose: "植保作业机队", fleet: "YF-8X / 配置 C3（1 台）", subCount: 0, doneCount: 0,
       desc: "对植保作业机队中的 YF-8X（配置 C3）开展可靠性分析，评估整机可靠度与主要故障模式。",
       files: [["PDF", "技术参数表_YF-8X_C3.pdf", "2026-12-04 11:10 · 陈立"]],
-      banner: ["info", "clock", "需求已提交，平台正在对接", "平台销售将与您联系，确认服务范围后按机型建立子项。子项建立后，进度与报告会在本页显示。"],
+      banner: ["info", "clock", "需求待平台确认", "平台销售将与您联系确认服务范围，确认需求后按机型建立子项。子项建立后，进度与报告会在本页显示。"],
       subs: [], supp: [], reps: []
     },
     "ER-20261128-0009": {
@@ -155,13 +154,13 @@
       reps: []
     },
     "ER-20261118-0006": {
-      name: "YF-8X 检测认证", st: "进行中", svc: "① 检测认证", submit: "2026-11-18 09:30", by: "平台录入", upd: "2026-12-05 10:20",
+      name: "YF-8X 检测认证", st: "进行中", svc: "检测认证", submit: "2026-11-18 09:30", by: "平台录入", upd: "2026-12-05 10:20",
       models: "YF-8X / C3", purpose: "新增机型检测", fleet: "YF-8X / 配置 C3（1 台）", subCount: 1, doneCount: 0,
       desc: "对新增的 YF-8X 配置 C3 开展整机性能检测，出具检测认证报告。",
       files: [["PDF", "技术参数表_YF-8X_C3.pdf", "2026-11-18 09:25 · 陈立"], ["XLS", "配置清单_C3.xlsx", "2026-11-18 09:27 · 陈立"]],
       banner: ["info", "refresh", "需求进行中", "平台已为 YF-8X / C3 建立 1 个子项，目前处于“已受理”，样品已收。"],
       subs: [{
-        no: "SO-20261202-0008", svc: "① 检测认证", model: "YF-8X / C3", n: 1, plan: "2026-12-28", rep: '<span class="text-3">未出具</span>', node: "已受理", tag: "已受理", cur: 2,
+        no: "SO-20261202-0008", svc: "检测认证", model: "YF-8X / C3", n: 1, plan: "2026-12-28", rep: '<span class="text-3">未出具</span>', node: "已受理", tag: "已受理", cur: 2,
         units: [["YF8X-2026-0031", "2026-03-18", "620 h"]],
         mats: [["技术参数表", "2026-12-02 14:10", PASS, "—"], ["配置清单", "2026-12-02 14:10", PASS, "—"], ["检测委托单", "2026-12-02 14:12", PASS, "—"], ["出厂检验报告", "2026-12-02 14:12", PASS, "—"]],
         sample: ["SAM-2026-0043", "1 台", "2026-12-05", "已收样"], report: NOREP
@@ -169,13 +168,13 @@
       supp: [], reps: []
     },
     "ER-20261108-0002": {
-      name: "YF-8X 可靠性分析", st: "进行中", svc: "② 可靠性分析", submit: "2026-11-08 14:20", by: "平台录入", upd: "2026-12-02 15:10",
+      name: "YF-8X 可靠性分析", st: "进行中", svc: "可靠性分析", submit: "2026-11-08 14:20", by: "平台录入", upd: "2026-12-02 15:10",
       models: "YF-8X / C2", purpose: "可靠性验证", fleet: "YF-8X / 配置 C2（1 台）", subCount: 1, doneCount: 0,
       desc: "对 YF-8X（配置 C2）开展可靠性验证，评估整机可靠度与主要故障模式。",
       files: [["PDF", "技术参数表_YF-8X_C2.pdf", "2026-11-08 14:15 · 陈立"], ["XLS", "配置清单_C2.xlsx", "2026-11-08 14:18 · 陈立"]],
       banner: ["warning", "alert", "子项已暂停", "平台已暂停 SO-20261112-0002，恢复安排请联系负责销售；暂停期间进度与计划完成日保持不变。"],
       subs: [{
-        no: "SO-20261112-0002", svc: "② 可靠性分析", model: "YF-8X / C2", n: 1, plan: "2026-12-30", rep: '<span class="text-3">未出具</span>', node: "已暂停（暂停于“进行中”）", tag: "已暂停", cur: 4,
+        no: "SO-20261112-0002", svc: "可靠性分析", model: "YF-8X / C2", n: 1, plan: "2026-12-30", rep: '<span class="text-3">未出具</span>', node: "已暂停（暂停于“进行中”）", tag: "已暂停", cur: 4,
         units: [["YF8X-2026-0033", "2026-04-02", "512 h"]],
         mats: [["技术参数表", "2026-11-12 10:20", PASS, "—"], ["配置清单", "2026-11-12 10:20", PASS, "—"], ["运行数据", "2026-11-12 10:22", PASS, "—"], ["故障与维护记录", "2026-11-13 09:40", PASS, "—"], ["作业场景说明", "2026-11-13 09:42", PASS, "—"]],
         sample: null, report: '<div class="text-3 fs-12">该子项报告尚未出具，恢复并完成后将显示在这里。</div>'
@@ -202,10 +201,10 @@
     },
     /* 仅用于 e-04 提交成功页“查看项目详情”的示意，不在主数据表中 */
     "ER-20261208-0018": {
-      name: "YF-8X 综合风险分析", st: "平台对接中", svc: "综合风险分析", submit: "2026-12-08 10:20", by: "客户提交", upd: "2026-12-08 10:20",
+      name: "YF-8X 综合风险分析", st: "待处理", svc: "综合风险分析", submit: "2026-12-08 10:20", by: "客户提交", upd: "2026-12-08 10:20",
       models: "YF-8X / C3、YF-8X / C2", purpose: "物流配送运行风险评估", fleet: "YF-8X / 配置 C3（2 台）、YF-8X / 配置 C2（1 台）", subCount: 0, doneCount: 0,
       desc: "用于城郊固定航线物流配送，需评估检测、可靠性、UQ 与 SORA 综合风险，并出具可用于投保的综合报告。",
-      files: [], banner: ["info", "clock", "需求已提交，平台正在对接", "平台销售将与您联系，确认服务范围后按机型建立子项。子项建立后，进度与报告会在本页显示。"],
+      files: [], banner: ["info", "clock", "需求待平台确认", "平台销售将与您联系确认服务范围，确认需求后按机型建立子项。子项建立后，进度与报告会在本页显示。"],
       subs: [], supp: [], reps: []
     }
   };
@@ -242,11 +241,18 @@
 
   function render(no) {
     var p = P[no]; if (!p) { no = "ER-20261128-0009"; p = P[no]; }
+    /* 平台确认需求后，企业端对应需求状态同步为「进行中」 */
+    var conf = [];
+    try { conf = JSON.parse(localStorage.getItem("saas12_confirmed_reqs") || "[]"); } catch (e) {}
+    if (p.st === "待处理" && conf.indexOf(no) > -1) {
+      p.st = "进行中";
+      p.banner = ["info", "refresh", "需求进行中", "平台已确认需求，将按机型建立子项；子项建立后会显示在本页。"];
+    }
     var sel = $("proj-select");
     if (!sel.querySelector('option[value="' + no + '"]')) { var o = document.createElement("option"); o.value = no; o.textContent = no + " · " + p.name + "（刚提交）"; sel.insertBefore(o, sel.firstChild); }
     sel.value = no;
     Array.prototype.forEach.call(document.querySelectorAll("[data-proj]"), function (b) { b.classList.toggle("active", b.getAttribute("data-proj") === no); });
-    var stTxt = p.st === "进行中" ? "进行中 · " + p.doneCount + " / " + p.subCount + " 已完成" : p.st;
+    var stTxt = p.st === "进行中" && p.subCount ? "进行中 · " + p.doneCount + " / " + p.subCount + " 已完成" : p.st;
     $("sum-card").innerHTML =
       '<div class="s-head"><h1>' + p.name + '</h1><span class="tag plain tag-blue mono">' + no + "</span>" + tagOf(p.st).replace(">" + p.st + "<", ">" + stTxt + "<") +
       '<div class="actions">' + (p.st === "已完成" ? '<a class="btn" href="e-10-reports.html">报告中心</a>' : '<button class="btn" data-toast="已记录联系事项，负责销售将尽快与您联系">联系平台</button>') + "</div></div>" +
@@ -263,7 +269,7 @@
     $("status-banner").innerHTML = '<div class="banner banner-' + b[0] + '"><i data-icon="' + b[1] + '" class="b-icon"></i><div class="b-body"><div class="b-title">' + b[2] + "</div>" + b[3] + "</div></div>";
 
     $("p-info").innerHTML =
-      (p.st === "平台对接中" ? '<div class="banner banner-warning"><i data-icon="message" class="b-icon"></i><div class="b-body"><div class="b-title">销售将与您联系</div>平台销售会通过预留手机号与您联系，确认服务范围与资料要求；无需重复提交。</div></div>' : "") +
+      (p.st === "待处理" ? '<div class="banner banner-warning"><i data-icon="message" class="b-icon"></i><div class="b-body"><div class="b-title">销售将与您联系</div>平台销售会通过预留手机号与您联系，确认服务范围与资料要求；无需重复提交。</div></div>' : "") +
       '<div class="desc-list cols-3"><div class="desc-item"><span class="k">意向服务</span><span class="v">' + p.svc + "</span></div>" +
       '<div class="desc-item"><span class="k">用途</span><span class="v">' + p.purpose + "</span></div>" +
       '<div class="desc-item"><span class="k">联系人</span><span class="v">' + ENT.contact + "</span></div>" +
@@ -279,7 +285,7 @@
     $("b-subs").textContent = p.subs.length;
     $("p-subs").innerHTML = p.subs.length ?
       '<div class="flex-between mb-16"><span class="text-2 fs-13">共 ' + p.subs.length + " 个子项 · " + p.doneCount + ' 个已完成</span><span class="text-3 fs-12">子项编号 SO 与平台端项目编号 EP 一一对应</span></div>' + p.subs.map(function (s, i) { return subHtml(s, i === 0); }).join("") :
-      '<div class="empty"><div class="e-icon"><i data-icon="clock"></i></div><div class="e-title">平台正在建立子项</div><div>销售与您确认服务范围后，平台会按机型建立子项；子项建立前项目显示“平台对接中”。</div></div>';
+      '<div class="empty"><div class="e-icon"><i data-icon="clock"></i></div><div class="e-title">平台正在建立子项</div><div>销售与您确认服务范围后，平台会按机型建立子项；子项建立前项目显示“待处理”。</div></div>';
 
     var open = p.supp.filter(function (x) { return x.st === "待响应"; }).length;
     $("b-supp").textContent = open; $("b-supp").classList.toggle("hidden", !open);
